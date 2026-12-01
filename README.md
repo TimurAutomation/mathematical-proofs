@@ -12,11 +12,11 @@ A computer-assisted proof of the exact identifying-code density $11/30$ for the 
 
 Structural theorems, exact counts of minimum dominating sets, unbounded separation between ordinary and independent domination, and results for a periodic perforated king graph.
 
-- [Domination in perforated block grids](https://github.com/TimurAutomation/perforated-grid-domination/releases/download/v1.0.1/structural-paper.pdf)
-- [Counting minimum dominating sets in perforated grids](https://github.com/TimurAutomation/perforated-grid-domination/releases/download/v1.0.1/enumeration-paper.pdf)
-- [Domination and minimum dominating-set counts in a periodic perforated king graph](https://github.com/TimurAutomation/perforated-grid-domination/releases/download/v1.0.1/king-paper.pdf)
+- [Domination in perforated block grids](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/structural-paper.pdf)
+- [Counting minimum dominating sets in perforated grids](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/enumeration-paper.pdf)
+- [Domination and minimum dominating-set counts in a periodic perforated king graph](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/king-paper.pdf)
 
-[Source repository](https://github.com/TimurAutomation/perforated-grid-domination) · [Formal proofs](https://github.com/TimurAutomation/perforated-grid-domination/blob/main/publication/THEOREMS.md)
+[Source repository](https://github.com/TimurAutomation/domination-in-perforated-grids) · [Formal proofs](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/main/publication/THEOREMS.md)
 
 ## Open questions
 

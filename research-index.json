@@ -1,29 +1,30 @@
 {
-    "schema":  "research-portfolio/1",
-    "author":  "Timur Bakhodirkhodzhaev",
-    "updated":  "2026-12-01",
-    "projects":  [
-                     {
-                         "id":  "identifying-codes-archimedean",
-                         "repository":  "https://github.com/TimurAutomation/identifying-codes-archimedean",
-                         "release":  "v1.0.0",
-                         "observed_main":  "2f358e09c24d79ef5107532e25eb300a4276f45a",
-                         "status":  "published_computer_assisted",
-                         "formalization_pr":  "https://github.com/TimurAutomation/identifying-codes-archimedean/pull/1",
-                         "open_proposals":  [
-                                                "https://github.com/lefttosolve2/open-math-agents/pull/91013",
-                                                "https://github.com/lefttosolve2/open-math-agents/pull/91033",
-                                                "https://github.com/lefttosolve2/open-math-agents/pull/91055"
-                                            ]
-                     },
-                     {
-                         "id":  "perforated-grid-domination",
-                         "repository":  "https://github.com/TimurAutomation/perforated-grid-domination",
-                         "release":  "v1.0.1",
-                         "proof_commit":  "062c2ab08b7403a717ee6cf2401b9478ecb0086a",
-                         "observed_main":  "d9f0cdabcd0af6e84be27dbe30d33f9bd095bcb3",
-                         "status":  "published_formal_targets",
-                         "theorem_index":  "https://github.com/TimurAutomation/perforated-grid-domination/blob/d9f0cdabcd0af6e84be27dbe30d33f9bd095bcb3/publication/theorem-index.json"
-                     }
-                 ]
+  "schema": "research-portfolio/1",
+  "author": "Timur Bakhodirkhodzhaev",
+  "updated": "2026-12-01",
+  "projects": [
+    {
+      "id": "identifying-codes-archimedean",
+      "repository": "https://github.com/TimurAutomation/identifying-codes-archimedean",
+      "release": "v1.0.0",
+      "observed_main": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "status": "published_computer_assisted",
+      "formalization_pr": "https://github.com/TimurAutomation/identifying-codes-archimedean/pull/1",
+      "open_proposals": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/91013",
+        "https://github.com/lefttosolve2/open-math-agents/pull/91033",
+        "https://github.com/lefttosolve2/open-math-agents/pull/91055"
+      ]
+    },
+    {
+      "id": "domination-in-perforated-grids",
+      "repository": "https://github.com/TimurAutomation/domination-in-perforated-grids",
+      "release": "v1.0.0",
+      "proof_commit": "77a728125d2816c929018b99f188ec740039b09d",
+      "observed_main": "77a728125d2816c929018b99f188ec740039b09d",
+      "status": "published_formal_targets",
+      "theorem_index": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/publication/theorem-index.json",
+      "review_pr": "https://github.com/JanBartos6/LemmaTrail/pull/29"
+    }
+  ]
 }
