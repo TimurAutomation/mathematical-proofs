@@ -1,30 +1,32 @@
 {
-  "schema": "research-portfolio/1",
-  "author": "Timur Bakhodirkhodzhaev",
-  "updated": "2026-12-01",
-  "projects": [
-    {
-      "id": "identifying-codes-archimedean",
-      "repository": "https://github.com/TimurAutomation/identifying-codes-archimedean",
-      "release": "v1.0.0",
-      "observed_main": "2f358e09c24d79ef5107532e25eb300a4276f45a",
-      "status": "published_computer_assisted",
-      "formalization_pr": "https://github.com/TimurAutomation/identifying-codes-archimedean/pull/1",
-      "open_proposals": [
-        "https://github.com/lefttosolve2/open-math-agents/pull/91013",
-        "https://github.com/lefttosolve2/open-math-agents/pull/91033",
-        "https://github.com/lefttosolve2/open-math-agents/pull/91055"
-      ]
-    },
-    {
-      "id": "domination-in-perforated-grids",
-      "repository": "https://github.com/TimurAutomation/domination-in-perforated-grids",
-      "release": "v1.0.0",
-      "proof_commit": "77a728125d2816c929018b99f188ec740039b09d",
-      "observed_main": "77a728125d2816c929018b99f188ec740039b09d",
-      "status": "published_formal_targets",
-      "theorem_index": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/publication/theorem-index.json",
-      "review_pr": "https://github.com/JanBartos6/LemmaTrail/pull/29"
-    }
-  ]
+    "schema":  "research-portfolio/1",
+    "author":  "Timur Bakhodirkhodzhaev",
+    "updated":  "2026-12-01",
+    "projects":  [
+                     {
+                         "id":  "identifying-codes-archimedean",
+                         "repository":  "https://github.com/TimurAutomation/identifying-codes-archimedean",
+                         "release":  "v1.0.0",
+                         "observed_main":  "2f358e09c24d79ef5107532e25eb300a4276f45a",
+                         "status":  "published_computer_assisted",
+                         "formalization_pr":  "https://github.com/TimurAutomation/identifying-codes-archimedean/pull/1",
+                         "open_proposals":  [
+                                                "https://github.com/lefttosolve2/open-math-agents/pull/91013",
+                                                "https://github.com/lefttosolve2/open-math-agents/pull/91033",
+                                                "https://github.com/lefttosolve2/open-math-agents/pull/91055"
+                                            ]
+                     },
+                     {
+                         "id":  "domination-in-perforated-grids",
+                         "repository":  "https://github.com/TimurAutomation/domination-in-perforated-grids",
+                         "release":  "v1.0.0",
+                         "proof_commit":  "77a728125d2816c929018b99f188ec740039b09d",
+                         "observed_main":  "77a728125d2816c929018b99f188ec740039b09d",
+                         "status":  "published_formal_targets",
+                         "theorem_index":  "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/publication/theorem-index.json",
+                         "review_pr":  "https://github.com/JanBartos6/LemmaTrail/pull/29",
+                         "proof_exports":  "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/proof-exports.zip",
+                         "proof_exports_sha256":  "fb9cba8165df683eb73a360887bcfa2ff3d5d15315d8d0aab62d071e612bb842"
+                     }
+                 ]
 }

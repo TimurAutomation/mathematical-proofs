@@ -16,7 +16,7 @@ Structural theorems, exact counts of minimum dominating sets, unbounded separati
 - [Counting minimum dominating sets in perforated grids](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/enumeration-paper.pdf)
 - [Domination and minimum dominating-set counts in a periodic perforated king graph](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/king-paper.pdf)
 
-[Source repository](https://github.com/TimurAutomation/domination-in-perforated-grids) · [Formal proofs](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/main/publication/THEOREMS.md)
+[Source repository](https://github.com/TimurAutomation/domination-in-perforated-grids) · [Formal proofs](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/main/publication/THEOREMS.md) · [Verification records](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/main/publication/VERIFICATION.md) · [Proof exports (233 MB)](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/proof-exports.zip)
 
 ## Open questions
 
