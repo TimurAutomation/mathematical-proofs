@@ -4,7 +4,7 @@
     "updated":  "2026-12-01",
     "projects":  [
                      {
-                         "id":  "M07",
+                         "id":  "identifying-codes-archimedean",
                          "repository":  "https://github.com/TimurAutomation/identifying-codes-archimedean",
                          "release":  "v1.0.0",
                          "observed_main":  "2f358e09c24d79ef5107532e25eb300a4276f45a",
@@ -17,16 +17,13 @@
                                             ]
                      },
                      {
-                         "id":  "M11",
+                         "id":  "perforated-grid-domination",
                          "repository":  "https://github.com/TimurAutomation/perforated-grid-domination",
-                         "release":  "v1.0.0",
+                         "release":  "v1.0.1",
                          "proof_commit":  "062c2ab08b7403a717ee6cf2401b9478ecb0086a",
-                         "observed_main":  "34ab0f066a8edf42c7ce961e86ef002cf82b0023",
+                         "observed_main":  "d9f0cdabcd0af6e84be27dbe30d33f9bd095bcb3",
                          "status":  "published_formal_targets",
-                         "theorem_index":  "https://github.com/TimurAutomation/perforated-grid-domination/blob/34ab0f066a8edf42c7ce961e86ef002cf82b0023/publication/theorem-index.json",
-                         "lean_modules":  386,
-                         "target_configurations":  18,
-                         "palomar":  "port_not_fully_verified"
+                         "theorem_index":  "https://github.com/TimurAutomation/perforated-grid-domination/blob/d9f0cdabcd0af6e84be27dbe30d33f9bd095bcb3/publication/theorem-index.json"
                      }
                  ]
 }
