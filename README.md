@@ -12,13 +12,15 @@ Each project below links to its canonical research page, where the articles, pro
 
 A computer-assisted proof of the exact identifying-code density $11/30$ for the rhombitrihexagonal grid, with improved lower bounds for three other Archimedean grids.
 
-## [Domination and enumeration in perforated grids](https://github.com/TimurAutomation/domination-in-perforated-grids)
+## [Domination and Enumeration in Perforated Block Grids](https://github.com/TimurAutomation/domination-in-perforated-grids)
 
-Three related papers study the domination number, independent domination number and optimal-set multiplicities in periodically perforated square grids and a separate king-graph model. They extend the known finite Sierpinski carpet result (OEIS A291775).
+One consolidated article studies domination, independent domination and the number of minimum sets in perforated block grids, extending the finite Sierpinski carpet graph (OEIS A291775).
 
-- **Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775):** exact minima on full coarse rectangles with w,h ≥ 3 (2wh+1 when the dimensions differ by at most one, 2wh+2 otherwise) and a staircase criterion for framed masks; a connected family at fixed coarse width 11 has an unbounded additive gap between independent and ordinary domination.
-- **Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph:** exact independent optimum counts 8m−12 on m×m and 4m−4 on m×(m+1), m ≥ 3, eventual stabilization on narrow strips, and exponential growth of ordinary optimum counts at coarse width four.
-- **Domination and minimum dominating-set counts in a periodic perforated king graph:** on the defined three-column graph of height 3h, both minima are h+1, with max(2,h) optimal subsets; all ordinary minima are independent.
+- **Structure:** exact minima for full coarse rectangles and a staircase criterion for framed masks; a connected family at fixed coarse width 11 has an unbounded additive gap.
+- **Enumeration:** exact independent optimum counts 8m−12 on m×m and 4m−4 on m×(m+1), m ≥ 3; strip stabilization and exponential lower bounds for ordinary counts at width four.
+- **King adjacency:** for the specified periodic three-column graph of height 3h, h ≥ 1, both minima are h+1 and both counts are max(2,h); every ordinary minimum is independent.
+
+[Read the article](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/main/publication/unified/article.pdf) · [Mathematical result index](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/main/publication/PUBLIC-CITATION-INDEX.md)
 
 ## [Myerson's permutation matrix problem](https://github.com/TimurAutomation/myerson-permutation-matrix-support)
 
