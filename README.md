@@ -16,13 +16,15 @@ A computer-assisted proof of the exact identifying-code density $11/30$ for the 
 
 ## Domination and enumeration in perforated grids
 
-Structural theorems, exact counts of minimum dominating sets, unbounded separation between ordinary and independent domination, and results for a periodic perforated king graph. Version 1.1.0 retains the 17 principal statements, expands the mathematical exposition and provides unified formal proofs and independent finite reproduction.
+Three related papers study the domination number, independent domination number and optimal-set multiplicities in periodically perforated square grids and a separate king-graph model. They extend the known finite Sierpinski carpet result (OEIS A291775).
 
-- [Domination in perforated block grids](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/structural-paper.pdf)
-- [Counting minimum dominating sets in perforated grids](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/enumeration-paper.pdf)
-- [Domination and minimum dominating-set counts in a periodic perforated king graph](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/king-paper.pdf)
+- [Domination in perforated block grids: structural extensions of the Sierpinski carpet graph (OEIS A291775)](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/structural-paper.pdf): exact minima on full coarse rectangles with w,h ≥ 3 (2wh+1 when the dimensions differ by at most one, 2wh+2 otherwise) and a staircase criterion for framed masks; a connected family at fixed coarse width 11 has an unbounded additive gap between independent and ordinary domination.
+- [Counting minimum dominating sets in perforated grids derived from the Sierpinski carpet graph](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/enumeration-paper.pdf): exact independent optimum counts 8m−12 on m×m and 4m−4 on m×(m+1), m ≥ 3, eventual stabilization on narrow strips, and exponential growth of ordinary optimum counts at coarse width four.
+- [Domination and minimum dominating-set counts in a periodic perforated king graph](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/king-paper.pdf): on the defined three-column graph of height 3h, both minima are h+1, with max(2,h) optimal subsets; all ordinary minima are independent.
 
-[Source repository](https://github.com/TimurAutomation/domination-in-perforated-grids) · [Unified formal statements](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.1.0/ChallengeAll.lean) · [Verification supplement](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.1.0/publication/VERIFICATION-SUPPLEMENT.md) · [Checked proof exports (58.4 MB)](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/unified-proof-exports-v1.1.0-candidate.zip) · [Release history](https://github.com/TimurAutomation/domination-in-perforated-grids/releases)
+Earlier scholarly versions: [structural preprint, Hexagon v2](https://hexagonmath.org/2612.00045v2) · [enumeration, Zenodo version DOI](https://doi.org/10.5281/zenodo.24774415) · [MathWorld reference to structural v1](https://mathworld.wolfram.com/PerforatedBlockGridGraph.html).
+
+[Source repository](https://github.com/TimurAutomation/domination-in-perforated-grids) · [Formal statements](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.1.1/ChallengeAll.lean) · [Verification supplement](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.1.1/publication/VERIFICATION-SUPPLEMENT.md) · [Current release v1.1.1](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v1.1.1) · [Release history](https://github.com/TimurAutomation/domination-in-perforated-grids/releases)
 
 ## Myerson's permutation matrix problem
 
