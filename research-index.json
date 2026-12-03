@@ -21,13 +21,13 @@
     {
       "id": "domination-in-perforated-grids",
       "repository": "https://github.com/TimurAutomation/domination-in-perforated-grids",
-      "release": "v1.1.1",
+      "release": "v3",
       "proof_commit": "77a728125d2816c929018b99f188ec740039b09d",
-      "observed_main": "53e1bbfd03671c79aaa09ef3c81a8e0f11c729c7",
+      "observed_main": "d16d6d9aad2aff3b7ff8428931f9342cad479f81",
       "status": "published_formal_targets",
       "review_pr": "https://github.com/JanBartos6/LemmaTrail/pull/29",
-      "previous_release": "v1.1.0",
-      "release_commit": "53e1bbfd03671c79aaa09ef3c81a8e0f11c729c7",
+      "previous_release": "v1.1.1",
+      "release_commit": "d16d6d9aad2aff3b7ff8428931f9342cad479f81",
       "historical_theorem_index": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/publication/theorem-index.json",
       "theorem_source": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/ChallengeAll.lean",
       "previous_proof_exports": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/proof-exports.zip",
@@ -43,11 +43,18 @@
         }
       ],
       "proof_exports_release": "v1.1.0",
-      "source_archive": {
-        "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/domination-source-v1.1.1-illustrated.zip",
-        "sha256": "0d97641745b2b76b415d498e54ba644d1c597ffa3d05a0f551266d515bd9a440"
-      },
-      "paper_assets": [
+      "scholarly_records": [
+        {
+          "url": "https://hexagonmath.org/2612.00045v2",
+          "scope": "Earlier structural preprint, v2"
+        },
+        {
+          "url": "https://mathworld.wolfram.com/PerforatedBlockGridGraph.html",
+          "scope": "External reference citing structural v1"
+        }
+      ],
+      "navigation_url": "https://github.com/TimurAutomation/domination-in-perforated-grids",
+      "historical_paper_assets": [
         {
           "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/structural-paper.pdf",
           "sha256": "29d61fcf6af49ca5b9ed78c30f49d06bcbe91cd4184344fee01421cffc8c494e"
@@ -61,17 +68,30 @@
           "sha256": "df3ae0d5363e554c9b15f014f289290bcba98817ba4134b2c7a0b3c58fba2b0d"
         }
       ],
-      "scholarly_records": [
+      "historical_source_archive": {
+        "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/domination-source-v1.1.1-illustrated.zip",
+        "sha256": "0d97641745b2b76b415d498e54ba644d1c597ffa3d05a0f551266d515bd9a440"
+      },
+      "source_archive": {
+        "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3/domination-source-v3.zip",
+        "sha256": "a3243951b3ea71b653bba3fcaffc65e82b22347dd3195c295d813eab4b53556c"
+      },
+      "paper_assets": [
         {
-          "url": "https://hexagonmath.org/2612.00045v2",
-          "scope": "Earlier structural preprint, v2"
-        },
-        {
-          "url": "https://mathworld.wolfram.com/PerforatedBlockGridGraph.html",
-          "scope": "External reference citing structural v1"
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3/article.pdf",
+          "sha256": "712c5d7ebc4c168fed79042bc653e7119dd152fb1cce8b9aaf31b16dffc84c9b"
         }
       ],
-      "navigation_url": "https://github.com/TimurAutomation/domination-in-perforated-grids"
+      "consolidated_article": {
+        "title": "Domination and Enumeration in Perforated Block Grids",
+        "version": "v3",
+        "published_at": "2026-12-03T22:37:58Z",
+        "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3",
+        "pdf": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3/article.pdf",
+        "sha256": "712c5d7ebc4c168fed79042bc653e7119dd152fb1cce8b9aaf31b16dffc84c9b",
+        "doi": null
+      },
+      "historical_record_note": "Existing paper_dois and scholarly_records identify earlier narrower works, not the consolidated v3 article."
     },
     {
       "id": "myerson-permutation-matrix-support",
