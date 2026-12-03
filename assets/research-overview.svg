@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+<title id="title">Mathematical research overview</title>
+<desc id="desc">Three research programs: identifying codes, permutation-matrix support, and domination in perforated grids. Each has a canonical source repository.</desc>
+<rect width="900" height="340" rx="14" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#17283c">
+<text x="28" y="38" font-size="26" font-weight="700" text-anchor="start" fill="#17283c">Mathematical research</text>
+<text x="28" y="65" font-size="16" font-weight="400" text-anchor="start" fill="#475569">Three research programs · versioned preprints and evidence</text>
+<rect x="28" y="87" width="844" height="70" rx="8" fill="#f3f6f9"/>
+<rect x="28" y="87" width="6" height="70" rx="3" fill="#325f8b"/>
+<text x="47" y="111" font-size="18" font-weight="700" text-anchor="start" fill="#17283c">Identifying codes</text>
+<text x="47" y="134" font-size="14" font-weight="400" text-anchor="start" fill="#475569">One exact density; three lower-bound improvements</text>
+<text x="860" y="111" font-size="15" font-weight="600" text-anchor="end" fill="#17283c">v1.0.0</text>
+<text x="860" y="135" font-size="15" font-weight="500" text-anchor="end" fill="#17283c">Exact density 11/30 (computer-assisted)</text>
+<rect x="28" y="168" width="844" height="70" rx="8" fill="#f3f6f9"/>
+<rect x="28" y="168" width="6" height="70" rx="3" fill="#476b8d"/>
+<text x="47" y="192" font-size="18" font-weight="700" text-anchor="start" fill="#17283c">Permutation support</text>
+<text x="47" y="215" font-size="14" font-weight="400" text-anchor="start" fill="#475569">Complete Lean proof; ten-page preprint</text>
+<text x="860" y="192" font-size="15" font-weight="600" text-anchor="end" fill="#17283c">v1.0.1</text>
+<text x="860" y="216" font-size="15" font-weight="500" text-anchor="end" fill="#17283c">β(n,3) = ⌈4n/3⌉, n ≥ 6</text>
+<rect x="28" y="249" width="844" height="70" rx="8" fill="#f3f6f9"/>
+<rect x="28" y="249" width="6" height="70" rx="3" fill="#7e5c40"/>
+<text x="47" y="273" font-size="18" font-weight="700" text-anchor="start" fill="#17283c">Domination and enumeration</text>
+<text x="47" y="296" font-size="14" font-weight="400" text-anchor="start" fill="#475569">Three papers; structural and counting results</text>
+<text x="860" y="273" font-size="15" font-weight="600" text-anchor="end" fill="#17283c">v1.1.0</text>
+<text x="860" y="297" font-size="15" font-weight="500" text-anchor="end" fill="#17283c">Perforated grid graphs</text>
+</g></svg>
