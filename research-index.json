@@ -96,19 +96,20 @@
     {
       "id": "myerson-permutation-matrix-support",
       "repository": "https://github.com/TimurAutomation/myerson-permutation-matrix-support",
-      "release": "v1.0.1",
+      "release": "v1.0.2",
       "proof_commit": "9d451a6db26de444766d9028a0406528c2e67970",
-      "observed_main": "4b30aeef8e9cc70f3a93a607dcb3718e2d1bfc99",
+      "observed_main": "b1d1a4f1acd0dc540c913b27926575a30f75965c",
       "status": "published_formal_targets",
-      "paper": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.1/article.pdf",
+      "paper": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.2/article.pdf",
       "theorem": "Myerson.exact_support",
       "theorem_source": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/9d451a6db26de444766d9028a0406528c2e67970/ExactSupportSolutionDev.lean",
-      "citation": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/9d451a6db26de444766d9028a0406528c2e67970/CITATION.bib",
-      "paper_sha256": "c99f25e206bb22ee65855bf626942802846d618f6b3174c24799ad628e53b334",
+      "citation": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/CITATION.bib",
+      "paper_sha256": "a7696801d7df86a84b9bd7c4775b7c444aacdb8475bbdfadccb7183a5c5ba603",
       "paper_license": "CC-BY-4.0",
       "source_license": "Apache-2.0",
       "doi": null,
-      "navigation_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support"
+      "navigation_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support",
+      "release_commit": "b1d1a4f1acd0dc540c913b27926575a30f75965c"
     }
   ]
 }
