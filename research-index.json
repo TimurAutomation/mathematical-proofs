@@ -14,18 +14,20 @@
         "https://github.com/lefttosolve2/open-math-agents/pull/91013",
         "https://github.com/lefttosolve2/open-math-agents/pull/91033",
         "https://github.com/lefttosolve2/open-math-agents/pull/91055"
-      ]
+      ],
+      "navigation_url": "https://github.com/TimurAutomation/identifying-codes-archimedean",
+      "claim_record": "https://qed.bot/s/graphs-identifyingcoderhombitrihexagonal"
     },
     {
       "id": "domination-in-perforated-grids",
       "repository": "https://github.com/TimurAutomation/domination-in-perforated-grids",
-      "release": "v1.1.0",
+      "release": "v1.1.1",
       "proof_commit": "77a728125d2816c929018b99f188ec740039b09d",
-      "observed_main": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
+      "observed_main": "53e1bbfd03671c79aaa09ef3c81a8e0f11c729c7",
       "status": "published_formal_targets",
       "review_pr": "https://github.com/JanBartos6/LemmaTrail/pull/29",
-      "previous_release": "v1.0.0",
-      "release_commit": "cabdbc328e46c900f06a00e36a57b3af6643fc3f",
+      "previous_release": "v1.1.0",
+      "release_commit": "53e1bbfd03671c79aaa09ef3c81a8e0f11c729c7",
       "historical_theorem_index": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/77a728125d2816c929018b99f188ec740039b09d/publication/theorem-index.json",
       "theorem_source": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/cabdbc328e46c900f06a00e36a57b3af6643fc3f/ChallengeAll.lean",
       "previous_proof_exports": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/proof-exports.zip",
@@ -39,14 +41,44 @@
           "doi": "10.5281/zenodo.24774415",
           "concept_doi": "10.5281/zenodo.24699662"
         }
-      ]
+      ],
+      "proof_exports_release": "v1.1.0",
+      "source_archive": {
+        "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/domination-source-v1.1.1-illustrated.zip",
+        "sha256": "0d97641745b2b76b415d498e54ba644d1c597ffa3d05a0f551266d515bd9a440"
+      },
+      "paper_assets": [
+        {
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/structural-paper.pdf",
+          "sha256": "29d61fcf6af49ca5b9ed78c30f49d06bcbe91cd4184344fee01421cffc8c494e"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/enumeration-paper.pdf",
+          "sha256": "57fdf9c65586a42f10e1f90122f77c3f34f62bc56e2677b360d3033147ac519d"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/king-paper.pdf",
+          "sha256": "df3ae0d5363e554c9b15f014f289290bcba98817ba4134b2c7a0b3c58fba2b0d"
+        }
+      ],
+      "scholarly_records": [
+        {
+          "url": "https://hexagonmath.org/2612.00045v2",
+          "scope": "Earlier structural preprint, v2"
+        },
+        {
+          "url": "https://mathworld.wolfram.com/PerforatedBlockGridGraph.html",
+          "scope": "External reference citing structural v1"
+        }
+      ],
+      "navigation_url": "https://github.com/TimurAutomation/domination-in-perforated-grids"
     },
     {
       "id": "myerson-permutation-matrix-support",
       "repository": "https://github.com/TimurAutomation/myerson-permutation-matrix-support",
       "release": "v1.0.1",
       "proof_commit": "9d451a6db26de444766d9028a0406528c2e67970",
-      "observed_main": "9d451a6db26de444766d9028a0406528c2e67970",
+      "observed_main": "4b30aeef8e9cc70f3a93a607dcb3718e2d1bfc99",
       "status": "published_formal_targets",
       "paper": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.1/article.pdf",
       "theorem": "Myerson.exact_support",
@@ -55,7 +87,8 @@
       "paper_sha256": "c99f25e206bb22ee65855bf626942802846d618f6b3174c24799ad628e53b334",
       "paper_license": "CC-BY-4.0",
       "source_license": "Apache-2.0",
-      "doi": null
+      "doi": null,
+      "navigation_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support"
     }
   ]
 }
