@@ -18,6 +18,12 @@ Structural theorems, exact counts of minimum dominating sets, unbounded separati
 
 [Source repository](https://github.com/TimurAutomation/domination-in-perforated-grids) · [Unified formal statements](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.1.0/ChallengeAll.lean) · [Verification supplement](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.1.0/publication/VERIFICATION-SUPPLEMENT.md) · [Checked proof exports (58.4 MB)](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/unified-proof-exports-v1.1.0-candidate.zip) · [Release history](https://github.com/TimurAutomation/domination-in-perforated-grids/releases)
 
+## Myerson's permutation matrix problem
+
+Sharp permutation-matrix support of semi-magic matrices over $\mathbb F_3$: the exact worst-case number of distinct permutation matrices with nonzero coefficients is $\beta(n,3)=\lceil4n/3\rceil$ for every $n\ge6$. This answers and sharpens [Gerry Myerson's question](https://mathoverflow.net/a/499014). The complete Lean proof accompanies the ten-page preprint; v1.0.1 adds three mathematical figures without changing the theorem.
+
+[Paper (PDF)](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.1/article.pdf) · [Source repository](https://github.com/TimurAutomation/myerson-permutation-matrix-support) · [Release v1.0.1](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.1) · [Lean theorem](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/9d451a6db26de444766d9028a0406528c2e67970/ExactSupportSolutionDev.lean) · [BibTeX](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/9d451a6db26de444766d9028a0406528c2e67970/CITATION.bib)
+
 ## Open questions
 
 - [Identifying-code density of the snub square grid](https://github.com/lefttosolve2/open-math-agents/pull/91013)

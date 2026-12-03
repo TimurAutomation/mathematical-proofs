@@ -1,7 +1,7 @@
 {
     "schema":  "research-portfolio/1",
     "author":  "Timur Bakhodirkhodzhaev",
-    "updated":  "2026-12-01",
+    "updated":  "2026-12-03",
     "projects":  [
                      {
                          "id":  "identifying-codes-archimedean",
@@ -27,6 +27,22 @@
                          "review_pr":  "https://github.com/JanBartos6/LemmaTrail/pull/29",
                          "proof_exports":  "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/proof-exports.zip",
                          "proof_exports_sha256":  "fb9cba8165df683eb73a360887bcfa2ff3d5d15315d8d0aab62d071e612bb842"
+                     },
+                     {
+                         "id":  "myerson-permutation-matrix-support",
+                         "repository":  "https://github.com/TimurAutomation/myerson-permutation-matrix-support",
+                         "release":  "v1.0.1",
+                         "proof_commit":  "9d451a6db26de444766d9028a0406528c2e67970",
+                         "observed_main":  "9d451a6db26de444766d9028a0406528c2e67970",
+                         "status":  "published_formal_targets",
+                         "paper":  "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.1/article.pdf",
+                         "theorem":  "Myerson.exact_support",
+                         "theorem_source":  "https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/9d451a6db26de444766d9028a0406528c2e67970/ExactSupportSolutionDev.lean",
+                         "citation":  "https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/9d451a6db26de444766d9028a0406528c2e67970/CITATION.bib",
+                         "paper_sha256":  "c99f25e206bb22ee65855bf626942802846d618f6b3174c24799ad628e53b334",
+                         "paper_license":  "CC-BY-4.0",
+                         "source_license":  "Apache-2.0",
+                         "doi":  null
                      }
                  ]
 }
