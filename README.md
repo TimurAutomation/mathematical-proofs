@@ -10,13 +10,13 @@ A computer-assisted proof of the exact identifying-code density $11/30$ for the 
 
 ## Domination and enumeration in perforated grids
 
-Structural theorems, exact counts of minimum dominating sets, unbounded separation between ordinary and independent domination, and results for a periodic perforated king graph.
+Structural theorems, exact counts of minimum dominating sets, unbounded separation between ordinary and independent domination, and results for a periodic perforated king graph. Version 1.1.0 retains the 17 principal statements, expands the mathematical exposition and provides unified formal proofs and independent finite reproduction.
 
-- [Domination in perforated block grids](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/structural-paper.pdf)
-- [Counting minimum dominating sets in perforated grids](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/enumeration-paper.pdf)
-- [Domination and minimum dominating-set counts in a periodic perforated king graph](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/king-paper.pdf)
+- [Domination in perforated block grids](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/structural-paper.pdf)
+- [Counting minimum dominating sets in perforated grids](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/enumeration-paper.pdf)
+- [Domination and minimum dominating-set counts in a periodic perforated king graph](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/king-paper.pdf)
 
-[Source repository](https://github.com/TimurAutomation/domination-in-perforated-grids) · [Formal proofs](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/main/publication/THEOREMS.md) · [Verification records](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/main/publication/VERIFICATION.md) · [Proof exports (233 MB)](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/proof-exports.zip)
+[Source repository](https://github.com/TimurAutomation/domination-in-perforated-grids) · [Unified formal statements](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.1.0/ChallengeAll.lean) · [Verification supplement](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/v1.1.0/publication/VERIFICATION-SUPPLEMENT.md) · [Checked proof exports (58.4 MB)](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/unified-proof-exports-v1.1.0-candidate.zip) · [Release history](https://github.com/TimurAutomation/domination-in-perforated-grids/releases)
 
 ## Open questions
 
