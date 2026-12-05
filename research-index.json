@@ -1,7 +1,7 @@
 {
   "schema": "research-portfolio/1",
   "author": "Timur Bakhodirkhodzhaev",
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "projects": [
     {
       "id": "identifying-codes-archimedean",
@@ -109,7 +109,20 @@
       "source_license": "Apache-2.0",
       "doi": null,
       "navigation_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support",
-      "release_commit": "b1d1a4f1acd0dc540c913b27926575a30f75965c"
+      "release_commit": "b1d1a4f1acd0dc540c913b27926575a30f75965c",
+      "integrated_manuscript": {
+        "version": "1.0.3",
+        "repository": "https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon",
+        "commit": "373d77502a6570043228590c2f01b87619e82f15",
+        "pdf": "https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.pdf",
+        "tex": "https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.tex",
+        "pages": 59,
+        "license": "CC-BY-4.0",
+        "scope": "Integrated article and three mathematical appendices; same mathematical work, unchanged formal proof. GitHub manuscript source only; no Hexagon publication or DOI claimed."
+      },
+      "proof_snapshot": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/tree/b1d1a4f1acd0dc540c913b27926575a30f75965c",
+      "verification": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/VERIFICATION.md",
+      "source_archive": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.2/myerson-permutation-matrix-support-v1.0.2-final.zip"
     }
   ]
 }
