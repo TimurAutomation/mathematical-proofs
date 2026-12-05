@@ -98,7 +98,7 @@
       "repository": "https://github.com/TimurAutomation/myerson-permutation-matrix-support",
       "release": "v1.0.2",
       "proof_commit": "9d451a6db26de444766d9028a0406528c2e67970",
-      "observed_main": "b1d1a4f1acd0dc540c913b27926575a30f75965c",
+      "observed_main": "5a21a316ccd40471bde191cb463d9d9a4c9f8549",
       "status": "published_formal_targets",
       "paper": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.2/article.pdf",
       "theorem": "Myerson.exact_support",
