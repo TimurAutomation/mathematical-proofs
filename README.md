@@ -26,6 +26,8 @@ One consolidated article studies domination, independent domination and the numb
 
 Sharp permutation-matrix support of semi-magic matrices over $\mathbb F_3$: the exact worst-case number of distinct permutation matrices with nonzero coefficients is $\beta(n,3)=\lceil4n/3\rceil$ for every $n\ge6$. This answers and sharpens [Gerry Myerson's question](https://mathoverflow.net/a/499014). The preprint includes mathematical illustrations and the complete formal proof accompanies it.
 
+[Integrated manuscript v1.0.3 (PDF, 59 pages)](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.pdf) · [TeX source](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.tex) · [Canonical proof/code release v1.0.2](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.2) · [Lean proof](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean) · [Verification](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/VERIFICATION.md). The integrated manuscript includes all three mathematical appendices; the formal proof is unchanged.
+
 ## Citation
 
 Use the citation information of the relevant paper and version on its research page. The publication index preserves exact artifact identities and scholarly records.
