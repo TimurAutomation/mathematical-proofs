@@ -19,7 +19,10 @@
       "claim_record": "https://qed.bot/s/graphs-identifyingcoderhombitrihexagonal",
       "landing_candidate": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
       "first_manuscript_date": "2026-11-29",
-      "first_public_article_date": "2026-11-29"
+      "first_public_article_date": "2026-11-29",
+      "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+      "landing_status": "deployed",
+      "landing_verified_commit": "6be5117914d7eb0250fc86eb9aaa575f72e32955"
     },
     {
       "id": "domination-in-perforated-grids",
@@ -132,13 +135,14 @@
         "proof_commit_unchanged": "77a728125d2816c929018b99f188ec740039b09d",
         "publication_status": "github_public",
         "doi_status": "reserved_unregistered",
-        "landing_status": "not_deployed",
+        "landing_status": "deployed",
         "source_archive_name": "Domination-Source-v3.zip",
         "release_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208",
         "release_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
         "release_status": "prerelease",
         "first_manuscript_date": "2026-11-30",
-        "first_public_article_date": "2026-12-03"
+        "first_public_article_date": "2026-12-03",
+        "landing_verified_commit": "6be5117914d7eb0250fc86eb9aaa575f72e32955"
       },
       "first_manuscript_date": "2026-11-30"
     },
@@ -214,13 +218,14 @@
         "proof_commit_unchanged": "9d451a6db26de444766d9028a0406528c2e67970",
         "publication_status": "github_public",
         "doi_status": "reserved_unregistered",
-        "landing_status": "not_deployed",
+        "landing_status": "deployed",
         "source_archive_name": "Myerson-Source-v1.0.3.zip",
         "release_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3",
         "release_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
         "release_status": "prerelease",
         "first_manuscript_date": "2026-12-03",
-        "first_public_article_date": "2026-12-03"
+        "first_public_article_date": "2026-12-03",
+        "landing_verified_commit": "6be5117914d7eb0250fc86eb9aaa575f72e32955"
       },
       "first_manuscript_date": "2026-12-03"
     }

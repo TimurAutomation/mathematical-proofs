@@ -2,7 +2,7 @@
 
 Papers, mathematical results and reproducible proofs.
 
-[ORCID](https://orcid.org/0009-0009-0068-8582) · [Publication index](research-index.json) · [Scholarly pages source](docs/index.html)
+[ORCID](https://orcid.org/0009-0009-0068-8582) · [Publication index](research-index.json) · [Scholarly pages](https://timurautomation.github.io/mathematical-proofs/)
 
 ![Research overview: identifying codes, permutation-matrix support, domination and enumeration](assets/research-overview.svg)
 
@@ -20,13 +20,13 @@ One consolidated article studies domination, independent domination and the numb
 - **Enumeration:** exact independent optimum counts 8m−12 on m×m and 4m−4 on m×(m+1), m ≥ 3; strip stabilization and exponential lower bounds for ordinary counts at width four.
 - **King adjacency:** for the specified periodic three-column graph of height 3h, h ≥ 1, both minima are h+1 and both counts are max(2,h); every ordinary minimum is independent.
 
-[Article and materials](docs/domination/index.html) · [PDF](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3-manuscript-20261208/Article.en.pdf) · [Release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208) · [Mathematical result index](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/PUBLIC-CITATION-INDEX.md)
+[Article and materials](https://timurautomation.github.io/mathematical-proofs/domination/) · [PDF](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3-manuscript-20261208/Article.en.pdf) · [Release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208) · [Mathematical result index](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/PUBLIC-CITATION-INDEX.md)
 
 ## [Myerson's permutation matrix problem](https://github.com/TimurAutomation/myerson-permutation-matrix-support)
 
 Sharp permutation-matrix support of semi-magic matrices over $\mathbb F_3$: the exact worst-case number of distinct permutation matrices with nonzero coefficients is $\beta(n,3)=\lceil4n/3\rceil$ for every $n\ge6$. This answers and sharpens [Gerry Myerson's question](https://mathoverflow.net/a/499014). The preprint includes mathematical illustrations and the complete formal proof accompanies it.
 
-[Current article and mathematical supplement](docs/myerson/index.html) · [Current release v1.0.3](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3) · [Earlier Hexagon manuscript v1.0.3 (integrated PDF, 59 pages)](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.pdf) · [TeX source](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.tex) · [Earlier proof/code release v1.0.2](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.2) · [Lean proof](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean) · [Verification](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/VERIFICATION.md). The integrated manuscript includes all three mathematical appendices; the formal proof is unchanged.
+[Current article and mathematical supplement](https://timurautomation.github.io/mathematical-proofs/myerson/) · [Current release v1.0.3](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3) · [Earlier Hexagon manuscript v1.0.3 (integrated PDF, 59 pages)](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.pdf) · [TeX source](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.tex) · [Earlier proof/code release v1.0.2](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.2) · [Lean proof](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean) · [Verification](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/VERIFICATION.md). The integrated manuscript includes all three mathematical appendices; the formal proof is unchanged.
 
 ## Citation
 
