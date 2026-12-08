@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>reader-replay.py | Timur Automation</title><link rel="stylesheet" href="../../../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../../style.css"><link rel="stylesheet" href="../../../../portal.css"><link rel="stylesheet" href="../../../../reading-design.css"><script src="../../../../theme-init.js"></script><script defer src="../../../../portal.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="../../../../index.html">Timur Automation</a><nav aria-label="Research"><a href="../../../../index.html">Research</a> <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false"><span aria-hidden="true">☾</span></button></div></header><main id="content" class="shell"><div class="breadcrumb"><a href="../../../index.html#verification" data-portal-back="{&quot;en&quot;: {&quot;href&quot;: &quot;../../../index.html&quot;, &quot;label&quot;: &quot;Back to paper&quot;}, &quot;ru&quot;: {&quot;href&quot;: &quot;../../../../ru/domination/index.html&quot;, &quot;label&quot;: &quot;К статье&quot;}, &quot;es&quot;: {&quot;href&quot;: &quot;../../../../es/domination/index.html&quot;, &quot;label&quot;: &quot;Volver al artículo&quot;}, &quot;ja&quot;: {&quot;href&quot;: &quot;../../../../ja/domination/index.html&quot;, &quot;label&quot;: &quot;論文に戻る&quot;}, &quot;zh-Hans&quot;: {&quot;href&quot;: &quot;../../../../zh-Hans/domination/index.html&quot;, &quot;label&quot;: &quot;返回论文&quot;}, &quot;zh-Hant&quot;: {&quot;href&quot;: &quot;../../../../zh-Hant/domination/index.html&quot;, &quot;label&quot;: &quot;返回論文&quot;}}">Back to paper · Verification</a></div><article class="evidence-page"><h1>reader-replay.py</h1><p class="source-note">publication/reader-replay.py · Git blob snapshot f2fd4612909b</p><p class="source-note">Original English source · <code>f2fd4612909b</code> · <a href="../../raw/f2fd4612909b/publication/reader-replay.py" download>Download original</a></p><pre class="source-code"><code><span class="code-line" id="L1"><a href="#L1" class="line-no" aria-label="Line 1">1</a><span>&quot;&quot;&quot;Exact min/count row transfer for the finite graphs in the two papers.</span></span>
+<span class="code-line" id="L2"><a href="#L2" class="line-no" aria-label="Line 2">2</a><span>Python 3.10+, standard library only. Run: python reader-replay.py</span></span>
+<span class="code-line" id="L3"><a href="#L3" class="line-no" aria-label="Line 3">3</a><span>The recurrence is exhaustive, not a heuristic. Large widths are expensive.</span></span>
+<span class="code-line" id="L4"><a href="#L4" class="line-no" aria-label="Line 4">4</a><span>The default runs small-width finite checks, not the width-21 certificate.</span></span>
+<span class="code-line" id="L5"><a href="#L5" class="line-no" aria-label="Line 5">5</a><span>&quot;&quot;&quot;</span></span>
+<span class="code-line" id="L6"><a href="#L6" class="line-no" aria-label="Line 6">6</a><span>from functools import lru_cache</span></span>
+<span class="code-line" id="L7"><a href="#L7" class="line-no" aria-label="Line 7">7</a><span></span></span>
+<span class="code-line" id="L8"><a href="#L8" class="line-no" aria-label="Line 8">8</a><span>def vertices(mask):</span></span>
+<span class="code-line" id="L9"><a href="#L9" class="line-no" aria-label="Line 9">9</a><span>    return {(3*a+x,3*b+y) for a,b in mask for x in range(3)</span></span>
+<span class="code-line" id="L10"><a href="#L10" class="line-no" aria-label="Line 10">10</a><span>            for y in range(3) if (x,y)!=(1,1)}</span></span>
+<span class="code-line" id="L11"><a href="#L11" class="line-no" aria-label="Line 11">11</a><span></span></span>
+<span class="code-line" id="L12"><a href="#L12" class="line-no" aria-label="Line 12">12</a><span>def row_masks(mask):</span></span>
+<span class="code-line" id="L13"><a href="#L13" class="line-no" aria-label="Line 13">13</a><span>    v=vertices(mask)</span></span>
+<span class="code-line" id="L14"><a href="#L14" class="line-no" aria-label="Line 14">14</a><span>    return [sum(1&lt;&lt;x for x,y in v if y==r)</span></span>
+<span class="code-line" id="L15"><a href="#L15" class="line-no" aria-label="Line 15">15</a><span>            for r in range(max(y for x,y in v)+1)] if v else []</span></span>
+<span class="code-line" id="L16"><a href="#L16" class="line-no" aria-label="Line 16">16</a><span></span></span>
+<span class="code-line" id="L17"><a href="#L17" class="line-no" aria-label="Line 17">17</a><span>@lru_cache(None)</span></span>
+<span class="code-line" id="L18"><a href="#L18" class="line-no" aria-label="Line 18">18</a><span>def choices(occupied,independent):</span></span>
+<span class="code-line" id="L19"><a href="#L19" class="line-no" aria-label="Line 19">19</a><span>    s=occupied</span></span>
+<span class="code-line" id="L20"><a href="#L20" class="line-no" aria-label="Line 20">20</a><span>    out=[]</span></span>
+<span class="code-line" id="L21"><a href="#L21" class="line-no" aria-label="Line 21">21</a><span>    while True:</span></span>
+<span class="code-line" id="L22"><a href="#L22" class="line-no" aria-label="Line 22">22</a><span>        if not independent or not (s &amp; (s&lt;&lt;1)):</span></span>
+<span class="code-line" id="L23"><a href="#L23" class="line-no" aria-label="Line 23">23</a><span>            out.append((s,s.bit_count()))</span></span>
+<span class="code-line" id="L24"><a href="#L24" class="line-no" aria-label="Line 24">24</a><span>        if s==0:</span></span>
+<span class="code-line" id="L25"><a href="#L25" class="line-no" aria-label="Line 25">25</a><span>            return tuple(out)</span></span>
+<span class="code-line" id="L26"><a href="#L26" class="line-no" aria-label="Line 26">26</a><span>        s=(s-1)&amp;occupied</span></span>
+<span class="code-line" id="L27"><a href="#L27" class="line-no" aria-label="Line 27">27</a><span></span></span>
+<span class="code-line" id="L28"><a href="#L28" class="line-no" aria-label="Line 28">28</a><span>def step(table,occupied,next_occupied,independent):</span></span>
+<span class="code-line" id="L29"><a href="#L29" class="line-no" aria-label="Line 29">29</a><span>    out={}</span></span>
+<span class="code-line" id="L30"><a href="#L30" class="line-no" aria-label="Line 30">30</a><span>    for (prev,pending),(cost,count) in table.items():</span></span>
+<span class="code-line" id="L31"><a href="#L31" class="line-no" aria-label="Line 31">31</a><span>        for s,k in choices(occupied,independent):</span></span>
+<span class="code-line" id="L32"><a href="#L32" class="line-no" aria-label="Line 32">32</a><span>            if pending &amp; ~s or (independent and prev&amp;s):</span></span>
+<span class="code-line" id="L33"><a href="#L33" class="line-no" aria-label="Line 33">33</a><span>                continue</span></span>
+<span class="code-line" id="L34"><a href="#L34" class="line-no" aria-label="Line 34">34</a><span>            q=occupied &amp; ~(prev|s|(s&lt;&lt;1)|(s&gt;&gt;1))</span></span>
+<span class="code-line" id="L35"><a href="#L35" class="line-no" aria-label="Line 35">35</a><span>            if q &amp; ~next_occupied:</span></span>
+<span class="code-line" id="L36"><a href="#L36" class="line-no" aria-label="Line 36">36</a><span>                continue</span></span>
+<span class="code-line" id="L37"><a href="#L37" class="line-no" aria-label="Line 37">37</a><span>            key=(s,q)</span></span>
+<span class="code-line" id="L38"><a href="#L38" class="line-no" aria-label="Line 38">38</a><span>            c=cost+k</span></span>
+<span class="code-line" id="L39"><a href="#L39" class="line-no" aria-label="Line 39">39</a><span>            old=out.get(key)</span></span>
+<span class="code-line" id="L40"><a href="#L40" class="line-no" aria-label="Line 40">40</a><span>            if old is None or c&lt;old[0]:</span></span>
+<span class="code-line" id="L41"><a href="#L41" class="line-no" aria-label="Line 41">41</a><span>                out[key]=(c,count)</span></span>
+<span class="code-line" id="L42"><a href="#L42" class="line-no" aria-label="Line 42">42</a><span>            elif c==old[0]:</span></span>
+<span class="code-line" id="L43"><a href="#L43" class="line-no" aria-label="Line 43">43</a><span>                out[key]=(c,old[1]+count)</span></span>
+<span class="code-line" id="L44"><a href="#L44" class="line-no" aria-label="Line 44">44</a><span>    return out</span></span>
+<span class="code-line" id="L45"><a href="#L45" class="line-no" aria-label="Line 45">45</a><span></span></span>
+<span class="code-line" id="L46"><a href="#L46" class="line-no" aria-label="Line 46">46</a><span>def terminal(table):</span></span>
+<span class="code-line" id="L47"><a href="#L47" class="line-no" aria-label="Line 47">47</a><span>    feasible=[(c,n) for (s,q),(c,n) in table.items() if q==0]</span></span>
+<span class="code-line" id="L48"><a href="#L48" class="line-no" aria-label="Line 48">48</a><span>    k=min(c for c,n in feasible)</span></span>
+<span class="code-line" id="L49"><a href="#L49" class="line-no" aria-label="Line 49">49</a><span>    return k,sum(n for c,n in feasible if c==k)</span></span>
+<span class="code-line" id="L50"><a href="#L50" class="line-no" aria-label="Line 50">50</a><span></span></span>
+<span class="code-line" id="L51"><a href="#L51" class="line-no" aria-label="Line 51">51</a><span>def exact(mask,independent=False):</span></span>
+<span class="code-line" id="L52"><a href="#L52" class="line-no" aria-label="Line 52">52</a><span>    rows=row_masks(mask)</span></span>
+<span class="code-line" id="L53"><a href="#L53" class="line-no" aria-label="Line 53">53</a><span>    table={(0,0):(0,1)}</span></span>
+<span class="code-line" id="L54"><a href="#L54" class="line-no" aria-label="Line 54">54</a><span>    for i,occ in enumerate(rows):</span></span>
+<span class="code-line" id="L55"><a href="#L55" class="line-no" aria-label="Line 55">55</a><span>        table=step(table,occ,rows[i+1] if i+1&lt;len(rows) else 0,independent)</span></span>
+<span class="code-line" id="L56"><a href="#L56" class="line-no" aria-label="Line 56">56</a><span>    return terminal(table)</span></span>
+<span class="code-line" id="L57"><a href="#L57" class="line-no" aria-label="Line 57">57</a><span></span></span>
+<span class="code-line" id="L58"><a href="#L58" class="line-no" aria-label="Line 58">58</a><span>def strip(w,h,independent):</span></span>
+<span class="code-line" id="L59"><a href="#L59" class="line-no" aria-label="Line 59">59</a><span>    full=(1&lt;&lt;(3*w))-1</span></span>
+<span class="code-line" id="L60"><a href="#L60" class="line-no" aria-label="Line 60">60</a><span>    middle=full^sum(1&lt;&lt;i for i in range(1,3*w,3))</span></span>
+<span class="code-line" id="L61"><a href="#L61" class="line-no" aria-label="Line 61">61</a><span>    table={(0,0):(0,1)}</span></span>
+<span class="code-line" id="L62"><a href="#L62" class="line-no" aria-label="Line 62">62</a><span>    result={}</span></span>
+<span class="code-line" id="L63"><a href="#L63" class="line-no" aria-label="Line 63">63</a><span>    for k in range(1,h+1):</span></span>
+<span class="code-line" id="L64"><a href="#L64" class="line-no" aria-label="Line 64">64</a><span>        for occ,nxt in [(full,middle),(middle,full),(full,full)]:</span></span>
+<span class="code-line" id="L65"><a href="#L65" class="line-no" aria-label="Line 65">65</a><span>            table=step(table,occ,nxt,independent)</span></span>
+<span class="code-line" id="L66"><a href="#L66" class="line-no" aria-label="Line 66">66</a><span>        norm={s:(c-2*w*k,n) for s,(c,n) in table.items()}</span></span>
+<span class="code-line" id="L67"><a href="#L67" class="line-no" aria-label="Line 67">67</a><span>        result[k]=(norm,terminal(norm))</span></span>
+<span class="code-line" id="L68"><a href="#L68" class="line-no" aria-label="Line 68">68</a><span>    return result</span></span>
+<span class="code-line" id="L69"><a href="#L69" class="line-no" aria-label="Line 69">69</a><span></span></span>
+<span class="code-line" id="L70"><a href="#L70" class="line-no" aria-label="Line 70">70</a><span>def witness(mask,rows,independent):</span></span>
+<span class="code-line" id="L71"><a href="#L71" class="line-no" aria-label="Line 71">71</a><span>    v=vertices(mask)</span></span>
+<span class="code-line" id="L72"><a href="#L72" class="line-no" aria-label="Line 72">72</a><span>    d={(x,y) for y,m in enumerate(rows) for x in range(m.bit_length()) if m&gt;&gt;x&amp;1}</span></span>
+<span class="code-line" id="L73"><a href="#L73" class="line-no" aria-label="Line 73">73</a><span>    assert d&lt;=v</span></span>
+<span class="code-line" id="L74"><a href="#L74" class="line-no" aria-label="Line 74">74</a><span>    assert all(any(p in d for p in ((x,y),(x-1,y),(x+1,y),(x,y-1),(x,y+1))) for x,y in v)</span></span>
+<span class="code-line" id="L75"><a href="#L75" class="line-no" aria-label="Line 75">75</a><span>    if independent:</span></span>
+<span class="code-line" id="L76"><a href="#L76" class="line-no" aria-label="Line 76">76</a><span>        assert all((x+1,y) not in d and (x,y+1) not in d for x,y in d)</span></span>
+<span class="code-line" id="L77"><a href="#L77" class="line-no" aria-label="Line 77">77</a><span>    return len(d)</span></span>
+<span class="code-line" id="L78"><a href="#L78" class="line-no" aria-label="Line 78">78</a><span></span></span>
+<span class="code-line" id="L79"><a href="#L79" class="line-no" aria-label="Line 79">79</a><span>FRAME_WITNESSES = [(False, [1198370, 8, 299601, 1048580, 0, 262145, 1050916, 0, 262729, 1067012, 0, 266753, 1065540, 2112, 270593, 1049604, 2048, 262657, 1048580, 262144, 524289, 149796, 1048576, 299593], 74), (True, [1198373, 0, 299593, 1048580, 0, 262145, 1050916, 0, 262729, 1067012, 4096, 270849, 1050948, 16384, 266817, 1050628, 0, 264705, 1048580, 0, 262145, 1198372, 0, 1348169], 75)]</span></span>
+<span class="code-line" id="L80"><a href="#L80" class="line-no" aria-label="Line 80">80</a><span></span></span>
+<span class="code-line" id="L81"><a href="#L81" class="line-no" aria-label="Line 81">81</a><span>def check_pump_words():</span></span>
+<span class="code-line" id="L82"><a href="#L82" class="line-no" aria-label="Line 82">82</a><span>    full=(1&lt;&lt;12)-1</span></span>
+<span class="code-line" id="L83"><a href="#L83" class="line-no" aria-label="Line 83">83</a><span>    middle=full^sum(1&lt;&lt;i for i in range(1,12,3))</span></span>
+<span class="code-line" id="L84"><a href="#L84" class="line-no" aria-label="Line 84">84</a><span>    P=(585,2048,292,1097,256,2084,649,0,2404,777,32,2180,529,64,2316,801,0,2124)</span></span>
+<span class="code-line" id="L85"><a href="#L85" class="line-no" aria-label="Line 85">85</a><span>    U=(801,0,2124)</span></span>
+<span class="code-line" id="L86"><a href="#L86" class="line-no" aria-label="Line 86">86</a><span>    W=(777,32,2180,529,64,2316,801,0,2124)</span></span>
+<span class="code-line" id="L87"><a href="#L87" class="line-no" aria-label="Line 87">87</a><span>    Q=(777,32,2180,529,68,2321)</span></span>
+<span class="code-line" id="L88"><a href="#L88" class="line-no" aria-label="Line 88">88</a><span>    def follow(word,state,terminal_word=False):</span></span>
+<span class="code-line" id="L89"><a href="#L89" class="line-no" aria-label="Line 89">89</a><span>        prev,pending=state</span></span>
+<span class="code-line" id="L90"><a href="#L90" class="line-no" aria-label="Line 90">90</a><span>        cost=0</span></span>
+<span class="code-line" id="L91"><a href="#L91" class="line-no" aria-label="Line 91">91</a><span>        for j,s in enumerate(word):</span></span>
+<span class="code-line" id="L92"><a href="#L92" class="line-no" aria-label="Line 92">92</a><span>            occ=(full,middle,full)[j%3]</span></span>
+<span class="code-line" id="L93"><a href="#L93" class="line-no" aria-label="Line 93">93</a><span>            nxt=0 if terminal_word and j+1==len(word) else (full,middle,full)[(j+1)%3]</span></span>
+<span class="code-line" id="L94"><a href="#L94" class="line-no" aria-label="Line 94">94</a><span>            assert not (s&amp;~occ) and not (pending&amp;~s)</span></span>
+<span class="code-line" id="L95"><a href="#L95" class="line-no" aria-label="Line 95">95</a><span>            pending=occ&amp;~(prev|s|(s&lt;&lt;1)|(s&gt;&gt;1))</span></span>
+<span class="code-line" id="L96"><a href="#L96" class="line-no" aria-label="Line 96">96</a><span>            assert not (pending&amp;~nxt)</span></span>
+<span class="code-line" id="L97"><a href="#L97" class="line-no" aria-label="Line 97">97</a><span>            prev=s</span></span>
+<span class="code-line" id="L98"><a href="#L98" class="line-no" aria-label="Line 98">98</a><span>            cost+=s.bit_count()</span></span>
+<span class="code-line" id="L99"><a href="#L99" class="line-no" aria-label="Line 99">99</a><span>        return (prev,pending),cost</span></span>
+<span class="code-line" id="L100"><a href="#L100" class="line-no" aria-label="Line 100">100</a><span>    state=(2124,769)</span></span>
+<span class="code-line" id="L101"><a href="#L101" class="line-no" aria-label="Line 101">101</a><span>    assert follow(P,(0,0))==(state,49)</span></span>
+<span class="code-line" id="L102"><a href="#L102" class="line-no" aria-label="Line 102">102</a><span>    assert follow(U,state)==(state,8)</span></span>
+<span class="code-line" id="L103"><a href="#L103" class="line-no" aria-label="Line 103">103</a><span>    assert follow(W,state)==(state,24)</span></span>
+<span class="code-line" id="L104"><a href="#L104" class="line-no" aria-label="Line 104">104</a><span>    assert follow(Q,state,True)[0][1]==0 and follow(Q,state,True)[1]==17</span></span>
+<span class="code-line" id="L105"><a href="#L105" class="line-no" aria-label="Line 105">105</a><span>    assert U[0]!=W[0] and len(W)==3*len(U)</span></span>
+<span class="code-line" id="L106"><a href="#L106" class="line-no" aria-label="Line 106">106</a><span>    print(&quot;pumping identities P/U/W/Q, exact costs and unique decoding PASS&quot;,flush=True)</span></span>
+<span class="code-line" id="L107"><a href="#L107" class="line-no" aria-label="Line 107">107</a><span></span></span>
+<span class="code-line" id="L108"><a href="#L108" class="line-no" aria-label="Line 108">108</a><span>if __name__==&quot;__main__&quot;:</span></span>
+<span class="code-line" id="L109"><a href="#L109" class="line-no" aria-label="Line 109">109</a><span>    check_pump_words()</span></span>
+<span class="code-line" id="L110"><a href="#L110" class="line-no" aria-label="Line 110">110</a><span>    # Use the transposed eight-block shape to keep the fine width nine.</span></span>
+<span class="code-line" id="L111"><a href="#L111" class="line-no" aria-label="Line 111">111</a><span>    gap={(0,0),(0,2),(1,0),(1,1),(1,2),(1,3),(2,1),(2,2)}</span></span>
+<span class="code-line" id="L112"><a href="#L112" class="line-no" aria-label="Line 112">112</a><span>    for mode,expected in [(False,(19,147)),(True,(20,3834))]:</span></span>
+<span class="code-line" id="L113"><a href="#L113" class="line-no" aria-label="Line 113">113</a><span>        got=exact(gap,mode)</span></span>
+<span class="code-line" id="L114"><a href="#L114" class="line-no" aria-label="Line 114">114</a><span>        assert got==expected,(mode,got)</span></span>
+<span class="code-line" id="L115"><a href="#L115" class="line-no" aria-label="Line 115">115</a><span>        print(&quot;eight-block&quot;,mode,got,flush=True)</span></span>
+<span class="code-line" id="L116"><a href="#L116" class="line-no" aria-label="Line 116">116</a><span>    for w,mode,h,expected in [(1,False,4,(2,98)),(1,True,4,(2,18)),</span></span>
+<span class="code-line" id="L117"><a href="#L117" class="line-no" aria-label="Line 117">117</a><span>                              (2,False,7,(2,992)),(2,True,5,(2,128)),</span></span>
+<span class="code-line" id="L118"><a href="#L118" class="line-no" aria-label="Line 118">118</a><span>                              (3,False,9,(2,7098)),(3,True,7,(2,1152)),</span></span>
+<span class="code-line" id="L119"><a href="#L119" class="line-no" aria-label="Line 119">119</a><span>                              (4,True,8,(2,4608))]:</span></span>
+<span class="code-line" id="L120"><a href="#L120" class="line-no" aria-label="Line 120">120</a><span>        r=strip(w,h+1,mode)</span></span>
+<span class="code-line" id="L121"><a href="#L121" class="line-no" aria-label="Line 121">121</a><span>        assert r[h][0]==r[h+1][0] and r[h][1]==expected</span></span>
+<span class="code-line" id="L122"><a href="#L122" class="line-no" aria-label="Line 122">122</a><span>        if (w,mode) in [(3,True),(4,True)]:</span></span>
+<span class="code-line" id="L123"><a href="#L123" class="line-no" aria-label="Line 123">123</a><span>            assert r[h-1][1]==expected</span></span>
+<span class="code-line" id="L124"><a href="#L124" class="line-no" aria-label="Line 124">124</a><span>        print(&quot;stationary continuation&quot;,w,mode,h,len(r[h][0]),expected,flush=True)</span></span>
+<span class="code-line" id="L125"><a href="#L125" class="line-no" aria-label="Line 125">125</a><span>    frame={(x,y) for x in range(7) for y in range(8) if x in (0,6) or y in (0,7)}</span></span>
+<span class="code-line" id="L126"><a href="#L126" class="line-no" aria-label="Line 126">126</a><span>    frame|={(1,2),(2,2),(2,4),(3,2),(3,3),(3,4),(3,5),(4,3),(4,4)}</span></span>
+<span class="code-line" id="L127"><a href="#L127" class="line-no" aria-label="Line 127">127</a><span>    for mode,rows,k in FRAME_WITNESSES:</span></span>
+<span class="code-line" id="L128"><a href="#L128" class="line-no" aria-label="Line 128">128</a><span>        assert witness(frame,rows,mode)==k</span></span>
+<span class="code-line" id="L129"><a href="#L129" class="line-no" aria-label="Line 129">129</a><span>        print(&quot;frame witness&quot;,mode,k,flush=True)</span></span>
+<span class="code-line" id="L130"><a href="#L130" class="line-no" aria-label="Line 130">130</a><span>    residual={(x,y) for x in range(9) for y in range(9)}-{(6,1),(5,2),(7,2)}</span></span>
+<span class="code-line" id="L131"><a href="#L131" class="line-no" aria-label="Line 131">131</a><span>    assert witness(residual,[77894217, 0, 17975588, 71340617, 8388608, 69355812, 18092617, 0, 68176164, 19173961, 0, 76695844, 19173961, 0, 76695844, 19173961, 0, 76695844, 19173961, 0, 76695844, 19173961, 0, 76695844, 19173961, 0, 76695845],True)==159</span></span>
+<span class="code-line" id="L132"><a href="#L132" class="line-no" aria-label="Line 132">132</a><span>    print(&quot;residual independent witness&quot;,159,flush=True)</span></span>
+<span class="code-line" id="L133"><a href="#L133" class="line-no" aria-label="Line 133">133</a><span>    print(&quot;Finite reference checks PASS; run reader-rup.py for finite lower refutations.&quot;)</span></span>
+</code></pre><p class="source-note"><a href="https://github.com/TimurAutomation/domination-in-perforated-grids/blob/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/reader-replay.py">Original technical repository</a></p></article></main><footer class="shell site-footer"><span>Timur Automation</span><span>Formal and computational evidence does not constitute independent peer review.</span></footer></body></html>

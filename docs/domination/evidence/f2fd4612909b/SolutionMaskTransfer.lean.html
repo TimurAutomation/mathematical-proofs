@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SolutionMaskTransfer.lean | Timur Automation</title><link rel="stylesheet" href="../../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="../../../portal.css"><link rel="stylesheet" href="../../../reading-design.css"><script src="../../../theme-init.js"></script><script defer src="../../../portal.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="../../../index.html">Timur Automation</a><nav aria-label="Research"><a href="../../../index.html">Research</a> <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false"><span aria-hidden="true">☾</span></button></div></header><main id="content" class="shell"><div class="breadcrumb"><a href="../../index.html#verification" data-portal-back="{&quot;en&quot;: {&quot;href&quot;: &quot;../../index.html&quot;, &quot;label&quot;: &quot;Back to paper&quot;}, &quot;ru&quot;: {&quot;href&quot;: &quot;../../../ru/domination/index.html&quot;, &quot;label&quot;: &quot;К статье&quot;}, &quot;es&quot;: {&quot;href&quot;: &quot;../../../es/domination/index.html&quot;, &quot;label&quot;: &quot;Volver al artículo&quot;}, &quot;ja&quot;: {&quot;href&quot;: &quot;../../../ja/domination/index.html&quot;, &quot;label&quot;: &quot;論文に戻る&quot;}, &quot;zh-Hans&quot;: {&quot;href&quot;: &quot;../../../zh-Hans/domination/index.html&quot;, &quot;label&quot;: &quot;返回论文&quot;}, &quot;zh-Hant&quot;: {&quot;href&quot;: &quot;../../../zh-Hant/domination/index.html&quot;, &quot;label&quot;: &quot;返回論文&quot;}}">Back to paper · Verification</a></div><article class="evidence-page"><h1>SolutionMaskTransfer.lean</h1><p class="source-note">SolutionMaskTransfer.lean · Git blob snapshot f2fd4612909b</p><p class="source-note">Original English source · <code>f2fd4612909b</code> · <a href="../raw/f2fd4612909b/SolutionMaskTransfer.lean" download>Download original</a></p><pre class="source-code"><code><span class="code-line" id="L1"><a href="#L1" class="line-no" aria-label="Line 1">1</a><span>module</span></span>
+<span class="code-line" id="L2"><a href="#L2" class="line-no" aria-label="Line 2">2</a><span></span></span>
+<span class="code-line" id="L3"><a href="#L3" class="line-no" aria-label="Line 3">3</a><span>public import MaskTransfer</span></span>
+<span class="code-line" id="L4"><a href="#L4" class="line-no" aria-label="Line 4">4</a><span></span></span>
+<span class="code-line" id="L5"><a href="#L5" class="line-no" aria-label="Line 5">5</a><span>@[expose] public section</span></span>
+<span class="code-line" id="L6"><a href="#L6" class="line-no" aria-label="Line 6">6</a><span></span></span>
+<span class="code-line" id="L7"><a href="#L7" class="line-no" aria-label="Line 7">7</a><span>namespace M11TransferSpec</span></span>
+<span class="code-line" id="L8"><a href="#L8" class="line-no" aria-label="Line 8">8</a><span>open M11Geometry M11StripDP M11StripEnum M11StripHistory M11StripPrecompute M11StripTable M11StripRows M11Strip</span></span>
+<span class="code-line" id="L9"><a href="#L9" class="line-no" aria-label="Line 9">9</a><span>def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell</span></span>
+<span class="code-line" id="L10"><a href="#L10" class="line-no" aria-label="Line 10">10</a><span>def dominates (H D : Finset Cell) : Prop :=</span></span>
+<span class="code-line" id="L11"><a href="#L11" class="line-no" aria-label="Line 11">11</a><span>  ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q</span></span>
+<span class="code-line" id="L12"><a href="#L12" class="line-no" aria-label="Line 12">12</a><span>def code : Nat → Finset Int → Nat</span></span>
+<span class="code-line" id="L13"><a href="#L13" class="line-no" aria-label="Line 13">13</a><span>  | 0, _ =&gt; 0</span></span>
+<span class="code-line" id="L14"><a href="#L14" class="line-no" aria-label="Line 14">14</a><span>  | W+1, R =&gt; (if (W:Int)∈R then 2^W else 0)+code W (R.erase (W:Int))</span></span>
+<span class="code-line" id="L15"><a href="#L15" class="line-no" aria-label="Line 15">15</a><span>def row (H : Finset Cell) (w h i : Nat) : Nat :=</span></span>
+<span class="code-line" id="L16"><a href="#L16" class="line-no" aria-label="Line 16">16</a><span>  if i&lt;3*h then code (3*w) (rowOf (graph H) (i:Int)) else 0</span></span>
+<span class="code-line" id="L17"><a href="#L17" class="line-no" aria-label="Line 17">17</a><span>def phases (H : Finset Cell) (w h : Nat) (ind : Bool) : List Phase :=</span></span>
+<span class="code-line" id="L18"><a href="#L18" class="line-no" aria-label="Line 18">18</a><span>  List.ofFn (fun i:Fin (3*h)=&gt;⟨3*w,row H w h i.val,row H w h (i.val+1),ind,0⟩)</span></span>
+<span class="code-line" id="L19"><a href="#L19" class="line-no" aria-label="Line 19">19</a><span>def execute : List Phase → Plain → Plain</span></span>
+<span class="code-line" id="L20"><a href="#L20" class="line-no" aria-label="Line 20">20</a><span>  | [], t =&gt; t</span></span>
+<span class="code-line" id="L21"><a href="#L21" class="line-no" aria-label="Line 21">21</a><span>  | p::ps, t =&gt; execute ps (optStep p.width p.row p.next p.ind p.norm t)</span></span>
+<span class="code-line" id="L22"><a href="#L22" class="line-no" aria-label="Line 22">22</a><span>def solve (H : Finset Cell) (w h : Nat) (ind : Bool) : Score :=</span></span>
+<span class="code-line" id="L23"><a href="#L23" class="line-no" aria-label="Line 23">23</a><span>  observe (execute (phases H w h ind) start)</span></span>
+<span class="code-line" id="L24"><a href="#L24" class="line-no" aria-label="Line 24">24</a><span>open Classical in</span></span>
+<span class="code-line" id="L25"><a href="#L25" class="line-no" aria-label="Line 25">25</a><span>noncomputable def minima (H : Finset Cell) (ind : Bool) (k : Int) : Finset (Finset Cell) :=</span></span>
+<span class="code-line" id="L26"><a href="#L26" class="line-no" aria-label="Line 26">26</a><span>  (graph H).powerset.filter (fun D=&gt;dominates H D ∧ (ind=true → independent D) ∧ (D.card:Int)=k)</span></span>
+<span class="code-line" id="L27"><a href="#L27" class="line-no" aria-label="Line 27">27</a><span>theorem main (H : Finset Cell) (w h : Nat) (hh:0&lt;h)</span></span>
+<span class="code-line" id="L28"><a href="#L28" class="line-no" aria-label="Line 28">28</a><span>    (bounds : ∀ x y : Int,(x,y)∈H → 0≤x ∧ x&lt;(w:Int) ∧ 0≤y ∧ y&lt;(h:Int)) (ind : Bool) :</span></span>
+<span class="code-line" id="L29"><a href="#L29" class="line-no" aria-label="Line 29">29</a><span>    ∃ k n, solve H w h ind=some (k,n) ∧</span></span>
+<span class="code-line" id="L30"><a href="#L30" class="line-no" aria-label="Line 30">30</a><span>      (∃ D : Finset Cell,D⊆graph H ∧ dominates H D ∧ (ind=true → independent D) ∧ (D.card:Int)=k) ∧</span></span>
+<span class="code-line" id="L31"><a href="#L31" class="line-no" aria-label="Line 31">31</a><span>      (∀ D : Finset Cell,D⊆graph H → dominates H D → (ind=true → independent D) → k≤(D.card:Int)) ∧</span></span>
+<span class="code-line" id="L32"><a href="#L32" class="line-no" aria-label="Line 32">32</a><span>      (minima H ind k).card=n := by</span></span>
+<span class="code-line" id="L33"><a href="#L33" class="line-no" aria-label="Line 33">33</a><span>  have codeEq (W : Nat) (R : Finset Int) : code W R=M11MaskTransfer.encodeMask W R := by</span></span>
+<span class="code-line" id="L34"><a href="#L34" class="line-no" aria-label="Line 34">34</a><span>    induction W generalizing R with</span></span>
+<span class="code-line" id="L35"><a href="#L35" class="line-no" aria-label="Line 35">35</a><span>    | zero =&gt; rfl</span></span>
+<span class="code-line" id="L36"><a href="#L36" class="line-no" aria-label="Line 36">36</a><span>    | succ W ih =&gt; simp only [code,M11MaskTransfer.encodeMask,ih]</span></span>
+<span class="code-line" id="L37"><a href="#L37" class="line-no" aria-label="Line 37">37</a><span>  have execEq (ps : List Phase) (t : Plain) : execute ps t=M11MaskTransfer.applyFastPhases ps t := by</span></span>
+<span class="code-line" id="L38"><a href="#L38" class="line-no" aria-label="Line 38">38</a><span>    induction ps generalizing t with</span></span>
+<span class="code-line" id="L39"><a href="#L39" class="line-no" aria-label="Line 39">39</a><span>    | nil =&gt; rfl</span></span>
+<span class="code-line" id="L40"><a href="#L40" class="line-no" aria-label="Line 40">40</a><span>    | cons p ps ih =&gt; simp only [execute,M11MaskTransfer.applyFastPhases,ih]</span></span>
+<span class="code-line" id="L41"><a href="#L41" class="line-no" aria-label="Line 41">41</a><span>  have phEq : phases H w h ind=(M11MaskTransfer.fromMask H w h hh bounds).phases ind := by</span></span>
+<span class="code-line" id="L42"><a href="#L42" class="line-no" aria-label="Line 42">42</a><span>    unfold phases M11MaskTransfer.Board.phases</span></span>
+<span class="code-line" id="L43"><a href="#L43" class="line-no" aria-label="Line 43">43</a><span>    congr 1</span></span>
+<span class="code-line" id="L44"><a href="#L44" class="line-no" aria-label="Line 44">44</a><span>    funext i</span></span>
+<span class="code-line" id="L45"><a href="#L45" class="line-no" aria-label="Line 45">45</a><span>    simp only [M11MaskTransfer.Board.phase,M11MaskTransfer.Board.mask,M11MaskTransfer.fromMask,row,codeEq]</span></span>
+<span class="code-line" id="L46"><a href="#L46" class="line-no" aria-label="Line 46">46</a><span>    rfl</span></span>
+<span class="code-line" id="L47"><a href="#L47" class="line-no" aria-label="Line 47">47</a><span>  have solveEq : solve H w h ind=(M11MaskTransfer.fromMask H w h hh bounds).fastEval ind := by</span></span>
+<span class="code-line" id="L48"><a href="#L48" class="line-no" aria-label="Line 48">48</a><span>    unfold solve M11MaskTransfer.Board.fastEval</span></span>
+<span class="code-line" id="L49"><a href="#L49" class="line-no" aria-label="Line 49">49</a><span>    rw [execEq,phEq]</span></span>
+<span class="code-line" id="L50"><a href="#L50" class="line-no" aria-label="Line 50">50</a><span>  rw [solveEq]</span></span>
+<span class="code-line" id="L51"><a href="#L51" class="line-no" aria-label="Line 51">51</a><span>  exact M11MaskTransfer.maskExact H w h hh bounds ind</span></span>
+<span class="code-line" id="L52"><a href="#L52" class="line-no" aria-label="Line 52">52</a><span>#print axioms main</span></span>
+<span class="code-line" id="L53"><a href="#L53" class="line-no" aria-label="Line 53">53</a><span>end M11TransferSpec</span></span>
+<span class="code-line" id="L54"><a href="#L54" class="line-no" aria-label="Line 54">54</a><span></span></span>
+<span class="code-line" id="L55"><a href="#L55" class="line-no" aria-label="Line 55">55</a><span>end</span></span>
+</code></pre><p class="source-note"><a href="https://github.com/TimurAutomation/domination-in-perforated-grids/blob/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionMaskTransfer.lean">Original technical repository</a></p></article></main><footer class="shell site-footer"><span>Timur Automation</span><span>Formal and computational evidence does not constitute independent peer review.</span></footer></body></html>

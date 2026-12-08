@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: Cite the mathematical manuscript for scientific results and the exact proof snapshot for reproducibility.
+title: Sharp permutation-matrix support of semi-magic matrices over the field of three elements
+type: software
+authors:
+- family-names: Bakhodirkhodzhaev
+  given-names: Timur
+  orcid: https://orcid.org/0009-0009-0068-8582
+version: 1.0.3
+repository-code: https://github.com/TimurAutomation/myerson-permutation-matrix-support
+license: Apache-2.0
+keywords: &id001
+- semi-magic matrices
+- permutation matrix decomposition
+- finite fields
+- modulo 3
+- sparse linear combinations
+- Myerson's problem
+preferred-citation:
+  type: report
+  title: Sharp permutation-matrix support of semi-magic matrices over the field of three elements
+  authors:
+  - family-names: Bakhodirkhodzhaev
+    given-names: Timur
+    orcid: https://orcid.org/0009-0009-0068-8582
+  year: 2026
+  version: 1.0.3
+  license: CC-BY-4.0
+  abstract: 'For a semi-magic matrix over the three-element field F₃, all row and column sums have a common
+    value. Let β(A) denote the minimum number of distinct permutation matrices with nonzero coefficients
+    whose linear combination is A. We determine the worst-case value β(n,3) exactly for every order n
+    ≥ 6: β(n,3) = ⌈4n/3⌉. Explicit extremal matrices attain the bound. The upper bound follows from a
+    reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving
+    rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing
+    the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement
+    establishes the remaining cut inequalities, including the exceptional finite cases. This result improves
+    the earlier general bound 2n and answers Myerson''s question: β(A) ≤ ⌈3n/2⌉ in every positive order.'
+  keywords: *id001
+  notes: Manuscript revised 8 December 2026. Cite the article and mathematical supplement as one work.
+  doi: 10.5281/zenodo.24794302
+  url: https://doi.org/10.5281/zenodo.24794302
+abstract: Lean formalization of the exact theorem, reproducible source and a two-part mathematical preprint.
+  Formal verification uses the unchanged accepted v1.0.2 proof source.

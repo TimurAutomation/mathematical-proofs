@@ -1,0 +1,76 @@
+cff-version: 1.2.0
+message: Cite the mathematical manuscript for scientific results and the exact proof snapshot for reproducibility.
+title: Domination and Enumeration in Perforated Block Grids
+type: software
+authors:
+- family-names: Bakhodirkhodzhaev
+  given-names: Timur
+  orcid: https://orcid.org/0009-0009-0068-8582
+version: v3
+repository-code: https://github.com/TimurAutomation/domination-in-perforated-grids
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: Domination and Enumeration in Perforated Block Grids
+  authors:
+  - family-names: Bakhodirkhodzhaev
+    given-names: Timur
+    orcid: https://orcid.org/0009-0009-0068-8582
+  year: 2026
+  version: v3
+  notes: Manuscript revised 8 December 2026. Cite the consolidated manuscript as one work.
+  doi: 10.5281/zenodo.24794960
+  url: https://doi.org/10.5281/zenodo.24794960
+  status: preprint
+  abstract: 'Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring
+    blocks by three edges. Let B be the number of blocks and let γ,i denote the ordinary and independent
+    domination numbers. For full w-by-h rectangles, w,h≥3, both numbers equal 2wh+1 when |w-h|≤1, and
+    2wh+2 otherwise. A staircase criterion characterizes equality at 2B+1 for complete frames having exactly
+    one source and one sink in each diagonal orientation. A connected family of complete-frame masks of
+    fixed width 11 (without the uniqueness assumption) satisfies i-γ≥⌈ n/2⌉-2 for every n≥1. An exact
+    row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite
+    masks.
+
+
+    For full m-by-m and m-by-(m+1) rectangles, m≥3, the numbers of minimum independent dominating sets
+    are 8m-12 and 4m-4, respectively. Counts stabilize in several narrow strips; at width four the ordinary
+    count is at least 2^(⌊(h-8)/3⌋) for h≥8. Separately, a three-column perforated king strip of height
+    3h has γ=i=h+1 and exactly max(2,h) minimum sets in each mode, h≥1. The proofs combine structural
+    arguments with exact finite computations.'
+  license: CC-BY-4.0
+  keywords:
+  - domination number
+  - independent domination
+  - perforated block grids
+  - minimum dominating sets
+  - transfer matrices
+url: https://github.com/TimurAutomation/domination-in-perforated-grids
+date-released: '2026-12-03'
+commit: d16d6d9aad2aff3b7ff8428931f9342cad479f81
+keywords:
+- Graph theory
+- Lean 4
+- Mathlib
+- OEIS A291775
+- Sierpinski carpet graph
+- dominating set enumeration
+- domination number
+- domination polynomial
+- formal verification
+- grid graph
+- independent domination
+- independent domination gap
+- independent domination number
+- interactive theorem proving
+- king graph
+- lower independence number
+- mathematical formalization
+- minimum dominating sets
+- minimum independent dominating sets
+- perforated block grid graph
+- perforated block grids
+- periodic king graph
+- row-transfer dynamic programming
+- transfer matrix
+abstract: Lean 4 formal proofs and exact finite computations for domination and enumeration in perforated
+  block grids. See the preferred citation for the consolidated manuscript.

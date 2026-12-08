@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ExactGlobalDev.lean | Timur Automation</title><link rel="stylesheet" href="../../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="../../../portal.css"><link rel="stylesheet" href="../../../reading-design.css"><script src="../../../theme-init.js"></script><script defer src="../../../portal.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="../../../index.html">Timur Automation</a><nav aria-label="Research"><a href="../../../index.html">Research</a> <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false"><span aria-hidden="true">☾</span></button></div></header><main id="content" class="shell"><div class="breadcrumb"><a href="../../index.html#verification" data-portal-back="{&quot;en&quot;: {&quot;href&quot;: &quot;../../index.html&quot;, &quot;label&quot;: &quot;Back to paper&quot;}, &quot;ru&quot;: {&quot;href&quot;: &quot;../../../ru/myerson/index.html&quot;, &quot;label&quot;: &quot;К статье&quot;}, &quot;es&quot;: {&quot;href&quot;: &quot;../../../es/myerson/index.html&quot;, &quot;label&quot;: &quot;Volver al artículo&quot;}, &quot;ja&quot;: {&quot;href&quot;: &quot;../../../ja/myerson/index.html&quot;, &quot;label&quot;: &quot;論文に戻る&quot;}, &quot;zh-Hans&quot;: {&quot;href&quot;: &quot;../../../zh-Hans/myerson/index.html&quot;, &quot;label&quot;: &quot;返回论文&quot;}, &quot;zh-Hant&quot;: {&quot;href&quot;: &quot;../../../zh-Hant/myerson/index.html&quot;, &quot;label&quot;: &quot;返回論文&quot;}}">Back to paper · Verification</a></div><article class="evidence-page"><h1>ExactGlobalDev.lean</h1><p class="source-note">ExactGlobalDev.lean · Git blob snapshot b1d1a4f1acd0</p><p class="source-note">Original English source · <code>b1d1a4f1acd0</code> · <a href="../raw/b1d1a4f1acd0/ExactGlobalDev.lean" download>Download original</a></p><pre class="source-code"><code><span class="code-line" id="L1"><a href="#L1" class="line-no" aria-label="Line 1">1</a><span>import BackwardF1FinishCutsDev</span></span>
+<span class="code-line" id="L2"><a href="#L2" class="line-no" aria-label="Line 2">2</a><span>import BackwardF1FrontierDev</span></span>
+<span class="code-line" id="L3"><a href="#L3" class="line-no" aria-label="Line 3">3</a><span>namespace M10BackwardWeights</span></span>
+<span class="code-line" id="L4"><a href="#L4" class="line-no" aria-label="Line 4">4</a><span>open Finset BigOperators M10ReserveCut M10BAssembly M10AReserve M10SurplusAdmission M10GlobalFrontier M10ZeroCGeometry</span></span>
+<span class="code-line" id="L5"><a href="#L5" class="line-no" aria-label="Line 5">5</a><span>variable {n : ℕ}</span></span>
+<span class="code-line" id="L6"><a href="#L6" class="line-no" aria-label="Line 6">6</a><span></span></span>
+<span class="code-line" id="L7"><a href="#L7" class="line-no" aria-label="Line 7">7</a><span>-- All small and large failures are handled on the original input.</span></span>
+<span class="code-line" id="L8"><a href="#L8" class="line-no" aria-label="Line 8">8</a><span>theorem actual_f1_with_protection (A : ix n→ix n→ℤ) (r c : ix n→ℤ) (m : ℕ)</span></span>
+<span class="code-line" id="L9"><a href="#L9" class="line-no" aria-label="Line 9">9</a><span>    (hn : (n:ℤ)=3*(m:ℤ)) (hm4 : 4≤m) (ha : Residues A) (hm : Margins A 1)</span></span>
+<span class="code-line" id="L10"><a href="#L10" class="line-no" aria-label="Line 10">10</a><span>    (hw : WeakA A r c) (hb : Backward A r c) (hf1 : cnt c 2=1)</span></span>
+<span class="code-line" id="L11"><a href="#L11" class="line-no" aria-label="Line 11">11</a><span>    (hz:¬ZeroC A r c) (hs:NoSurplus A r c) (j0:ix n) (hC:Cset c={j0})</span></span>
+<span class="code-line" id="L12"><a href="#L12" class="line-no" aria-label="Line 12">12</a><span>    (K:Finset (ix n)) (hK:K.card≤1) (hKO:K⊆Oset c)</span></span>
+<span class="code-line" id="L13"><a href="#L13" class="line-no" aria-label="Line 13">13</a><span>    (hKz:∀ j∈K,2≤cz A j)</span></span>
+<span class="code-line" id="L14"><a href="#L14" class="line-no" aria-label="Line 14">14</a><span>    (hp:∀ i∈(univ:Finset (ix n))\M10Nested.ordRows A r c,(∑ j,A i j)=1→K.Nonempty) :</span></span>
+<span class="code-line" id="L15"><a href="#L15" class="line-no" aria-label="Line 15">15</a><span>    Within A (4*m) := by</span></span>
+<span class="code-line" id="L16"><a href="#L16" class="line-no" aria-label="Line 16">16</a><span>  classical</span></span>
+<span class="code-line" id="L17"><a href="#L17" class="line-no" aria-label="Line 17">17</a><span>  by_cases hsp:OneSpecial A (M10Nested.ordRows A r c) j0</span></span>
+<span class="code-line" id="L18"><a href="#L18" class="line-no" aria-label="Line 18">18</a><span>  · rcases actual_or_cut A r c m hn hm4 ha hm hw hb hz hs K hK hKO false with h|⟨x,y,t,d,l,L,U,V,W,Z,φ,J,T,u,b,H,D⟩</span></span>
+<span class="code-line" id="L19"><a href="#L19" class="line-no" aria-label="Line 19">19</a><span>    · exact h</span></span>
+<span class="code-line" id="L20"><a href="#L20" class="line-no" aria-label="Line 20">20</a><span>    · exact False.elim (f1_special_free A r c m hn hm4 ha hm hw hb hf1 hz j0 hC K x y t d l L U V W Z φ J T u b H D hsp)</span></span>
+<span class="code-line" id="L21"><a href="#L21" class="line-no" aria-label="Line 21">21</a><span>  · rcases actual_or_cut A r c m hn hm4 ha hm hw hb hz hs K hK hKO true with h|⟨x,y,t,d,l,L,U,V,W,Z,φ,J,T,u,b,H,D⟩</span></span>
+<span class="code-line" id="L22"><a href="#L22" class="line-no" aria-label="Line 22">22</a><span>    · exact h</span></span>
+<span class="code-line" id="L23"><a href="#L23" class="line-no" aria-label="Line 23">23</a><span>    · exact f1_finish_true A r c m hn hm4 ha hm hw hb hf1 hz j0 hC K hK hKO hKz hp x y t d l L U V W Z φ J T u b H D hsp</span></span>
+<span class="code-line" id="L24"><a href="#L24" class="line-no" aria-label="Line 24">24</a><span></span></span>
+<span class="code-line" id="L25"><a href="#L25" class="line-no" aria-label="Line 25">25</a><span>theorem actual_f1 (A : ix n→ix n→ℤ) (r c : ix n→ℤ) (m : ℕ)</span></span>
+<span class="code-line" id="L26"><a href="#L26" class="line-no" aria-label="Line 26">26</a><span>    (hn : (n:ℤ)=3*(m:ℤ)) (hm4 : 4≤m) (ha : Residues A) (hm : Margins A 1)</span></span>
+<span class="code-line" id="L27"><a href="#L27" class="line-no" aria-label="Line 27">27</a><span>    (hw : WeakA A r c) (hb : Backward A r c) (hf1 : cnt c 2=1)</span></span>
+<span class="code-line" id="L28"><a href="#L28" class="line-no" aria-label="Line 28">28</a><span>    (hmax : repeatCount A r c≤(n:ℤ)-4) (hz:¬ZeroC A r c) (hs:NoSurplus A r c) :</span></span>
+<span class="code-line" id="L29"><a href="#L29" class="line-no" aria-label="Line 29">29</a><span>    Within A (4*m) := by</span></span>
+<span class="code-line" id="L30"><a href="#L30" class="line-no" aria-label="Line 30">30</a><span>  classical</span></span>
+<span class="code-line" id="L31"><a href="#L31" class="line-no" aria-label="Line 31">31</a><span>  let R := M10Nested.ordRows A r c</span></span>
+<span class="code-line" id="L32"><a href="#L32" class="line-no" aria-label="Line 32">32</a><span>  let M := (univ:Finset (ix n))\R</span></span>
+<span class="code-line" id="L33"><a href="#L33" class="line-no" aria-label="Line 33">33</a><span>  have hc : ((Cset c).card:ℤ)=1 := by rw [cardC c,hf1]</span></span>
+<span class="code-line" id="L34"><a href="#L34" class="line-no" aria-label="Line 34">34</a><span>  obtain ⟨j0,hC⟩ := card_eq_one.mp (show (Cset c).card=1 by omega)</span></span>
+<span class="code-line" id="L35"><a href="#L35" class="line-no" aria-label="Line 35">35</a><span>  by_cases h:∃ j∈Oset c,2≤cz A j</span></span>
+<span class="code-line" id="L36"><a href="#L36" class="line-no" aria-label="Line 36">36</a><span>  · obtain ⟨j,hj,hzj⟩ := h</span></span>
+<span class="code-line" id="L37"><a href="#L37" class="line-no" aria-label="Line 37">37</a><span>    exact actual_f1_with_protection A r c m hn hm4 ha hm hw hb hf1 hz hs j0 hC {j}</span></span>
+<span class="code-line" id="L38"><a href="#L38" class="line-no" aria-label="Line 38">38</a><span>      (by simp) (by simpa using hj) (by</span></span>
+<span class="code-line" id="L39"><a href="#L39" class="line-no" aria-label="Line 39">39</a><span>        intro k hk</span></span>
+<span class="code-line" id="L40"><a href="#L40" class="line-no" aria-label="Line 40">40</a><span>        have he : k = j := by simpa using hk</span></span>
+<span class="code-line" id="L41"><a href="#L41" class="line-no" aria-label="Line 41">41</a><span>        subst k</span></span>
+<span class="code-line" id="L42"><a href="#L42" class="line-no" aria-label="Line 42">42</a><span>        exact hzj) (by simp)</span></span>
+<span class="code-line" id="L43"><a href="#L43" class="line-no" aria-label="Line 43">43</a><span>  · have hall : ∀ j∈Oset c,cz A j≤1 := fun j hj=&gt;by by_contra! h&#x27;; exact h ⟨j,hj,by omega⟩</span></span>
+<span class="code-line" id="L44"><a href="#L44" class="line-no" aria-label="Line 44">44</a><span>    by_cases he:∃ i∈M,(∑ j,A i j)=1</span></span>
+<span class="code-line" id="L45"><a href="#L45" class="line-no" aria-label="Line 45">45</a><span>    · obtain ⟨i,hi,hsum⟩ := he</span></span>
+<span class="code-line" id="L46"><a href="#L46" class="line-no" aria-label="Line 46">46</a><span>      exact M10ExceptionalUniversal.backward_singleton_lowzeros A r c m hn (by omega) ha hm hw hb (by omega) i (mem_sdiff.mp hi).2 hsum hall</span></span>
+<span class="code-line" id="L47"><a href="#L47" class="line-no" aria-label="Line 47">47</a><span>    · exact actual_f1_with_protection A r c m hn hm4 ha hm hw hb hf1 hz hs j0 hC ∅</span></span>
+<span class="code-line" id="L48"><a href="#L48" class="line-no" aria-label="Line 48">48</a><span>        (by simp) (by simp) (by simp) (fun i hi hsum=&gt;False.elim (he ⟨i,hi,hsum⟩))</span></span>
+<span class="code-line" id="L49"><a href="#L49" class="line-no" aria-label="Line 49">49</a><span></span></span>
+<span class="code-line" id="L50"><a href="#L50" class="line-no" aria-label="Line 50">50</a><span>end M10BackwardWeights</span></span>
+<span class="code-line" id="L51"><a href="#L51" class="line-no" aria-label="Line 51">51</a><span></span></span>
+<span class="code-line" id="L52"><a href="#L52" class="line-no" aria-label="Line 52">52</a><span>namespace M10FewMarks</span></span>
+<span class="code-line" id="L53"><a href="#L53" class="line-no" aria-label="Line 53">53</a><span>open M10BAssembly M10AReserve M10ReserveCut M10GlobalFrontier M10SmallDirectional M10ModOne</span></span>
+<span class="code-line" id="L54"><a href="#L54" class="line-no" aria-label="Line 54">54</a><span></span></span>
+<span class="code-line" id="L55"><a href="#L55" class="line-no" aria-label="Line 55">55</a><span>-- No residual hypothesis: the entire actual last branch is solved.</span></span>
+<span class="code-line" id="L56"><a href="#L56" class="line-no" aria-label="Line 56">56</a><span>theorem backward_one_complete : BackwardOne := by</span></span>
+<span class="code-line" id="L57"><a href="#L57" class="line-no" aria-label="Line 57">57</a><span>  intro m hm A r c ha hM hw hb hf hmax hz hs</span></span>
+<span class="code-line" id="L58"><a href="#L58" class="line-no" aria-label="Line 58">58</a><span>  have hn : ((3*m:ℕ):ℤ)=3*(m:ℤ) := by push_cast; ring</span></span>
+<span class="code-line" id="L59"><a href="#L59" class="line-no" aria-label="Line 59">59</a><span>  exact M10BackwardWeights.actual_f1 A r c m hn hm ha hM hw hb hf hmax hz hs</span></span>
+<span class="code-line" id="L60"><a href="#L60" class="line-no" aria-label="Line 60">60</a><span></span></span>
+<span class="code-line" id="L61"><a href="#L61" class="line-no" aria-label="Line 61">61</a><span>theorem global_sharp :</span></span>
+<span class="code-line" id="L62"><a href="#L62" class="line-no" aria-label="Line 62">62</a><span>    ∀ n : ℕ,6≤n → SharpAt n ((4*n+2)/3) :=</span></span>
+<span class="code-line" id="L63"><a href="#L63" class="line-no" aria-label="Line 63">63</a><span>  global_sharp_iff_one.mpr backward_one_complete</span></span>
+<span class="code-line" id="L64"><a href="#L64" class="line-no" aria-label="Line 64">64</a><span></span></span>
+<span class="code-line" id="L65"><a href="#L65" class="line-no" aria-label="Line 65">65</a><span>end M10FewMarks</span></span>
+<span class="code-line" id="L66"><a href="#L66" class="line-no" aria-label="Line 66">66</a><span>#print axioms M10BackwardWeights.actual_f1</span></span>
+<span class="code-line" id="L67"><a href="#L67" class="line-no" aria-label="Line 67">67</a><span>#print axioms M10FewMarks.backward_one_complete</span></span>
+<span class="code-line" id="L68"><a href="#L68" class="line-no" aria-label="Line 68">68</a><span>#print axioms M10FewMarks.global_sharp</span></span>
+</code></pre><p class="source-note"><a href="https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean">Original technical repository</a></p></article></main><footer class="shell site-footer"><span>Timur Automation</span><span>Formal and computational evidence does not constitute independent peer review.</span></footer></body></html>

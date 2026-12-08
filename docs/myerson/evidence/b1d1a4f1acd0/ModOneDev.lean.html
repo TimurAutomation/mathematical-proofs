@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ModOneDev.lean | Timur Automation</title><link rel="stylesheet" href="../../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="../../../portal.css"><link rel="stylesheet" href="../../../reading-design.css"><script src="../../../theme-init.js"></script><script defer src="../../../portal.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="../../../index.html">Timur Automation</a><nav aria-label="Research"><a href="../../../index.html">Research</a> <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false"><span aria-hidden="true">☾</span></button></div></header><main id="content" class="shell"><div class="breadcrumb"><a href="../../index.html#verification" data-portal-back="{&quot;en&quot;: {&quot;href&quot;: &quot;../../index.html&quot;, &quot;label&quot;: &quot;Back to paper&quot;}, &quot;ru&quot;: {&quot;href&quot;: &quot;../../../ru/myerson/index.html&quot;, &quot;label&quot;: &quot;К статье&quot;}, &quot;es&quot;: {&quot;href&quot;: &quot;../../../es/myerson/index.html&quot;, &quot;label&quot;: &quot;Volver al artículo&quot;}, &quot;ja&quot;: {&quot;href&quot;: &quot;../../../ja/myerson/index.html&quot;, &quot;label&quot;: &quot;論文に戻る&quot;}, &quot;zh-Hans&quot;: {&quot;href&quot;: &quot;../../../zh-Hans/myerson/index.html&quot;, &quot;label&quot;: &quot;返回论文&quot;}, &quot;zh-Hant&quot;: {&quot;href&quot;: &quot;../../../zh-Hant/myerson/index.html&quot;, &quot;label&quot;: &quot;返回論文&quot;}}">Back to paper · Verification</a></div><article class="evidence-page"><h1>ModOneDev.lean</h1><p class="source-note">ModOneDev.lean · Git blob snapshot b1d1a4f1acd0</p><p class="source-note">Original English source · <code>b1d1a4f1acd0</code> · <a href="../raw/b1d1a4f1acd0/ModOneDev.lean" download>Download original</a></p><pre class="source-code"><code><span class="code-line" id="L1"><a href="#L1" class="line-no" aria-label="Line 1">1</a><span>import FinalDev</span></span>
+<span class="code-line" id="L2"><a href="#L2" class="line-no" aria-label="Line 2">2</a><span></span></span>
+<span class="code-line" id="L3"><a href="#L3" class="line-no" aria-label="Line 3">3</a><span>namespace M10ModOne</span></span>
+<span class="code-line" id="L4"><a href="#L4" class="line-no" aria-label="Line 4">4</a><span>open Finset BigOperators M10ReserveCut M10ConcreteReserve M10BAssembly M10ShiftOne</span></span>
+<span class="code-line" id="L5"><a href="#L5" class="line-no" aria-label="Line 5">5</a><span>variable {n : ℕ}</span></span>
+<span class="code-line" id="L6"><a href="#L6" class="line-no" aria-label="Line 6">6</a><span></span></span>
+<span class="code-line" id="L7"><a href="#L7" class="line-no" aria-label="Line 7">7</a><span>def Allowed2 (A : ix n → ix n → ℤ) (σ : Equiv.Perm (ix n)) (i j : ix n) : Prop :=</span></span>
+<span class="code-line" id="L8"><a href="#L8" class="line-no" aria-label="Line 8">8</a><span>  Allowed A i j ∧ ¬(σ i=j ∧ A i j=2)</span></span>
+<span class="code-line" id="L9"><a href="#L9" class="line-no" aria-label="Line 9">9</a><span></span></span>
+<span class="code-line" id="L10"><a href="#L10" class="line-no" aria-label="Line 10">10</a><span>-- No forbidden 2 x 3 rectangle: choose a column not used by either</span></span>
+<span class="code-line" id="L11"><a href="#L11" class="line-no" aria-label="Line 11">11</a><span>-- first matching edge. Its two forbidden entries force singleton row zeros.</span></span>
+<span class="code-line" id="L12"><a href="#L12" class="line-no" aria-label="Line 12">12</a><span>theorem no_forbidden_two_three (A : ix n → ix n → ℤ) (σ : Equiv.Perm (ix n))</span></span>
+<span class="code-line" id="L13"><a href="#L13" class="line-no" aria-label="Line 13">13</a><span>    (i i&#x27; j1 j2 j3 : ix n) (hi : i≠i&#x27;) (h12 : j1≠j2) (h13 : j1≠j3) (h23 : j2≠j3)</span></span>
+<span class="code-line" id="L14"><a href="#L14" class="line-no" aria-label="Line 14">14</a><span>    (h : ∀ x, x=i ∨ x=i&#x27; → ∀ y, y=j1 ∨ y=j2 ∨ y=j3 → ¬Allowed2 A σ x y) : False := by</span></span>
+<span class="code-line" id="L15"><a href="#L15" class="line-no" aria-label="Line 15">15</a><span>  classical</span></span>
+<span class="code-line" id="L16"><a href="#L16" class="line-no" aria-label="Line 16">16</a><span>  have hzero (j : ix n) (hj : j=j1 ∨ j=j2 ∨ j=j3) (hs : σ i≠j) (ht : σ i&#x27;≠j) :</span></span>
+<span class="code-line" id="L17"><a href="#L17" class="line-no" aria-label="Line 17">17</a><span>      A i j=0 ∧ A i&#x27; j=0 := by</span></span>
+<span class="code-line" id="L18"><a href="#L18" class="line-no" aria-label="Line 18">18</a><span>    constructor</span></span>
+<span class="code-line" id="L19"><a href="#L19" class="line-no" aria-label="Line 19">19</a><span>    · by_contra hn</span></span>
+<span class="code-line" id="L20"><a href="#L20" class="line-no" aria-label="Line 20">20</a><span>      exact h i (Or.inl rfl) j hj ⟨Or.inl hn,by simp [hs]⟩</span></span>
+<span class="code-line" id="L21"><a href="#L21" class="line-no" aria-label="Line 21">21</a><span>    · by_contra hn</span></span>
+<span class="code-line" id="L22"><a href="#L22" class="line-no" aria-label="Line 22">22</a><span>      exact h i&#x27; (Or.inr rfl) j hj ⟨Or.inl hn,by simp [ht]⟩</span></span>
+<span class="code-line" id="L23"><a href="#L23" class="line-no" aria-label="Line 23">23</a><span>  have bad (j k l : ix n) (hj : j=j1 ∨ j=j2 ∨ j=j3)</span></span>
+<span class="code-line" id="L24"><a href="#L24" class="line-no" aria-label="Line 24">24</a><span>      (hk : k=j1 ∨ k=j2 ∨ k=j3) (hl : l=j1 ∨ l=j2 ∨ l=j3)</span></span>
+<span class="code-line" id="L25"><a href="#L25" class="line-no" aria-label="Line 25">25</a><span>      (hkj : k≠j) (hlj : l≠j) (hkl : k≠l) (hs : σ i≠j) (ht : σ i&#x27;≠j) : False := by</span></span>
+<span class="code-line" id="L26"><a href="#L26" class="line-no" aria-label="Line 26">26</a><span>    obtain ⟨hz,hz&#x27;⟩ := hzero j hj hs ht</span></span>
+<span class="code-line" id="L27"><a href="#L27" class="line-no" aria-label="Line 27">27</a><span>    have hn (x : ix n) (hx : x≠j) : A i x≠0 := by</span></span>
+<span class="code-line" id="L28"><a href="#L28" class="line-no" aria-label="Line 28">28</a><span>      intro e</span></span>
+<span class="code-line" id="L29"><a href="#L29" class="line-no" aria-label="Line 29">29</a><span>      exact h i (Or.inl rfl) j hj ⟨Or.inr ⟨⟨x,hx,e⟩,⟨i&#x27;,hi.symm,hz&#x27;⟩⟩,by simp [hs]⟩</span></span>
+<span class="code-line" id="L30"><a href="#L30" class="line-no" aria-label="Line 30">30</a><span>    have hs1 : σ i=k := by</span></span>
+<span class="code-line" id="L31"><a href="#L31" class="line-no" aria-label="Line 31">31</a><span>      by_contra e</span></span>
+<span class="code-line" id="L32"><a href="#L32" class="line-no" aria-label="Line 32">32</a><span>      exact h i (Or.inl rfl) k hk ⟨Or.inl (hn k hkj),by simp [e]⟩</span></span>
+<span class="code-line" id="L33"><a href="#L33" class="line-no" aria-label="Line 33">33</a><span>    have hs2 : σ i=l := by</span></span>
+<span class="code-line" id="L34"><a href="#L34" class="line-no" aria-label="Line 34">34</a><span>      by_contra e</span></span>
+<span class="code-line" id="L35"><a href="#L35" class="line-no" aria-label="Line 35">35</a><span>      exact h i (Or.inl rfl) l hl ⟨Or.inl (hn l hlj),by simp [e]⟩</span></span>
+<span class="code-line" id="L36"><a href="#L36" class="line-no" aria-label="Line 36">36</a><span>    exact hkl (hs1.symm.trans hs2)</span></span>
+<span class="code-line" id="L37"><a href="#L37" class="line-no" aria-label="Line 37">37</a><span>  by_cases h1 : σ i=j1</span></span>
+<span class="code-line" id="L38"><a href="#L38" class="line-no" aria-label="Line 38">38</a><span>  · by_cases h2 : σ i&#x27;=j2</span></span>
+<span class="code-line" id="L39"><a href="#L39" class="line-no" aria-label="Line 39">39</a><span>    · exact bad j3 j1 j2 (Or.inr (Or.inr rfl)) (Or.inl rfl) (Or.inr (Or.inl rfl)) h13 h23 h12 (by rw [h1]; exact h13) (by rw [h2]; exact h23)</span></span>
+<span class="code-line" id="L40"><a href="#L40" class="line-no" aria-label="Line 40">40</a><span>    · exact bad j2 j1 j3 (Or.inr (Or.inl rfl)) (Or.inl rfl) (Or.inr (Or.inr rfl)) h12 h23.symm h13 (by rw [h1]; exact h12) h2</span></span>
+<span class="code-line" id="L41"><a href="#L41" class="line-no" aria-label="Line 41">41</a><span>  · by_cases h2 : σ i&#x27;=j1</span></span>
+<span class="code-line" id="L42"><a href="#L42" class="line-no" aria-label="Line 42">42</a><span>    · by_cases h3 : σ i=j2</span></span>
+<span class="code-line" id="L43"><a href="#L43" class="line-no" aria-label="Line 43">43</a><span>      · exact bad j3 j1 j2 (Or.inr (Or.inr rfl)) (Or.inl rfl) (Or.inr (Or.inl rfl)) h13 h23 h12 (by rw [h3]; exact h23) (by rw [h2]; exact h13)</span></span>
+<span class="code-line" id="L44"><a href="#L44" class="line-no" aria-label="Line 44">44</a><span>      · exact bad j2 j1 j3 (Or.inr (Or.inl rfl)) (Or.inl rfl) (Or.inr (Or.inr rfl)) h12 h23.symm h13 h3 (by rw [h2]; exact h12)</span></span>
+<span class="code-line" id="L45"><a href="#L45" class="line-no" aria-label="Line 45">45</a><span>    · exact bad j1 j2 j3 (Or.inl rfl) (Or.inr (Or.inl rfl)) (Or.inr (Or.inr rfl)) h12.symm h13.symm h23 h1 h2</span></span>
+<span class="code-line" id="L46"><a href="#L46" class="line-no" aria-label="Line 46">46</a><span></span></span>
+<span class="code-line" id="L47"><a href="#L47" class="line-no" aria-label="Line 47">47</a><span>theorem second_matching (A : ix n → ix n → ℤ) (σ : Equiv.Perm (ix n))</span></span>
+<span class="code-line" id="L48"><a href="#L48" class="line-no" aria-label="Line 48">48</a><span>    (hn : 4≤n) (ha : Residues A) (hm : Margins A 1) :</span></span>
+<span class="code-line" id="L49"><a href="#L49" class="line-no" aria-label="Line 49">49</a><span>    ∃ τ : Equiv.Perm (ix n), ∀ i, Allowed2 A σ i (τ i) := by</span></span>
+<span class="code-line" id="L50"><a href="#L50" class="line-no" aria-label="Line 50">50</a><span>  classical</span></span>
+<span class="code-line" id="L51"><a href="#L51" class="line-no" aria-label="Line 51">51</a><span>  have rowGood (i : ix n) : ∃ j,Allowed2 A σ i j := by</span></span>
+<span class="code-line" id="L52"><a href="#L52" class="line-no" aria-label="Line 52">52</a><span>    by_contra! h</span></span>
+<span class="code-line" id="L53"><a href="#L53" class="line-no" aria-label="Line 53">53</a><span>    have hz (j : ix n) (hj : j≠σ i) : A i j=0 := by</span></span>
+<span class="code-line" id="L54"><a href="#L54" class="line-no" aria-label="Line 54">54</a><span>      by_contra e</span></span>
+<span class="code-line" id="L55"><a href="#L55" class="line-no" aria-label="Line 55">55</a><span>      exact h j ⟨Or.inl e,by simp [Ne.symm hj]⟩</span></span>
+<span class="code-line" id="L56"><a href="#L56" class="line-no" aria-label="Line 56">56</a><span>    have hs : (∑ j,A i j)=A i (σ i) := by</span></span>
+<span class="code-line" id="L57"><a href="#L57" class="line-no" aria-label="Line 57">57</a><span>      rw [←sum_erase_add _ _ (mem_univ (σ i))]</span></span>
+<span class="code-line" id="L58"><a href="#L58" class="line-no" aria-label="Line 58">58</a><span>      have he : ∑ j∈univ.erase (σ i),A i j=0 := sum_eq_zero (fun j hj=&gt;hz j (mem_erase.mp hj).1)</span></span>
+<span class="code-line" id="L59"><a href="#L59" class="line-no" aria-label="Line 59">59</a><span>      rw [he,zero_add]</span></span>
+<span class="code-line" id="L60"><a href="#L60" class="line-no" aria-label="Line 60">60</a><span>    have hh := hm.1 i</span></span>
+<span class="code-line" id="L61"><a href="#L61" class="line-no" aria-label="Line 61">61</a><span>    rw [hs] at hh</span></span>
+<span class="code-line" id="L62"><a href="#L62" class="line-no" aria-label="Line 62">62</a><span>    have hv := ha i (σ i)</span></span>
+<span class="code-line" id="L63"><a href="#L63" class="line-no" aria-label="Line 63">63</a><span>    have h1 : A i (σ i)=1 := by omega</span></span>
+<span class="code-line" id="L64"><a href="#L64" class="line-no" aria-label="Line 64">64</a><span>    exact h (σ i) ⟨Or.inl (by omega),by simp [h1]⟩</span></span>
+<span class="code-line" id="L65"><a href="#L65" class="line-no" aria-label="Line 65">65</a><span>  have tr_allowed (i j : ix n) : Allowed2 (Tr A) σ.symm j i ↔ Allowed2 A σ i j := by</span></span>
+<span class="code-line" id="L66"><a href="#L66" class="line-no" aria-label="Line 66">66</a><span>    unfold Allowed2 Allowed Tr</span></span>
+<span class="code-line" id="L67"><a href="#L67" class="line-no" aria-label="Line 67">67</a><span>    rw [Equiv.symm_apply_eq]</span></span>
+<span class="code-line" id="L68"><a href="#L68" class="line-no" aria-label="Line 68">68</a><span>    tauto</span></span>
+<span class="code-line" id="L69"><a href="#L69" class="line-no" aria-label="Line 69">69</a><span>  have colGood (j : ix n) : ∃ i,Allowed2 A σ i j := by</span></span>
+<span class="code-line" id="L70"><a href="#L70" class="line-no" aria-label="Line 70">70</a><span>    by_contra! h</span></span>
+<span class="code-line" id="L71"><a href="#L71" class="line-no" aria-label="Line 71">71</a><span>    have hz (i : ix n) (hi : i≠σ.symm j) : A i j=0 := by</span></span>
+<span class="code-line" id="L72"><a href="#L72" class="line-no" aria-label="Line 72">72</a><span>      by_contra e</span></span>
+<span class="code-line" id="L73"><a href="#L73" class="line-no" aria-label="Line 73">73</a><span>      have hn : σ i≠j := fun he=&gt;hi (σ.eq_symm_apply.mpr he)</span></span>
+<span class="code-line" id="L74"><a href="#L74" class="line-no" aria-label="Line 74">74</a><span>      exact h i ⟨Or.inl e,by simp [hn]⟩</span></span>
+<span class="code-line" id="L75"><a href="#L75" class="line-no" aria-label="Line 75">75</a><span>    have hs : (∑ i,A i j)=A (σ.symm j) j := by</span></span>
+<span class="code-line" id="L76"><a href="#L76" class="line-no" aria-label="Line 76">76</a><span>      rw [←sum_erase_add _ _ (mem_univ (σ.symm j))]</span></span>
+<span class="code-line" id="L77"><a href="#L77" class="line-no" aria-label="Line 77">77</a><span>      have he : ∑ i∈univ.erase (σ.symm j),A i j=0 := sum_eq_zero (fun i hi=&gt;hz i (mem_erase.mp hi).1)</span></span>
+<span class="code-line" id="L78"><a href="#L78" class="line-no" aria-label="Line 78">78</a><span>      rw [he,zero_add]</span></span>
+<span class="code-line" id="L79"><a href="#L79" class="line-no" aria-label="Line 79">79</a><span>    have hh := hm.2 j</span></span>
+<span class="code-line" id="L80"><a href="#L80" class="line-no" aria-label="Line 80">80</a><span>    rw [hs] at hh</span></span>
+<span class="code-line" id="L81"><a href="#L81" class="line-no" aria-label="Line 81">81</a><span>    have hv := ha (σ.symm j) j</span></span>
+<span class="code-line" id="L82"><a href="#L82" class="line-no" aria-label="Line 82">82</a><span>    have h1 : A (σ.symm j) j=1 := by omega</span></span>
+<span class="code-line" id="L83"><a href="#L83" class="line-no" aria-label="Line 83">83</a><span>    exact h (σ.symm j) ⟨Or.inl (by omega),by simp [h1]⟩</span></span>
+<span class="code-line" id="L84"><a href="#L84" class="line-no" aria-label="Line 84">84</a><span>  let t (i : ix n) := univ.filter (Allowed2 A σ i)</span></span>
+<span class="code-line" id="L85"><a href="#L85" class="line-no" aria-label="Line 85">85</a><span>  have hall (S : Finset (ix n)) : S.card≤(S.biUnion t).card := by</span></span>
+<span class="code-line" id="L86"><a href="#L86" class="line-no" aria-label="Line 86">86</a><span>    by_contra! hh</span></span>
+<span class="code-line" id="L87"><a href="#L87" class="line-no" aria-label="Line 87">87</a><span>    let N := S.biUnion t</span></span>
+<span class="code-line" id="L88"><a href="#L88" class="line-no" aria-label="Line 88">88</a><span>    let C := univ \ N</span></span>
+<span class="code-line" id="L89"><a href="#L89" class="line-no" aria-label="Line 89">89</a><span>    have hN : N.card&lt;S.card := hh</span></span>
+<span class="code-line" id="L90"><a href="#L90" class="line-no" aria-label="Line 90">90</a><span>    have hS : S.card≤n := by simpa using card_le_card (subset_univ S)</span></span>
+<span class="code-line" id="L91"><a href="#L91" class="line-no" aria-label="Line 91">91</a><span>    have hC : C.card=n-N.card := by simp [C,card_sdiff]</span></span>
+<span class="code-line" id="L92"><a href="#L92" class="line-no" aria-label="Line 92">92</a><span>    have hforb (i : ix n) (hi : i∈S) (j : ix n) (hj : j∈C) : ¬Allowed2 A σ i j := by</span></span>
+<span class="code-line" id="L93"><a href="#L93" class="line-no" aria-label="Line 93">93</a><span>      intro he</span></span>
+<span class="code-line" id="L94"><a href="#L94" class="line-no" aria-label="Line 94">94</a><span>      exact (mem_sdiff.mp hj).2 (mem_biUnion.mpr ⟨i,hi,mem_filter.mpr ⟨mem_univ _,he⟩⟩)</span></span>
+<span class="code-line" id="L95"><a href="#L95" class="line-no" aria-label="Line 95">95</a><span>    have h2S : 2≤S.card := by</span></span>
+<span class="code-line" id="L96"><a href="#L96" class="line-no" aria-label="Line 96">96</a><span>      obtain ⟨i,hi⟩ := card_pos.mp (show 0&lt;S.card by omega)</span></span>
+<span class="code-line" id="L97"><a href="#L97" class="line-no" aria-label="Line 97">97</a><span>      obtain ⟨j,hj⟩ := rowGood i</span></span>
+<span class="code-line" id="L98"><a href="#L98" class="line-no" aria-label="Line 98">98</a><span>      have hjN : j∈N := mem_biUnion.mpr ⟨i,hi,mem_filter.mpr ⟨mem_univ _,hj⟩⟩</span></span>
+<span class="code-line" id="L99"><a href="#L99" class="line-no" aria-label="Line 99">99</a><span>      have := card_pos.mpr ⟨j,hjN⟩</span></span>
+<span class="code-line" id="L100"><a href="#L100" class="line-no" aria-label="Line 100">100</a><span>      omega</span></span>
+<span class="code-line" id="L101"><a href="#L101" class="line-no" aria-label="Line 101">101</a><span>    have h2C : 2≤C.card := by</span></span>
+<span class="code-line" id="L102"><a href="#L102" class="line-no" aria-label="Line 102">102</a><span>      obtain ⟨j,hj⟩ := card_pos.mp (show 0&lt;C.card by omega)</span></span>
+<span class="code-line" id="L103"><a href="#L103" class="line-no" aria-label="Line 103">103</a><span>      obtain ⟨i,hi⟩ := colGood j</span></span>
+<span class="code-line" id="L104"><a href="#L104" class="line-no" aria-label="Line 104">104</a><span>      have hin : i∉S := fun he=&gt;hforb i he j hj hi</span></span>
+<span class="code-line" id="L105"><a href="#L105" class="line-no" aria-label="Line 105">105</a><span>      have hslt : S.card&lt;n := by</span></span>
+<span class="code-line" id="L106"><a href="#L106" class="line-no" aria-label="Line 106">106</a><span>        have hle : S.card≤(univ.erase i).card := card_le_card (fun k hk=&gt;mem_erase.mpr ⟨fun e=&gt;hin (e ▸ hk),mem_univ _⟩)</span></span>
+<span class="code-line" id="L107"><a href="#L107" class="line-no" aria-label="Line 107">107</a><span>        simp at hle</span></span>
+<span class="code-line" id="L108"><a href="#L108" class="line-no" aria-label="Line 108">108</a><span>        omega</span></span>
+<span class="code-line" id="L109"><a href="#L109" class="line-no" aria-label="Line 109">109</a><span>      omega</span></span>
+<span class="code-line" id="L110"><a href="#L110" class="line-no" aria-label="Line 110">110</a><span>    have two (T : Finset (ix n)) (ht : 2≤T.card) : ∃ i∈T,∃ j∈T,i≠j := by</span></span>
+<span class="code-line" id="L111"><a href="#L111" class="line-no" aria-label="Line 111">111</a><span>      obtain ⟨i,hi⟩ := card_pos.mp (show 0&lt;T.card by omega)</span></span>
+<span class="code-line" id="L112"><a href="#L112" class="line-no" aria-label="Line 112">112</a><span>      obtain ⟨j,hj⟩ := card_pos.mp (show 0&lt;(T.erase i).card by rw [card_erase_of_mem hi]; omega)</span></span>
+<span class="code-line" id="L113"><a href="#L113" class="line-no" aria-label="Line 113">113</a><span>      exact ⟨i,hi,j,(mem_erase.mp hj).2,(mem_erase.mp hj).1.symm⟩</span></span>
+<span class="code-line" id="L114"><a href="#L114" class="line-no" aria-label="Line 114">114</a><span>    have three (T : Finset (ix n)) (ht : 3≤T.card) : ∃ i∈T,∃ j∈T,∃ k∈T,i≠j ∧ i≠k ∧ j≠k := by</span></span>
+<span class="code-line" id="L115"><a href="#L115" class="line-no" aria-label="Line 115">115</a><span>      obtain ⟨i,hi⟩ := card_pos.mp (show 0&lt;T.card by omega)</span></span>
+<span class="code-line" id="L116"><a href="#L116" class="line-no" aria-label="Line 116">116</a><span>      obtain ⟨j,hj,k,hk,hjk⟩ := two (T.erase i) (by rw [card_erase_of_mem hi]; omega)</span></span>
+<span class="code-line" id="L117"><a href="#L117" class="line-no" aria-label="Line 117">117</a><span>      exact ⟨i,hi,j,(mem_erase.mp hj).2,k,(mem_erase.mp hk).2,(mem_erase.mp hj).1.symm,(mem_erase.mp hk).1.symm,hjk⟩</span></span>
+<span class="code-line" id="L118"><a href="#L118" class="line-no" aria-label="Line 118">118</a><span>    by_cases h3C : 3≤C.card</span></span>
+<span class="code-line" id="L119"><a href="#L119" class="line-no" aria-label="Line 119">119</a><span>    · obtain ⟨i,hi,i&#x27;,hi&#x27;,hne⟩ := two S h2S</span></span>
+<span class="code-line" id="L120"><a href="#L120" class="line-no" aria-label="Line 120">120</a><span>      obtain ⟨j,hj,k,hk,l,hl,hjk,hjl,hkl⟩ := three C h3C</span></span>
+<span class="code-line" id="L121"><a href="#L121" class="line-no" aria-label="Line 121">121</a><span>      exact no_forbidden_two_three A σ i i&#x27; j k l hne hjk hjl hkl (by</span></span>
+<span class="code-line" id="L122"><a href="#L122" class="line-no" aria-label="Line 122">122</a><span>        intro x hx y hy</span></span>
+<span class="code-line" id="L123"><a href="#L123" class="line-no" aria-label="Line 123">123</a><span>        apply hforb x (by rcases hx with e|e &lt;;&gt; simpa [e])</span></span>
+<span class="code-line" id="L124"><a href="#L124" class="line-no" aria-label="Line 124">124</a><span>        rcases hy with e|e|e &lt;;&gt; simpa [e])</span></span>
+<span class="code-line" id="L125"><a href="#L125" class="line-no" aria-label="Line 125">125</a><span>    · have h3S : 3≤S.card := by omega</span></span>
+<span class="code-line" id="L126"><a href="#L126" class="line-no" aria-label="Line 126">126</a><span>      obtain ⟨j,hj,j&#x27;,hj&#x27;,hne⟩ := two C h2C</span></span>
+<span class="code-line" id="L127"><a href="#L127" class="line-no" aria-label="Line 127">127</a><span>      obtain ⟨i,hi,k,hk,l,hl,hik,hil,hkl⟩ := three S h3S</span></span>
+<span class="code-line" id="L128"><a href="#L128" class="line-no" aria-label="Line 128">128</a><span>      exact no_forbidden_two_three (Tr A) σ.symm j j&#x27; i k l hne hik hil hkl (by</span></span>
+<span class="code-line" id="L129"><a href="#L129" class="line-no" aria-label="Line 129">129</a><span>        intro x hx y hy he</span></span>
+<span class="code-line" id="L130"><a href="#L130" class="line-no" aria-label="Line 130">130</a><span>        exact hforb y (by rcases hy with e|e|e &lt;;&gt; simpa [e]) x (by rcases hx with e|e &lt;;&gt; simpa [e]) ((tr_allowed y x).1 he))</span></span>
+<span class="code-line" id="L131"><a href="#L131" class="line-no" aria-label="Line 131">131</a><span>  obtain ⟨f,hf,hmem⟩ := (all_card_le_biUnion_card_iff_existsInjective&#x27; t).mp hall</span></span>
+<span class="code-line" id="L132"><a href="#L132" class="line-no" aria-label="Line 132">132</a><span>  let τ := Equiv.ofBijective f ⟨hf,(Finite.injective_iff_surjective).mp hf⟩</span></span>
+<span class="code-line" id="L133"><a href="#L133" class="line-no" aria-label="Line 133">133</a><span>  exact ⟨τ,fun i=&gt;(mem_filter.mp (hmem i)).2⟩</span></span>
+<span class="code-line" id="L134"><a href="#L134" class="line-no" aria-label="Line 134">134</a><span></span></span>
+<span class="code-line" id="L135"><a href="#L135" class="line-no" aria-label="Line 135">135</a><span>theorem shifted_neg_cap (v : ix n → ℤ) (w X : ix n → ℤ) (m : ℕ)</span></span>
+<span class="code-line" id="L136"><a href="#L136" class="line-no" aria-label="Line 136">136</a><span>    (hn : n=3*m+1) (hv : ∀ i,0≤v i ∧ v i≤2)</span></span>
+<span class="code-line" id="L137"><a href="#L137" class="line-no" aria-label="Line 137">137</a><span>    (hw : ∀ i,0≤w i ∧ w i≤2) (hs : ∑ i,w i=2)</span></span>
+<span class="code-line" id="L138"><a href="#L138" class="line-no" aria-label="Line 138">138</a><span>    (havoid : ∀ i, v i=0 → w i&gt;0 → ∃ j,j≠i ∧ v j=0)</span></span>
+<span class="code-line" id="L139"><a href="#L139" class="line-no" aria-label="Line 139">139</a><span>    (hx : ∀ i,X i=0 ∨ X i=1)</span></span>
+<span class="code-line" id="L140"><a href="#L140" class="line-no" aria-label="Line 140">140</a><span>    (hline : ∑ i,(M10.lowNeg (M10.cat3 (v i))+3*X i)= -2)</span></span>
+<span class="code-line" id="L141"><a href="#L141" class="line-no" aria-label="Line 141">141</a><span>    (hround : ∀ k : Fin 3,</span></span>
+<span class="code-line" id="L142"><a href="#L142" class="line-no" aria-label="Line 142">142</a><span>      (let g : ℚ := (∑ i, if M10.cat3 (v i)=k then</span></span>
+<span class="code-line" id="L143"><a href="#L143" class="line-no" aria-label="Line 143">143</a><span>          (-(w i:ℚ)-(M10.lowNeg (M10.cat3 (v i)):ℚ))/3 else 0)</span></span>
+<span class="code-line" id="L144"><a href="#L144" class="line-no" aria-label="Line 144">144</a><span>       g-1 &lt; (M10.upperCount (fun i =&gt; M10.cat3 (v i)) X k:ℚ) ∧</span></span>
+<span class="code-line" id="L145"><a href="#L145" class="line-no" aria-label="Line 145">145</a><span>       (M10.upperCount (fun i =&gt; M10.cat3 (v i)) X k:ℚ)&lt;g+1)) :</span></span>
+<span class="code-line" id="L146"><a href="#L146" class="line-no" aria-label="Line 146">146</a><span>    ∑ i,max (M10.lowNeg (M10.cat3 (v i))+3*X i) 0 ≤ (2*m:ℤ) := by</span></span>
+<span class="code-line" id="L147"><a href="#L147" class="line-no" aria-label="Line 147">147</a><span>  classical</span></span>
+<span class="code-line" id="L148"><a href="#L148" class="line-no" aria-label="Line 148">148</a><span>  let c (i : ix n) := M10.cat3 (v i)</span></span>
+<span class="code-line" id="L149"><a href="#L149" class="line-no" aria-label="Line 149">149</a><span>  let k := M10.lineCount c</span></span>
+<span class="code-line" id="L150"><a href="#L150" class="line-no" aria-label="Line 150">150</a><span>  let x := M10.upperCount c X</span></span>
+<span class="code-line" id="L151"><a href="#L151" class="line-no" aria-label="Line 151">151</a><span>  let a (b : Fin 3) : ℤ := ∑ i, if c i=b then w i else 0</span></span>
+<span class="code-line" id="L152"><a href="#L152" class="line-no" aria-label="Line 152">152</a><span>  have hK : k 0+k 1+k 2=(n:ℤ) := by</span></span>
+<span class="code-line" id="L153"><a href="#L153" class="line-no" aria-label="Line 153">153</a><span>    have hh := M10.line_count_total c</span></span>
+<span class="code-line" id="L154"><a href="#L154" class="line-no" aria-label="Line 154">154</a><span>    simpa only [M10.fin3_sum,Fintype.card_fin,k] using hh</span></span>
+<span class="code-line" id="L155"><a href="#L155" class="line-no" aria-label="Line 155">155</a><span>  have hA : ∀ b, 0≤a b ∧ a b≤2 := by</span></span>
+<span class="code-line" id="L156"><a href="#L156" class="line-no" aria-label="Line 156">156</a><span>    intro b</span></span>
+<span class="code-line" id="L157"><a href="#L157" class="line-no" aria-label="Line 157">157</a><span>    constructor</span></span>
+<span class="code-line" id="L158"><a href="#L158" class="line-no" aria-label="Line 158">158</a><span>    · exact sum_nonneg (fun i _ =&gt; by have hh := hw i; split &lt;;&gt; omega)</span></span>
+<span class="code-line" id="L159"><a href="#L159" class="line-no" aria-label="Line 159">159</a><span>    · rw [←hs]</span></span>
+<span class="code-line" id="L160"><a href="#L160" class="line-no" aria-label="Line 160">160</a><span>      apply sum_le_sum</span></span>
+<span class="code-line" id="L161"><a href="#L161" class="line-no" aria-label="Line 161">161</a><span>      intro i _</span></span>
+<span class="code-line" id="L162"><a href="#L162" class="line-no" aria-label="Line 162">162</a><span>      have hh := hw i</span></span>
+<span class="code-line" id="L163"><a href="#L163" class="line-no" aria-label="Line 163">163</a><span>      split &lt;;&gt; omega</span></span>
+<span class="code-line" id="L164"><a href="#L164" class="line-no" aria-label="Line 164">164</a><span>  have haSum : a 0+a 1+a 2=2 := by</span></span>
+<span class="code-line" id="L165"><a href="#L165" class="line-no" aria-label="Line 165">165</a><span>    have hh := M10.sum_category c w</span></span>
+<span class="code-line" id="L166"><a href="#L166" class="line-no" aria-label="Line 166">166</a><span>    simpa only [M10.fin3_sum,a,hs] using hh</span></span>
+<span class="code-line" id="L167"><a href="#L167" class="line-no" aria-label="Line 167">167</a><span>  have hcnt : ∀ i, c i=0 ↔ v i=0 := by</span></span>
+<span class="code-line" id="L168"><a href="#L168" class="line-no" aria-label="Line 168">168</a><span>    intro i</span></span>
+<span class="code-line" id="L169"><a href="#L169" class="line-no" aria-label="Line 169">169</a><span>    have h := M10.cat3_val (v i)</span></span>
+<span class="code-line" id="L170"><a href="#L170" class="line-no" aria-label="Line 170">170</a><span>    have hi := hv i</span></span>
+<span class="code-line" id="L171"><a href="#L171" class="line-no" aria-label="Line 171">171</a><span>    constructor</span></span>
+<span class="code-line" id="L172"><a href="#L172" class="line-no" aria-label="Line 172">172</a><span>    · intro hh</span></span>
+<span class="code-line" id="L173"><a href="#L173" class="line-no" aria-label="Line 173">173</a><span>      change M10.cat3 (v i)=0 at hh</span></span>
+<span class="code-line" id="L174"><a href="#L174" class="line-no" aria-label="Line 174">174</a><span>      rw [hh] at h</span></span>
+<span class="code-line" id="L175"><a href="#L175" class="line-no" aria-label="Line 175">175</a><span>      norm_num at h</span></span>
+<span class="code-line" id="L176"><a href="#L176" class="line-no" aria-label="Line 176">176</a><span>      omega</span></span>
+<span class="code-line" id="L177"><a href="#L177" class="line-no" aria-label="Line 177">177</a><span>    · intro hh</span></span>
+<span class="code-line" id="L178"><a href="#L178" class="line-no" aria-label="Line 178">178</a><span>      simp [c,hh,M10.cat3]</span></span>
+<span class="code-line" id="L179"><a href="#L179" class="line-no" aria-label="Line 179">179</a><span>  have havoid&#x27; : k 0=1 → a 0=0 := by</span></span>
+<span class="code-line" id="L180"><a href="#L180" class="line-no" aria-label="Line 180">180</a><span>    intro hk</span></span>
+<span class="code-line" id="L181"><a href="#L181" class="line-no" aria-label="Line 181">181</a><span>    apply sum_eq_zero</span></span>
+<span class="code-line" id="L182"><a href="#L182" class="line-no" aria-label="Line 182">182</a><span>    intro i _</span></span>
+<span class="code-line" id="L183"><a href="#L183" class="line-no" aria-label="Line 183">183</a><span>    by_cases hi : c i=0</span></span>
+<span class="code-line" id="L184"><a href="#L184" class="line-no" aria-label="Line 184">184</a><span>    · have hz := (hcnt i).1 hi</span></span>
+<span class="code-line" id="L185"><a href="#L185" class="line-no" aria-label="Line 185">185</a><span>      have hw0 := hw i</span></span>
+<span class="code-line" id="L186"><a href="#L186" class="line-no" aria-label="Line 186">186</a><span>      by_cases hw0 : w i=0</span></span>
+<span class="code-line" id="L187"><a href="#L187" class="line-no" aria-label="Line 187">187</a><span>      · simp [a,hi,hw0]</span></span>
+<span class="code-line" id="L188"><a href="#L188" class="line-no" aria-label="Line 188">188</a><span>      · have hw1 : 0&lt;w i := by omega</span></span>
+<span class="code-line" id="L189"><a href="#L189" class="line-no" aria-label="Line 189">189</a><span>        obtain ⟨j,hji,hj⟩ := havoid i hz hw1</span></span>
+<span class="code-line" id="L190"><a href="#L190" class="line-no" aria-label="Line 190">190</a><span>        have hj0 := (hcnt j).2 hj</span></span>
+<span class="code-line" id="L191"><a href="#L191" class="line-no" aria-label="Line 191">191</a><span>        have htwo : 2≤k 0 := by</span></span>
+<span class="code-line" id="L192"><a href="#L192" class="line-no" aria-label="Line 192">192</a><span>          calc</span></span>
+<span class="code-line" id="L193"><a href="#L193" class="line-no" aria-label="Line 193">193</a><span>            2 = ∑ p∈({i,j}:Finset (ix n)), (if c p=0 then (1:ℤ) else 0) := by rw [sum_insert (by simpa using Ne.symm hji),sum_singleton]; simp [hi,hj0]</span></span>
+<span class="code-line" id="L194"><a href="#L194" class="line-no" aria-label="Line 194">194</a><span>            _ ≤ k 0 := sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun p _ _ =&gt; by split &lt;;&gt; norm_num)</span></span>
+<span class="code-line" id="L195"><a href="#L195" class="line-no" aria-label="Line 195">195</a><span>        omega</span></span>
+<span class="code-line" id="L196"><a href="#L196" class="line-no" aria-label="Line 196">196</a><span>    · simp [hi]</span></span>
+<span class="code-line" id="L197"><a href="#L197" class="line-no" aria-label="Line 197">197</a><span>  have hfrac (b : Fin 3) :</span></span>
+<span class="code-line" id="L198"><a href="#L198" class="line-no" aria-label="Line 198">198</a><span>      (∑ i, if c i=b then (-(w i:ℚ)-(M10.lowNeg (c i):ℚ))/3 else 0) =</span></span>
+<span class="code-line" id="L199"><a href="#L199" class="line-no" aria-label="Line 199">199</a><span>      (-(a b:ℚ)-(M10.lowNeg b:ℚ)*(k b:ℚ))/3 := by</span></span>
+<span class="code-line" id="L200"><a href="#L200" class="line-no" aria-label="Line 200">200</a><span>    have hdiv (i : ix n) : (if c i=b then (-(w i:ℚ)-(M10.lowNeg (c i):ℚ))/3 else 0)=(if c i=b then -(w i:ℚ)-(M10.lowNeg (c i):ℚ) else 0)/3 := by by_cases h : c i=b &lt;;&gt; simp [h]</span></span>
+<span class="code-line" id="L201"><a href="#L201" class="line-no" aria-label="Line 201">201</a><span>    simp_rw [hdiv]</span></span>
+<span class="code-line" id="L202"><a href="#L202" class="line-no" aria-label="Line 202">202</a><span>    simp only [div_eq_mul_inv,←sum_mul]</span></span>
+<span class="code-line" id="L203"><a href="#L203" class="line-no" aria-label="Line 203">203</a><span>    have hterm (i : ix n) : (if c i=b then -(w i:ℚ)-(M10.lowNeg (c i):ℚ) else 0)=</span></span>
+<span class="code-line" id="L204"><a href="#L204" class="line-no" aria-label="Line 204">204</a><span>        -(if c i=b then (w i:ℚ) else 0)-(M10.lowNeg b:ℚ)*(if c i=b then 1 else 0) := by</span></span>
+<span class="code-line" id="L205"><a href="#L205" class="line-no" aria-label="Line 205">205</a><span>      by_cases hh : c i=b &lt;;&gt; simp [hh]</span></span>
+<span class="code-line" id="L206"><a href="#L206" class="line-no" aria-label="Line 206">206</a><span>    simp only [hterm,sum_sub_distrib,sum_neg_distrib,←mul_sum,a,k,M10.lineCount]</span></span>
+<span class="code-line" id="L207"><a href="#L207" class="line-no" aria-label="Line 207">207</a><span>    push_cast</span></span>
+<span class="code-line" id="L208"><a href="#L208" class="line-no" aria-label="Line 208">208</a><span>    ring</span></span>
+<span class="code-line" id="L209"><a href="#L209" class="line-no" aria-label="Line 209">209</a><span>  have hround&#x27; (b : Fin 3) :</span></span>
+<span class="code-line" id="L210"><a href="#L210" class="line-no" aria-label="Line 210">210</a><span>      (-(a b:ℚ)-(M10.lowNeg b:ℚ)*(k b:ℚ))/3-1 &lt; (x b:ℚ) ∧</span></span>
+<span class="code-line" id="L211"><a href="#L211" class="line-no" aria-label="Line 211">211</a><span>      (x b:ℚ)&lt;(-(a b:ℚ)-(M10.lowNeg b:ℚ)*(k b:ℚ))/3+1 := by</span></span>
+<span class="code-line" id="L212"><a href="#L212" class="line-no" aria-label="Line 212">212</a><span>    have hh := hround b</span></span>
+<span class="code-line" id="L213"><a href="#L213" class="line-no" aria-label="Line 213">213</a><span>    change (∑ i, if c i=b then (-(w i:ℚ)-(M10.lowNeg (c i):ℚ))/3 else 0)-1 &lt; (x b:ℚ) ∧</span></span>
+<span class="code-line" id="L214"><a href="#L214" class="line-no" aria-label="Line 214">214</a><span>      (x b:ℚ)&lt;(∑ i, if c i=b then (-(w i:ℚ)-(M10.lowNeg (c i):ℚ))/3 else 0)+1 at hh</span></span>
+<span class="code-line" id="L215"><a href="#L215" class="line-no" aria-label="Line 215">215</a><span>    rwa [hfrac] at hh</span></span>
+<span class="code-line" id="L216"><a href="#L216" class="line-no" aria-label="Line 216">216</a><span>  have h0 := hround&#x27; 0</span></span>
+<span class="code-line" id="L217"><a href="#L217" class="line-no" aria-label="Line 217">217</a><span>  have h1 := hround&#x27; 1</span></span>
+<span class="code-line" id="L218"><a href="#L218" class="line-no" aria-label="Line 218">218</a><span>  have h2 := hround&#x27; 2</span></span>
+<span class="code-line" id="L219"><a href="#L219" class="line-no" aria-label="Line 219">219</a><span>  norm_num [M10.lowNeg] at h0 h1 h2</span></span>
+<span class="code-line" id="L220"><a href="#L220" class="line-no" aria-label="Line 220">220</a><span>  have he0 : 3*k 0-a 0-3&lt;3*x 0 := by</span></span>
+<span class="code-line" id="L221"><a href="#L221" class="line-no" aria-label="Line 221">221</a><span>    have hh : (3:ℚ)*(k 0:ℚ)-(a 0:ℚ)-3&lt;3*(x 0:ℚ) := by linarith [h0.1]</span></span>
+<span class="code-line" id="L222"><a href="#L222" class="line-no" aria-label="Line 222">222</a><span>    exact_mod_cast hh</span></span>
+<span class="code-line" id="L223"><a href="#L223" class="line-no" aria-label="Line 223">223</a><span>  have he1 : 2*k 1-a 1-3&lt;3*x 1 := by</span></span>
+<span class="code-line" id="L224"><a href="#L224" class="line-no" aria-label="Line 224">224</a><span>    have hh : (2:ℚ)*(k 1:ℚ)-(a 1:ℚ)-3&lt;3*(x 1:ℚ) := by linarith [h1.1]</span></span>
+<span class="code-line" id="L225"><a href="#L225" class="line-no" aria-label="Line 225">225</a><span>    exact_mod_cast hh</span></span>
+<span class="code-line" id="L226"><a href="#L226" class="line-no" aria-label="Line 226">226</a><span>  have he2 : 3*x 2&lt;k 2-a 2+3 := by</span></span>
+<span class="code-line" id="L227"><a href="#L227" class="line-no" aria-label="Line 227">227</a><span>    have hh : (3:ℚ)*(x 2:ℚ)&lt;(k 2:ℚ)-(a 2:ℚ)+3 := by linarith [h2.2]</span></span>
+<span class="code-line" id="L228"><a href="#L228" class="line-no" aria-label="Line 228">228</a><span>    exact_mod_cast hh</span></span>
+<span class="code-line" id="L229"><a href="#L229" class="line-no" aria-label="Line 229">229</a><span>  have hk0 := cnt_nonneg_line c 0</span></span>
+<span class="code-line" id="L230"><a href="#L230" class="line-no" aria-label="Line 230">230</a><span>  have hk1 := cnt_nonneg_line c 1</span></span>
+<span class="code-line" id="L231"><a href="#L231" class="line-no" aria-label="Line 231">231</a><span>  have hk2 := cnt_nonneg_line c 2</span></span>
+<span class="code-line" id="L232"><a href="#L232" class="line-no" aria-label="Line 232">232</a><span>  have hx0 := M10.line_count_bounds c X hx 0</span></span>
+<span class="code-line" id="L233"><a href="#L233" class="line-no" aria-label="Line 233">233</a><span>  have hx1 := M10.line_count_bounds c X hx 1</span></span>
+<span class="code-line" id="L234"><a href="#L234" class="line-no" aria-label="Line 234">234</a><span>  have hx2 := M10.line_count_bounds c X hx 2</span></span>
+<span class="code-line" id="L235"><a href="#L235" class="line-no" aria-label="Line 235">235</a><span>  have hp := M10.profilesNeg c X hx</span></span>
+<span class="code-line" id="L236"><a href="#L236" class="line-no" aria-label="Line 236">236</a><span>  change (∑ i,(M10.lowNeg (c i)+3*X i))=3*(x 0+x 1+x 2)-3*k 0-2*k 1-k 2 ∧</span></span>
+<span class="code-line" id="L237"><a href="#L237" class="line-no" aria-label="Line 237">237</a><span>    (∑ i,max (M10.lowNeg (c i)+3*X i) 0)=x 1+2*x 2 at hp</span></span>
+<span class="code-line" id="L238"><a href="#L238" class="line-no" aria-label="Line 238">238</a><span>  change (∑ i,(M10.lowNeg (c i)+3*X i))= -2 at hline</span></span>
+<span class="code-line" id="L239"><a href="#L239" class="line-no" aria-label="Line 239">239</a><span>  change (∑ i,max (M10.lowNeg (c i)+3*X i) 0)≤(2*m:ℤ)</span></span>
+<span class="code-line" id="L240"><a href="#L240" class="line-no" aria-label="Line 240">240</a><span>  rw [hp.2]</span></span>
+<span class="code-line" id="L241"><a href="#L241" class="line-no" aria-label="Line 241">241</a><span>  rw [hline] at hp</span></span>
+<span class="code-line" id="L242"><a href="#L242" class="line-no" aria-label="Line 242">242</a><span>  have hkn : (n:ℤ)=3*(m:ℤ)+1 := by exact_mod_cast hn</span></span>
+<span class="code-line" id="L243"><a href="#L243" class="line-no" aria-label="Line 243">243</a><span>  change 0≤k 0 at hk0</span></span>
+<span class="code-line" id="L244"><a href="#L244" class="line-no" aria-label="Line 244">244</a><span>  change 0≤k 1 at hk1</span></span>
+<span class="code-line" id="L245"><a href="#L245" class="line-no" aria-label="Line 245">245</a><span>  change 0≤k 2 at hk2</span></span>
+<span class="code-line" id="L246"><a href="#L246" class="line-no" aria-label="Line 246">246</a><span>  change 0≤x 0 ∧ x 0≤k 0 at hx0</span></span>
+<span class="code-line" id="L247"><a href="#L247" class="line-no" aria-label="Line 247">247</a><span>  change 0≤x 1 ∧ x 1≤k 1 at hx1</span></span>
+<span class="code-line" id="L248"><a href="#L248" class="line-no" aria-label="Line 248">248</a><span>  change 0≤x 2 ∧ x 2≤k 2 at hx2</span></span>
+<span class="code-line" id="L249"><a href="#L249" class="line-no" aria-label="Line 249">249</a><span>  have ha0 := hA 0</span></span>
+<span class="code-line" id="L250"><a href="#L250" class="line-no" aria-label="Line 250">250</a><span>  have ha1 := hA 1</span></span>
+<span class="code-line" id="L251"><a href="#L251" class="line-no" aria-label="Line 251">251</a><span>  have ha2 := hA 2</span></span>
+<span class="code-line" id="L252"><a href="#L252" class="line-no" aria-label="Line 252">252</a><span>  by_cases h : k 0=1</span></span>
+<span class="code-line" id="L253"><a href="#L253" class="line-no" aria-label="Line 253">253</a><span>  · have hh := havoid&#x27; h</span></span>
+<span class="code-line" id="L254"><a href="#L254" class="line-no" aria-label="Line 254">254</a><span>    omega</span></span>
+<span class="code-line" id="L255"><a href="#L255" class="line-no" aria-label="Line 255">255</a><span>  · omega</span></span>
+<span class="code-line" id="L256"><a href="#L256" class="line-no" aria-label="Line 256">256</a><span></span></span>
+<span class="code-line" id="L257"><a href="#L257" class="line-no" aria-label="Line 257">257</a><span></span></span>
+<span class="code-line" id="L258"><a href="#L258" class="line-no" aria-label="Line 258">258</a><span>theorem nonzero_modOne (m : ℕ) (hm2 : 2≤m) (A : ix (3*m+1) → ix (3*m+1) → ℤ)</span></span>
+<span class="code-line" id="L259"><a href="#L259" class="line-no" aria-label="Line 259">259</a><span>    (ha : Residues A) (hm : Margins A 1) : Within A (4*m+2) := by</span></span>
+<span class="code-line" id="L260"><a href="#L260" class="line-no" aria-label="Line 260">260</a><span>  classical</span></span>
+<span class="code-line" id="L261"><a href="#L261" class="line-no" aria-label="Line 261">261</a><span>  have row_nz (i : ix (3*m+1)) : ∃ j,A i j≠0 := by</span></span>
+<span class="code-line" id="L262"><a href="#L262" class="line-no" aria-label="Line 262">262</a><span>    by_contra! h</span></span>
+<span class="code-line" id="L263"><a href="#L263" class="line-no" aria-label="Line 263">263</a><span>    have hh := hm.1 i</span></span>
+<span class="code-line" id="L264"><a href="#L264" class="line-no" aria-label="Line 264">264</a><span>    simp [h] at hh</span></span>
+<span class="code-line" id="L265"><a href="#L265" class="line-no" aria-label="Line 265">265</a><span>  have col_nz (j : ix (3*m+1)) : ∃ i,A i j≠0 := by</span></span>
+<span class="code-line" id="L266"><a href="#L266" class="line-no" aria-label="Line 266">266</a><span>    by_contra! h</span></span>
+<span class="code-line" id="L267"><a href="#L267" class="line-no" aria-label="Line 267">267</a><span>    have hh := hm.2 j</span></span>
+<span class="code-line" id="L268"><a href="#L268" class="line-no" aria-label="Line 268">268</a><span>    simp [h] at hh</span></span>
+<span class="code-line" id="L269"><a href="#L269" class="line-no" aria-label="Line 269">269</a><span>  obtain ⟨σ,hσ⟩ := allowed_matching A row_nz col_nz</span></span>
+<span class="code-line" id="L270"><a href="#L270" class="line-no" aria-label="Line 270">270</a><span>  obtain ⟨τ,hτ⟩ := second_matching A σ (by omega) ha hm</span></span>
+<span class="code-line" id="L271"><a href="#L271" class="line-no" aria-label="Line 271">271</a><span>  let W (i j : ix (3*m+1)) := M10.entry σ i j+M10.entry τ i j</span></span>
+<span class="code-line" id="L272"><a href="#L272" class="line-no" aria-label="Line 272">272</a><span>  let c (i j : ix (3*m+1)) := M10.cat3 (A i j)</span></span>
+<span class="code-line" id="L273"><a href="#L273" class="line-no" aria-label="Line 273">273</a><span>  let L := M10.lowNeg</span></span>
+<span class="code-line" id="L274"><a href="#L274" class="line-no" aria-label="Line 274">274</a><span>  let F (i j : ix (3*m+1)) : ℤ := -W i j-L (c i j)</span></span>
+<span class="code-line" id="L275"><a href="#L275" class="line-no" aria-label="Line 275">275</a><span>  let f (i j : ix (3*m+1)) : ℚ := (F i j:ℚ)/3</span></span>
+<span class="code-line" id="L276"><a href="#L276" class="line-no" aria-label="Line 276">276</a><span>  have hW (i j : ix (3*m+1)) : 0≤W i j ∧ W i j≤2 := by unfold W M10.entry; split &lt;;&gt; split &lt;;&gt; norm_num</span></span>
+<span class="code-line" id="L277"><a href="#L277" class="line-no" aria-label="Line 277">277</a><span>  have hWtwo (i j : ix (3*m+1)) (h2 : A i j=2) : W i j≤1 := by</span></span>
+<span class="code-line" id="L278"><a href="#L278" class="line-no" aria-label="Line 278">278</a><span>    by_cases hσj : σ i=j &lt;;&gt; by_cases hτj : τ i=j</span></span>
+<span class="code-line" id="L279"><a href="#L279" class="line-no" aria-label="Line 279">279</a><span>    · have h := (hτ i).2</span></span>
+<span class="code-line" id="L280"><a href="#L280" class="line-no" aria-label="Line 280">280</a><span>      exact False.elim (h ⟨hσj.trans hτj.symm,by rw [hτj]; exact h2⟩)</span></span>
+<span class="code-line" id="L281"><a href="#L281" class="line-no" aria-label="Line 281">281</a><span>    · simp [W,M10.entry,hσj,hτj]</span></span>
+<span class="code-line" id="L282"><a href="#L282" class="line-no" aria-label="Line 282">282</a><span>    · simp [W,M10.entry,hσj,hτj]</span></span>
+<span class="code-line" id="L283"><a href="#L283" class="line-no" aria-label="Line 283">283</a><span>    · simp [W,M10.entry,hσj,hτj]</span></span>
+<span class="code-line" id="L284"><a href="#L284" class="line-no" aria-label="Line 284">284</a><span>  have hWr (i : ix (3*m+1)) : ∑ j,W i j=2 := by simp [W,sum_add_distrib,M10.entry_row]</span></span>
+<span class="code-line" id="L285"><a href="#L285" class="line-no" aria-label="Line 285">285</a><span>  have hWc (j : ix (3*m+1)) : ∑ i,W i j=2 := by simp [W,sum_add_distrib,M10.entry_col]</span></span>
+<span class="code-line" id="L286"><a href="#L286" class="line-no" aria-label="Line 286">286</a><span>  have hWavoid (i j : ix (3*m+1)) (hz : A i j=0) (hw : 0&lt;W i j) :</span></span>
+<span class="code-line" id="L287"><a href="#L287" class="line-no" aria-label="Line 287">287</a><span>      (∃ k,k≠j ∧ A i k=0) ∧ (∃ k,k≠i ∧ A k j=0) := by</span></span>
+<span class="code-line" id="L288"><a href="#L288" class="line-no" aria-label="Line 288">288</a><span>    by_cases e : σ i=j</span></span>
+<span class="code-line" id="L289"><a href="#L289" class="line-no" aria-label="Line 289">289</a><span>    · have hh := hσ i</span></span>
+<span class="code-line" id="L290"><a href="#L290" class="line-no" aria-label="Line 290">290</a><span>      rw [e] at hh</span></span>
+<span class="code-line" id="L291"><a href="#L291" class="line-no" aria-label="Line 291">291</a><span>      exact hh.resolve_left (by simp [hz])</span></span>
+<span class="code-line" id="L292"><a href="#L292" class="line-no" aria-label="Line 292">292</a><span>    · have e&#x27; : τ i=j := by by_contra h; simp [W,M10.entry,e,h] at hw</span></span>
+<span class="code-line" id="L293"><a href="#L293" class="line-no" aria-label="Line 293">293</a><span>      have hh := (hτ i).1</span></span>
+<span class="code-line" id="L294"><a href="#L294" class="line-no" aria-label="Line 294">294</a><span>      rw [e&#x27;] at hh</span></span>
+<span class="code-line" id="L295"><a href="#L295" class="line-no" aria-label="Line 295">295</a><span>      exact hh.resolve_left (by simp [hz])</span></span>
+<span class="code-line" id="L296"><a href="#L296" class="line-no" aria-label="Line 296">296</a><span>  have hlow (i j : ix (3*m+1)) : L (c i j)%3=A i j%3 := by</span></span>
+<span class="code-line" id="L297"><a href="#L297" class="line-no" aria-label="Line 297">297</a><span>    have hh : ((c i j).val:ℤ)=A i j%3 := M10.cat3_val (A i j)</span></span>
+<span class="code-line" id="L298"><a href="#L298" class="line-no" aria-label="Line 298">298</a><span>    rcases M10.fin3_cases (c i j) with h|h|h &lt;;&gt; rw [h] at hh ⊢ &lt;;&gt; norm_num [L,M10.lowNeg] at hh ⊢ &lt;;&gt; omega</span></span>
+<span class="code-line" id="L299"><a href="#L299" class="line-no" aria-label="Line 299">299</a><span>  have hf (i j : ix (3*m+1)) : 0≤f i j ∧ f i j≤1 := by</span></span>
+<span class="code-line" id="L300"><a href="#L300" class="line-no" aria-label="Line 300">300</a><span>    have hw := hW i j</span></span>
+<span class="code-line" id="L301"><a href="#L301" class="line-no" aria-label="Line 301">301</a><span>    have hv := ha i j</span></span>
+<span class="code-line" id="L302"><a href="#L302" class="line-no" aria-label="Line 302">302</a><span>    have hc := M10.cat3_val (A i j)</span></span>
+<span class="code-line" id="L303"><a href="#L303" class="line-no" aria-label="Line 303">303</a><span>    change ((c i j).val:ℤ)=A i j%3 at hc</span></span>
+<span class="code-line" id="L304"><a href="#L304" class="line-no" aria-label="Line 304">304</a><span>    have hF : 0≤F i j ∧ F i j≤3 := by</span></span>
+<span class="code-line" id="L305"><a href="#L305" class="line-no" aria-label="Line 305">305</a><span>      rcases M10.fin3_cases (c i j) with h|h|h</span></span>
+<span class="code-line" id="L306"><a href="#L306" class="line-no" aria-label="Line 306">306</a><span>      · simp [F,L,h,M10.lowNeg]; omega</span></span>
+<span class="code-line" id="L307"><a href="#L307" class="line-no" aria-label="Line 307">307</a><span>      · simp [F,L,h,M10.lowNeg]; omega</span></span>
+<span class="code-line" id="L308"><a href="#L308" class="line-no" aria-label="Line 308">308</a><span>      · have hval : A i j=2 := by rw [h] at hc; norm_num at hc; omega</span></span>
+<span class="code-line" id="L309"><a href="#L309" class="line-no" aria-label="Line 309">309</a><span>        have ht := hWtwo i j hval</span></span>
+<span class="code-line" id="L310"><a href="#L310" class="line-no" aria-label="Line 310">310</a><span>        simp [F,L,h,M10.lowNeg]; omega</span></span>
+<span class="code-line" id="L311"><a href="#L311" class="line-no" aria-label="Line 311">311</a><span>    have hcast : (0:ℚ)≤(F i j:ℚ) ∧ (F i j:ℚ)≤3 := by exact_mod_cast hF</span></span>
+<span class="code-line" id="L312"><a href="#L312" class="line-no" aria-label="Line 312">312</a><span>    dsimp [f]; constructor &lt;;&gt; linarith</span></span>
+<span class="code-line" id="L313"><a href="#L313" class="line-no" aria-label="Line 313">313</a><span>  let r (i : ix (3*m+1)) : ℤ := (-2-∑ j,L (c i j))/3</span></span>
+<span class="code-line" id="L314"><a href="#L314" class="line-no" aria-label="Line 314">314</a><span>  let s (j : ix (3*m+1)) : ℤ := (-2-∑ i,L (c i j))/3</span></span>
+<span class="code-line" id="L315"><a href="#L315" class="line-no" aria-label="Line 315">315</a><span>  have hrd (i : ix (3*m+1)) : 3*r i= -2-∑ j,L (c i j) := by</span></span>
+<span class="code-line" id="L316"><a href="#L316" class="line-no" aria-label="Line 316">316</a><span>    have hh := M10.sum_mod_three (fun j=&gt;L (c i j)) (A i) (hlow i)</span></span>
+<span class="code-line" id="L317"><a href="#L317" class="line-no" aria-label="Line 317">317</a><span>    have hr := hm.1 i</span></span>
+<span class="code-line" id="L318"><a href="#L318" class="line-no" aria-label="Line 318">318</a><span>    dsimp [r]</span></span>
+<span class="code-line" id="L319"><a href="#L319" class="line-no" aria-label="Line 319">319</a><span>    omega</span></span>
+<span class="code-line" id="L320"><a href="#L320" class="line-no" aria-label="Line 320">320</a><span>  have hsd (j : ix (3*m+1)) : 3*s j= -2-∑ i,L (c i j) := by</span></span>
+<span class="code-line" id="L321"><a href="#L321" class="line-no" aria-label="Line 321">321</a><span>    have hh := M10.sum_mod_three (fun i=&gt;L (c i j)) (fun i=&gt;A i j) (fun i=&gt;hlow i j)</span></span>
+<span class="code-line" id="L322"><a href="#L322" class="line-no" aria-label="Line 322">322</a><span>    have hc := hm.2 j</span></span>
+<span class="code-line" id="L323"><a href="#L323" class="line-no" aria-label="Line 323">323</a><span>    dsimp [s]</span></span>
+<span class="code-line" id="L324"><a href="#L324" class="line-no" aria-label="Line 324">324</a><span>    omega</span></span>
+<span class="code-line" id="L325"><a href="#L325" class="line-no" aria-label="Line 325">325</a><span>  have hr (i : ix (3*m+1)) : ∑ j,f i j=(r i:ℚ) := by</span></span>
+<span class="code-line" id="L326"><a href="#L326" class="line-no" aria-label="Line 326">326</a><span>    have he : (∑ j,F i j)=3*r i := by</span></span>
+<span class="code-line" id="L327"><a href="#L327" class="line-no" aria-label="Line 327">327</a><span>      simp only [F,sum_sub_distrib,sum_neg_distrib,hWr]</span></span>
+<span class="code-line" id="L328"><a href="#L328" class="line-no" aria-label="Line 328">328</a><span>      have hh := hrd i</span></span>
+<span class="code-line" id="L329"><a href="#L329" class="line-no" aria-label="Line 329">329</a><span>      omega</span></span>
+<span class="code-line" id="L330"><a href="#L330" class="line-no" aria-label="Line 330">330</a><span>    simp only [f,div_eq_mul_inv,←sum_mul]</span></span>
+<span class="code-line" id="L331"><a href="#L331" class="line-no" aria-label="Line 331">331</a><span>    have hh : (∑ j,(F i j:ℚ))=3*(r i:ℚ) := by exact_mod_cast he</span></span>
+<span class="code-line" id="L332"><a href="#L332" class="line-no" aria-label="Line 332">332</a><span>    rw [hh]</span></span>
+<span class="code-line" id="L333"><a href="#L333" class="line-no" aria-label="Line 333">333</a><span>    ring</span></span>
+<span class="code-line" id="L334"><a href="#L334" class="line-no" aria-label="Line 334">334</a><span>  have hc (j : ix (3*m+1)) : ∑ i,f i j=(s j:ℚ) := by</span></span>
+<span class="code-line" id="L335"><a href="#L335" class="line-no" aria-label="Line 335">335</a><span>    have he : (∑ i,F i j)=3*s j := by</span></span>
+<span class="code-line" id="L336"><a href="#L336" class="line-no" aria-label="Line 336">336</a><span>      simp only [F,sum_sub_distrib,sum_neg_distrib,hWc]</span></span>
+<span class="code-line" id="L337"><a href="#L337" class="line-no" aria-label="Line 337">337</a><span>      have hh := hsd j</span></span>
+<span class="code-line" id="L338"><a href="#L338" class="line-no" aria-label="Line 338">338</a><span>      omega</span></span>
+<span class="code-line" id="L339"><a href="#L339" class="line-no" aria-label="Line 339">339</a><span>    simp only [f,div_eq_mul_inv,←sum_mul]</span></span>
+<span class="code-line" id="L340"><a href="#L340" class="line-no" aria-label="Line 340">340</a><span>    have hh : (∑ i,(F i j:ℚ))=3*(s j:ℚ) := by exact_mod_cast he</span></span>
+<span class="code-line" id="L341"><a href="#L341" class="line-no" aria-label="Line 341">341</a><span>    rw [hh]</span></span>
+<span class="code-line" id="L342"><a href="#L342" class="line-no" aria-label="Line 342">342</a><span>    ring</span></span>
+<span class="code-line" id="L343"><a href="#L343" class="line-no" aria-label="Line 343">343</a><span>  let rn (i : ix (3*m+1)) (k : Fin 3) : ℤ := ∑ j, if c i j=k then F i j else 0</span></span>
+<span class="code-line" id="L344"><a href="#L344" class="line-no" aria-label="Line 344">344</a><span>  let cn (j : ix (3*m+1)) (k : Fin 3) : ℤ := ∑ i, if c i j=k then F i j else 0</span></span>
+<span class="code-line" id="L345"><a href="#L345" class="line-no" aria-label="Line 345">345</a><span>  have hrf (i : ix (3*m+1)) (k : Fin 3) : (∑ j, if c i j=k then f i j else 0)=(rn i k:ℚ)/3 := by</span></span>
+<span class="code-line" id="L346"><a href="#L346" class="line-no" aria-label="Line 346">346</a><span>    have he (j : ix (3*m+1)) : (if c i j=k then f i j else 0)=(if c i j=k then (F i j:ℚ) else 0)/3 := by by_cases h : c i j=k &lt;;&gt; simp [f,h]</span></span>
+<span class="code-line" id="L347"><a href="#L347" class="line-no" aria-label="Line 347">347</a><span>    simp only [he,div_eq_mul_inv,←sum_mul]</span></span>
+<span class="code-line" id="L348"><a href="#L348" class="line-no" aria-label="Line 348">348</a><span>    congr 1</span></span>
+<span class="code-line" id="L349"><a href="#L349" class="line-no" aria-label="Line 349">349</a><span>    simp only [rn,Int.cast_sum]</span></span>
+<span class="code-line" id="L350"><a href="#L350" class="line-no" aria-label="Line 350">350</a><span>    apply sum_congr rfl</span></span>
+<span class="code-line" id="L351"><a href="#L351" class="line-no" aria-label="Line 351">351</a><span>    intro j _</span></span>
+<span class="code-line" id="L352"><a href="#L352" class="line-no" aria-label="Line 352">352</a><span>    by_cases h : c i j=k &lt;;&gt; simp [f,h]</span></span>
+<span class="code-line" id="L353"><a href="#L353" class="line-no" aria-label="Line 353">353</a><span>  have hcf (j : ix (3*m+1)) (k : Fin 3) : (∑ i, if c i j=k then f i j else 0)=(cn j k:ℚ)/3 := by</span></span>
+<span class="code-line" id="L354"><a href="#L354" class="line-no" aria-label="Line 354">354</a><span>    have he (i : ix (3*m+1)) : (if c i j=k then f i j else 0)=(if c i j=k then (F i j:ℚ) else 0)/3 := by by_cases h : c i j=k &lt;;&gt; simp [f,h]</span></span>
+<span class="code-line" id="L355"><a href="#L355" class="line-no" aria-label="Line 355">355</a><span>    simp only [he,div_eq_mul_inv,←sum_mul]</span></span>
+<span class="code-line" id="L356"><a href="#L356" class="line-no" aria-label="Line 356">356</a><span>    congr 1</span></span>
+<span class="code-line" id="L357"><a href="#L357" class="line-no" aria-label="Line 357">357</a><span>    simp only [cn,Int.cast_sum]</span></span>
+<span class="code-line" id="L358"><a href="#L358" class="line-no" aria-label="Line 358">358</a><span>    apply sum_congr rfl</span></span>
+<span class="code-line" id="L359"><a href="#L359" class="line-no" aria-label="Line 359">359</a><span>    intro i _</span></span>
+<span class="code-line" id="L360"><a href="#L360" class="line-no" aria-label="Line 360">360</a><span>    by_cases h : c i j=k &lt;;&gt; simp [f,h]</span></span>
+<span class="code-line" id="L361"><a href="#L361" class="line-no" aria-label="Line 361">361</a><span>  have hrl (i : ix (3*m+1)) (k : Fin 3) :</span></span>
+<span class="code-line" id="L362"><a href="#L362" class="line-no" aria-label="Line 362">362</a><span>      ((rn i k/3:ℤ):ℚ)≤(∑ j, if c i j=k then f i j else 0) ∧</span></span>
+<span class="code-line" id="L363"><a href="#L363" class="line-no" aria-label="Line 363">363</a><span>      (∑ j, if c i j=k then f i j else 0)≤((rn i k/3:ℤ):ℚ)+1 := by</span></span>
+<span class="code-line" id="L364"><a href="#L364" class="line-no" aria-label="Line 364">364</a><span>    rw [hrf]</span></span>
+<span class="code-line" id="L365"><a href="#L365" class="line-no" aria-label="Line 365">365</a><span>    have hh := M10.quotient_bracket (rn i k) 3 (by norm_num)</span></span>
+<span class="code-line" id="L366"><a href="#L366" class="line-no" aria-label="Line 366">366</a><span>    exact ⟨hh.1,hh.2.le⟩</span></span>
+<span class="code-line" id="L367"><a href="#L367" class="line-no" aria-label="Line 367">367</a><span>  have hcl (j : ix (3*m+1)) (k : Fin 3) :</span></span>
+<span class="code-line" id="L368"><a href="#L368" class="line-no" aria-label="Line 368">368</a><span>      ((cn j k/3:ℤ):ℚ)≤(∑ i, if c i j=k then f i j else 0) ∧</span></span>
+<span class="code-line" id="L369"><a href="#L369" class="line-no" aria-label="Line 369">369</a><span>      (∑ i, if c i j=k then f i j else 0)≤((cn j k/3:ℤ):ℚ)+1 := by</span></span>
+<span class="code-line" id="L370"><a href="#L370" class="line-no" aria-label="Line 370">370</a><span>    rw [hcf]</span></span>
+<span class="code-line" id="L371"><a href="#L371" class="line-no" aria-label="Line 371">371</a><span>    have hh := M10.quotient_bracket (cn j k) 3 (by norm_num)</span></span>
+<span class="code-line" id="L372"><a href="#L372" class="line-no" aria-label="Line 372">372</a><span>    exact ⟨hh.1,hh.2.le⟩</span></span>
+<span class="code-line" id="L373"><a href="#L373" class="line-no" aria-label="Line 373">373</a><span>  obtain ⟨X,hX,hX0,hX1,hXr,hXc,hXl,hXh⟩ :=</span></span>
+<span class="code-line" id="L374"><a href="#L374" class="line-no" aria-label="Line 374">374</a><span>    M10.category_round c f r s (fun i k=&gt;rn i k/3) (fun j k=&gt;cn j k/3) hf hr hc hrl hcl</span></span>
+<span class="code-line" id="L375"><a href="#L375" class="line-no" aria-label="Line 375">375</a><span>  let B (i j : ix (3*m+1)) := L (c i j)+3*X i j</span></span>
+<span class="code-line" id="L376"><a href="#L376" class="line-no" aria-label="Line 376">376</a><span>  have hBr (i : ix (3*m+1)) : ∑ j,B i j= -2 := by</span></span>
+<span class="code-line" id="L377"><a href="#L377" class="line-no" aria-label="Line 377">377</a><span>    simp only [B,sum_add_distrib,←mul_sum,hXr]</span></span>
+<span class="code-line" id="L378"><a href="#L378" class="line-no" aria-label="Line 378">378</a><span>    have hh := hrd i</span></span>
+<span class="code-line" id="L379"><a href="#L379" class="line-no" aria-label="Line 379">379</a><span>    omega</span></span>
+<span class="code-line" id="L380"><a href="#L380" class="line-no" aria-label="Line 380">380</a><span>  have hBc (j : ix (3*m+1)) : ∑ i,B i j= -2 := by</span></span>
+<span class="code-line" id="L381"><a href="#L381" class="line-no" aria-label="Line 381">381</a><span>    simp only [B,sum_add_distrib,←mul_sum,hXc]</span></span>
+<span class="code-line" id="L382"><a href="#L382" class="line-no" aria-label="Line 382">382</a><span>    have hh := hsd j</span></span>
+<span class="code-line" id="L383"><a href="#L383" class="line-no" aria-label="Line 383">383</a><span>    omega</span></span>
+<span class="code-line" id="L384"><a href="#L384" class="line-no" aria-label="Line 384">384</a><span>  have hpr (i : ix (3*m+1)) : ∑ j,max (B i j) 0≤(2*m:ℤ) := by</span></span>
+<span class="code-line" id="L385"><a href="#L385" class="line-no" aria-label="Line 385">385</a><span>    refine shifted_neg_cap (A i) (W i) (X i) m rfl (ha i) (hW i) (hWr i) ?_ (hX i) (hBr i) ?_</span></span>
+<span class="code-line" id="L386"><a href="#L386" class="line-no" aria-label="Line 386">386</a><span>    · intro j hj hw</span></span>
+<span class="code-line" id="L387"><a href="#L387" class="line-no" aria-label="Line 387">387</a><span>      exact (hWavoid i j hj hw).1</span></span>
+<span class="code-line" id="L388"><a href="#L388" class="line-no" aria-label="Line 388">388</a><span>    · intro k</span></span>
+<span class="code-line" id="L389"><a href="#L389" class="line-no" aria-label="Line 389">389</a><span>      have hh := M10.quotient_bracket (rn i k) 3 (by norm_num)</span></span>
+<span class="code-line" id="L390"><a href="#L390" class="line-no" aria-label="Line 390">390</a><span>      have hb := hXl i k</span></span>
+<span class="code-line" id="L391"><a href="#L391" class="line-no" aria-label="Line 391">391</a><span>      dsimp only at hb</span></span>
+<span class="code-line" id="L392"><a href="#L392" class="line-no" aria-label="Line 392">392</a><span>      have he := M10.bracket_error (M10.upperCount (c i) (X i) k) (rn i k/3) ((rn i k:ℚ)/3) hh hb.1 (by intro h; apply hb.2.1; rw [hrf]; exact h)</span></span>
+<span class="code-line" id="L393"><a href="#L393" class="line-no" aria-label="Line 393">393</a><span>      rw [←hrf] at he</span></span>
+<span class="code-line" id="L394"><a href="#L394" class="line-no" aria-label="Line 394">394</a><span>      simpa only [f,F,L,c,Int.cast_sub,Int.cast_neg] using he</span></span>
+<span class="code-line" id="L395"><a href="#L395" class="line-no" aria-label="Line 395">395</a><span>  have hpc (j : ix (3*m+1)) : ∑ i,max (B i j) 0≤(2*m:ℤ) := by</span></span>
+<span class="code-line" id="L396"><a href="#L396" class="line-no" aria-label="Line 396">396</a><span>    refine shifted_neg_cap (fun i=&gt;A i j) (fun i=&gt;W i j) (fun i=&gt;X i j) m rfl (fun i=&gt;ha i j) (fun i=&gt;hW i j) (hWc j) ?_ (fun i=&gt;hX i j) (hBc j) ?_</span></span>
+<span class="code-line" id="L397"><a href="#L397" class="line-no" aria-label="Line 397">397</a><span>    · intro i hi hw</span></span>
+<span class="code-line" id="L398"><a href="#L398" class="line-no" aria-label="Line 398">398</a><span>      exact (hWavoid i j hi hw).2</span></span>
+<span class="code-line" id="L399"><a href="#L399" class="line-no" aria-label="Line 399">399</a><span>    · intro k</span></span>
+<span class="code-line" id="L400"><a href="#L400" class="line-no" aria-label="Line 400">400</a><span>      have hh := M10.quotient_bracket (cn j k) 3 (by norm_num)</span></span>
+<span class="code-line" id="L401"><a href="#L401" class="line-no" aria-label="Line 401">401</a><span>      have hb := hXh j k</span></span>
+<span class="code-line" id="L402"><a href="#L402" class="line-no" aria-label="Line 402">402</a><span>      dsimp only at hb</span></span>
+<span class="code-line" id="L403"><a href="#L403" class="line-no" aria-label="Line 403">403</a><span>      have he := M10.bracket_error (M10.upperCount (fun i=&gt;c i j) (fun i=&gt;X i j) k) (cn j k/3) ((cn j k:ℚ)/3) hh hb.1 (by intro h; apply hb.2.1; rw [hcf]; exact h)</span></span>
+<span class="code-line" id="L404"><a href="#L404" class="line-no" aria-label="Line 404">404</a><span>      rw [←hcf] at he</span></span>
+<span class="code-line" id="L405"><a href="#L405" class="line-no" aria-label="Line 405">405</a><span>      simpa only [f,F,L,c,Int.cast_sub,Int.cast_neg] using he</span></span>
+<span class="code-line" id="L406"><a href="#L406" class="line-no" aria-label="Line 406">406</a><span>  obtain ⟨P,Q,hP,hQ,hrep⟩ := M10.padded_lift_decompose B (-2) (2*m) (2*m+2)</span></span>
+<span class="code-line" id="L407"><a href="#L407" class="line-no" aria-label="Line 407">407</a><span>      (by push_cast; ring) hBr hBc (by push_cast; exact hpr) (by push_cast; exact hpc)</span></span>
+<span class="code-line" id="L408"><a href="#L408" class="line-no" aria-label="Line 408">408</a><span>  refine ⟨2*m,2*m+2,by omega,P,Q,hP,hQ,fun i j=&gt;?_⟩</span></span>
+<span class="code-line" id="L409"><a href="#L409" class="line-no" aria-label="Line 409">409</a><span>  have he := hrep i j</span></span>
+<span class="code-line" id="L410"><a href="#L410" class="line-no" aria-label="Line 410">410</a><span>  change M10.countEntry P i j-M10.countEntry Q i j=B i j at he</span></span>
+<span class="code-line" id="L411"><a href="#L411" class="line-no" aria-label="Line 411">411</a><span>  have hl := hlow i j</span></span>
+<span class="code-line" id="L412"><a href="#L412" class="line-no" aria-label="Line 412">412</a><span>  have hv := ha i j</span></span>
+<span class="code-line" id="L413"><a href="#L413" class="line-no" aria-label="Line 413">413</a><span>  unfold B at he</span></span>
+<span class="code-line" id="L414"><a href="#L414" class="line-no" aria-label="Line 414">414</a><span>  omega</span></span>
+<span class="code-line" id="L415"><a href="#L415" class="line-no" aria-label="Line 415">415</a><span></span></span>
+<span class="code-line" id="L416"><a href="#L416" class="line-no" aria-label="Line 416">416</a><span>end M10ModOne</span></span>
+<span class="code-line" id="L417"><a href="#L417" class="line-no" aria-label="Line 417">417</a><span>#print axioms M10ModOne.nonzero_modOne</span></span>
+<span class="code-line" id="L418"><a href="#L418" class="line-no" aria-label="Line 418">418</a><span>#print axioms M10ModOne.second_matching</span></span>
+<span class="code-line" id="L419"><a href="#L419" class="line-no" aria-label="Line 419">419</a><span>#print axioms M10ModOne.shifted_neg_cap</span></span>
+<span class="code-line" id="L420"><a href="#L420" class="line-no" aria-label="Line 420">420</a><span></span></span>
+<span class="code-line" id="L421"><a href="#L421" class="line-no" aria-label="Line 421">421</a><span>namespace M10ModOne</span></span>
+<span class="code-line" id="L422"><a href="#L422" class="line-no" aria-label="Line 422">422</a><span>open Finset BigOperators M10ReserveCut M10ConcreteReserve M10BAssembly</span></span>
+<span class="code-line" id="L423"><a href="#L423" class="line-no" aria-label="Line 423">423</a><span>variable {n : ℕ}</span></span>
+<span class="code-line" id="L424"><a href="#L424" class="line-no" aria-label="Line 424">424</a><span></span></span>
+<span class="code-line" id="L425"><a href="#L425" class="line-no" aria-label="Line 425">425</a><span>-- The original statement, not a surrogate over unrestricted integer matrices.</span></span>
+<span class="code-line" id="L426"><a href="#L426" class="line-no" aria-label="Line 426">426</a><span>def SupportBound (n K : ℕ) : Prop :=</span></span>
+<span class="code-line" id="L427"><a href="#L427" class="line-no" aria-label="Line 427">427</a><span>  ∀ A : ix n → ix n → ZMod 3, M10.SemiMagicF3 A →</span></span>
+<span class="code-line" id="L428"><a href="#L428" class="line-no" aria-label="Line 428">428</a><span>    ∃ S : Finset (Equiv.Perm (ix n)), ∃ c : Equiv.Perm (ix n) → ZMod 3,</span></span>
+<span class="code-line" id="L429"><a href="#L429" class="line-no" aria-label="Line 429">429</a><span>      S.card≤K ∧ (∀ σ∈S,c σ≠0) ∧</span></span>
+<span class="code-line" id="L430"><a href="#L430" class="line-no" aria-label="Line 430">430</a><span>      ∀ i j,A i j=∑ σ∈S,c σ*(if σ i=j then 1 else 0)</span></span>
+<span class="code-line" id="L431"><a href="#L431" class="line-no" aria-label="Line 431">431</a><span></span></span>
+<span class="code-line" id="L432"><a href="#L432" class="line-no" aria-label="Line 432">432</a><span>def SharpAt (n K : ℕ) : Prop :=</span></span>
+<span class="code-line" id="L433"><a href="#L433" class="line-no" aria-label="Line 433">433</a><span>  SupportBound n K ∧</span></span>
+<span class="code-line" id="L434"><a href="#L434" class="line-no" aria-label="Line 434">434</a><span>  ∃ A : ix n → ix n → ZMod 3, M10.SemiMagicF3 A ∧</span></span>
+<span class="code-line" id="L435"><a href="#L435" class="line-no" aria-label="Line 435">435</a><span>    ∀ (S : Finset (Equiv.Perm (ix n))) (c : Equiv.Perm (ix n) → ZMod 3),</span></span>
+<span class="code-line" id="L436"><a href="#L436" class="line-no" aria-label="Line 436">436</a><span>      (∀ σ∈S,c σ≠0) →</span></span>
+<span class="code-line" id="L437"><a href="#L437" class="line-no" aria-label="Line 437">437</a><span>      (∀ i j,A i j=∑ σ∈S,c σ*(if σ i=j then 1 else 0)) →</span></span>
+<span class="code-line" id="L438"><a href="#L438" class="line-no" aria-label="Line 438">438</a><span>      K≤S.card</span></span>
+<span class="code-line" id="L439"><a href="#L439" class="line-no" aria-label="Line 439">439</a><span></span></span>
+<span class="code-line" id="L440"><a href="#L440" class="line-no" aria-label="Line 440">440</a><span>theorem zero_lift (n : ℕ) (hn : 0&lt;n) (A : ix n → ix n → ℤ)</span></span>
+<span class="code-line" id="L441"><a href="#L441" class="line-no" aria-label="Line 441">441</a><span>    (ha : Residues A) (h : Margins A 0) : Within A (2*((2*n+2)/3)) := by</span></span>
+<span class="code-line" id="L442"><a href="#L442" class="line-no" aria-label="Line 442">442</a><span>  obtain ⟨L,R,hrep,hlen⟩ := M10.represent_with_choice A 0</span></span>
+<span class="code-line" id="L443"><a href="#L443" class="line-no" aria-label="Line 443">443</a><span>    (by simpa using hn) (by simp [M10.ValidChoice])</span></span>
+<span class="code-line" id="L444"><a href="#L444" class="line-no" aria-label="Line 444">444</a><span>    (by simpa using h.1) (by simpa using h.2)</span></span>
+<span class="code-line" id="L445"><a href="#L445" class="line-no" aria-label="Line 445">445</a><span>  refine ⟨L.length,R.length,?_,L,R,rfl,rfl,?_⟩</span></span>
+<span class="code-line" id="L446"><a href="#L446" class="line-no" aria-label="Line 446">446</a><span>  · simp [M10.posCap] at hlen</span></span>
+<span class="code-line" id="L447"><a href="#L447" class="line-no" aria-label="Line 447">447</a><span>    omega</span></span>
+<span class="code-line" id="L448"><a href="#L448" class="line-no" aria-label="Line 448">448</a><span>  · intro i j</span></span>
+<span class="code-line" id="L449"><a href="#L449" class="line-no" aria-label="Line 449">449</a><span>    have hh := hrep i j</span></span>
+<span class="code-line" id="L450"><a href="#L450" class="line-no" aria-label="Line 450">450</a><span>    have hv := ha i j</span></span>
+<span class="code-line" id="L451"><a href="#L451" class="line-no" aria-label="Line 451">451</a><span>    omega</span></span>
+<span class="code-line" id="L452"><a href="#L452" class="line-no" aria-label="Line 452">452</a><span></span></span>
+<span class="code-line" id="L453"><a href="#L453" class="line-no" aria-label="Line 453">453</a><span>theorem neg_margin_two (A : ix n → ix n → ℤ) (ha : Residues A)</span></span>
+<span class="code-line" id="L454"><a href="#L454" class="line-no" aria-label="Line 454">454</a><span>    (hm : Margins A 2) : Margins (opp A) 1 := by</span></span>
+<span class="code-line" id="L455"><a href="#L455" class="line-no" aria-label="Line 455">455</a><span>  have h (v : ix n → ℤ) (hv : ∀ i,0≤v i ∧ v i≤2)</span></span>
+<span class="code-line" id="L456"><a href="#L456" class="line-no" aria-label="Line 456">456</a><span>      (hs : (∑ i,v i)%3=2) : (∑ i,(-v i)%3)%3=1 := by</span></span>
+<span class="code-line" id="L457"><a href="#L457" class="line-no" aria-label="Line 457">457</a><span>    have he (i : ix n) : v i+(-v i)%3=3*I (v i≠0) := by</span></span>
+<span class="code-line" id="L458"><a href="#L458" class="line-no" aria-label="Line 458">458</a><span>      have hi := hv i</span></span>
+<span class="code-line" id="L459"><a href="#L459" class="line-no" aria-label="Line 459">459</a><span>      have hh : v i=0 ∨ v i=1 ∨ v i=2 := by omega</span></span>
+<span class="code-line" id="L460"><a href="#L460" class="line-no" aria-label="Line 460">460</a><span>      rcases hh with hh|hh|hh &lt;;&gt; norm_num [I,hh]</span></span>
+<span class="code-line" id="L461"><a href="#L461" class="line-no" aria-label="Line 461">461</a><span>    have he&#x27; : (∑ i,v i)+(∑ i,(-v i)%3)=3*∑ i,I (v i≠0) := by</span></span>
+<span class="code-line" id="L462"><a href="#L462" class="line-no" aria-label="Line 462">462</a><span>      rw [←sum_add_distrib,mul_sum]</span></span>
+<span class="code-line" id="L463"><a href="#L463" class="line-no" aria-label="Line 463">463</a><span>      exact sum_congr rfl (fun i _ =&gt; he i)</span></span>
+<span class="code-line" id="L464"><a href="#L464" class="line-no" aria-label="Line 464">464</a><span>    omega</span></span>
+<span class="code-line" id="L465"><a href="#L465" class="line-no" aria-label="Line 465">465</a><span>  exact ⟨fun i=&gt;h (A i) (ha i) (hm.1 i),fun j=&gt;h (fun i=&gt;A i j) (fun i=&gt;ha i j) (hm.2 j)⟩</span></span>
+<span class="code-line" id="L466"><a href="#L466" class="line-no" aria-label="Line 466">466</a><span></span></span>
+<span class="code-line" id="L467"><a href="#L467" class="line-no" aria-label="Line 467">467</a><span>theorem modOne_within (m : ℕ) (hm : 2≤m) (A : ix (3*m+1) → ix (3*m+1) → ℤ)</span></span>
+<span class="code-line" id="L468"><a href="#L468" class="line-no" aria-label="Line 468">468</a><span>    (ha : Residues A) (hsm : ∃ s,Margins A s) : Within A (4*m+2) := by</span></span>
+<span class="code-line" id="L469"><a href="#L469" class="line-no" aria-label="Line 469">469</a><span>  obtain ⟨s,hs⟩ := hsm</span></span>
+<span class="code-line" id="L470"><a href="#L470" class="line-no" aria-label="Line 470">470</a><span>  have hs0 := hs.1 (⟨0,by omega⟩ : ix (3*m+1))</span></span>
+<span class="code-line" id="L471"><a href="#L471" class="line-no" aria-label="Line 471">471</a><span>  have hcases : s=0 ∨ s=1 ∨ s=2 := by omega</span></span>
+<span class="code-line" id="L472"><a href="#L472" class="line-no" aria-label="Line 472">472</a><span>  rcases hcases with h|h|h</span></span>
+<span class="code-line" id="L473"><a href="#L473" class="line-no" aria-label="Line 473">473</a><span>  · rw [h] at hs</span></span>
+<span class="code-line" id="L474"><a href="#L474" class="line-no" aria-label="Line 474">474</a><span>    have hh := zero_lift (3*m+1) (by omega) A ha hs</span></span>
+<span class="code-line" id="L475"><a href="#L475" class="line-no" aria-label="Line 475">475</a><span>    have he : 2*((2*(3*m+1)+2)/3)=4*m+2 := by omega</span></span>
+<span class="code-line" id="L476"><a href="#L476" class="line-no" aria-label="Line 476">476</a><span>    rwa [he] at hh</span></span>
+<span class="code-line" id="L477"><a href="#L477" class="line-no" aria-label="Line 477">477</a><span>  · rw [h] at hs</span></span>
+<span class="code-line" id="L478"><a href="#L478" class="line-no" aria-label="Line 478">478</a><span>    exact nonzero_modOne m hm A ha hs</span></span>
+<span class="code-line" id="L479"><a href="#L479" class="line-no" aria-label="Line 479">479</a><span>  · rw [h] at hs</span></span>
+<span class="code-line" id="L480"><a href="#L480" class="line-no" aria-label="Line 480">480</a><span>    exact within_from_opp A (4*m+2) ha (nonzero_modOne m hm (opp A) (opp_residues A) (neg_margin_two A ha hs))</span></span>
+<span class="code-line" id="L481"><a href="#L481" class="line-no" aria-label="Line 481">481</a><span></span></span>
+<span class="code-line" id="L482"><a href="#L482" class="line-no" aria-label="Line 482">482</a><span>theorem field_from_within (n K : ℕ)</span></span>
+<span class="code-line" id="L483"><a href="#L483" class="line-no" aria-label="Line 483">483</a><span>    (h : ∀ A : ix n → ix n → ℤ, Residues A → (∃ s,Margins A s) → Within A K) :</span></span>
+<span class="code-line" id="L484"><a href="#L484" class="line-no" aria-label="Line 484">484</a><span>    SupportBound n K := by</span></span>
+<span class="code-line" id="L485"><a href="#L485" class="line-no" aria-label="Line 485">485</a><span>  intro A ha</span></span>
+<span class="code-line" id="L486"><a href="#L486" class="line-no" aria-label="Line 486">486</a><span>  obtain ⟨B,⟨s,hr,hc⟩,hcast⟩ := M10.field_integer_lift A ha</span></span>
+<span class="code-line" id="L487"><a href="#L487" class="line-no" aria-label="Line 487">487</a><span>  let C (i j : ix n) := B i j%3</span></span>
+<span class="code-line" id="L488"><a href="#L488" class="line-no" aria-label="Line 488">488</a><span>  have hC : Residues C := fun i j =&gt; by unfold C; omega</span></span>
+<span class="code-line" id="L489"><a href="#L489" class="line-no" aria-label="Line 489">489</a><span>  have hmC : Margins C s := by</span></span>
+<span class="code-line" id="L490"><a href="#L490" class="line-no" aria-label="Line 490">490</a><span>    constructor</span></span>
+<span class="code-line" id="L491"><a href="#L491" class="line-no" aria-label="Line 491">491</a><span>    · intro i</span></span>
+<span class="code-line" id="L492"><a href="#L492" class="line-no" aria-label="Line 492">492</a><span>      have he := M10.sum_mod_three (C i) (B i) (fun j =&gt; by unfold C; omega)</span></span>
+<span class="code-line" id="L493"><a href="#L493" class="line-no" aria-label="Line 493">493</a><span>      exact he.trans (hr i)</span></span>
+<span class="code-line" id="L494"><a href="#L494" class="line-no" aria-label="Line 494">494</a><span>    · intro j</span></span>
+<span class="code-line" id="L495"><a href="#L495" class="line-no" aria-label="Line 495">495</a><span>      have he := M10.sum_mod_three (fun i =&gt; C i j) (fun i =&gt; B i j) (fun i =&gt; by unfold C; omega)</span></span>
+<span class="code-line" id="L496"><a href="#L496" class="line-no" aria-label="Line 496">496</a><span>      exact he.trans (hc j)</span></span>
+<span class="code-line" id="L497"><a href="#L497" class="line-no" aria-label="Line 497">497</a><span>  obtain ⟨P,Q,hK,L,R,hL,hR,hrep⟩ := h C hC ⟨s,hmC⟩</span></span>
+<span class="code-line" id="L498"><a href="#L498" class="line-no" aria-label="Line 498">498</a><span>  have hrepB : M10.Represents3 B L R := fun i j=&gt;hrep i j</span></span>
+<span class="code-line" id="L499"><a href="#L499" class="line-no" aria-label="Line 499">499</a><span>  obtain ⟨S,c,hcard,hc0,hS⟩ := M10.signed_to_field_support A B hcast L R hrepB</span></span>
+<span class="code-line" id="L500"><a href="#L500" class="line-no" aria-label="Line 500">500</a><span>  exact ⟨S,c,by omega,hc0,hS⟩</span></span>
+<span class="code-line" id="L501"><a href="#L501" class="line-no" aria-label="Line 501">501</a><span></span></span>
+<span class="code-line" id="L502"><a href="#L502" class="line-no" aria-label="Line 502">502</a><span>theorem sharp_modOne (m : ℕ) (hm : 2≤m) : SharpAt (3*m+1) (4*m+2) := by</span></span>
+<span class="code-line" id="L503"><a href="#L503" class="line-no" aria-label="Line 503">503</a><span>  constructor</span></span>
+<span class="code-line" id="L504"><a href="#L504" class="line-no" aria-label="Line 504">504</a><span>  · exact field_from_within _ _ (modOne_within m hm)</span></span>
+<span class="code-line" id="L505"><a href="#L505" class="line-no" aria-label="Line 505">505</a><span>  · obtain ⟨A,ha,hL⟩ := M10WorkerB.field_lower (3*m+1) (by omega)</span></span>
+<span class="code-line" id="L506"><a href="#L506" class="line-no" aria-label="Line 506">506</a><span>    refine ⟨A,ha,?_⟩</span></span>
+<span class="code-line" id="L507"><a href="#L507" class="line-no" aria-label="Line 507">507</a><span>    intro S c hc hrep</span></span>
+<span class="code-line" id="L508"><a href="#L508" class="line-no" aria-label="Line 508">508</a><span>    have h := hL S c hc hrep</span></span>
+<span class="code-line" id="L509"><a href="#L509" class="line-no" aria-label="Line 509">509</a><span>    omega</span></span>
+<span class="code-line" id="L510"><a href="#L510" class="line-no" aria-label="Line 510">510</a><span></span></span>
+<span class="code-line" id="L511"><a href="#L511" class="line-no" aria-label="Line 511">511</a><span>theorem sharp_modTwo (m : ℕ) (hm : 2≤m) : SharpAt (3*m+2) (4*m+3) :=</span></span>
+<span class="code-line" id="L512"><a href="#L512" class="line-no" aria-label="Line 512">512</a><span>  M10ClassB.sharp_all m hm</span></span>
+<span class="code-line" id="L513"><a href="#L513" class="line-no" aria-label="Line 513">513</a><span></span></span>
+<span class="code-line" id="L514"><a href="#L514" class="line-no" aria-label="Line 514">514</a><span>-- The only residual in the global sharp conjecture is the nonzero</span></span>
+<span class="code-line" id="L515"><a href="#L515" class="line-no" aria-label="Line 515">515</a><span>-- common-residue case for n divisible by 3.</span></span>
+<span class="code-line" id="L516"><a href="#L516" class="line-no" aria-label="Line 516">516</a><span>theorem sharp_from_modZero_nonzero</span></span>
+<span class="code-line" id="L517"><a href="#L517" class="line-no" aria-label="Line 517">517</a><span>    (h : ∀ (m : ℕ), 2≤m → ∀ A : ix (3*m) → ix (3*m) → ℤ,</span></span>
+<span class="code-line" id="L518"><a href="#L518" class="line-no" aria-label="Line 518">518</a><span>      Residues A → Margins A 1 → Within A (4*m)) :</span></span>
+<span class="code-line" id="L519"><a href="#L519" class="line-no" aria-label="Line 519">519</a><span>    ∀ n : ℕ, 6≤n → SharpAt n ((4*n+2)/3) := by</span></span>
+<span class="code-line" id="L520"><a href="#L520" class="line-no" aria-label="Line 520">520</a><span>  intro n hn</span></span>
+<span class="code-line" id="L521"><a href="#L521" class="line-no" aria-label="Line 521">521</a><span>  let m := n/3</span></span>
+<span class="code-line" id="L522"><a href="#L522" class="line-no" aria-label="Line 522">522</a><span>  have hm : 2≤m := by dsimp [m]; omega</span></span>
+<span class="code-line" id="L523"><a href="#L523" class="line-no" aria-label="Line 523">523</a><span>  have hn&#x27; : n=3*m ∨ n=3*m+1 ∨ n=3*m+2 := by dsimp [m]; omega</span></span>
+<span class="code-line" id="L524"><a href="#L524" class="line-no" aria-label="Line 524">524</a><span>  rcases hn&#x27; with e|e|e</span></span>
+<span class="code-line" id="L525"><a href="#L525" class="line-no" aria-label="Line 525">525</a><span>  · rw [e]</span></span>
+<span class="code-line" id="L526"><a href="#L526" class="line-no" aria-label="Line 526">526</a><span>    have he : (4*(3*m)+2)/3=4*m := by omega</span></span>
+<span class="code-line" id="L527"><a href="#L527" class="line-no" aria-label="Line 527">527</a><span>    rw [he]</span></span>
+<span class="code-line" id="L528"><a href="#L528" class="line-no" aria-label="Line 528">528</a><span>    constructor</span></span>
+<span class="code-line" id="L529"><a href="#L529" class="line-no" aria-label="Line 529">529</a><span>    · apply field_from_within</span></span>
+<span class="code-line" id="L530"><a href="#L530" class="line-no" aria-label="Line 530">530</a><span>      intro A ha hs</span></span>
+<span class="code-line" id="L531"><a href="#L531" class="line-no" aria-label="Line 531">531</a><span>      obtain ⟨s,hs⟩ := hs</span></span>
+<span class="code-line" id="L532"><a href="#L532" class="line-no" aria-label="Line 532">532</a><span>      have hs0 := hs.1 (⟨0,by omega⟩ : ix (3*m))</span></span>
+<span class="code-line" id="L533"><a href="#L533" class="line-no" aria-label="Line 533">533</a><span>      have hh : s=0 ∨ s=1 ∨ s=2 := by omega</span></span>
+<span class="code-line" id="L534"><a href="#L534" class="line-no" aria-label="Line 534">534</a><span>      rcases hh with hh|hh|hh</span></span>
+<span class="code-line" id="L535"><a href="#L535" class="line-no" aria-label="Line 535">535</a><span>      · rw [hh] at hs</span></span>
+<span class="code-line" id="L536"><a href="#L536" class="line-no" aria-label="Line 536">536</a><span>        have h0 := zero_lift (3*m) (by omega) A ha hs</span></span>
+<span class="code-line" id="L537"><a href="#L537" class="line-no" aria-label="Line 537">537</a><span>        have eq0 : 2*((2*(3*m)+2)/3)=4*m := by omega</span></span>
+<span class="code-line" id="L538"><a href="#L538" class="line-no" aria-label="Line 538">538</a><span>        rwa [eq0] at h0</span></span>
+<span class="code-line" id="L539"><a href="#L539" class="line-no" aria-label="Line 539">539</a><span>      · rw [hh] at hs</span></span>
+<span class="code-line" id="L540"><a href="#L540" class="line-no" aria-label="Line 540">540</a><span>        exact h m hm A ha hs</span></span>
+<span class="code-line" id="L541"><a href="#L541" class="line-no" aria-label="Line 541">541</a><span>      · rw [hh] at hs</span></span>
+<span class="code-line" id="L542"><a href="#L542" class="line-no" aria-label="Line 542">542</a><span>        exact within_from_opp A (4*m) ha (h m hm (opp A) (opp_residues A) (neg_margin_two A ha hs))</span></span>
+<span class="code-line" id="L543"><a href="#L543" class="line-no" aria-label="Line 543">543</a><span>    · obtain ⟨A,ha,hL⟩ := M10WorkerB.field_lower (3*m) (by omega)</span></span>
+<span class="code-line" id="L544"><a href="#L544" class="line-no" aria-label="Line 544">544</a><span>      refine ⟨A,ha,?_⟩</span></span>
+<span class="code-line" id="L545"><a href="#L545" class="line-no" aria-label="Line 545">545</a><span>      intro S c hc hrep</span></span>
+<span class="code-line" id="L546"><a href="#L546" class="line-no" aria-label="Line 546">546</a><span>      have h := hL S c hc hrep</span></span>
+<span class="code-line" id="L547"><a href="#L547" class="line-no" aria-label="Line 547">547</a><span>      omega</span></span>
+<span class="code-line" id="L548"><a href="#L548" class="line-no" aria-label="Line 548">548</a><span>  · rw [e]</span></span>
+<span class="code-line" id="L549"><a href="#L549" class="line-no" aria-label="Line 549">549</a><span>    have he : (4*(3*m+1)+2)/3=4*m+2 := by omega</span></span>
+<span class="code-line" id="L550"><a href="#L550" class="line-no" aria-label="Line 550">550</a><span>    rw [he]</span></span>
+<span class="code-line" id="L551"><a href="#L551" class="line-no" aria-label="Line 551">551</a><span>    exact sharp_modOne m hm</span></span>
+<span class="code-line" id="L552"><a href="#L552" class="line-no" aria-label="Line 552">552</a><span>  · rw [e]</span></span>
+<span class="code-line" id="L553"><a href="#L553" class="line-no" aria-label="Line 553">553</a><span>    have he : (4*(3*m+2)+2)/3=4*m+3 := by omega</span></span>
+<span class="code-line" id="L554"><a href="#L554" class="line-no" aria-label="Line 554">554</a><span>    rw [he]</span></span>
+<span class="code-line" id="L555"><a href="#L555" class="line-no" aria-label="Line 555">555</a><span>    exact sharp_modTwo m hm</span></span>
+<span class="code-line" id="L556"><a href="#L556" class="line-no" aria-label="Line 556">556</a><span>end M10ModOne</span></span>
+<span class="code-line" id="L557"><a href="#L557" class="line-no" aria-label="Line 557">557</a><span>#print axioms M10ModOne.sharp_modOne</span></span>
+<span class="code-line" id="L558"><a href="#L558" class="line-no" aria-label="Line 558">558</a><span>#print axioms M10ModOne.sharp_modTwo</span></span>
+<span class="code-line" id="L559"><a href="#L559" class="line-no" aria-label="Line 559">559</a><span>#print axioms M10ModOne.sharp_from_modZero_nonzero</span></span>
+<span class="code-line" id="L560"><a href="#L560" class="line-no" aria-label="Line 560">560</a><span></span></span>
+<span class="code-line" id="L561"><a href="#L561" class="line-no" aria-label="Line 561">561</a><span>namespace M10ModOne</span></span>
+<span class="code-line" id="L562"><a href="#L562" class="line-no" aria-label="Line 562">562</a><span>open Finset BigOperators M10ReserveCut M10ConcreteReserve M10BAssembly</span></span>
+<span class="code-line" id="L563"><a href="#L563" class="line-no" aria-label="Line 563">563</a><span></span></span>
+<span class="code-line" id="L564"><a href="#L564" class="line-no" aria-label="Line 564">564</a><span>theorem within_from_field_bound (n K : ℕ)</span></span>
+<span class="code-line" id="L565"><a href="#L565" class="line-no" aria-label="Line 565">565</a><span>    (h : SupportBound n K) (A : ix n → ix n → ℤ)</span></span>
+<span class="code-line" id="L566"><a href="#L566" class="line-no" aria-label="Line 566">566</a><span>    (ha : Residues A) (hsm : ∃ s,Margins A s) : Within A K := by</span></span>
+<span class="code-line" id="L567"><a href="#L567" class="line-no" aria-label="Line 567">567</a><span>  obtain ⟨s,hs⟩ := hsm</span></span>
+<span class="code-line" id="L568"><a href="#L568" class="line-no" aria-label="Line 568">568</a><span>  let B (i j : ix n) : ZMod 3 := A i j</span></span>
+<span class="code-line" id="L569"><a href="#L569" class="line-no" aria-label="Line 569">569</a><span>  have hb : M10.SemiMagicF3 B := by</span></span>
+<span class="code-line" id="L570"><a href="#L570" class="line-no" aria-label="Line 570">570</a><span>    refine ⟨(s:ZMod 3),?_,?_⟩</span></span>
+<span class="code-line" id="L571"><a href="#L571" class="line-no" aria-label="Line 571">571</a><span>    · intro i</span></span>
+<span class="code-line" id="L572"><a href="#L572" class="line-no" aria-label="Line 572">572</a><span>      change (∑ j,(A i j:ZMod 3))=(s:ZMod 3)</span></span>
+<span class="code-line" id="L573"><a href="#L573" class="line-no" aria-label="Line 573">573</a><span>      rw [←Int.cast_sum]</span></span>
+<span class="code-line" id="L574"><a href="#L574" class="line-no" aria-label="Line 574">574</a><span>      apply (ZMod.intCast_eq_intCast_iff&#x27; _ _ 3).mpr</span></span>
+<span class="code-line" id="L575"><a href="#L575" class="line-no" aria-label="Line 575">575</a><span>      change (∑ j,A i j)%3=s%3</span></span>
+<span class="code-line" id="L576"><a href="#L576" class="line-no" aria-label="Line 576">576</a><span>      have hh := hs.1 i</span></span>
+<span class="code-line" id="L577"><a href="#L577" class="line-no" aria-label="Line 577">577</a><span>      omega</span></span>
+<span class="code-line" id="L578"><a href="#L578" class="line-no" aria-label="Line 578">578</a><span>    · intro j</span></span>
+<span class="code-line" id="L579"><a href="#L579" class="line-no" aria-label="Line 579">579</a><span>      change (∑ i,(A i j:ZMod 3))=(s:ZMod 3)</span></span>
+<span class="code-line" id="L580"><a href="#L580" class="line-no" aria-label="Line 580">580</a><span>      rw [←Int.cast_sum]</span></span>
+<span class="code-line" id="L581"><a href="#L581" class="line-no" aria-label="Line 581">581</a><span>      apply (ZMod.intCast_eq_intCast_iff&#x27; _ _ 3).mpr</span></span>
+<span class="code-line" id="L582"><a href="#L582" class="line-no" aria-label="Line 582">582</a><span>      change (∑ i,A i j)%3=s%3</span></span>
+<span class="code-line" id="L583"><a href="#L583" class="line-no" aria-label="Line 583">583</a><span>      have hh := hs.2 j</span></span>
+<span class="code-line" id="L584"><a href="#L584" class="line-no" aria-label="Line 584">584</a><span>      omega</span></span>
+<span class="code-line" id="L585"><a href="#L585" class="line-no" aria-label="Line 585">585</a><span>  obtain ⟨S,c,hK,hc,hr⟩ := h B hb</span></span>
+<span class="code-line" id="L586"><a href="#L586" class="line-no" aria-label="Line 586">586</a><span>  obtain ⟨L,R,hlen,hrep⟩ := M10WorkerB.split_support S c hc</span></span>
+<span class="code-line" id="L587"><a href="#L587" class="line-no" aria-label="Line 587">587</a><span>  refine ⟨L.length,R.length,by omega,L,R,rfl,rfl,?_⟩</span></span>
+<span class="code-line" id="L588"><a href="#L588" class="line-no" aria-label="Line 588">588</a><span>  intro i j</span></span>
+<span class="code-line" id="L589"><a href="#L589" class="line-no" aria-label="Line 589">589</a><span>  have he := (hrep i j).trans (hr i j).symm</span></span>
+<span class="code-line" id="L590"><a href="#L590" class="line-no" aria-label="Line 590">590</a><span>  have hf := (ZMod.intCast_eq_intCast_iff&#x27; _ _ 3).mp he</span></span>
+<span class="code-line" id="L591"><a href="#L591" class="line-no" aria-label="Line 591">591</a><span>  have hv := ha i j</span></span>
+<span class="code-line" id="L592"><a href="#L592" class="line-no" aria-label="Line 592">592</a><span>  omega</span></span>
+<span class="code-line" id="L593"><a href="#L593" class="line-no" aria-label="Line 593">593</a><span></span></span>
+<span class="code-line" id="L594"><a href="#L594" class="line-no" aria-label="Line 594">594</a><span>-- Exact logical equivalence, so the residual is neither stronger nor weaker</span></span>
+<span class="code-line" id="L595"><a href="#L595" class="line-no" aria-label="Line 595">595</a><span>-- than the original sharpened assertion (at n&gt;=6).</span></span>
+<span class="code-line" id="L596"><a href="#L596" class="line-no" aria-label="Line 596">596</a><span>theorem global_sharp_iff_residual :</span></span>
+<span class="code-line" id="L597"><a href="#L597" class="line-no" aria-label="Line 597">597</a><span>    (∀ n : ℕ,6≤n → SharpAt n ((4*n+2)/3)) ↔</span></span>
+<span class="code-line" id="L598"><a href="#L598" class="line-no" aria-label="Line 598">598</a><span>    (∀ (m : ℕ), 2≤m → ∀ A : ix (3*m) → ix (3*m) → ℤ,</span></span>
+<span class="code-line" id="L599"><a href="#L599" class="line-no" aria-label="Line 599">599</a><span>      Residues A → Margins A 1 → Within A (4*m)) := by</span></span>
+<span class="code-line" id="L600"><a href="#L600" class="line-no" aria-label="Line 600">600</a><span>  constructor</span></span>
+<span class="code-line" id="L601"><a href="#L601" class="line-no" aria-label="Line 601">601</a><span>  · intro h m hm A ha hM</span></span>
+<span class="code-line" id="L602"><a href="#L602" class="line-no" aria-label="Line 602">602</a><span>    have hh := (h (3*m) (by omega)).1</span></span>
+<span class="code-line" id="L603"><a href="#L603" class="line-no" aria-label="Line 603">603</a><span>    have he : (4*(3*m)+2)/3=4*m := by omega</span></span>
+<span class="code-line" id="L604"><a href="#L604" class="line-no" aria-label="Line 604">604</a><span>    rw [he] at hh</span></span>
+<span class="code-line" id="L605"><a href="#L605" class="line-no" aria-label="Line 605">605</a><span>    exact within_from_field_bound _ _ hh A ha ⟨1,hM⟩</span></span>
+<span class="code-line" id="L606"><a href="#L606" class="line-no" aria-label="Line 606">606</a><span>  · exact sharp_from_modZero_nonzero</span></span>
+<span class="code-line" id="L607"><a href="#L607" class="line-no" aria-label="Line 607">607</a><span></span></span>
+<span class="code-line" id="L608"><a href="#L608" class="line-no" aria-label="Line 608">608</a><span>end M10ModOne</span></span>
+<span class="code-line" id="L609"><a href="#L609" class="line-no" aria-label="Line 609">609</a><span>#print axioms M10ModOne.within_from_field_bound</span></span>
+<span class="code-line" id="L610"><a href="#L610" class="line-no" aria-label="Line 610">610</a><span>#print axioms M10ModOne.global_sharp_iff_residual</span></span>
+</code></pre><p class="source-note"><a href="https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean">Original technical repository</a></p></article></main><footer class="shell site-footer"><span>Timur Automation</span><span>Formal and computational evidence does not constitute independent peer review.</span></footer></body></html>

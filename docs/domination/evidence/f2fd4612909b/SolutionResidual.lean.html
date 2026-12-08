@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SolutionResidual.lean | Timur Automation</title><link rel="stylesheet" href="../../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="../../../portal.css"><link rel="stylesheet" href="../../../reading-design.css"><script src="../../../theme-init.js"></script><script defer src="../../../portal.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="../../../index.html">Timur Automation</a><nav aria-label="Research"><a href="../../../index.html">Research</a> <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false"><span aria-hidden="true">☾</span></button></div></header><main id="content" class="shell"><div class="breadcrumb"><a href="../../index.html#verification" data-portal-back="{&quot;en&quot;: {&quot;href&quot;: &quot;../../index.html&quot;, &quot;label&quot;: &quot;Back to paper&quot;}, &quot;ru&quot;: {&quot;href&quot;: &quot;../../../ru/domination/index.html&quot;, &quot;label&quot;: &quot;К статье&quot;}, &quot;es&quot;: {&quot;href&quot;: &quot;../../../es/domination/index.html&quot;, &quot;label&quot;: &quot;Volver al artículo&quot;}, &quot;ja&quot;: {&quot;href&quot;: &quot;../../../ja/domination/index.html&quot;, &quot;label&quot;: &quot;論文に戻る&quot;}, &quot;zh-Hans&quot;: {&quot;href&quot;: &quot;../../../zh-Hans/domination/index.html&quot;, &quot;label&quot;: &quot;返回论文&quot;}, &quot;zh-Hant&quot;: {&quot;href&quot;: &quot;../../../zh-Hant/domination/index.html&quot;, &quot;label&quot;: &quot;返回論文&quot;}}">Back to paper · Verification</a></div><article class="evidence-page"><h1>SolutionResidual.lean</h1><p class="source-note">SolutionResidual.lean · Git blob snapshot f2fd4612909b</p><p class="source-note">Original English source · <code>f2fd4612909b</code> · <a href="../raw/f2fd4612909b/SolutionResidual.lean" download>Download original</a></p><pre class="source-code"><code><span class="code-line" id="L1"><a href="#L1" class="line-no" aria-label="Line 1">1</a><span>module</span></span>
+<span class="code-line" id="L2"><a href="#L2" class="line-no" aria-label="Line 2">2</a><span></span></span>
+<span class="code-line" id="L3"><a href="#L3" class="line-no" aria-label="Line 3">3</a><span>public import Residual</span></span>
+<span class="code-line" id="L4"><a href="#L4" class="line-no" aria-label="Line 4">4</a><span></span></span>
+<span class="code-line" id="L5"><a href="#L5" class="line-no" aria-label="Line 5">5</a><span>@[expose] public section</span></span>
+<span class="code-line" id="L6"><a href="#L6" class="line-no" aria-label="Line 6">6</a><span></span></span>
+<span class="code-line" id="L7"><a href="#L7" class="line-no" aria-label="Line 7">7</a><span>namespace M11ResidualSpec</span></span>
+<span class="code-line" id="L8"><a href="#L8" class="line-no" aria-label="Line 8">8</a><span>open M11Geometry</span></span>
+<span class="code-line" id="L9"><a href="#L9" class="line-no" aria-label="Line 9">9</a><span></span></span>
+<span class="code-line" id="L10"><a href="#L10" class="line-no" aria-label="Line 10">10</a><span>def graph (H : Finset Cell) : Finset Cell := (H ×ˢ offsets).image refineCell</span></span>
+<span class="code-line" id="L11"><a href="#L11" class="line-no" aria-label="Line 11">11</a><span>def dominates (H D : Finset Cell) : Prop := ∀ p∈graph H, ∃ q∈D, p=q ∨ adjacent p q</span></span>
+<span class="code-line" id="L12"><a href="#L12" class="line-no" aria-label="Line 12">12</a><span>noncomputable def src (H : Finset Cell) : Finset Cell := by</span></span>
+<span class="code-line" id="L13"><a href="#L13" class="line-no" aria-label="Line 13">13</a><span>  classical</span></span>
+<span class="code-line" id="L14"><a href="#L14" class="line-no" aria-label="Line 14">14</a><span>  exact H.filter (fun p =&gt; (p.1-1,p.2)∉H ∧ (p.1,p.2-1)∉H)</span></span>
+<span class="code-line" id="L15"><a href="#L15" class="line-no" aria-label="Line 15">15</a><span>noncomputable def dst (H : Finset Cell) : Finset Cell := by</span></span>
+<span class="code-line" id="L16"><a href="#L16" class="line-no" aria-label="Line 16">16</a><span>  classical</span></span>
+<span class="code-line" id="L17"><a href="#L17" class="line-no" aria-label="Line 17">17</a><span>  exact H.filter (fun p =&gt; (p.1+1,p.2)∉H ∧ (p.1,p.2+1)∉H)</span></span>
+<span class="code-line" id="L18"><a href="#L18" class="line-no" aria-label="Line 18">18</a><span>def orient (H : Finset Cell) (w h : Nat) (fx sw : Bool) : Finset Cell :=</span></span>
+<span class="code-line" id="L19"><a href="#L19" class="line-no" aria-label="Line 19">19</a><span>  H.image (fun p =&gt;</span></span>
+<span class="code-line" id="L20"><a href="#L20" class="line-no" aria-label="Line 20">20</a><span>    let x := if fx then (w:Int)-1-p.1 else p.1</span></span>
+<span class="code-line" id="L21"><a href="#L21" class="line-no" aria-label="Line 21">21</a><span>    if sw then (p.2,x) else (x,p.2))</span></span>
+<span class="code-line" id="L22"><a href="#L22" class="line-no" aria-label="Line 22">22</a><span>def beforeMissing (H : Finset Cell) (j : Nat) : Prop :=</span></span>
+<span class="code-line" id="L23"><a href="#L23" class="line-no" aria-label="Line 23">23</a><span>  let i : Int := (j/2:Nat)</span></span>
+<span class="code-line" id="L24"><a href="#L24" class="line-no" aria-label="Line 24">24</a><span>  if j%2=0 then (i,i-1)∉H else (i-1,i+1)∉H</span></span>
+<span class="code-line" id="L25"><a href="#L25" class="line-no" aria-label="Line 25">25</a><span>def afterMissing (H : Finset Cell) (j : Nat) : Prop :=</span></span>
+<span class="code-line" id="L26"><a href="#L26" class="line-no" aria-label="Line 26">26</a><span>  let i : Int := (j/2:Nat)</span></span>
+<span class="code-line" id="L27"><a href="#L27" class="line-no" aria-label="Line 27">27</a><span>  if j%2=0 then (i+1,i)∉H else (i,i+2)∉H</span></span>
+<span class="code-line" id="L28"><a href="#L28" class="line-no" aria-label="Line 28">28</a><span>def threshold (H : Finset Cell) (w h : Nat) : Prop :=</span></span>
+<span class="code-line" id="L29"><a href="#L29" class="line-no" aria-label="Line 29">29</a><span>  (h=w ∨ h=w+1) ∧</span></span>
+<span class="code-line" id="L30"><a href="#L30" class="line-no" aria-label="Line 30">30</a><span>  (∀ i : Nat, i&lt;w → i&lt;h → ((i:Int),(i:Int))∈H ∧</span></span>
+<span class="code-line" id="L31"><a href="#L31" class="line-no" aria-label="Line 31">31</a><span>    (i+1&lt;h → ((i:Int),(i:Int)+1)∈H)) ∧</span></span>
+<span class="code-line" id="L32"><a href="#L32" class="line-no" aria-label="Line 32">32</a><span>  ∃ k≤w+h-2, ∀ j≤w+h-2, (beforeMissing H j → j≤k) ∧ (afterMissing H j → k≤j)</span></span>
+<span class="code-line" id="L33"><a href="#L33" class="line-no" aria-label="Line 33">33</a><span>def feasible (H : Finset Cell) (w h : Nat) : Prop :=</span></span>
+<span class="code-line" id="L34"><a href="#L34" class="line-no" aria-label="Line 34">34</a><span>  ∃ fx sw : Bool, threshold (orient H w h fx sw) (if sw then h else w) (if sw then w else h)</span></span>
+<span class="code-line" id="L35"><a href="#L35" class="line-no" aria-label="Line 35">35</a><span></span></span>
+<span class="code-line" id="L36"><a href="#L36" class="line-no" aria-label="Line 36">36</a><span>def good (H : Finset Cell) (w h : Nat) (fx sw : Bool) : Prop :=</span></span>
+<span class="code-line" id="L37"><a href="#L37" class="line-no" aria-label="Line 37">37</a><span>  src (orient H w h fx sw)={(0,0)} ∧</span></span>
+<span class="code-line" id="L38"><a href="#L38" class="line-no" aria-label="Line 38">38</a><span>  dst (orient H w h fx sw)={((((if sw then h else w):Nat):Int)-1,(((if sw then w else h):Nat):Int)-1)}</span></span>
+<span class="code-line" id="L39"><a href="#L39" class="line-no" aria-label="Line 39">39</a><span></span></span>
+<span class="code-line" id="L40"><a href="#L40" class="line-no" aria-label="Line 40">40</a><span>def goodFeasible (H : Finset Cell) (w h : Nat) : Prop :=</span></span>
+<span class="code-line" id="L41"><a href="#L41" class="line-no" aria-label="Line 41">41</a><span>  ∃ fx sw : Bool, good H w h fx sw ∧</span></span>
+<span class="code-line" id="L42"><a href="#L42" class="line-no" aria-label="Line 42">42</a><span>    threshold (orient H w h fx sw) (if sw then h else w) (if sw then w else h)</span></span>
+<span class="code-line" id="L43"><a href="#L43" class="line-no" aria-label="Line 43">43</a><span></span></span>
+<span class="code-line" id="L44"><a href="#L44" class="line-no" aria-label="Line 44">44</a><span>def exactSize (H : Finset Cell) (k : Nat) : Prop :=</span></span>
+<span class="code-line" id="L45"><a href="#L45" class="line-no" aria-label="Line 45">45</a><span>  (∀ D : Finset Cell, D⊆graph H → dominates H D → k≤D.card) ∧</span></span>
+<span class="code-line" id="L46"><a href="#L46" class="line-no" aria-label="Line 46">46</a><span>  ∃ D : Finset Cell, D⊆graph H ∧ dominates H D ∧ independent D ∧ D.card=k</span></span>
+<span class="code-line" id="L47"><a href="#L47" class="line-no" aria-label="Line 47">47</a><span></span></span>
+<span class="code-line" id="L48"><a href="#L48" class="line-no" aria-label="Line 48">48</a><span>theorem main (H : Finset Cell) (w h : Nat)</span></span>
+<span class="code-line" id="L49"><a href="#L49" class="line-no" aria-label="Line 49">49</a><span>    (hw : 3≤w) (hh : 3≤h)</span></span>
+<span class="code-line" id="L50"><a href="#L50" class="line-no" aria-label="Line 50">50</a><span>    (bounds : ∀ x y : Int, (x,y)∈H → 0≤x ∧ x&lt;(w:Int) ∧ 0≤y ∧ y&lt;(h:Int))</span></span>
+<span class="code-line" id="L51"><a href="#L51" class="line-no" aria-label="Line 51">51</a><span>    (border : ∀ x y : Int, 0≤x → x&lt;(w:Int) → 0≤y → y&lt;(h:Int) →</span></span>
+<span class="code-line" id="L52"><a href="#L52" class="line-no" aria-label="Line 52">52</a><span>      (x=0 ∨ x=(w:Int)-1 ∨ y=0 ∨ y=(h:Int)-1) → (x,y)∈H) :</span></span>
+<span class="code-line" id="L53"><a href="#L53" class="line-no" aria-label="Line 53">53</a><span>    (goodFeasible H w h → exactSize H (2*H.card+1)) ∧</span></span>
+<span class="code-line" id="L54"><a href="#L54" class="line-no" aria-label="Line 54">54</a><span>    (¬feasible H w h → (∃ fx sw : Bool, good H w h fx sw) → exactSize H (2*H.card+2)) ∧</span></span>
+<span class="code-line" id="L55"><a href="#L55" class="line-no" aria-label="Line 55">55</a><span>    (∀ D : Finset Cell, D⊆graph H → dominates H D →</span></span>
+<span class="code-line" id="L56"><a href="#L56" class="line-no" aria-label="Line 56">56</a><span>      ∀ x y : Int, 0&lt;x → x+1&lt;(w:Int) → 0&lt;y → y+1&lt;(h:Int) →</span></span>
+<span class="code-line" id="L57"><a href="#L57" class="line-no" aria-label="Line 57">57</a><span>      (x,y)∈H → (x,y-1)∉H → (x-1,y)∉H → (x+1,y)∉H → 2*H.card+2≤D.card) := by</span></span>
+<span class="code-line" id="L58"><a href="#L58" class="line-no" aria-label="Line 58">58</a><span>  let F : M11General.Frame H w h := ⟨hw,hh,bounds,border⟩</span></span>
+<span class="code-line" id="L59"><a href="#L59" class="line-no" aria-label="Line 59">59</a><span>  refine ⟨?_,?_,?_⟩</span></span>
+<span class="code-line" id="L60"><a href="#L60" class="line-no" aria-label="Line 60">60</a><span>  · intro good</span></span>
+<span class="code-line" id="L61"><a href="#L61" class="line-no" aria-label="Line 61">61</a><span>    exact M11Residual.good_threshold_exact H w h F good</span></span>
+<span class="code-line" id="L62"><a href="#L62" class="line-no" aria-label="Line 62">62</a><span>  · intro bad one</span></span>
+<span class="code-line" id="L63"><a href="#L63" class="line-no" aria-label="Line 63">63</a><span>    exact M11Residual.no_threshold_one_good_exact H w h F bad one</span></span>
+<span class="code-line" id="L64"><a href="#L64" class="line-no" aria-label="Line 64">64</a><span>  · intro D hs hd x y hx hx&#x27; hy hy&#x27; hp hn hl hr</span></span>
+<span class="code-line" id="L65"><a href="#L65" class="line-no" aria-label="Line 65">65</a><span>    exact M11Residual.leaf_north_excludes H D w h F hs hd x y hx hx&#x27; hy hy&#x27; hp hn hl hr</span></span>
+<span class="code-line" id="L66"><a href="#L66" class="line-no" aria-label="Line 66">66</a><span>#print axioms main</span></span>
+<span class="code-line" id="L67"><a href="#L67" class="line-no" aria-label="Line 67">67</a><span>end M11ResidualSpec</span></span>
+<span class="code-line" id="L68"><a href="#L68" class="line-no" aria-label="Line 68">68</a><span></span></span>
+<span class="code-line" id="L69"><a href="#L69" class="line-no" aria-label="Line 69">69</a><span>end</span></span>
+</code></pre><p class="source-note"><a href="https://github.com/TimurAutomation/domination-in-perforated-grids/blob/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionResidual.lean">Original technical repository</a></p></article></main><footer class="shell site-footer"><span>Timur Automation</span><span>Formal and computational evidence does not constitute independent peer review.</span></footer></body></html>

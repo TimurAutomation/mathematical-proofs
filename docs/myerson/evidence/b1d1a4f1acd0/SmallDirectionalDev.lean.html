@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SmallDirectionalDev.lean | Timur Automation</title><link rel="stylesheet" href="../../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="../../../portal.css"><link rel="stylesheet" href="../../../reading-design.css"><script src="../../../theme-init.js"></script><script defer src="../../../portal.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="../../../index.html">Timur Automation</a><nav aria-label="Research"><a href="../../../index.html">Research</a> <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false"><span aria-hidden="true">☾</span></button></div></header><main id="content" class="shell"><div class="breadcrumb"><a href="../../index.html#verification" data-portal-back="{&quot;en&quot;: {&quot;href&quot;: &quot;../../index.html&quot;, &quot;label&quot;: &quot;Back to paper&quot;}, &quot;ru&quot;: {&quot;href&quot;: &quot;../../../ru/myerson/index.html&quot;, &quot;label&quot;: &quot;К статье&quot;}, &quot;es&quot;: {&quot;href&quot;: &quot;../../../es/myerson/index.html&quot;, &quot;label&quot;: &quot;Volver al artículo&quot;}, &quot;ja&quot;: {&quot;href&quot;: &quot;../../../ja/myerson/index.html&quot;, &quot;label&quot;: &quot;論文に戻る&quot;}, &quot;zh-Hans&quot;: {&quot;href&quot;: &quot;../../../zh-Hans/myerson/index.html&quot;, &quot;label&quot;: &quot;返回论文&quot;}, &quot;zh-Hant&quot;: {&quot;href&quot;: &quot;../../../zh-Hant/myerson/index.html&quot;, &quot;label&quot;: &quot;返回論文&quot;}}">Back to paper · Verification</a></div><article class="evidence-page"><h1>SmallDirectionalDev.lean</h1><p class="source-note">SmallDirectionalDev.lean · Git blob snapshot b1d1a4f1acd0</p><p class="source-note">Original English source · <code>b1d1a4f1acd0</code> · <a href="../raw/b1d1a4f1acd0/SmallDirectionalDev.lean" download>Download original</a></p><pre class="source-code"><code><span class="code-line" id="L1"><a href="#L1" class="line-no" aria-label="Line 1">1</a><span>import GlobalSurplusDev</span></span>
+<span class="code-line" id="L2"><a href="#L2" class="line-no" aria-label="Line 2">2</a><span>namespace M10SmallDirectional</span></span>
+<span class="code-line" id="L3"><a href="#L3" class="line-no" aria-label="Line 3">3</a><span>open Finset BigOperators M10ReserveCut M10LiftBridge M10ConcreteReserve M10BAssembly M10AReserve</span></span>
+<span class="code-line" id="L4"><a href="#L4" class="line-no" aria-label="Line 4">4</a><span>variable {n : ℕ}</span></span>
+<span class="code-line" id="L5"><a href="#L5" class="line-no" aria-label="Line 5">5</a><span></span></span>
+<span class="code-line" id="L6"><a href="#L6" class="line-no" aria-label="Line 6">6</a><span>-- The former n&gt;=12 restriction is redundant: the rectangle lower bound</span></span>
+<span class="code-line" id="L7"><a href="#L7" class="line-no" aria-label="Line 7">7</a><span>-- already contradicts a,p&gt;=2 because (a-2)*(p-1)&gt;=0.</span></span>
+<span class="code-line" id="L8"><a href="#L8" class="line-no" aria-label="Line 8">8</a><span>theorem classifier (n a b c p q r S : ℤ)</span></span>
+<span class="code-line" id="L9"><a href="#L9" class="line-no" aria-label="Line 9">9</a><span>    (ha : 0≤a) (hb : 0≤b) (hc : 0≤c)</span></span>
+<span class="code-line" id="L10"><a href="#L10" class="line-no" aria-label="Line 10">10</a><span>    (hp : 0≤p) (hq : 0≤q) (hr : 0≤r)</span></span>
+<span class="code-line" id="L11"><a href="#L11" class="line-no" aria-label="Line 11">11</a><span>    (hrow : a+b+c=n) (hcol : p+q+r=n)</span></span>
+<span class="code-line" id="L12"><a href="#L12" class="line-no" aria-label="Line 12">12</a><span>    (hrect : a*p+b*q-p≤S) (hzero : a=0 → b*q≤S)</span></span>
+<span class="code-line" id="L13"><a href="#L13" class="line-no" aria-label="Line 13">13</a><span>    (hmod : (S+c+r-a-p)%3=0) (hneg : S+c+r-a-p&lt;0) :</span></span>
+<span class="code-line" id="L14"><a href="#L14" class="line-no" aria-label="Line 14">14</a><span>    (a≤1 ∧ q=0) ∨ (p≤1 ∧ b=0) := by</span></span>
+<span class="code-line" id="L15"><a href="#L15" class="line-no" aria-label="Line 15">15</a><span>  have hstrict : S+c+r-a-p≤ -3 := by omega</span></span>
+<span class="code-line" id="L16"><a href="#L16" class="line-no" aria-label="Line 16">16</a><span>  by_cases ha2 : 2≤a</span></span>
+<span class="code-line" id="L17"><a href="#L17" class="line-no" aria-label="Line 17">17</a><span>  · by_cases hp2 : 2≤p</span></span>
+<span class="code-line" id="L18"><a href="#L18" class="line-no" aria-label="Line 18">18</a><span>    · exfalso</span></span>
+<span class="code-line" id="L19"><a href="#L19" class="line-no" aria-label="Line 19">19</a><span>      have hh := mul_nonneg (show 0≤a-2 by omega) (show 0≤p-1 by omega)</span></span>
+<span class="code-line" id="L20"><a href="#L20" class="line-no" aria-label="Line 20">20</a><span>      have hbq := mul_nonneg hb hq</span></span>
+<span class="code-line" id="L21"><a href="#L21" class="line-no" aria-label="Line 21">21</a><span>      nlinarith</span></span>
+<span class="code-line" id="L22"><a href="#L22" class="line-no" aria-label="Line 22">22</a><span>    · right</span></span>
+<span class="code-line" id="L23"><a href="#L23" class="line-no" aria-label="Line 23">23</a><span>      refine ⟨by omega, ?_⟩</span></span>
+<span class="code-line" id="L24"><a href="#L24" class="line-no" aria-label="Line 24">24</a><span>      by_contra h</span></span>
+<span class="code-line" id="L25"><a href="#L25" class="line-no" aria-label="Line 25">25</a><span>      have hm := mul_nonneg (show 0≤b-1 by omega) hq</span></span>
+<span class="code-line" id="L26"><a href="#L26" class="line-no" aria-label="Line 26">26</a><span>      by_cases hp0 : p=0</span></span>
+<span class="code-line" id="L27"><a href="#L27" class="line-no" aria-label="Line 27">27</a><span>      · subst p</span></span>
+<span class="code-line" id="L28"><a href="#L28" class="line-no" aria-label="Line 28">28</a><span>        nlinarith</span></span>
+<span class="code-line" id="L29"><a href="#L29" class="line-no" aria-label="Line 29">29</a><span>      have hp1 : p=1 := by omega</span></span>
+<span class="code-line" id="L30"><a href="#L30" class="line-no" aria-label="Line 30">30</a><span>      subst p</span></span>
+<span class="code-line" id="L31"><a href="#L31" class="line-no" aria-label="Line 31">31</a><span>      nlinarith</span></span>
+<span class="code-line" id="L32"><a href="#L32" class="line-no" aria-label="Line 32">32</a><span>  · by_cases hq0 : q=0</span></span>
+<span class="code-line" id="L33"><a href="#L33" class="line-no" aria-label="Line 33">33</a><span>    · exact Or.inl ⟨by omega,hq0⟩</span></span>
+<span class="code-line" id="L34"><a href="#L34" class="line-no" aria-label="Line 34">34</a><span>    have hm := mul_nonneg hb (show 0≤q-1 by omega)</span></span>
+<span class="code-line" id="L35"><a href="#L35" class="line-no" aria-label="Line 35">35</a><span>    by_cases ha0 : a=0</span></span>
+<span class="code-line" id="L36"><a href="#L36" class="line-no" aria-label="Line 36">36</a><span>    · have hh := hzero ha0</span></span>
+<span class="code-line" id="L37"><a href="#L37" class="line-no" aria-label="Line 37">37</a><span>      nlinarith</span></span>
+<span class="code-line" id="L38"><a href="#L38" class="line-no" aria-label="Line 38">38</a><span>    have ha1 : a=1 := by omega</span></span>
+<span class="code-line" id="L39"><a href="#L39" class="line-no" aria-label="Line 39">39</a><span>    subst a</span></span>
+<span class="code-line" id="L40"><a href="#L40" class="line-no" aria-label="Line 40">40</a><span>    nlinarith</span></span>
+<span class="code-line" id="L41"><a href="#L41" class="line-no" aria-label="Line 41">41</a><span></span></span>
+<span class="code-line" id="L42"><a href="#L42" class="line-no" aria-label="Line 42">42</a><span>theorem negative_cut_small_all (A : ix n → ix n → ℤ) (r c : ix n → ℤ) (m : ℤ)</span></span>
+<span class="code-line" id="L43"><a href="#L43" class="line-no" aria-label="Line 43">43</a><span>    (hn : (n:ℤ)=3*m)</span></span>
+<span class="code-line" id="L44"><a href="#L44" class="line-no" aria-label="Line 44">44</a><span>    (hA : ∀ i j, 0≤A i j ∧ A i j≤2)</span></span>
+<span class="code-line" id="L45"><a href="#L45" class="line-no" aria-label="Line 45">45</a><span>    (hr : ∀ i, 0≤r i ∧ r i≤2) (hc : ∀ j, 0≤c j ∧ c j≤2)</span></span>
+<span class="code-line" id="L46"><a href="#L46" class="line-no" aria-label="Line 46">46</a><span>    (hR : ∀ i, (∑ j, A i j)%3=1) (hC : ∀ j, (∑ i, A i j)%3=1)</span></span>
+<span class="code-line" id="L47"><a href="#L47" class="line-no" aria-label="Line 47">47</a><span>    (hRn : ∀ i, ∃ j, A i j≠0) (hCn : ∀ j, ∃ i, A i j≠0)</span></span>
+<span class="code-line" id="L48"><a href="#L48" class="line-no" aria-label="Line 48">48</a><span>    (hneg : (∑ i, capRA m (A i) (r i))+(∑ j, capCA m (fun i =&gt; A i j) (c j))+</span></span>
+<span class="code-line" id="L49"><a href="#L49" class="line-no" aria-label="Line 49">49</a><span>       (∑ i, ∑ j, cross (A i j) (r i) (c j))&lt;(∑ i, tA (A i))) :</span></span>
+<span class="code-line" id="L50"><a href="#L50" class="line-no" aria-label="Line 50">50</a><span>    (cnt r 0≤1 ∧ cnt c 1=0) ∨ (cnt c 0≤1 ∧ cnt r 1=0) := by</span></span>
+<span class="code-line" id="L51"><a href="#L51" class="line-no" aria-label="Line 51">51</a><span>  have h := actual_cut_identityA A r c m hn hA hr hc hR hC hRn hCn</span></span>
+<span class="code-line" id="L52"><a href="#L52" class="line-no" aria-label="Line 52">52</a><span>  have hh := rectangle_charge A r c hA hr hc</span></span>
+<span class="code-line" id="L53"><a href="#L53" class="line-no" aria-label="Line 53">53</a><span>  apply classifier (n:ℤ) (cnt r 0) (cnt r 1) (cnt r 2) (cnt c 0) (cnt c 1) (cnt c 2) (score A r c)</span></span>
+<span class="code-line" id="L54"><a href="#L54" class="line-no" aria-label="Line 54">54</a><span>    (cnt_nn r 0) (cnt_nn r 1) (cnt_nn r 2) (cnt_nn c 0) (cnt_nn c 1) (cnt_nn c 2)</span></span>
+<span class="code-line" id="L55"><a href="#L55" class="line-no" aria-label="Line 55">55</a><span>    (cnt_sum r hr) (cnt_sum c hc) hh.1 hh.2</span></span>
+<span class="code-line" id="L56"><a href="#L56" class="line-no" aria-label="Line 56">56</a><span>  · omega</span></span>
+<span class="code-line" id="L57"><a href="#L57" class="line-no" aria-label="Line 57">57</a><span>  · omega</span></span>
+<span class="code-line" id="L58"><a href="#L58" class="line-no" aria-label="Line 58">58</a><span></span></span>
+<span class="code-line" id="L59"><a href="#L59" class="line-no" aria-label="Line 59">59</a><span></span></span>
+<span class="code-line" id="L60"><a href="#L60" class="line-no" aria-label="Line 60">60</a><span>theorem weak_of_cut_all (A : ix n → ix n → ℤ) (r c : ix n → ℤ) (m : ℕ)</span></span>
+<span class="code-line" id="L61"><a href="#L61" class="line-no" aria-label="Line 61">61</a><span>    (hn : (n:ℤ)=3*(m:ℤ))</span></span>
+<span class="code-line" id="L62"><a href="#L62" class="line-no" aria-label="Line 62">62</a><span>    (ha : Residues A) (hm : Margins A 1)</span></span>
+<span class="code-line" id="L63"><a href="#L63" class="line-no" aria-label="Line 63">63</a><span>    (hr : ∀ i,0≤r i ∧ r i≤2) (hc : ∀ j,0≤c j ∧ c j≤2)</span></span>
+<span class="code-line" id="L64"><a href="#L64" class="line-no" aria-label="Line 64">64</a><span>    (hRn : ∀ i,∃ j,A i j≠0) (hCn : ∀ j,∃ i,A i j≠0)</span></span>
+<span class="code-line" id="L65"><a href="#L65" class="line-no" aria-label="Line 65">65</a><span>    (hneg : (∑ i,capRA m (A i) (r i))+(∑ j,capCA m (fun i=&gt;A i j) (c j))+</span></span>
+<span class="code-line" id="L66"><a href="#L66" class="line-no" aria-label="Line 66">66</a><span>      (∑ i,∑ j,cross (A i j) (r i) (c j)) &lt; ∑ i,tA (A i)) :</span></span>
+<span class="code-line" id="L67"><a href="#L67" class="line-no" aria-label="Line 67">67</a><span>    WeakA A r c ∨ WeakA (trans A) c r := by</span></span>
+<span class="code-line" id="L68"><a href="#L68" class="line-no" aria-label="Line 68">68</a><span>  have hh := negative_cut_small_all A r c m hn ha hr hc hm.1 hm.2 hRn hCn hneg</span></span>
+<span class="code-line" id="L69"><a href="#L69" class="line-no" aria-label="Line 69">69</a><span>  have hid := actual_cut_identityA A r c m hn ha hr hc hm.1 hm.2 hRn hCn</span></span>
+<span class="code-line" id="L70"><a href="#L70" class="line-no" aria-label="Line 70">70</a><span>  rcases hh with ⟨he,hq⟩|⟨he,hq⟩</span></span>
+<span class="code-line" id="L71"><a href="#L71" class="line-no" aria-label="Line 71">71</a><span>  · left</span></span>
+<span class="code-line" id="L72"><a href="#L72" class="line-no" aria-label="Line 72">72</a><span>    have hcs (j : ix n) : c j=0 ∨ c j=2 := by have hh:=hc j; have :=cnt_zero c 1 hq j; omega</span></span>
+<span class="code-line" id="L73"><a href="#L73" class="line-no" aria-label="Line 73">73</a><span>    exact weak_of_oriented A r c m hn ha hm hr hcs he (Or.inl (by unfold Forward; omega))</span></span>
+<span class="code-line" id="L74"><a href="#L74" class="line-no" aria-label="Line 74">74</a><span>  · right</span></span>
+<span class="code-line" id="L75"><a href="#L75" class="line-no" aria-label="Line 75">75</a><span>    have hrs (i : ix n) : r i=0 ∨ r i=2 := by have hh:=hr i; have :=cnt_zero r 1 hq i; omega</span></span>
+<span class="code-line" id="L76"><a href="#L76" class="line-no" aria-label="Line 76">76</a><span>    have hB : Backward (trans A) c r := by</span></span>
+<span class="code-line" id="L77"><a href="#L77" class="line-no" aria-label="Line 77">77</a><span>      unfold Backward</span></span>
+<span class="code-line" id="L78"><a href="#L78" class="line-no" aria-label="Line 78">78</a><span>      change score A r c+cnt c 2+cnt r 2-cnt c 0-cnt r 0≤ -3</span></span>
+<span class="code-line" id="L79"><a href="#L79" class="line-no" aria-label="Line 79">79</a><span>      omega</span></span>
+<span class="code-line" id="L80"><a href="#L80" class="line-no" aria-label="Line 80">80</a><span>    exact weak_of_oriented (trans A) c r m hn (fun i j=&gt;ha j i) ⟨hm.2,hm.1⟩ hc hrs he (Or.inr hB)</span></span>
+<span class="code-line" id="L81"><a href="#L81" class="line-no" aria-label="Line 81">81</a><span></span></span>
+<span class="code-line" id="L82"><a href="#L82" class="line-no" aria-label="Line 82">82</a><span>theorem weak_of_graph_all (A : ix n → ix n → ℤ) (m : ℕ)</span></span>
+<span class="code-line" id="L83"><a href="#L83" class="line-no" aria-label="Line 83">83</a><span>    (r r2 c c2 : ix n → Bool) (hn : (n:ℤ)=3*(m:ℤ))</span></span>
+<span class="code-line" id="L84"><a href="#L84" class="line-no" aria-label="Line 84">84</a><span>    (ha : Residues A) (hm : Margins A 1)</span></span>
+<span class="code-line" id="L85"><a href="#L85" class="line-no" aria-label="Line 85">85</a><span>    (hRn : ∀ i,∃ j,A i j≠0) (hCn : ∀ j,∃ i,A i j≠0)</span></span>
+<span class="code-line" id="L86"><a href="#L86" class="line-no" aria-label="Line 86">86</a><span>    (hneg : graphCutA A m r r2 c c2 &lt; M10AReserve.D A) :</span></span>
+<span class="code-line" id="L87"><a href="#L87" class="line-no" aria-label="Line 87">87</a><span>    WeakA A (fun i=&gt;rowStatus (r i) (r2 i)) (fun j=&gt;colStatus (c j) (c2 j)) ∨</span></span>
+<span class="code-line" id="L88"><a href="#L88" class="line-no" aria-label="Line 88">88</a><span>    WeakA (trans A) (fun j=&gt;colStatus (c j) (c2 j)) (fun i=&gt;rowStatus (r i) (r2 i)) := by</span></span>
+<span class="code-line" id="L89"><a href="#L89" class="line-no" aria-label="Line 89">89</a><span>  have hh := graph_cut_normalizationA A m r r2 c c2</span></span>
+<span class="code-line" id="L90"><a href="#L90" class="line-no" aria-label="Line 90">90</a><span>  exact weak_of_cut_all A _ _ m hn ha hm</span></span>
+<span class="code-line" id="L91"><a href="#L91" class="line-no" aria-label="Line 91">91</a><span>    (fun i=&gt;rowStatus_range (r i) (r2 i)) (fun j=&gt;colStatus_range (c j) (c2 j))</span></span>
+<span class="code-line" id="L92"><a href="#L92" class="line-no" aria-label="Line 92">92</a><span>    hRn hCn (by unfold M10AReserve.D at hneg; omega)</span></span>
+<span class="code-line" id="L93"><a href="#L93" class="line-no" aria-label="Line 93">93</a><span></span></span>
+<span class="code-line" id="L94"><a href="#L94" class="line-no" aria-label="Line 94">94</a><span>theorem signed_or_directional_all (A : ix n → ix n → ℤ) (m : ℕ)</span></span>
+<span class="code-line" id="L95"><a href="#L95" class="line-no" aria-label="Line 95">95</a><span>    (hn : (n:ℤ)=3*(m:ℤ))</span></span>
+<span class="code-line" id="L96"><a href="#L96" class="line-no" aria-label="Line 96">96</a><span>    (hmpos : 1≤m) (ha : Residues A) (hm : Margins A 1) :</span></span>
+<span class="code-line" id="L97"><a href="#L97" class="line-no" aria-label="Line 97">97</a><span>    Within A (4*m) ∨ (∃ r c,WeakA A r c) ∨ (∃ r c,WeakA (trans A) r c) := by</span></span>
+<span class="code-line" id="L98"><a href="#L98" class="line-no" aria-label="Line 98">98</a><span>  classical</span></span>
+<span class="code-line" id="L99"><a href="#L99" class="line-no" aria-label="Line 99">99</a><span>  have hm1 : 1≤m := hmpos</span></span>
+<span class="code-line" id="L100"><a href="#L100" class="line-no" aria-label="Line 100">100</a><span>  have hRn (i : ix n) : ∃ j,A i j≠0 := by</span></span>
+<span class="code-line" id="L101"><a href="#L101" class="line-no" aria-label="Line 101">101</a><span>    by_contra! h</span></span>
+<span class="code-line" id="L102"><a href="#L102" class="line-no" aria-label="Line 102">102</a><span>    have hh := hm.1 i</span></span>
+<span class="code-line" id="L103"><a href="#L103" class="line-no" aria-label="Line 103">103</a><span>    simp [h] at hh</span></span>
+<span class="code-line" id="L104"><a href="#L104" class="line-no" aria-label="Line 104">104</a><span>  have hCn (j : ix n) : ∃ i,A i j≠0 := by</span></span>
+<span class="code-line" id="L105"><a href="#L105" class="line-no" aria-label="Line 105">105</a><span>    by_contra! h</span></span>
+<span class="code-line" id="L106"><a href="#L106" class="line-no" aria-label="Line 106">106</a><span>    have hh := hm.2 j</span></span>
+<span class="code-line" id="L107"><a href="#L107" class="line-no" aria-label="Line 107">107</a><span>    simp [h] at hh</span></span>
+<span class="code-line" id="L108"><a href="#L108" class="line-no" aria-label="Line 108">108</a><span>  have hg := good_of_margins A m hn ha hm.1 hm.2 hRn hCn</span></span>
+<span class="code-line" id="L109"><a href="#L109" class="line-no" aria-label="Line 109">109</a><span>  rcases network_or_bad_cut A m hg with ⟨x,hx⟩|⟨S,hb⟩</span></span>
+<span class="code-line" id="L110"><a href="#L110" class="line-no" aria-label="Line 110">110</a><span>  · left</span></span>
+<span class="code-line" id="L111"><a href="#L111" class="line-no" aria-label="Line 111">111</a><span>    exact ⟨2*m-1,2*m+1,by omega,network_to_signed A m hm1 hg hm.1 hm.2 x hx⟩</span></span>
+<span class="code-line" id="L112"><a href="#L112" class="line-no" aria-label="Line 112">112</a><span>  · right</span></span>
+<span class="code-line" id="L113"><a href="#L113" class="line-no" aria-label="Line 113">113</a><span>    have hd := M10AReserve.delta_sum A m S</span></span>
+<span class="code-line" id="L114"><a href="#L114" class="line-no" aria-label="Line 114">114</a><span>    by_cases hs : source∈S</span></span>
+<span class="code-line" id="L115"><a href="#L115" class="line-no" aria-label="Line 115">115</a><span>    · by_cases ht : sink∈S</span></span>
+<span class="code-line" id="L116"><a href="#L116" class="line-no" aria-label="Line 116">116</a><span>      · have hh := M10AReserve.cut_both_inside A m S ha hs ht</span></span>
+<span class="code-line" id="L117"><a href="#L117" class="line-no" aria-label="Line 117">117</a><span>        have hneg : graphCutA A m (outside S 0) (outside S 1) (outside S 3) (outside S 2)&lt;M10AReserve.D A := by omega</span></span>
+<span class="code-line" id="L118"><a href="#L118" class="line-no" aria-label="Line 118">118</a><span>        rcases weak_of_graph_all A m _ _ _ _ hn ha hm hRn hCn hneg with h|h</span></span>
+<span class="code-line" id="L119"><a href="#L119" class="line-no" aria-label="Line 119">119</a><span>        · exact Or.inl ⟨_,_,h⟩</span></span>
+<span class="code-line" id="L120"><a href="#L120" class="line-no" aria-label="Line 120">120</a><span>        · exact Or.inr ⟨_,_,h⟩</span></span>
+<span class="code-line" id="L121"><a href="#L121" class="line-no" aria-label="Line 121">121</a><span>      · have hh := mixed_cut_nonneg A m hg S (Or.inl ⟨hs,ht⟩)</span></span>
+<span class="code-line" id="L122"><a href="#L122" class="line-no" aria-label="Line 122">122</a><span>        omega</span></span>
+<span class="code-line" id="L123"><a href="#L123" class="line-no" aria-label="Line 123">123</a><span>    · by_cases ht : sink∈S</span></span>
+<span class="code-line" id="L124"><a href="#L124" class="line-no" aria-label="Line 124">124</a><span>      · have hh := mixed_cut_nonneg A m hg S (Or.inr ⟨hs,ht⟩)</span></span>
+<span class="code-line" id="L125"><a href="#L125" class="line-no" aria-label="Line 125">125</a><span>        omega</span></span>
+<span class="code-line" id="L126"><a href="#L126" class="line-no" aria-label="Line 126">126</a><span>      · have hh := M10AReserve.cut_both_outside A m S ha hs ht</span></span>
+<span class="code-line" id="L127"><a href="#L127" class="line-no" aria-label="Line 127">127</a><span>        have hneg : graphCutA (trans A) m (inside S 3) (inside S 2) (inside S 0) (inside S 1)&lt;M10AReserve.D (trans A) := by omega</span></span>
+<span class="code-line" id="L128"><a href="#L128" class="line-no" aria-label="Line 128">128</a><span>        rcases weak_of_graph_all (trans A) m _ _ _ _ hn (fun i j=&gt;ha j i) ⟨hm.2,hm.1⟩ hCn hRn hneg with h|h</span></span>
+<span class="code-line" id="L129"><a href="#L129" class="line-no" aria-label="Line 129">129</a><span>        · exact Or.inr ⟨_,_,h⟩</span></span>
+<span class="code-line" id="L130"><a href="#L130" class="line-no" aria-label="Line 130">130</a><span>        · exact Or.inl ⟨_,_,h⟩</span></span>
+<span class="code-line" id="L131"><a href="#L131" class="line-no" aria-label="Line 131">131</a><span></span></span>
+<span class="code-line" id="L132"><a href="#L132" class="line-no" aria-label="Line 132">132</a><span></span></span>
+<span class="code-line" id="L133"><a href="#L133" class="line-no" aria-label="Line 133">133</a><span>end M10SmallDirectional</span></span>
+<span class="code-line" id="L134"><a href="#L134" class="line-no" aria-label="Line 134">134</a><span></span></span>
+<span class="code-line" id="L135"><a href="#L135" class="line-no" aria-label="Line 135">135</a><span>namespace M10SmallDirectional</span></span>
+<span class="code-line" id="L136"><a href="#L136" class="line-no" aria-label="Line 136">136</a><span>open Finset BigOperators M10ReserveCut M10LiftBridge M10BAssembly M10ConcreteReserve M10UniformCompletion</span></span>
+<span class="code-line" id="L137"><a href="#L137" class="line-no" aria-label="Line 137">137</a><span>variable {n : ℕ}</span></span>
+<span class="code-line" id="L138"><a href="#L138" class="line-no" aria-label="Line 138">138</a><span>theorem one_mark_all (A : ix n → ix n → ℤ) (c : ix n → ℤ) (i0 : ix n) (m : ℕ)</span></span>
+<span class="code-line" id="L139"><a href="#L139" class="line-no" aria-label="Line 139">139</a><span>    (hn : (n:ℤ)=3*(m:ℤ)) (hm2 : 2≤m)</span></span>
+<span class="code-line" id="L140"><a href="#L140" class="line-no" aria-label="Line 140">140</a><span>    (ha : Residues A) (hm : Margins A 1)</span></span>
+<span class="code-line" id="L141"><a href="#L141" class="line-no" aria-label="Line 141">141</a><span>    (hf : 1≤cnt c 2) (hfmod : cnt c 2%3=1)</span></span>
+<span class="code-line" id="L142"><a href="#L142" class="line-no" aria-label="Line 142">142</a><span>    (hh : 2*cnt c 2+1≤(n:ℤ)-1)</span></span>
+<span class="code-line" id="L143"><a href="#L143" class="line-no" aria-label="Line 143">143</a><span>    (hrep : ∀ i,i≠i0 → A i=word c) :</span></span>
+<span class="code-line" id="L144"><a href="#L144" class="line-no" aria-label="Line 144">144</a><span>    Within A (4*m) := by</span></span>
+<span class="code-line" id="L145"><a href="#L145" class="line-no" aria-label="Line 145">145</a><span>  classical</span></span>
+<span class="code-line" id="L146"><a href="#L146" class="line-no" aria-label="Line 146">146</a><span>  let R : Finset (ix n) := univ.erase i0</span></span>
+<span class="code-line" id="L147"><a href="#L147" class="line-no" aria-label="Line 147">147</a><span>  let C : Finset (ix n) := univ.filter (fun j=&gt;c j=2)</span></span>
+<span class="code-line" id="L148"><a href="#L148" class="line-no" aria-label="Line 148">148</a><span>  let O : Finset (ix n) := univ.filter (fun j=&gt;c j≠2)</span></span>
+<span class="code-line" id="L149"><a href="#L149" class="line-no" aria-label="Line 149">149</a><span>  let h : ℤ := n-1</span></span>
+<span class="code-line" id="L150"><a href="#L150" class="line-no" aria-label="Line 150">150</a><span>  let f : ℤ := cnt c 2</span></span>
+<span class="code-line" id="L151"><a href="#L151" class="line-no" aria-label="Line 151">151</a><span>  let l : ℤ := (f-1)/3</span></span>
+<span class="code-line" id="L152"><a href="#L152" class="line-no" aria-label="Line 152">152</a><span>  let P : ℕ := 2*m+2</span></span>
+<span class="code-line" id="L153"><a href="#L153" class="line-no" aria-label="Line 153">153</a><span>  let Q : ℕ := 2*m-2</span></span>
+<span class="code-line" id="L154"><a href="#L154" class="line-no" aria-label="Line 154">154</a><span>  have hR : (R.card:ℤ)=h := by</span></span>
+<span class="code-line" id="L155"><a href="#L155" class="line-no" aria-label="Line 155">155</a><span>    dsimp [R,h]</span></span>
+<span class="code-line" id="L156"><a href="#L156" class="line-no" aria-label="Line 156">156</a><span>    rw [card_erase_of_mem (mem_univ i0),card_univ,Fintype.card_fin,Nat.cast_sub (by omega : 1≤n)]</span></span>
+<span class="code-line" id="L157"><a href="#L157" class="line-no" aria-label="Line 157">157</a><span>    norm_num</span></span>
+<span class="code-line" id="L158"><a href="#L158" class="line-no" aria-label="Line 158">158</a><span>  have hC : (C.card:ℤ)=f := by</span></span>
+<span class="code-line" id="L159"><a href="#L159" class="line-no" aria-label="Line 159">159</a><span>    rw [←M10ZeroBoost.sum_indicator C]</span></span>
+<span class="code-line" id="L160"><a href="#L160" class="line-no" aria-label="Line 160">160</a><span>    unfold C f cnt</span></span>
+<span class="code-line" id="L161"><a href="#L161" class="line-no" aria-label="Line 161">161</a><span>    apply sum_congr rfl</span></span>
+<span class="code-line" id="L162"><a href="#L162" class="line-no" aria-label="Line 162">162</a><span>    intro j _</span></span>
+<span class="code-line" id="L163"><a href="#L163" class="line-no" aria-label="Line 163">163</a><span>    simp</span></span>
+<span class="code-line" id="L164"><a href="#L164" class="line-no" aria-label="Line 164">164</a><span>  have hO : (O.card:ℤ)=(n:ℤ)-f := by</span></span>
+<span class="code-line" id="L165"><a href="#L165" class="line-no" aria-label="Line 165">165</a><span>    rw [←M10ZeroBoost.sum_indicator O]</span></span>
+<span class="code-line" id="L166"><a href="#L166" class="line-no" aria-label="Line 166">166</a><span>    have he : ∀ j : ix n,I (j∈O)=1-I (c j=2) := by</span></span>
+<span class="code-line" id="L167"><a href="#L167" class="line-no" aria-label="Line 167">167</a><span>      intro j</span></span>
+<span class="code-line" id="L168"><a href="#L168" class="line-no" aria-label="Line 168">168</a><span>      by_cases hj : c j=2 &lt;;&gt; simp [O,I,hj]</span></span>
+<span class="code-line" id="L169"><a href="#L169" class="line-no" aria-label="Line 169">169</a><span>    simp_rw [he,sum_sub_distrib]</span></span>
+<span class="code-line" id="L170"><a href="#L170" class="line-no" aria-label="Line 170">170</a><span>    simp [f,cnt]</span></span>
+<span class="code-line" id="L171"><a href="#L171" class="line-no" aria-label="Line 171">171</a><span>  have hRi (i : ix n) : i∈R ↔ i≠i0 := by simp [R]</span></span>
+<span class="code-line" id="L172"><a href="#L172" class="line-no" aria-label="Line 172">172</a><span>  have hword (j : ix n) : word c j=1 ∨ word c j=2 := by unfold word; split &lt;;&gt; omega</span></span>
+<span class="code-line" id="L173"><a href="#L173" class="line-no" aria-label="Line 173">173</a><span>  have hcolsum (j : ix n) : (∑ i,A i j)=h*word c j+A i0 j := by</span></span>
+<span class="code-line" id="L174"><a href="#L174" class="line-no" aria-label="Line 174">174</a><span>    rw [←sum_erase_add _ _ (mem_univ i0)]</span></span>
+<span class="code-line" id="L175"><a href="#L175" class="line-no" aria-label="Line 175">175</a><span>    have he : (∑ i∈R,A i j)=∑ i∈R,word c j :=</span></span>
+<span class="code-line" id="L176"><a href="#L176" class="line-no" aria-label="Line 176">176</a><span>      sum_congr rfl (fun i hi=&gt;congrFun (hrep i ((hRi i).1 hi)) j)</span></span>
+<span class="code-line" id="L177"><a href="#L177" class="line-no" aria-label="Line 177">177</a><span>    change (∑ i∈R,A i j)+A i0 j=_</span></span>
+<span class="code-line" id="L178"><a href="#L178" class="line-no" aria-label="Line 178">178</a><span>    rw [he,sum_const,nsmul_eq_mul,hR]</span></span>
+<span class="code-line" id="L179"><a href="#L179" class="line-no" aria-label="Line 179">179</a><span>  have hmark (j : ix n) : A i0 j=if c j=2 then 0 else 2 := by</span></span>
+<span class="code-line" id="L180"><a href="#L180" class="line-no" aria-label="Line 180">180</a><span>    have hc := hm.2 j</span></span>
+<span class="code-line" id="L181"><a href="#L181" class="line-no" aria-label="Line 181">181</a><span>    rw [hcolsum] at hc</span></span>
+<span class="code-line" id="L182"><a href="#L182" class="line-no" aria-label="Line 182">182</a><span>    have hr := ha i0 j</span></span>
+<span class="code-line" id="L183"><a href="#L183" class="line-no" aria-label="Line 183">183</a><span>    have hh&#x27; : h=3*(m:ℤ)-1 := by dsimp [h]; omega</span></span>
+<span class="code-line" id="L184"><a href="#L184" class="line-no" aria-label="Line 184">184</a><span>    by_cases hj : c j=2 &lt;;&gt; simp [word,hj,hh&#x27;] at hc ⊢ &lt;;&gt; omega</span></span>
+<span class="code-line" id="L185"><a href="#L185" class="line-no" aria-label="Line 185">185</a><span>  have hmassmark : (∑ j,mass (A i0 j))=(n:ℤ)-f := by</span></span>
+<span class="code-line" id="L186"><a href="#L186" class="line-no" aria-label="Line 186">186</a><span>    rw [←hO,←M10ZeroBoost.sum_indicator O]</span></span>
+<span class="code-line" id="L187"><a href="#L187" class="line-no" aria-label="Line 187">187</a><span>    apply sum_congr rfl</span></span>
+<span class="code-line" id="L188"><a href="#L188" class="line-no" aria-label="Line 188">188</a><span>    intro j _</span></span>
+<span class="code-line" id="L189"><a href="#L189" class="line-no" aria-label="Line 189">189</a><span>    by_cases hj : c j=2 &lt;;&gt; simp [hmark,hj,mass,I,O]</span></span>
+<span class="code-line" id="L190"><a href="#L190" class="line-no" aria-label="Line 190">190</a><span>  have hmassword : (∑ j,mass (word c j))=2*(n:ℤ)-f := by</span></span>
+<span class="code-line" id="L191"><a href="#L191" class="line-no" aria-label="Line 191">191</a><span>    have he : ∀ j : ix n,mass (word c j)=2-I (c j=2) := by</span></span>
+<span class="code-line" id="L192"><a href="#L192" class="line-no" aria-label="Line 192">192</a><span>      intro j</span></span>
+<span class="code-line" id="L193"><a href="#L193" class="line-no" aria-label="Line 193">193</a><span>      by_cases hj : c j=2 &lt;;&gt; norm_num [mass,word,I,hj]</span></span>
+<span class="code-line" id="L194"><a href="#L194" class="line-no" aria-label="Line 194">194</a><span>    simp_rw [he,sum_sub_distrib]</span></span>
+<span class="code-line" id="L195"><a href="#L195" class="line-no" aria-label="Line 195">195</a><span>    simp [f,cnt,mul_comm]</span></span>
+<span class="code-line" id="L196"><a href="#L196" class="line-no" aria-label="Line 196">196</a><span>  have hmasscol (j : ix n) : (∑ i,mass (A i j))=if c j=2 then h else 2*h+1 := by</span></span>
+<span class="code-line" id="L197"><a href="#L197" class="line-no" aria-label="Line 197">197</a><span>    rw [←sum_erase_add _ _ (mem_univ i0)]</span></span>
+<span class="code-line" id="L198"><a href="#L198" class="line-no" aria-label="Line 198">198</a><span>    have he : (∑ i∈R,mass (A i j))=∑ i∈R,mass (word c j) :=</span></span>
+<span class="code-line" id="L199"><a href="#L199" class="line-no" aria-label="Line 199">199</a><span>      sum_congr rfl (fun i hi=&gt;by rw [hrep i ((hRi i).1 hi)])</span></span>
+<span class="code-line" id="L200"><a href="#L200" class="line-no" aria-label="Line 200">200</a><span>    change (∑ i∈R,mass (A i j))+mass (A i0 j)=_</span></span>
+<span class="code-line" id="L201"><a href="#L201" class="line-no" aria-label="Line 201">201</a><span>    rw [he,sum_const,nsmul_eq_mul,hR]</span></span>
+<span class="code-line" id="L202"><a href="#L202" class="line-no" aria-label="Line 202">202</a><span>    by_cases hj : c j=2 &lt;;&gt; norm_num [hmark,hj,word,mass] &lt;;&gt; ring</span></span>
+<span class="code-line" id="L203"><a href="#L203" class="line-no" aria-label="Line 203">203</a><span>  have hPQ : (P:ℤ)-(Q:ℤ)=4 := by</span></span>
+<span class="code-line" id="L204"><a href="#L204" class="line-no" aria-label="Line 204">204</a><span>    dsimp [P,Q]</span></span>
+<span class="code-line" id="L205"><a href="#L205" class="line-no" aria-label="Line 205">205</a><span>    rw [Nat.cast_sub (by omega : 2≤2*m)]</span></span>
+<span class="code-line" id="L206"><a href="#L206" class="line-no" aria-label="Line 206">206</a><span>    push_cast</span></span>
+<span class="code-line" id="L207"><a href="#L207" class="line-no" aria-label="Line 207">207</a><span>    ring</span></span>
+<span class="code-line" id="L208"><a href="#L208" class="line-no" aria-label="Line 208">208</a><span>  have hmod : ((P:ℤ)-(Q:ℤ))%3=1 := by omega</span></span>
+<span class="code-line" id="L209"><a href="#L209" class="line-no" aria-label="Line 209">209</a><span>  have hT : target (A i0) P Q=(m:ℤ)+1-l := by</span></span>
+<span class="code-line" id="L210"><a href="#L210" class="line-no" aria-label="Line 210">210</a><span>    have ht := target_exact (A i0) P Q (ha i0) ((hm.1 i0).trans hmod.symm)</span></span>
+<span class="code-line" id="L211"><a href="#L211" class="line-no" aria-label="Line 211">211</a><span>    rw [hmassmark,add_sub_assoc,hPQ] at ht</span></span>
+<span class="code-line" id="L212"><a href="#L212" class="line-no" aria-label="Line 212">212</a><span>    dsimp [l,f] at *</span></span>
+<span class="code-line" id="L213"><a href="#L213" class="line-no" aria-label="Line 213">213</a><span>    omega</span></span>
+<span class="code-line" id="L214"><a href="#L214" class="line-no" aria-label="Line 214">214</a><span>  have hW : target (word c) P Q=2*(m:ℤ)+1-l := by</span></span>
+<span class="code-line" id="L215"><a href="#L215" class="line-no" aria-label="Line 215">215</a><span>    unfold target</span></span>
+<span class="code-line" id="L216"><a href="#L216" class="line-no" aria-label="Line 216">216</a><span>    rw [hmassword,add_sub_assoc,hPQ]</span></span>
+<span class="code-line" id="L217"><a href="#L217" class="line-no" aria-label="Line 217">217</a><span>    dsimp [l,f]</span></span>
+<span class="code-line" id="L218"><a href="#L218" class="line-no" aria-label="Line 218">218</a><span>    omega</span></span>
+<span class="code-line" id="L219"><a href="#L219" class="line-no" aria-label="Line 219">219</a><span>  have htc (j : ix n) : target (fun i=&gt;A i j) P Q=if c j=2 then (m:ℤ)+1 else 2*(m:ℤ)+1 := by</span></span>
+<span class="code-line" id="L220"><a href="#L220" class="line-no" aria-label="Line 220">220</a><span>    unfold target</span></span>
+<span class="code-line" id="L221"><a href="#L221" class="line-no" aria-label="Line 221">221</a><span>    rw [hmasscol,add_sub_assoc,hPQ]</span></span>
+<span class="code-line" id="L222"><a href="#L222" class="line-no" aria-label="Line 222">222</a><span>    dsimp [h]</span></span>
+<span class="code-line" id="L223"><a href="#L223" class="line-no" aria-label="Line 223">223</a><span>    by_cases hj : c j=2 &lt;;&gt; simp [hj] &lt;;&gt; omega</span></span>
+<span class="code-line" id="L224"><a href="#L224" class="line-no" aria-label="Line 224">224</a><span>  have hpos : 0≤(m:ℤ)+1-l ∧ (m:ℤ)+1-l≤(O.card:ℤ) := by</span></span>
+<span class="code-line" id="L225"><a href="#L225" class="line-no" aria-label="Line 225">225</a><span>    dsimp [h,f,l] at *</span></span>
+<span class="code-line" id="L226"><a href="#L226" class="line-no" aria-label="Line 226">226</a><span>    omega</span></span>
+<span class="code-line" id="L227"><a href="#L227" class="line-no" aria-label="Line 227">227</a><span>  obtain ⟨S,hS,hS_card⟩ := exists_subset_card_eq (show ((m:ℤ)+1-l).toNat≤O.card by omega)</span></span>
+<span class="code-line" id="L228"><a href="#L228" class="line-no" aria-label="Line 228">228</a><span>  let B (i j : ix n) : ℤ := I (i=i0 ∧ j∈S)</span></span>
+<span class="code-line" id="L229"><a href="#L229" class="line-no" aria-label="Line 229">229</a><span>  let d (j : ix n) : ℤ := if c j=2 then (m:ℤ)+1 else 2*(m:ℤ)+1-I (j∈S)</span></span>
+<span class="code-line" id="L230"><a href="#L230" class="line-no" aria-label="Line 230">230</a><span>  have hS0 (j : ix n) (hj : j∈S) : c j≠2 := by</span></span>
+<span class="code-line" id="L231"><a href="#L231" class="line-no" aria-label="Line 231">231</a><span>    have he := hS hj</span></span>
+<span class="code-line" id="L232"><a href="#L232" class="line-no" aria-label="Line 232">232</a><span>    simpa [O] using he</span></span>
+<span class="code-line" id="L233"><a href="#L233" class="line-no" aria-label="Line 233">233</a><span>  have hBsum (j : ix n) : (∑ i,B i j)=I (j∈S) := by</span></span>
+<span class="code-line" id="L234"><a href="#L234" class="line-no" aria-label="Line 234">234</a><span>    by_cases hj : j∈S &lt;;&gt; simp [B,I,hj]</span></span>
+<span class="code-line" id="L235"><a href="#L235" class="line-no" aria-label="Line 235">235</a><span>  have hBtwo (i j : ix n) : two (A i j) (B i j)=B i j := by</span></span>
+<span class="code-line" id="L236"><a href="#L236" class="line-no" aria-label="Line 236">236</a><span>    by_cases hi : i=i0 &lt;;&gt; by_cases hj : j∈S</span></span>
+<span class="code-line" id="L237"><a href="#L237" class="line-no" aria-label="Line 237">237</a><span>    · subst i</span></span>
+<span class="code-line" id="L238"><a href="#L238" class="line-no" aria-label="Line 238">238</a><span>      simp [two,B,I,hj,hmark,hS0 j hj]</span></span>
+<span class="code-line" id="L239"><a href="#L239" class="line-no" aria-label="Line 239">239</a><span>    · simp [two,B,I,hj]</span></span>
+<span class="code-line" id="L240"><a href="#L240" class="line-no" aria-label="Line 240">240</a><span>    · simp [two,B,I,hi]</span></span>
+<span class="code-line" id="L241"><a href="#L241" class="line-no" aria-label="Line 241">241</a><span>    · simp [two,B,I,hi]</span></span>
+<span class="code-line" id="L242"><a href="#L242" class="line-no" aria-label="Line 242">242</a><span>  have hCsum : (∑ j,two (word c j) (d j))=f*((m:ℤ)+1) := by</span></span>
+<span class="code-line" id="L243"><a href="#L243" class="line-no" aria-label="Line 243">243</a><span>    rw [←hC,←M10ZeroBoost.sum_indicator C,mul_comm,mul_sum]</span></span>
+<span class="code-line" id="L244"><a href="#L244" class="line-no" aria-label="Line 244">244</a><span>    apply sum_congr rfl</span></span>
+<span class="code-line" id="L245"><a href="#L245" class="line-no" aria-label="Line 245">245</a><span>    intro j _</span></span>
+<span class="code-line" id="L246"><a href="#L246" class="line-no" aria-label="Line 246">246</a><span>    by_cases hj : c j=2 &lt;;&gt; simp [two,word,d,C,I,hj]</span></span>
+<span class="code-line" id="L247"><a href="#L247" class="line-no" aria-label="Line 247">247</a><span>  have hblock : f*((m:ℤ)+1)≤h*((P:ℤ)-target (word c) P Q) := by</span></span>
+<span class="code-line" id="L248"><a href="#L248" class="line-no" aria-label="Line 248">248</a><span>    rw [hW]</span></span>
+<span class="code-line" id="L249"><a href="#L249" class="line-no" aria-label="Line 249">249</a><span>    have he : f=3*l+1 := by dsimp [f,l]; omega</span></span>
+<span class="code-line" id="L250"><a href="#L250" class="line-no" aria-label="Line 250">250</a><span>    have hl : 0≤l := by dsimp [l,f]; omega</span></span>
+<span class="code-line" id="L251"><a href="#L251" class="line-no" aria-label="Line 251">251</a><span>    have hm&#x27; : 2*l+1≤(m:ℤ) := by dsimp [h,f,l] at *; omega</span></span>
+<span class="code-line" id="L252"><a href="#L252" class="line-no" aria-label="Line 252">252</a><span>    have hh&#x27; : h=3*(m:ℤ)-1 := by dsimp [h]; omega</span></span>
+<span class="code-line" id="L253"><a href="#L253" class="line-no" aria-label="Line 253">253</a><span>    dsimp [P]</span></span>
+<span class="code-line" id="L254"><a href="#L254" class="line-no" aria-label="Line 254">254</a><span>    push_cast</span></span>
+<span class="code-line" id="L255"><a href="#L255" class="line-no" aria-label="Line 255">255</a><span>    rw [he,hh&#x27;]</span></span>
+<span class="code-line" id="L256"><a href="#L256" class="line-no" aria-label="Line 256">256</a><span>    nlinarith</span></span>
+<span class="code-line" id="L257"><a href="#L257" class="line-no" aria-label="Line 257">257</a><span>  refine ⟨P,Q,by dsimp [P,Q]; omega,?_⟩</span></span>
+<span class="code-line" id="L258"><a href="#L258" class="line-no" aria-label="Line 258">258</a><span>  apply complete_scaled A B R (word c) P Q 1 (by omega) (fun _=&gt;0) (fun _=&gt;0) (fun _=&gt;0) (fun _=&gt;0) d ha hm hmod</span></span>
+<span class="code-line" id="L259"><a href="#L259" class="line-no" aria-label="Line 259">259</a><span>    (by omega) hword (fun i hi=&gt;hrep i ((hRi i).1 hi)) (by simp) (by simp) (by simp)</span></span>
+<span class="code-line" id="L260"><a href="#L260" class="line-no" aria-label="Line 260">260</a><span>  · intro i hi</span></span>
+<span class="code-line" id="L261"><a href="#L261" class="line-no" aria-label="Line 261">261</a><span>    have hi0 := (hRi i).1 hi</span></span>
+<span class="code-line" id="L262"><a href="#L262" class="line-no" aria-label="Line 262">262</a><span>    simp [B,I,hi0]</span></span>
+<span class="code-line" id="L263"><a href="#L263" class="line-no" aria-label="Line 263">263</a><span>  · intro i j</span></span>
+<span class="code-line" id="L264"><a href="#L264" class="line-no" aria-label="Line 264">264</a><span>    have hb := ind_bounds (i=i0 ∧ j∈S)</span></span>
+<span class="code-line" id="L265"><a href="#L265" class="line-no" aria-label="Line 265">265</a><span>    refine ⟨hb.1,hb.2,?_⟩</span></span>
+<span class="code-line" id="L266"><a href="#L266" class="line-no" aria-label="Line 266">266</a><span>    intro hz</span></span>
+<span class="code-line" id="L267"><a href="#L267" class="line-no" aria-label="Line 267">267</a><span>    by_cases hi : i=i0 &lt;;&gt; by_cases hj : j∈S</span></span>
+<span class="code-line" id="L268"><a href="#L268" class="line-no" aria-label="Line 268">268</a><span>    · subst i</span></span>
+<span class="code-line" id="L269"><a href="#L269" class="line-no" aria-label="Line 269">269</a><span>      have hh := hmark j</span></span>
+<span class="code-line" id="L270"><a href="#L270" class="line-no" aria-label="Line 270">270</a><span>      simp [hS0 j hj,hz] at hh</span></span>
+<span class="code-line" id="L271"><a href="#L271" class="line-no" aria-label="Line 271">271</a><span>    · simp [B,I,hj]</span></span>
+<span class="code-line" id="L272"><a href="#L272" class="line-no" aria-label="Line 272">272</a><span>    · simp [B,I,hi]</span></span>
+<span class="code-line" id="L273"><a href="#L273" class="line-no" aria-label="Line 273">273</a><span>    · simp [B,I,hi]</span></span>
+<span class="code-line" id="L274"><a href="#L274" class="line-no" aria-label="Line 274">274</a><span>  · intro i hi</span></span>
+<span class="code-line" id="L275"><a href="#L275" class="line-no" aria-label="Line 275">275</a><span>    have hi0 : i=i0 := by by_contra he; exact hi ((hRi i).2 he)</span></span>
+<span class="code-line" id="L276"><a href="#L276" class="line-no" aria-label="Line 276">276</a><span>    subst i</span></span>
+<span class="code-line" id="L277"><a href="#L277" class="line-no" aria-label="Line 277">277</a><span>    have hs : (∑ j,B i0 j)=(m:ℤ)+1-l := by</span></span>
+<span class="code-line" id="L278"><a href="#L278" class="line-no" aria-label="Line 278">278</a><span>      simp only [B,true_and]</span></span>
+<span class="code-line" id="L279"><a href="#L279" class="line-no" aria-label="Line 279">279</a><span>      rw [M10ZeroBoost.sum_indicator S,hS_card]</span></span>
+<span class="code-line" id="L280"><a href="#L280" class="line-no" aria-label="Line 280">280</a><span>      omega</span></span>
+<span class="code-line" id="L281"><a href="#L281" class="line-no" aria-label="Line 281">281</a><span>    simp_rw [hBtwo]</span></span>
+<span class="code-line" id="L282"><a href="#L282" class="line-no" aria-label="Line 282">282</a><span>    rw [hs,hT]</span></span>
+<span class="code-line" id="L283"><a href="#L283" class="line-no" aria-label="Line 283">283</a><span>    dsimp [P]</span></span>
+<span class="code-line" id="L284"><a href="#L284" class="line-no" aria-label="Line 284">284</a><span>    push_cast</span></span>
+<span class="code-line" id="L285"><a href="#L285" class="line-no" aria-label="Line 285">285</a><span>    have hl : 0≤l := by dsimp [l,f]; omega</span></span>
+<span class="code-line" id="L286"><a href="#L286" class="line-no" aria-label="Line 286">286</a><span>    omega</span></span>
+<span class="code-line" id="L287"><a href="#L287" class="line-no" aria-label="Line 287">287</a><span>  · intro j</span></span>
+<span class="code-line" id="L288"><a href="#L288" class="line-no" aria-label="Line 288">288</a><span>    rw [hR]</span></span>
+<span class="code-line" id="L289"><a href="#L289" class="line-no" aria-label="Line 289">289</a><span>    have hh&#x27; : h=3*(m:ℤ)-1 := by dsimp [h]; omega</span></span>
+<span class="code-line" id="L290"><a href="#L290" class="line-no" aria-label="Line 290">290</a><span>    have hb := ind_bounds (j∈S)</span></span>
+<span class="code-line" id="L291"><a href="#L291" class="line-no" aria-label="Line 291">291</a><span>    unfold d</span></span>
+<span class="code-line" id="L292"><a href="#L292" class="line-no" aria-label="Line 292">292</a><span>    split &lt;;&gt; omega</span></span>
+<span class="code-line" id="L293"><a href="#L293" class="line-no" aria-label="Line 293">293</a><span>  · intro j</span></span>
+<span class="code-line" id="L294"><a href="#L294" class="line-no" aria-label="Line 294">294</a><span>    simp_rw [hBtwo]</span></span>
+<span class="code-line" id="L295"><a href="#L295" class="line-no" aria-label="Line 295">295</a><span>    rw [hBsum,htc]</span></span>
+<span class="code-line" id="L296"><a href="#L296" class="line-no" aria-label="Line 296">296</a><span>    by_cases hj : c j=2</span></span>
+<span class="code-line" id="L297"><a href="#L297" class="line-no" aria-label="Line 297">297</a><span>    · have hnot : j∉S := fun e=&gt;hS0 j e hj</span></span>
+<span class="code-line" id="L298"><a href="#L298" class="line-no" aria-label="Line 298">298</a><span>      simp [d,word,two,hj,I,hnot,P]</span></span>
+<span class="code-line" id="L299"><a href="#L299" class="line-no" aria-label="Line 299">299</a><span>      omega</span></span>
+<span class="code-line" id="L300"><a href="#L300" class="line-no" aria-label="Line 300">300</a><span>    · have hb := ind_bounds (j∈S)</span></span>
+<span class="code-line" id="L301"><a href="#L301" class="line-no" aria-label="Line 301">301</a><span>      simp [d,word,two,hj,P]</span></span>
+<span class="code-line" id="L302"><a href="#L302" class="line-no" aria-label="Line 302">302</a><span>      push_cast</span></span>
+<span class="code-line" id="L303"><a href="#L303" class="line-no" aria-label="Line 303">303</a><span>      omega</span></span>
+<span class="code-line" id="L304"><a href="#L304" class="line-no" aria-label="Line 304">304</a><span>  · rw [hCsum,hR]</span></span>
+<span class="code-line" id="L305"><a href="#L305" class="line-no" aria-label="Line 305">305</a><span>    simpa using hblock</span></span>
+<span class="code-line" id="L306"><a href="#L306" class="line-no" aria-label="Line 306">306</a><span></span></span>
+<span class="code-line" id="L307"><a href="#L307" class="line-no" aria-label="Line 307">307</a><span>theorem actual_one_mark_all (A : ix n → ix n → ℤ) (r c : ix n → ℤ) (m : ℕ)</span></span>
+<span class="code-line" id="L308"><a href="#L308" class="line-no" aria-label="Line 308">308</a><span>    (hn : (n:ℤ)=3*(m:ℤ)) (hm2 : 2≤m)</span></span>
+<span class="code-line" id="L309"><a href="#L309" class="line-no" aria-label="Line 309">309</a><span>    (ha : Residues A) (hm : Margins A 1) (hw : M10AReserve.WeakA A r c)</span></span>
+<span class="code-line" id="L310"><a href="#L310" class="line-no" aria-label="Line 310">310</a><span>    (hcount : repeatCount A r c=(n:ℤ)-1) : Within A (4*m) := by</span></span>
+<span class="code-line" id="L311"><a href="#L311" class="line-no" aria-label="Line 311">311</a><span>  classical</span></span>
+<span class="code-line" id="L312"><a href="#L312" class="line-no" aria-label="Line 312">312</a><span>  let R := M10Nested.ordRows A r c</span></span>
+<span class="code-line" id="L313"><a href="#L313" class="line-no" aria-label="Line 313">313</a><span>  have hR : (R.card:ℤ)=(n:ℤ)-1 := (M10Nested.ordRows_card A r c).trans hcount</span></span>
+<span class="code-line" id="L314"><a href="#L314" class="line-no" aria-label="Line 314">314</a><span>  have hc : (univ \ R : Finset (ix n)).card=1 := by</span></span>
+<span class="code-line" id="L315"><a href="#L315" class="line-no" aria-label="Line 315">315</a><span>    rw [card_sdiff,inter_univ,card_univ,Fintype.card_fin]</span></span>
+<span class="code-line" id="L316"><a href="#L316" class="line-no" aria-label="Line 316">316</a><span>    omega</span></span>
+<span class="code-line" id="L317"><a href="#L317" class="line-no" aria-label="Line 317">317</a><span>  obtain ⟨i0,hi0⟩ := card_eq_one.mp hc</span></span>
+<span class="code-line" id="L318"><a href="#L318" class="line-no" aria-label="Line 318">318</a><span>  apply one_mark_all A c i0 m hn hm2 ha hm hw.2.2.2.1 hw.2.2.2.2.1 (by rw [←hcount]; exact hw.2.2.2.2.2.2.1)</span></span>
+<span class="code-line" id="L319"><a href="#L319" class="line-no" aria-label="Line 319">319</a><span>  intro i hi</span></span>
+<span class="code-line" id="L320"><a href="#L320" class="line-no" aria-label="Line 320">320</a><span>  have hmem : i∈R := by</span></span>
+<span class="code-line" id="L321"><a href="#L321" class="line-no" aria-label="Line 321">321</a><span>    by_contra hno</span></span>
+<span class="code-line" id="L322"><a href="#L322" class="line-no" aria-label="Line 322">322</a><span>    have h := mem_sdiff.mpr ⟨mem_univ i,hno⟩</span></span>
+<span class="code-line" id="L323"><a href="#L323" class="line-no" aria-label="Line 323">323</a><span>    change i∈univ \ R at h</span></span>
+<span class="code-line" id="L324"><a href="#L324" class="line-no" aria-label="Line 324">324</a><span>    rw [hi0] at h</span></span>
+<span class="code-line" id="L325"><a href="#L325" class="line-no" aria-label="Line 325">325</a><span>    exact hi (mem_singleton.mp h)</span></span>
+<span class="code-line" id="L326"><a href="#L326" class="line-no" aria-label="Line 326">326</a><span>  funext j</span></span>
+<span class="code-line" id="L327"><a href="#L327" class="line-no" aria-label="Line 327">327</a><span>  exact ((M10Nested.ordRows_mem A r c i).1 hmem).2 j</span></span>
+<span class="code-line" id="L328"><a href="#L328" class="line-no" aria-label="Line 328">328</a><span></span></span>
+<span class="code-line" id="L329"><a href="#L329" class="line-no" aria-label="Line 329">329</a><span>end M10SmallDirectional</span></span>
+<span class="code-line" id="L330"><a href="#L330" class="line-no" aria-label="Line 330">330</a><span>#print axioms M10SmallDirectional.classifier</span></span>
+<span class="code-line" id="L331"><a href="#L331" class="line-no" aria-label="Line 331">331</a><span>#print axioms M10SmallDirectional.signed_or_directional_all</span></span>
+<span class="code-line" id="L332"><a href="#L332" class="line-no" aria-label="Line 332">332</a><span>#print axioms M10SmallDirectional.one_mark_all</span></span>
+<span class="code-line" id="L333"><a href="#L333" class="line-no" aria-label="Line 333">333</a><span>#print axioms M10SmallDirectional.actual_one_mark_all</span></span>
+</code></pre><p class="source-note"><a href="https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/SmallDirectionalDev.lean">Original technical repository</a></p></article></main><footer class="shell site-footer"><span>Timur Automation</span><span>Formal and computational evidence does not constitute independent peer review.</span></footer></body></html>

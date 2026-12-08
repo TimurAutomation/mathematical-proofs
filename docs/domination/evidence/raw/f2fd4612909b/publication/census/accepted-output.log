@@ -1,0 +1,9 @@
+EXACT_GAP_LEVEL {"size": 1, "shapes": 1, "gaps": []}
+EXACT_GAP_LEVEL {"size": 2, "shapes": 1, "gaps": []}
+EXACT_GAP_LEVEL {"size": 3, "shapes": 2, "gaps": []}
+EXACT_GAP_LEVEL {"size": 4, "shapes": 5, "gaps": []}
+EXACT_GAP_LEVEL {"size": 5, "shapes": 12, "gaps": []}
+EXACT_GAP_LEVEL {"size": 6, "shapes": 35, "gaps": []}
+EXACT_GAP_LEVEL {"size": 7, "shapes": 108, "gaps": []}
+EXACT_GAP_LEVEL {"size": 8, "shapes": 369, "gaps": [{"H": [[0, 0], [0, 1], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2], [3, 1]], "ordinary": [19, 147], "independent": [20, 3834]}, {"H": [[0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [2, 1]], "ordinary": [19, 147], "independent": [20, 3807]}, {"H": [[0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [1, 3], [2, 1], [3, 1]], "ordinary": [19, 147], "independent": [20, 3078]}]}
+EXACT_GAP_CENSUS {"total": 533, "gaps": 3, "first_size": 8, "symmetry_controls": 8, "component_product": true}

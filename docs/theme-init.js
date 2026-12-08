@@ -1,0 +1,1 @@
+(()=>{let theme;try{theme=new URLSearchParams(location.search).get("theme")||localStorage.getItem("academic-theme")}catch{}if(theme==="dark")document.documentElement.dataset.theme="dark";document.documentElement.classList.add("theme-ready")})();

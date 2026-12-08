@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rhoG}{\rho^*(G)}
+\title{Exact density and improved bounds for identifying codes in Archimedean grids}
+\author{Timur Bakhodirkhodzhaev} % Proposed transliteration; confirm before public release.
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted proof that the minimum density of a radius-one identifying code in the rhombitrihexagonal grid is \(11/30\). The lower bound follows from an integer discharging certificate on adjacent triangle stars and matches a known periodic construction. We also obtain lower bounds \(3183418181817/10^{13}\), \(3560438128069/8276688000000\), and \(41094989009/98155651209\) for the snub-square, truncated trihexagonal, and hexagonal grids, respectively. The certificates use finite local constraints, cancellation of overlap potentials, and verified obstructions to configurations of small surplus. We explain the passage from finite certificates to arbitrary codes on the infinite graphs, and identify limitations of two fixed-window discharging models.
+\end{abstract}
+
+\section{Introduction}
+For a graph \(G=(V,E)\), write \(N[v]\) for the closed neighborhood of \(v\).
+A set \(C\subset V\) is an identifying code if every \(N[v]\cap C\) is nonempty and these sets are distinct for distinct vertices.
+For \(w\in V\), let \(B_r(w)\) be the graph-distance ball of radius \(r\), and define
+\[
+ \rho(C)=\inf_{w\in V}\limsup_{r\to\infty}
+ \frac{|C\cap B_r(w)|}{|B_r(w)|},\qquad
+ \rhoG=\inf_{C\ {\rm identifying}}\rho(C).
+\]
+We use this convention to compare with Sampaio~\cite{sampaio}. In fact the lower estimates below hold for the lower limit at each center.
+
+Recent work on the eleven Archimedean grids left open the rhombitrihexagonal, snub-square, truncated trihexagonal and hexagonal cases~\cite{sampaio,tsujimura,salotorma}. We distinguish the truncated trihexagonal grid \(4.6.12\) from the truncated hexagonal grid \(3.12.12\).
+The strongest comparison bounds we located as of 29 November 2026 are given in Table~\ref{tab:bounds}. In particular, the stronger lower bounds of Tsujimura~\cite{tsujimura}, rather than the older values cited in~\cite{sampaio}, are used for the last two grids.
+
+\begin{theorem}\label{thm:main}
+For the four grids in Table~\ref{tab:bounds}, the minimum identifying-code densities belong to the indicated intervals in the last column.
+\end{theorem}
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Grid & Previous bounds & Bounds in this work\\
+\midrule
+\(3.4.6.4\) & \([1/3,11/30]\) & \(\{11/30\}\)\\
+\(3^2.4.3.4\) & \([2/7,9/28]\) & \([3183418181817/10^{13},9/28]\)\\
+\(4.6.12\) & \([1829/4263,45/104]\) & \([3560438128069/8276688000000,45/104]\)\\
+\(6^3\) & \([1427623/3410330,53/126]\) & \([41094989009/98155651209,53/126]\)\\
+\bottomrule
+\end{tabular}
+\caption{Exact density bounds. The upper bounds are from~\cite{sampaio,tsujimura,salotorma}.}
+\label{tab:bounds}
+\end{table}
+
+The improvements concern the lower bounds. We do not claim to have found a new upper construction. The use of discharging and finite-state searches for identifying codes is established; see~\cite{stolee,salotorma,tsujimura}. Our main contribution is the particular verified inequalities and their consequences.
+
+\section{Local constraints and averaging}
+A binary assignment \(c:V\to\{0,1\}\) describes an identifying code exactly when it hits every set
+\[
+ N[v],\qquad N[v]\mathbin{\triangle} N[w]\quad(v\ne w).
+\]
+It suffices to keep the latter sets for pairs whose closed neighborhoods intersect, since domination separates disjoint nonempty signatures. All these constraints have finite range. On a finite patch we impose only those rows contained in that patch. Hence every restriction of an identifying code is allowed; the converse is not required in a lower-bound argument.
+
+We use cells indexed by \(\Z^2\), with \(q\) vertices in each cell. A local function is a function of the bits at a fixed finite set of sites. A transfer is the difference of two evaluations of the same function at translates or at graph-preserving affine images of an ordered set of sites.
+
+\begin{lemma}[Averaging on periodic graphs]\label{lem:avg}
+In a connected undirected graph with a free cofinite \(\Z^2\)-translation action, assume bounded edge displacements. For every fixed \(D\), the annulus \(B_{r+D}(w)\setminus B_{r-D}(w)\) has \(O(r+1)\) vertices, while \(|B_r(w)|=\Theta(r^2)\). Consequently a bounded local transfer summed over complete cells in a ball contributes \(o(|B_r(w)|)\). The same holds for summation over all cosets of translations in a fixed finite extension by graph automorphisms.
+\end{lemma}
+\begin{proof}
+Let \(Q\) be the finite directed quotient graph with an integer displacement on each oriented edge. The convex hull \(P\) of the displacement-per-length vectors of its simple directed cycles is a rational polygon. Reverse walks give symmetry, and connectivity supplies closed quotient walks realizing the two independent unit translations, so \(0\) is interior to \(P\).
+
+A quotient walk decomposes into simple cycles and a remaining simple path of bounded length. Thus every cell reached in \(r\) steps lies in \((r+U)P\), for a fixed \(U\). Conversely, fix a closed quotient walk for each vertex of \(P\). A point of \((r-L)P\) is a nonnegative combination of two adjacent polygon vertices with total coefficient at most \(r-L\). Round down the number of repetitions of each associated walk. The remaining displacement lies in one of finitely many bounded parallelograms. Connectivity supplies paths to the required walk types and to every integer remainder and target type, with a uniform bound on their total lengths. Taking \(L\) larger than this bound shows that every vertex in the cells of \((r-L)P\) is reached within \(r\) steps. The statement holds uniformly in the starting type.
+
+Counting unit lattice squares gives \(|sP\cap\Z^2|=\operatorname{area}(P)s^2+O(s+1)\). The two inclusions therefore give \(|B_r(w)|=q\operatorname{area}(P)r^2+O(r+1)\), which implies the annulus estimate. A fixed translation, or a fixed graph automorphism, sends a ball to a ball centered a bounded distance away. Terms in a transfer cancel except in a fixed-width boundary region. In the finite-extension case, right multiplication permutes the finitely many cosets and shifts their translation anchors by bounded amounts. The same estimate applies.
+\end{proof}
+This argument is a standard periodic-graph growth argument; compare~\cite{inoue}. It avoids assuming that an arbitrary code has a limiting density. For a fixed code and center, write \(\rho_r=|C\cap B_r(w)|/|B_r(w)|\). In subsequent charge identities an expression \(K(\rho-b)\) denotes a finite mean of the form \(K(\rho_r-b)+o(1)\), taken over complete cells (or all affine-frame representatives anchored there). This convention does not assume convergence of \(\rho_r\). Thus a uniform lower estimate on the charge implies the same estimate on the lower limit of \(\rho_r\). A periodic code has density equal to the fraction of selected vertices in a period cell.
+
+\begin{lemma}[Surplus thresholds]\label{lem:threshold}
+Let \(H\ge0\) be a bounded local charge with average \(K(\rho-b)\), where \(K>0\). Suppose every translated copy of a finite set of \(m_i\) charge centers contains at least \(k_i\) centers with \(H\ge t_i\), where \(0=t_0<t_1<\cdots<t_l\). Then
+\[
+ \rho\ge b+\frac1K\sum_{i=1}^l(t_i-t_{i-1})
+                  \max_{j\ge i}\frac{k_j}{m_j}.
+\]
+The same conclusion holds for finite-extension group averages when centers are indexed by affine frames.
+\end{lemma}
+\begin{proof}
+Sum the covering inequalities over centers and apply Lemma~\ref{lem:avg}. The frequency of \(H\ge t_i\) is bounded below by each \(k_j/m_j\) with \(j\ge i\), up to vanishing boundary error. Use the pointwise inequality \(H\ge\sum_i(t_i-t_{i-1})\mathbf1_{\{H\ge t_i\}}\) and divide by \(K\).
+\end{proof}
+
+\section{The rhombitrihexagonal grid}
+Start with the unit triangular lattice with basis \(e_1=(1,0)\), \(e_2=(1/2,\sqrt3/2)\). In lattice coordinates the up triangle at \((i,j)\) has ordered corners \((i,j),(i+1,j),(i,j+1)\); the down triangle has \((i+1,j+1),(i+1,j),(i,j+1)\).
+A vertex is a triangle/corner incidence \((i,j,s,k)\), with \(s=0,1\) and \(k=0,1,2\). Join all three incidences of a triangle. Across a shared edge join incidences belonging to the same endpoint.
+
+For completeness this is the usual Archimedean tiling. Put the incidence of a vertex \(v\) with a triangle \(T\) at
+\[
+ (1-\lambda)v+\lambda\,\operatorname{centroid}(T),
+ \qquad \lambda=\frac{\sqrt3}{1+\sqrt3}.
+\]
+The inner triangles have side \(1-\lambda\); the quadrilaterals across old edges have sides \(1-\lambda,\lambda/\sqrt3\), hence are squares. At an old lattice vertex the six incident points form a regular hexagon of side \(\lambda/\sqrt3\). To verify that these polygons fill the plane, divide each triangle into its six median sectors with vertices \(v,M,g\), where \(M\) is an edge midpoint and \(g\) the centroid. In affine coordinates based at \(v\) with axes \(M-v,g-v\), a sector is \(x,y\ge0,\ x+y\le1\). Its three pieces are
+\[
+ x+y\le\lambda,\qquad y\le\lambda\le x+y,\qquad y\ge\lambda.
+\]
+They have disjoint interiors and cover the sector. The middle piece is a parallelogram with vertices \((\lambda,0),(1,0),(1-\lambda,\lambda),(0,\lambda)\); its physical sides are parallel to \(M-v\) and \(g-M\), which are perpendicular. The pieces assemble into the stated polygons, meeting in order \(3,4,6,4\).
+
+For a triangle \(T\), order its star as \(T\), its neighbor in the same cell, and its two other edge neighbors in the \(e_1,e_2\) directions (negative for up, positive for down). Let \(p=(p_0,p_1,p_2,p_3)\) be the four three-bit masks, with bit \(k\) corresponding to corner \(k\) in the order above. The twelve-bit encoding is \(\sum_{j=0}^3 8^j p_j\). For a union of two stars, sort its six triangle coordinates lexicographically and concatenate their three-bit masks in the same way. A pattern is allowed exactly when it hits the original neighborhood and symmetric-difference rows wholly contained in the corresponding patch. There are 3240 allowed patterns in each orientation. Adjacent stars have a six-triangle union, and for each of the three directions there are 165648 allowed union masks. The certificate supplies six integer tables \(F_{d,s}\) on these star patterns. For every allowed star and every compatible adjacent pair,
+\begin{align}
+ 66 &\le 60|p_0|+\sum_{d=0}^2 F_{d,s}(p),\label{eq:star}\\
+ F_{d,0}(p)+F_{d,1}(p')&\le0.\label{eq:edge}
+\end{align}
+Here \(|p_0|\) counts selected bits. All entries are at most 66. The tables are stored in the supplementary certificate, with patterns in lexicographic order. The independent checker \path{verify_direct.py} reconstructs the graph from explicit offsets, the local hitting rows and the projections from each union, and checks every inequality using integers. Its enumeration covers 6480 stars and 496944 adjacent pairs. The exact table is part of the proof, not an assertion about an optimizer's output.
+
+Sum~\eqref{eq:star} over the two triangles of each cell in an \(n\times m\) rectangle. The direction-0 contributions cancel by~\eqref{eq:edge} within cells. In directions 1 and 2, each line leaves at most two unpaired terms, bounded above by 66 each. With \(c\) selected vertices in the rectangle we have
+\[
+ 132nm\le60c+132(n+m).
+\]
+For a square of side \(n\), its selected fraction is at least \(11/30-11/(15n)\). Tile the cell lattice by disjoint squares of any fixed side \(n\). All partial squares meeting a ball boundary lie within a fixed-width graph annulus. By Lemma~\ref{lem:avg}, the full squares cover all but a vanishing fraction of the ball. Take the lower limit in the ball radius and then let \(n\to\infty\). This proves \(\rho(C)\ge11/30\) for every identifying code.
+
+The upper bound \(11/30\) is due to Sampaio~\cite{sampaio}. The accompanying witness also gives 22 selected incidences in the 60 vertices of a \((2,0),(0,5)\) fundamental period. The verifier checks lifted signatures, not merely signatures in a finite quotient; domination and separation at distance at most two suffice. Thus the first claim of Theorem~\ref{thm:main} follows.
+
+\section{The snub-square grid}
+Use the square lattice with both axial edges and a diagonal in each unit square with even lower-left coordinate sum. The diagonal rises if the second coordinate is even and falls otherwise. To see the regular embedding, put the four parity representatives \((0,0),(1,0),(0,1),(1,1)\) at \((0,0),(1/2,-\sqrt3/2),(1/2,\sqrt3/2),(1,0)\), respectively. Extend by translations \((a,-a)\) and \((a,a)\) for a shift of two in the first and second coordinates, where \(a=(1+\sqrt3)/2\). The uncut quadrilaterals are unit squares, while each cut quadrilateral is a rhombus of side one split along its unit diagonal into two equilateral triangles. The four quadrilaterals around a vertex have disjoint angular sectors covering \(2\pi\); the induced piecewise-affine map of the periodic square subdivision is a local homeomorphism and is proper by the invertible translation lattice, hence a homeomorphism of the plane. The face order is \(3,3,4,3,4\). Cells are \(2\times2\) vertex blocks. There are eight affine automorphism representatives modulo \(2\Z^2\), two mapping the origin to each vertex type. The checker verifies the neighbor equality for each type, hence for the entire graph.
+
+The first certificate is on the 17 vertices of the radius-two ball. There are 101217 locally allowed masks. For each of six transfer groups, the ordered subsets \(X,Y\) satisfy \(X=g(Y)\) for a verified affine automorphism \(g\). Finite integer tables \(p\) give
+\[
+ L(m)=10^7m(0)+\sum[p(m|Y)-p(m|X)]-3181815\ge0.
+\]
+The minimum is checked on all allowed words. Average over affine frames: each cell vertex occurs equally often and transfers cancel, giving mean \(10^7\rho-3181815\).
+
+A second star is obtained by \(v\mapsto(1,1)-v\); the union contains 20 sites. The next certificate scales the sum of the two slacks by \(10^6\), adds eight signed overlap transfers and subtracts 6363634. The resulting nonnegative integer charge \(H\) has mean
+\[
+ 2\cdot10^{13}(\rho-b_s),\qquad b_s=\frac{3181818181817}{10^{13}}.
+\]
+The 20-site verifier checks all 735048 allowed masks and also the lower estimate for words omitted from the low-charge palette. The underlying coefficients and ordered projections are given in the certificate files identified in the supplementary manifest.
+
+It remains to bound the mean of \(H\). For 125 specified affine frames, let \(H_f\) denote the charge in the corresponding window of a real code. The verified finite assertion is
+\[
+ \sum_{f} H_f\ge4\cdot10^{11}.\tag{S}
+\]
+We describe the proof so that the scope of the computation is explicit. Write \(T=4\cdot10^{11}\), and let \(u\) and the thresholds \(u,2u,\ldots,T\) be the integer values in the certificate, with \(u\mid T\). A clause at level \(ju\) is verified on every allowed mask of charge strictly less than \(ju\). In the lifted formula it is required unless an auxiliary bit representing \(H_f\ge ju\) is true. At level \(T\) it is required unconditionally under the hypothesis \(\sum_f H_f<T\). The lower-level auxiliary bits are monotone, and their total number of true values is at most \(T/u-1\), since all charges are nonnegative. The sequential counter encodes this upper bound. Additional cover clauses are sound: if their literals were all false, distinct windows would each have charge at least a certified threshold, and the sum of those thresholds is at least \(T\). Original local hitting constraints are also imposed.
+
+Any actual assignment with total charge below \(T\) therefore extends to a satisfying assignment of the formula. The independent encoder enumerates the full local domain, verifies 2598 local clauses and ten cover inequalities, and reconstructs the 341578 clauses on 8057 variables. A reverse-unit-propagation (RUP) proof of contradiction is checked independently: each added clause follows by unit propagation from the negation of that clause and the accumulated premises; a checked empty clause proves inconsistency. Deletions can be ignored in a RUP-only proof. This establishes (S) without an assumption of periodicity.
+
+Average (S) over all affine translates of the frame set; each frame is counted 125 times up to a boundary term. Thus
+\[
+ \rho\ge b_s+\frac{4\cdot10^{11}}{125\cdot2\cdot10^{13}}
+ =\frac{3183418181817}{10^{13}}.
+\]
+Together with the known \(9/28\) construction this proves the second claim.
+
+\section{The truncated trihexagonal grid}
+Represent each old triangular-lattice edge by its unique incident up triangle and the opposite corner index \(d\). A new vertex records the edge, its incident triangle side \(s\), and endpoint \(k\). Flipping \(s\) or \(k\) gives edges of a square; a bridge joins the other edge at the same corner of the same triangle. Around each old triangle and old vertex these bridges alternate with square edges to give a hexagon and a dodecagon. There are three squares, hence twelve vertices, per cell. A metric realization places the incidence near endpoint \(p\) of edge \(pq\) at \(p+t(q-p)+h n\), with \(n\) the inward unit normal, \(h=1/(6+2\sqrt3)\), and \(t=(2+\sqrt3)h\). The square sides \(2h\) and \(1-2t\) equal the corner cut side \(t-\sqrt3h\). The construction partitions each old triangle into edge strips, a central hexagon and corner sectors; the sectors meet around old vertices to form regular dodecagons. The independent verifier reconstructs adjacency in \(\mathbb Q(\sqrt3)\).
+
+The square-star certificate has 169 allowed states per square type and 7400 compatible pairs per bridge type. Write \(a_d\) for the stored constant of square type \(d\), with \(\sum_d a_d=432\), and \(F(e,k)\) for the integer potential of square \(e\) in its allowed star state at port \(k\). If \(c_e\) is the number selected on its four central sites, set \(S(e)=84c_e-a_d+\sum_k F(e,k)\). For a bridge joining ports \(k,l\) of squares \(e,f\), set \(E(e,f)=-F(e,k)-F(f,l)\). The verifier checks both slacks are nonnegative on the full allowed star and pair domains. Their combined sum is \(84c-432n+O(|\partial n|)\) on a region of \(n\) cells with \(c\) selected vertices, since the two port potentials cancel at every internal bridge. In the square-adjacency graph (the kagome grid), take the two triangular face types and the hexagonal face type. For a face \(f\), put
+\[
+ L_f=483\left(\sum_{e\in f}S(e)+2\sum_{\text{bridges in }f}E\right)
+        +\epsilon_f\sum_{\text{bridges in }f} w,
+\]
+where \(\epsilon_f=1\) for triangular faces and \(-1\) for hexagonal faces, with stored integer pair weights \(w\). Independent finite dynamic programming verifies the minima \(22918,22918,-43620\) over all closed compatible walks. Each signed pair weight cancels between the two face families, and each slack is counted four times including the displayed multiplicity. Subtract the minima to obtain nonnegative face charges with total mean \(4\cdot483\cdot1008(\rho-104605/243432)\).
+
+Next add signed overlap potentials, scaled by \(10^6\), between the three face types. The three verified minima are \(17597806003,17597806003,-34343141424\). Every omitted high-charge word is covered by the original cutoff plus one and the worst possible signed table values. This gives the intermediate bound \(418846235291/973728000000\). Group the three nonnegative face residuals at fixed translated offsets into a 44-site cluster, and add three further overlap transfers with minimum 11794846; the high-tail bound is 11794848. The resulting nonnegative charge \(H\) has mean
+\[
+ 1947456000000(\rho-b_t),\qquad b_t=\frac{209426066357}{486864000000}.
+\]
+All low words, shared-site projections, and high tails are independently checked. In particular, enumeration of the coupled low palette yields 2532 masks before the final transfer check.
+
+The final obstruction is supplied by three finite sets of translated cluster centers:
+\[
+ \begin{array}{c|rrr}
+ \text{threshold}&10^8&5\cdot10^8&10^9\\
+ \text{number of centers}&17&20&25.
+ \end{array}
+\]
+Each set must contain a charge at least the indicated threshold. The checker derives the original hitting constraints on the common 444-site region, verifies every local clause on all low-charge words, and reconstructs each formula. For a smaller threshold it is safe to reuse clauses verified at any larger threshold: the set of words below the smaller threshold is a subset. The three contradictions are established by checked RUP traces. The two smaller sets use subsets of the 25 centers; constraints on original sites remain valid even outside the selected cluster centers.
+Lemma~\ref{lem:threshold} yields
+\[
+ \rho\ge b_t+
+ \frac{10^8/17+4\cdot10^8/20+5\cdot10^8/25}{1947456000000}
+ =\frac{3560438128069}{8276688000000}.
+\]
+The upper bound \(45/104\) is from~\cite{tsujimura}. The third claim follows.
+
+\section{The hexagonal grid}
+Use brick coordinates \((x,y)\in\Z^2\), with horizontal neighbors \((x\pm1,y)\) and the vertical neighbor \((x,y+(-1)^{x+y})\).
+The faces are translations of
+\[
+ ((0,0),(1,0),(2,0),(2,1),(1,1),(0,1))
+\]
+by vectors of even coordinate sum. Each face has six neighboring faces, with displacements
+\((-1,-1),(1,-1),(2,0),(1,1),(-1,1),(-2,0)\).
+The union of a face with these neighbors contains 24 sites. We use the integer discharging tables of Tsujimura~\cite{tsujimura}, with denominator 66220, and reconstruct their charge floors and overlap payments from the cited verification archive. No author-supplied executable is used by our checker.
+
+The pooled nonnegative charge at a face is three times its integer surplus above 9240 plus the six incident vertex retained excesses. Each vertex is counted at three faces. The published cancellation identity gives mean
+\[
+ 3\cdot165\cdot66220\cdot2\,(\rho-18/43).
+\]
+A 24-site word determines an integer central base \(B\) including the outgoing requests. The true charge is \(B-3\sum\text{incoming requests}\). The original sparse request table has 80 nonzero entries. The maximum over all entries agreeing with known bits (including zero) gives a safe upper bound on an incoming request, so subtracting it gives a safe lower bound on the charge.
+
+For each of \(t=500000,750000\), enumerate all \(2^{24}\) masks, retaining the 5777479 satisfying the necessary local hitting rows. Under \(H<t\), use the original envelope to retain only words whose lower estimate is below \(t\). Prune once by requiring compatible words at neighboring centers. Join seven such words, using every original shared bit and every necessary hitting row contained in the 54-site union. For each of the seven centers, bound every incoming request using all bits known on the union. Reject the joined word if any of these seven lower charge estimates is at least \(t\). A real code with all charges below \(t\) within distance two of the central face necessarily survives these operations.
+
+Finally, require compatibility between the joined words at a specified finite set of centers. Synchronous elimination of words having no compatible word at another center with common sites empties a domain. The initial low palettes have sizes 125577 and 155016, respectively; after nearest-neighbor pruning they have sizes 1278 and 1962. The seven-word checks leave 5217 and 16398 joined words, respectively. The verified dependency supports consist of 155 and 215 face centers. Therefore every translate of the first support contains a face with \(H\ge500000\), and every translate of the second contains a face with \(H\ge750000\).
+
+The frequencies of these defects admit a further improvement.
+
+\begin{lemma}[Covering surplus]\label{lem:cover}
+Let \(S\) be a finite set of \(m\) points in a lattice, and let \(D\) be a set meeting every translate of \(S\). Suppose that the simultaneous conditions \(0\in D\) and \(|D\cap(t+S)|=1\) for \(k\) specified translations \(t\) are inconsistent. Then the lower density of \(D\) along expanding regions with negligible fixed-width boundary is at least \(k/(km-1)\).
+\end{lemma}
+\begin{proof}
+Write \(e(t)=|D\cap(t+S)|-1\ge0\). If \(0\in D\), at least one of the specified integer surpluses is positive. Hence \(\mathbf1_D(0)\le\sum_t e(t)\). Translate and average. If \(p\) is the selected fraction in the averaging region, then \(p\le k(mp-1)+o(1)\). Rearrangement proves the claim.
+\end{proof}
+
+For the two supports, finite exact-one contradictions are verified with six and nine translations respectively. The certificate gives all support coordinates and translated rows. Starting from the selected origin, an exact-one row containing a selected site forces every other site in that row to be absent; a row with all but one site absent forces its last site to be selected. Three synchronous rounds yield contradictions in both cases. Independent replay also checks examples admitting exact-one covers, and rejects an empty set of contradictory rows. Thus
+\[
+ p_{500000}\ge\frac6{929},\qquad
+ p_{750000}\ge\frac9{1934}.
+\]
+Using the two nested indicator levels, the fourth claim of Theorem~\ref{thm:main} follows:
+\[
+ \rho\ge \frac{18}{43}+
+ \frac{500000(6/929)+250000(9/1934)}
+ {3\cdot165\cdot66220\cdot2}
+ =\frac{41094989009}{98155651209}.
+\]
+The upper bound \(53/126\) is due to Salo and T\"orm\"a~\cite{salotorma}.
+
+\section{Limits of local certificates and remaining questions}
+A locally admissible word need not extend to an infinite code. This distinction is important when optimizing discharging inequalities.
+Suppose a rational distribution on allowed words in a fixed window has equal projected marginals at both ends of every overlap used by a transfer. The expected transfer is then zero for every possible table on that overlap. Taking expectations of a pointwise proposed inequality bounds its possible constant by the expected original charge.
+
+For the 20-site snub-square window, a rational distribution on 88 allowed masks has identical projected marginals for every affine overlap and expected residual \(26/11\). With the normalization used above, this gives the ceiling \(7/22\) for lower bounds obtained by this fixed-window pairwise-transfer template. The actual unrestricted lower bound proved in Section 4 exceeds it. For the 24-site hexagonal window, a distribution on 146 masks has equal translated overlap marginals and central occupancy \(23/55\). All its supported words have zero lower-envelope charge, so the corresponding envelope-based template has ceiling \(18/43\). These are exact statements about the specified proof classes, not upper bounds for the infinite graphs. The finite distributions are not asserted to be global code distributions. The supplementary rational weights are checked by summing all projected probabilities exactly.
+
+There is also a limitation to constructive searches. Let \(C_0\) be a periodic identifying code. If a finite replacement with fixed exterior reduces its cardinality, sufficiently widely separated periodic repetitions of that replacement yield a code of smaller density. Conversely, suppose an identifying code has graph-ball limsup density strictly below the periodic density \(u\) of \(C_0\), at some center. Choose \(\varepsilon>0\) such that its large-ball fractions are below \(u-2\varepsilon\). For any fixed sufficiently large side length \(L\), partition the cells into \(L\)-squares. Lemma~\ref{lem:avg} shows that partial squares occupy a vanishing proportion of a large ball; consequently some complete square has selected fraction at most \(u-\varepsilon\). Fill its boundary strip of fixed width with selected sites, and transplant it into a translate of \(C_0\). The width can be chosen to exceed the coordinate span of every hitting row. Every row crossing the interface is either unchanged or hit by the filled strip. The boundary overhead is linear in the side length, while the saving is quadratic. Averaging over the finitely many phases of \(C_0\) gives a phase with a strictly cheaper replacement. Thus optimality is equivalent to absence of \emph{all} finite improving replacements, but excluding replacements below a given size is not in general sufficient.
+
+For the known \(53/126\) hexagonal construction, we checked all 63 relative translations of a \(5\times5\) cell square, with 50 sites per square. In each case the fixed-exterior hitting formula and a cardinality bound one below the existing occupancy are inconsistent. Independent RUP replay verifies the 63 contradictions (120952 proof lines including deletions). This excludes improvement in such squares only. Comparable bounded searches on the other two open grids did not find a new construction and did not give a complete exclusion.
+
+The remaining unrestricted gaps, in percentage points of selected density, are about \(0.309\), \(0.252\), and \(0.196\). The fixed-window ceilings and the incomplete constructive searches motivate seeking new structural inequalities or constructions rather than claiming exact values from finite exclusions. We leave these three exact densities open.
+
+\section{Computational evidence}
+The finite data and the checker are integral parts of the computer-assisted proofs. The supplementary manifest identifies the exact files, their digests, the replay commands, and the separation between original data and cited external data. Integer checks are used for the mathematical inequalities and probability distributions. Optimization was used for discovery, not accepted as evidence of an inequality without verification. For the SAT-based portions the reconstructed encodings and the checked contradiction traces, rather than a solver's status alone, establish the finite claims.
+
+Some component identities and numerical inequalities have also been checked in Lean; the complete infinite-graph theorem has not been formalized in a single Lean proof. The present argument is a computer-assisted mathematical proof with an analytical globalization step, not a claim of end-to-end formal verification.
+
+\paragraph{Research and writing assistance.}
+OpenAI ChatGPT was used extensively in the development of the mathematical arguments, the implementation and checking of the computational certificates, and the drafting and revision of the manuscript. The computational checks and their limitations are described explicitly. This manuscript has not undergone peer review.
+
+\begin{thebibliography}{9}
+\bibitem{sampaio} R. Sampaio, \emph{Identifying codes of Archimedean grids}, arXiv:2610.32192v4, 19 November 2026. \url{https://arxiv.org/abs/2610.32192v4}.
+\bibitem{tsujimura} Y. Tsujimura, \emph{Density bounds for identifying codes in the hexagonal and truncated trihexagonal grids}, preprint v2.0.0, 11 November 2026. \url{https://doi.org/10.5281/zenodo.24136377}.
+\bibitem{salotorma} V. Salo and I. T\"orm\"a, \emph{Finding codes on infinite grids automatically}, Fundamenta Informaticae 191 (2024), nos. 3--4. \url{https://doi.org/10.3233/FI-242186}.
+\bibitem{stolee} D. Stolee, \emph{Automated discharging arguments for density problems in grids}, arXiv:1409.5922. \url{https://arxiv.org/abs/1409.5922}.
+\bibitem{inoue} T. Inoue and Y. Nakamura, \emph{Ehrhart theory on periodic graphs}, Algebraic Combinatorics 7 (2024), 969--1010. \url{https://doi.org/10.5802/alco.367}.
+\end{thebibliography}
+\end{document}

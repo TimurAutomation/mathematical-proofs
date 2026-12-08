@@ -1,0 +1,416 @@
+{
+  "schema": "open-math-lab.verification-summary/v1",
+  "status": "MAINTAINER_SUMMARY_OF_ACCEPTED_EVIDENCE",
+  "repository": "https://github.com/TimurAutomation/domination-in-perforated-grids",
+  "release": "v3",
+  "exact_commit": "d16d6d9aad2aff3b7ff8428931f9342cad479f81",
+  "lean": "4.36.0",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_lock": {
+    "file": "source-lock.json",
+    "sha256": "f523c3e96601f1764de6fc9fa0fb7e0a10d66fdb0e007384fa1af806fb0bb8b1",
+    "entries": 369
+  },
+  "config_sha256": "ffc3db7f841d5dc3c5e046208652be1ff48c4f947457ec5b0a521a53da816014",
+  "targets": [
+    "M11ConnectedFrame.main",
+    "M11CountSpec.main",
+    "M11FrameSpec.main",
+    "M11FSpec.main",
+    "M11GSpec.main",
+    "M11KingSpec.main",
+    "M11FamilySpec.main",
+    "M11GapCountSpec.main",
+    "M11GapSpec.main",
+    "M11TransferSpec.main",
+    "M11MaskSpec.main",
+    "M11RectSpec.main",
+    "M11ResidualSpec.main",
+    "M11StripSpecE.main",
+    "M11StripSpecG.main",
+    "M11StripSpecG4.main",
+    "OMA.S_oeis_a291775.main"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "engines": [
+    {
+      "name": "Comparator (NanoDa and stock Lean)",
+      "accepted_targets": 17,
+      "qualification": "Inner process exit zero; later outer receipt-read error"
+    },
+    {
+      "name": "Con-Leche",
+      "accepted_declarations": 150582
+    },
+    {
+      "name": "Con-Ron",
+      "accepted_declarations": 150586,
+      "engine_commit": "88739d4e24951e72d7447b83ac4d79c6cd643dd8"
+    },
+    {
+      "name": "Lean4Lean",
+      "checked_declarations": 150583,
+      "exit": 0
+    }
+  ],
+  "evidence": {
+    "public_supplement": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/publication/VERIFICATION-SUPPLEMENT.md",
+    "supplement_sha256": "667942f2167908989d38586a535ffde7efe051be6fadfde78feb39da4b023200",
+    "proof_export_sha256": "902e038d2ff024101d737153626f0274b144cde5fd7b154fba94d0e24306e019",
+    "challenge_sha256": "a5045d88b4b0be2b0585de41659318d037665004b5aa9c25631df4ef80f4d97a",
+    "solution_sha256": "7e50cda2c3ffe5d5c95749d2f1c1779290bbeecc34eea06d85e1f77c0ae2654f"
+  },
+  "limitations": "Existing accepted run summarized, no new kernel replay; declaration counts include dependencies and differ by engine conventions. No third-party peer review, independent reproduction, signature or official badge asserted.",
+  "paper_claims": {
+    "thm:bounds": {
+      "number": "1",
+      "page": 6,
+      "scope": "analytic_with_supporting_lemmas_not_separate_target",
+      "qualification": "Analytic port-incidence and constructive bounds; supporting Lean lemmas exist, no separate configured target for the entire theorem.",
+      "primary_targets": []
+    },
+    "thm:frames": {
+      "number": "2",
+      "page": 6,
+      "scope": "multiple_case_targets_not_one_whole_theorem",
+      "qualification": "Formal targets cover specified frame hypotheses, elongation and residual cases; not an assertion that the whole combined paper theorem is a single compared declaration.",
+      "primary_targets": [
+        "M11GSpec.main",
+        "M11FSpec.main",
+        "M11ResidualSpec.main"
+      ]
+    },
+    "thm:staircase": {
+      "number": "3",
+      "page": 7,
+      "scope": "configured_target",
+      "qualification": "Exact under unique diagonal extrema.",
+      "primary_targets": [
+        "M11MaskSpec.main"
+      ]
+    },
+    "thm:rect": {
+      "number": "4",
+      "page": 9,
+      "scope": "configured_target",
+      "qualification": "Exact full rectangles; formal k uses H.card under full-box hypotheses.",
+      "primary_targets": [
+        "M11RectSpec.main"
+      ]
+    },
+    "thm:transfer": {
+      "number": "5",
+      "page": 10,
+      "scope": "configured_target",
+      "qualification": "Exact arbitrary finite mask recurrence.",
+      "primary_targets": [
+        "M11TransferSpec.main"
+      ]
+    },
+    "thm:gap": {
+      "number": "6",
+      "page": 12,
+      "scope": "configured_lower_and_upper_bounds_not_exact_minima",
+      "qualification": "Connected family is the main target; other targets are related distinct finite/separated/frame results, not asserted proof dependencies.",
+      "primary_targets": [
+        "M11ConnectedFrame.main"
+      ]
+    },
+    "thm:near-square": {
+      "number": "7",
+      "page": 14,
+      "scope": "count_and_optimality_targets",
+      "qualification": "Count target counts sets of size 2B+1; rectangle target supplies optimality in near-square cases.",
+      "primary_targets": [
+        "M11CountSpec.main",
+        "M11RectSpec.main"
+      ]
+    },
+    "thm:width-three": {
+      "number": "8",
+      "page": 16,
+      "scope": "configured_target_stated_domains",
+      "qualification": "Exact counts on the stated domains.",
+      "primary_targets": [
+        "M11StripSpecE.main"
+      ]
+    },
+    "thm:narrow-strips": {
+      "number": "9",
+      "page": 16,
+      "scope": "multiple_targets_stated_domains",
+      "qualification": "Widths one, two, four with stated modes.",
+      "primary_targets": [
+        "M11StripSpecG.main",
+        "M11StripSpecG4.main"
+      ]
+    },
+    "thm:growth": {
+      "number": "10",
+      "page": 16,
+      "scope": "count_lower_bound_and_optimality_targets",
+      "qualification": "Growth target counts sets of specified size; rectangle target supplies optimality.",
+      "primary_targets": [
+        "M11StripSpecG.main",
+        "M11RectSpec.main"
+      ]
+    },
+    "thm:king": {
+      "number": "11",
+      "page": 17,
+      "scope": "configured_target_separate_adjacency",
+      "qualification": "Separate periodic Chebyshev adjacency model.",
+      "primary_targets": [
+        "M11KingSpec.main"
+      ]
+    }
+  },
+  "formal_target_index": {
+    "OMA.S_oeis_a291775.main": {
+      "role": "known_baseline",
+      "paper_theorems": [],
+      "related_paper_theorems": [],
+      "module": "Solution.lean",
+      "source_sha256": "c5892bb583da3fcc77875d075b5795f537c0533d82a9206dc606ada746928c4e",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/Solution.lean#L53-L61",
+      "line_start": 53,
+      "line_end": 61
+    },
+    "M11ConnectedFrame.main": {
+      "role": "paper_correspondence",
+      "paper_theorems": [
+        "thm:gap"
+      ],
+      "related_paper_theorems": [],
+      "module": "SolutionConnectedFrame.lean",
+      "source_sha256": "cb2ae26fc836cc24243e69a2d1ecd738d214eadb8ec9d6821a39a5b640b79c32",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionConnectedFrame.lean#L9-L16",
+      "line_start": 9,
+      "line_end": 16
+    },
+    "M11CountSpec.main": {
+      "role": "paper_correspondence",
+      "paper_theorems": [
+        "thm:near-square"
+      ],
+      "related_paper_theorems": [],
+      "module": "SolutionCount.lean",
+      "source_sha256": "c892a70665ec7129d1b92eb2ffa70d4cfb38c704bd3a394842ab21f21b9bba45",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionCount.lean#L14-L21",
+      "line_start": 14,
+      "line_end": 21
+    },
+    "M11FrameSpec.main": {
+      "role": "related_auxiliary",
+      "paper_theorems": [],
+      "related_paper_theorems": [
+        "thm:gap"
+      ],
+      "module": "SolutionFrameGap.lean",
+      "source_sha256": "1a72c0ef48313cf6a9b64850ac9782597e442c059391c2dfb405a8a65f138906",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionFrameGap.lean#L12-L18",
+      "line_start": 12,
+      "line_end": 18
+    },
+    "M11FSpec.main": {
+      "role": "paper_correspondence",
+      "paper_theorems": [
+        "thm:frames"
+      ],
+      "related_paper_theorems": [],
+      "module": "SolutionFrontier.lean",
+      "source_sha256": "af12f204dbfbe003a2fb46e64aa24e89b7f25ff4958867e7c723e61479b741b0",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionFrontier.lean#L17-L32",
+      "line_start": 17,
+      "line_end": 32
+    },
+    "M11GSpec.main": {
+      "role": "paper_correspondence",
+      "paper_theorems": [
+        "thm:frames"
+      ],
+      "related_paper_theorems": [],
+      "module": "SolutionGeneral.lean",
+      "source_sha256": "6e0eba13e72014a71a19e3107b49d2a604ab39c3501011725abd9109d24d43f2",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionGeneral.lean#L21-L34",
+      "line_start": 21,
+      "line_end": 34
+    },
+    "M11KingSpec.main": {
+      "role": "paper_correspondence",
+      "paper_theorems": [
+        "thm:king"
+      ],
+      "related_paper_theorems": [],
+      "module": "SolutionKing.lean",
+      "source_sha256": "1ed07cbf3fcd2924a9326dc01fc969c8dd495d7e47f74535ffb6e9c8eec62a62",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionKing.lean#L18-L29",
+      "line_start": 18,
+      "line_end": 29
+    },
+    "M11MaskSpec.main": {
+      "role": "paper_correspondence",
+      "paper_theorems": [
+        "thm:staircase"
+      ],
+      "related_paper_theorems": [],
+      "module": "SolutionMask.lean",
+      "source_sha256": "ebe2c11dc84e3efb9d61bfbf26ebf3e1e10c91edf5c264d74e530cc62971c03d",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMask.lean#L37-L52",
+      "line_start": 37,
+      "line_end": 52
+    },
+    "M11FamilySpec.main": {
+      "role": "related_auxiliary",
+      "paper_theorems": [],
+      "related_paper_theorems": [
+        "thm:gap"
+      ],
+      "module": "SolutionMaskFamily.lean",
+      "source_sha256": "a60cbc24c30975f8b60c0170008b2cdb1ced409c02cc7955657a67d1270b0da1",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskFamily.lean#L28-L33",
+      "line_start": 28,
+      "line_end": 33
+    },
+    "M11GapSpec.main": {
+      "role": "related_auxiliary",
+      "paper_theorems": [],
+      "related_paper_theorems": [
+        "thm:gap"
+      ],
+      "module": "SolutionMaskGap.lean",
+      "source_sha256": "c854db49eff3d6b929ab2790dd67cff385110c3442cea22cd054373318b8bf6e",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskGap.lean#L12-L20",
+      "line_start": 12,
+      "line_end": 20
+    },
+    "M11GapCountSpec.main": {
+      "role": "related_auxiliary",
+      "paper_theorems": [],
+      "related_paper_theorems": [
+        "thm:gap"
+      ],
+      "module": "SolutionMaskGapCount.lean",
+      "source_sha256": "f15e346630dbc70b9cac2718258e47524e8da14cad66a4d28b38eb68fe6a1da6",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskGapCount.lean#L17-L35",
+      "line_start": 17,
+      "line_end": 35
+    },
+    "M11TransferSpec.main": {
+      "role": "paper_correspondence",
+      "paper_theorems": [
+        "thm:transfer"
+      ],
+      "related_paper_theorems": [],
+      "module": "SolutionMaskTransfer.lean",
+      "source_sha256": "ed6bfa1b53fc8ba1ce89413cf4f4a23f0e8d6494cc6db76cd0b1d759b9d48c03",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskTransfer.lean#L27-L52",
+      "line_start": 27,
+      "line_end": 52
+    },
+    "M11RectSpec.main": {
+      "role": "paper_correspondence",
+      "paper_theorems": [
+        "thm:rect",
+        "thm:near-square",
+        "thm:growth"
+      ],
+      "related_paper_theorems": [],
+      "module": "SolutionRect.lean",
+      "source_sha256": "d7574f78a48523d170d512e4412998bc4cff865e1d0c647326856d112acd17a0",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19",
+      "line_start": 11,
+      "line_end": 19
+    },
+    "M11ResidualSpec.main": {
+      "role": "paper_correspondence",
+      "paper_theorems": [
+        "thm:frames"
+      ],
+      "related_paper_theorems": [],
+      "module": "SolutionResidual.lean",
+      "source_sha256": "6b0758499342d70461bbfbd31e93291b4f95b9393f0edce59d5d5df7b1d55a85",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionResidual.lean#L48-L66",
+      "line_start": 48,
+      "line_end": 66
+    },
+    "M11StripSpecE.main": {
+      "role": "paper_correspondence",
+      "paper_theorems": [
+        "thm:width-three"
+      ],
+      "related_paper_theorems": [],
+      "module": "SolutionStripE.lean",
+      "source_sha256": "b31bcded953038de72e594130ff4da494c6c2438ad799db8e4684ce0e1cc4482",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripE.lean#L24-L28",
+      "line_start": 24,
+      "line_end": 28
+    },
+    "M11StripSpecG.main": {
+      "role": "paper_correspondence",
+      "paper_theorems": [
+        "thm:narrow-strips",
+        "thm:growth"
+      ],
+      "related_paper_theorems": [],
+      "module": "SolutionStripG.lean",
+      "source_sha256": "07119be5c9a50af3ad8fd905e3b0db57656a2790b1e636c06398631c713a330f",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48",
+      "line_start": 25,
+      "line_end": 48
+    },
+    "M11StripSpecG4.main": {
+      "role": "paper_correspondence",
+      "paper_theorems": [
+        "thm:narrow-strips"
+      ],
+      "related_paper_theorems": [],
+      "module": "SolutionStripG4.lean",
+      "source_sha256": "c82f434766ca34de0f952b6fecbff7b460868970af7bded6ea7898f584a9633f",
+      "source_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG4.lean#L23-L26",
+      "line_start": 23,
+      "line_end": 26
+    }
+  },
+  "scope_note": "11 manuscript theorems and 17 exact Comparator targets are different units. Mapping is an editorial scope judgment backed by the exact paper and accepted source; no new proof replay or kernel dependency inference. The paper page projection here refers to the local revised manuscript; release and exact_commit identify the accepted public v3 proof snapshot, not a new release. No proof acceptance is extended.",
+  "local_manuscript": {
+    "status": "local author-review candidate; no new release",
+    "pdf_sha256": "5aa86cc01ee1fc5982c532dd1f5d34fec86c409b00e44b2f0991dad2a72f1b79",
+    "tex_sha256": "2e7283f959b8129af75d00e3b518498b8567c0fc472cbcb59cb4a6afd412bf27",
+    "pages": 20
+  },
+  "finite_census": {
+    "scope": "free connected coarse polyominoes up to eight cells, ordinary and independent exact row DP; modulo D4",
+    "entry": "publication/census/verification/LeafPortProof.py",
+    "arguments": [
+      "--exact-gap-census",
+      "8"
+    ],
+    "input_sha256": {
+      "verification/LeafPortProof.py": "d040879bc481f0c37ec8cfd25d3d0a440c78d893cd46f53b84181a93ebb45c42",
+      "check.py": "2c504ba051fa7c098105db52a2496d9f8849bdb2e398543e0dc6661ac79bbc6f"
+    },
+    "accepted_output_sha256": "5d07a895a7662b8c1cc3bcd94550860ed20e58c1941ca172cba1857d61fee3fc",
+    "accepted_result_sha256": "1634e2b2dc2fc19602d01a06a75a3f5ac0a74eaf47a7db26c4e620c501afe70e",
+    "counts": [
+      1,
+      1,
+      2,
+      5,
+      12,
+      35,
+      108,
+      369
+    ],
+    "total": 533,
+    "first_gap_size": 8,
+    "gap_classes": 3,
+    "symmetry_controls": 8,
+    "component_product": true,
+    "status": "retained exact finite run, not new replay; not an unbounded classification"
+  }
+}

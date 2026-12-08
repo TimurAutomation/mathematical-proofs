@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite the preprint."
+title: "Exact density and improved bounds for identifying codes in Archimedean grids"
+type: software
+authors:
+  - family-names: Bakhodirkhodzhaev
+    given-names: Timur
+version: 1.0.0
+date-released: 2026-11-29
+repository-code: "https://github.com/biktoklo3-byte/identifying-codes-archimedean"
+license: MIT
+preferred-citation:
+  type: report
+  title: "Exact density and improved bounds for identifying codes in Archimedean grids"
+  authors:
+    - family-names: Bakhodirkhodzhaev
+      given-names: Timur
+  year: 2026
+  url: "https://github.com/biktoklo3-byte/identifying-codes-archimedean"

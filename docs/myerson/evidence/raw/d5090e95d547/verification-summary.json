@@ -1,0 +1,91 @@
+{
+  "schema": "open-math-lab.verification-summary/v1",
+  "status": "MAINTAINER_SUMMARY_OF_ACCEPTED_EVIDENCE_NOT_SIGNED",
+  "repository": "https://github.com/TimurAutomation/myerson-permutation-matrix-support",
+  "release": "v1.0.2 (published immutable proof source)",
+  "exact_commit": "b1d1a4f1acd0dc540c913b27926575a30f75965c",
+  "lean": "4.36.0",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_lock": {
+    "file": "source-lock.json",
+    "sha256": "0cfff654856aa477dcfd7226689d25697e44e3d63e2cecc1ccccf66ef2ae7974",
+    "entries": 141
+  },
+  "config_sha256": "930bc37f97cea7a2d697120da294acb3c8bcb2443e2c2f092598a874c88789a6",
+  "targets": [
+    "Myerson.exact_support"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "engines": [
+    {
+      "name": "Lean/Comparator/NanoDa",
+      "accepted": "exact statement 1 December; negative control rejected"
+    },
+    {
+      "name": "Con-Leche",
+      "exit": 0,
+      "scope": "same accepted solution export 2 December"
+    },
+    {
+      "name": "Con-Ron",
+      "exit": 0,
+      "scope": "same accepted solution export 2 December"
+    },
+    {
+      "name": "Lean4Lean",
+      "exit": 0,
+      "scope": "same accepted solution export 2 December"
+    }
+  ],
+  "exports": {
+    "ExactSupportChallengeDev.ndjson": "314da8a3a79f74172b432d80f03578334e779a3c530eacd9c0ec4b7c174ffd4f",
+    "ExactSupportSolutionDev.ndjson": "f75b9bba04e92f6df9b88ec3d2b446da0173dbc39e7f185ffda127ee2ba3b165"
+  },
+  "proof_export_archive": {
+    "filename": "Myerson-Proof-Exports.zip",
+    "sha256": "350615c95db02d3ecd819548bb890379e5774eafd670f38e0dd09f39a0c5a400"
+  },
+  "verification": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/VERIFICATION.md",
+  "limitations": "139-module solution closure plus two statement controls; 141-source replay in December 2026. Reused accepted evidence, no new kernel replay. Local classical manuscript review is not independent peer review.",
+  "manuscript": {
+    "article": {
+      "source_sha256": "697b26259acc80bd1bb710f6d2ae7fb5ccf8e41b7189acc1d37f79715464b9c5",
+      "pdf_sha256": "5c04a3e30e50c254ca2b250a3d07880e3dc570c9dd6fe38211b1e2f12b91dbfa",
+      "pages": 11
+    },
+    "supplement": {
+      "source_sha256": "b1dbc7022389827f2d479007e273f0e4561d60c421188fcb6d8c6bc470462ad5",
+      "pdf_sha256": "d474cf42fa9d659d4cf54363674339c82d423f55eb57be5de8d7511ec0fb23ac",
+      "pages": 48
+    },
+    "status": "Edition 1.0.3, manuscript revised 8 December 2026; exact accepted proof sources unchanged. The English article and its necessary supplement are canonical.",
+    "russian": {
+      "article": {
+        "source_sha256": "71f1598fc73a73588354d42972e8c29720ca45dda31363ca58be4fdc4d9c36ab",
+        "pdf_sha256": "4fb9dde6f4864f4a1ea7cfa8fdde05b8f62ab5f357da9949e97ae51691c47a83",
+        "pages": 13
+      },
+      "supplement": {
+        "source_sha256": "d6cec6034113f8b2b18ea8ec7679bd689b79017ca8984219becc216cd8fbca48",
+        "pdf_sha256": "ac696341db30da5bff56cfad6dd3d03f33e3f93814629adbeb67c4cc7158616a",
+        "pages": 55
+      }
+    },
+    "statement_readers": {
+      "locales": [
+        "en",
+        "ru",
+        "ja",
+        "es",
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "statements_per_locale": 12,
+      "review_scope": "author-side; no independent linguistic certification"
+    }
+  }
+}

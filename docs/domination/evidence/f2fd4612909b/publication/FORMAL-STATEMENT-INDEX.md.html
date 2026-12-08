@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Exact formal statements and verification scope | Timur Automation</title><link rel="stylesheet" href="../../../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../../style.css"><link rel="stylesheet" href="../../../../portal.css"><link rel="stylesheet" href="../../../../reading-design.css"><script src="../../../../theme-init.js"></script><script defer src="../../../../portal.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="../../../../index.html">Timur Automation</a><nav aria-label="Research"><a href="../../../../index.html">Research</a> <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false"><span aria-hidden="true">☾</span></button></div></header><main id="content" class="shell"><div class="breadcrumb"><a href="../../../index.html#verification" data-portal-back="{&quot;en&quot;: {&quot;href&quot;: &quot;../../../index.html&quot;, &quot;label&quot;: &quot;Back to paper&quot;}, &quot;ru&quot;: {&quot;href&quot;: &quot;../../../../ru/domination/index.html&quot;, &quot;label&quot;: &quot;К статье&quot;}, &quot;es&quot;: {&quot;href&quot;: &quot;../../../../es/domination/index.html&quot;, &quot;label&quot;: &quot;Volver al artículo&quot;}, &quot;ja&quot;: {&quot;href&quot;: &quot;../../../../ja/domination/index.html&quot;, &quot;label&quot;: &quot;論文に戻る&quot;}, &quot;zh-Hans&quot;: {&quot;href&quot;: &quot;../../../../zh-Hans/domination/index.html&quot;, &quot;label&quot;: &quot;返回论文&quot;}, &quot;zh-Hant&quot;: {&quot;href&quot;: &quot;../../../../zh-Hant/domination/index.html&quot;, &quot;label&quot;: &quot;返回論文&quot;}}">Back to paper · Verification</a></div><article class="evidence-page"><h1>Exact formal statements and verification scope</h1><p class="source-note">publication/FORMAL-STATEMENT-INDEX.md · Git blob snapshot f2fd4612909b</p><p class="source-note">Original English source · <code>f2fd4612909b</code> · <a href="../../raw/f2fd4612909b/publication/FORMAL-STATEMENT-INDEX.md" download>Download original</a></p><p>Write B for the coarse-mask size, gamma and i for minimum dominating and independent dominating cardinality, and c_o and c_i for their separate optimum multiplicities. The table maps exact formal declarations to mathematical results and supporting lemmas.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Exact declaration in ChallengeAll</th>
+<th>Plain-language mathematical content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../d16d6d9aad2a/Solution.lean.html#L53-L61">OMA.S_oeis_a291775.main</a></td>
+<td>Known carpet baseline: both minima are 2*8^(n-1)+2 for n&gt;=2.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionGeneral.lean.html#L21-L34">M11GSpec.main</a></td>
+<td>Complete framed mask, w,h&gt;=3, a blocked inward diagonal cell in each opposite-corner pair, and exactly two monotone extrema in one diagonal orientation: both minima are 2B+2.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionFrontier.lean.html#L17-L32">M11FSpec.main</a></td>
+<td>Elongated complete frame (w+1&lt;h or h+1&lt;w): ordinary minimum at least 2B+2; exactly that with an independent witness when the stated source-plus-sink count is two.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionRect.lean.html#L11-L19">M11RectSpec.main</a></td>
+<td>Full rectangle w,h&gt;=3: both minima 2wh+1 if abs(w-h)&lt;=1, else 2wh+2.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionMask.lean.html#L37-L52">M11MaskSpec.main</a></td>
+<td>Complete frame with unique source and sink in both diagonal orientations: both minima 2B+1 iff one of the four normalized staircase thresholds succeeds, else 2B+2.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionCount.lean.html#L14-L21">M11CountSpec.main</a></td>
+<td>Number of independent dominating subsets of size 2wh+1: 4(w+h-3) on squares, 2(w+h-3) on adjacent dimensions, zero otherwise, for full rectangles w,h&gt;=3. The zero case is not the true optimum multiplicity of elongated rectangles.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionResidual.lean.html#L48-L66">M11ResidualSpec.main</a></td>
+<td>With complete frame w,h&gt;=3: a feasible good orientation gives exact 2B+1; no raw feasible orientation and at least one good orientation give exact 2B+2; an interior block without north/west/east neighbors forces the lower bound 2B+2.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionMaskTransfer.lean.html#L27-L52">M11TransferSpec.main</a></td>
+<td>For any finite mask inside the stated nonnegative box with h&gt;0, the exact executable row algorithm returns the minimum and number of minimizing vertex subsets in either domination mode. No polynomial-time claim for varying width.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionMaskGap.lean.html#L12-L20">M11GapSpec.main</a></td>
+<td>Specified eight-block example: ordinary witness of size at most 19 and every independent dominating subset has size at least 20.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionMaskGapCount.lean.html#L17-L35">M11GapCountSpec.main</a></td>
+<td>Same eight-block example: (gamma,c_o)=(19,147), (i,c_i)=(20,3834).</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionMaskFamily.lean.html#L28-L33">M11FamilySpec.main</a></td>
+<td>Separated translated copies of that example have exact minima 19n and 20n.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionFrameGap.lean.html#L12-L18">M11FrameSpec.main</a></td>
+<td>Specified complete framed 7-by-8 mask of 35 blocks: gamma=74, i=75.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionConnectedFrame.lean.html#L9-L16">M11ConnectedFrame.main</a></td>
+<td>For n&gt;=1, a connected complete framed mask of coarse width 11, height 10n+2 and 56n+22 blocks has gamma&lt;=116n+46 and i&gt;=117n+44-floor(n/2). The gap is at least ceil(n/2)-2; these bounds are not claims of exact minima.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionStripE.lean.html#L24-L28">M11StripSpecE.main</a></td>
+<td>Full coarse width 3: ordinary minimum 6h+2 and count 7098 for h&gt;=9; independent minimum 6h+2 and count 1152 for h&gt;=6.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionStripG.lean.html#L25-L48">M11StripSpecG.main</a></td>
+<td>Width 1: minimum 2h+2, ordinary count 98 and independent count 18 for h&gt;=4. Width 2: minimum 4h+2, ordinary count 992 for h&gt;=7, independent count 128 for h&gt;=5. Width 4: at least 2^floor((h-8)/3) ordinary dominating sets of size 8h+2 for h&gt;=8; the rectangle theorem supplies optimality.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionStripG4.lean.html#L23-L26">M11StripSpecG4.main</a></td>
+<td>Full coarse width 4: independent minimum 8h+2, count 4608 for h&gt;=7.</td>
+</tr>
+<tr>
+<td><a href="../../d16d6d9aad2a/SolutionKing.lean.html#L18-L29">M11KingSpec.main</a></td>
+<td>Three-column periodic king graph of height 3h with central vertex deleted from each triple, h&gt;=1: both minima h+1, exactly max(2,h) minima, every ordinary minimum independent.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The general port identity and constructive bounds support these theorems; auxiliary finite censuses and stronger analytic corollaries are not additional independently compared declarations. The arbitrary-mask algorithm is an exact recurrence, not a closed-form classification.</p>
+<h2 id="paper-theorem-to-formal-evidence">Paper theorem to formal evidence</h2>
+<p>The original carpet formula is a known baseline, not a new paper theorem. The following table distinguishes whole theorem statements, scoped formal targets, and supporting evidence. A link denotes correspondence to a checked declaration, not a complete kernel dependency graph.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Paper theorem</th>
+<th>Corresponding targets</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../Article.en.pdf#page=6">Theorem 1 (p. 6)</a></td>
+<td>Analytic proof in article</td>
+<td>Analytic port-incidence and constructive bounds; supporting Lean lemmas exist, no separate configured target for the entire theorem.</td>
+</tr>
+<tr>
+<td><a href="../../../Article.en.pdf#page=6">Theorem 2 (p. 6)</a></td>
+<td><a href="../../d16d6d9aad2a/SolutionGeneral.lean.html#L21-L34">M11GSpec.main</a>; <a href="../../d16d6d9aad2a/SolutionFrontier.lean.html#L17-L32">M11FSpec.main</a>; <a href="../../d16d6d9aad2a/SolutionResidual.lean.html#L48-L66">M11ResidualSpec.main</a></td>
+<td>Formal targets cover specified frame hypotheses, elongation and residual cases; not an assertion that the whole combined paper theorem is a single compared declaration.</td>
+</tr>
+<tr>
+<td><a href="../../../Article.en.pdf#page=7">Theorem 3 (p. 7)</a></td>
+<td><a href="../../d16d6d9aad2a/SolutionMask.lean.html#L37-L52">M11MaskSpec.main</a></td>
+<td>Exact under unique diagonal extrema.</td>
+</tr>
+<tr>
+<td><a href="../../../Article.en.pdf#page=9">Theorem 4 (p. 9)</a></td>
+<td><a href="../../d16d6d9aad2a/SolutionRect.lean.html#L11-L19">M11RectSpec.main</a></td>
+<td>Exact full rectangles; formal k uses H.card under full-box hypotheses.</td>
+</tr>
+<tr>
+<td><a href="../../../Article.en.pdf#page=10">Theorem 5 (p. 10)</a></td>
+<td><a href="../../d16d6d9aad2a/SolutionMaskTransfer.lean.html#L27-L52">M11TransferSpec.main</a></td>
+<td>Exact arbitrary finite mask recurrence.</td>
+</tr>
+<tr>
+<td><a href="../../../Article.en.pdf#page=12">Theorem 6 (p. 12)</a></td>
+<td><a href="../../d16d6d9aad2a/SolutionConnectedFrame.lean.html#L9-L16">M11ConnectedFrame.main</a></td>
+<td>Connected family is the main target; other targets are related distinct finite/separated/frame results, not asserted proof dependencies.</td>
+</tr>
+<tr>
+<td><a href="../../../Article.en.pdf#page=14">Theorem 7 (p. 14)</a></td>
+<td><a href="../../d16d6d9aad2a/SolutionCount.lean.html#L14-L21">M11CountSpec.main</a>; <a href="../../d16d6d9aad2a/SolutionRect.lean.html#L11-L19">M11RectSpec.main</a></td>
+<td>Count target counts sets of size 2B+1; rectangle target supplies optimality in near-square cases.</td>
+</tr>
+<tr>
+<td><a href="../../../Article.en.pdf#page=16">Theorem 8 (p. 16)</a></td>
+<td><a href="../../d16d6d9aad2a/SolutionStripE.lean.html#L24-L28">M11StripSpecE.main</a></td>
+<td>Exact counts on the stated domains.</td>
+</tr>
+<tr>
+<td><a href="../../../Article.en.pdf#page=16">Theorem 9 (p. 16)</a></td>
+<td><a href="../../d16d6d9aad2a/SolutionStripG.lean.html#L25-L48">M11StripSpecG.main</a>; <a href="../../d16d6d9aad2a/SolutionStripG4.lean.html#L23-L26">M11StripSpecG4.main</a></td>
+<td>Widths one, two, four with stated modes.</td>
+</tr>
+<tr>
+<td><a href="../../../Article.en.pdf#page=16">Theorem 10 (p. 16)</a></td>
+<td><a href="../../d16d6d9aad2a/SolutionStripG.lean.html#L25-L48">M11StripSpecG.main</a>; <a href="../../d16d6d9aad2a/SolutionRect.lean.html#L11-L19">M11RectSpec.main</a></td>
+<td>Growth target counts sets of specified size; rectangle target supplies optimality.</td>
+</tr>
+<tr>
+<td><a href="../../../Article.en.pdf#page=17">Theorem 11 (p. 17)</a></td>
+<td><a href="../../d16d6d9aad2a/SolutionKing.lean.html#L18-L29">M11KingSpec.main</a></td>
+<td>Separate periodic Chebyshev adjacency model.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Related auxiliary examples/families (not additional independently claimed paper theorems): <a href="../../d16d6d9aad2a/SolutionMaskFamily.lean.html#L28-L33">M11FamilySpec.main</a>, <a href="../../d16d6d9aad2a/SolutionFrameGap.lean.html#L12-L18">M11FrameSpec.main</a>, <a href="../../d16d6d9aad2a/SolutionMaskGapCount.lean.html#L17-L35">M11GapCountSpec.main</a>, <a href="../../d16d6d9aad2a/SolutionMaskGap.lean.html#L12-L20">M11GapSpec.main</a>.</p>
+<p class="source-note"><a href="https://github.com/TimurAutomation/domination-in-perforated-grids/blob/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/FORMAL-STATEMENT-INDEX.md">Original technical repository</a></p></article></main><footer class="shell site-footer"><span>Timur Automation</span><span>Formal and computational evidence does not constitute independent peer review.</span></footer></body></html>
