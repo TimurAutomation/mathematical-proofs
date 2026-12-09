@@ -4,20 +4,28 @@ Papers, mathematical results and reproducible proofs.
 
 [ORCID](https://orcid.org/0009-0009-0068-8582) · [Current publication index](research-index.json) · [Scholarly pages](https://timurautomation.github.io/mathematical-proofs/)
 
-![Research overview: identifying codes, permutation-matrix support, domination and enumeration](assets/research-overview.svg)
+![Research overview: versioned research works in reverse chronological order](assets/research-overview.svg)
 
 The source repositories and exact published releases are linked directly below. Each research page provides a reader, proof evidence, citation information and version history. The table identifies registered version DOIs where available. Registration and formal verification are not independent peer review.
 
 <!-- current-publications:start -->
 | Work / source repository | Current release | Version DOI | English PDF | Research page |
 |---|---|---|---|---|
+| [Domination in Perforated and Recursive Graphs](https://github.com/TimurAutomation/recursive-perforated-graphs) | [v1](https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1) | [10.5281/zenodo.25009801](https://doi.org/10.5281/zenodo.25009801) | [PDF](https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.pdf) | [Read](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/) |
 | [Sharp permutation-matrix support of semi-magic matrices over the field of three elements](https://github.com/TimurAutomation/myerson-permutation-matrix-support) | [v1.0.3](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3) | [10.5281/zenodo.24794302](https://doi.org/10.5281/zenodo.24794302) | [PDF](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.3/Article.en.pdf) | [Read](https://timurautomation.github.io/mathematical-proofs/myerson/) |
 | [Domination and Enumeration in Perforated Block Grids](https://github.com/TimurAutomation/domination-in-perforated-grids) | [v3-manuscript-20261208](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208) | [10.5281/zenodo.24794960](https://doi.org/10.5281/zenodo.24794960) | [PDF](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3-manuscript-20261208/Article.en.pdf) | [Read](https://timurautomation.github.io/mathematical-proofs/domination/) |
 | [Exact density and improved bounds for identifying codes in Archimedean grids](https://github.com/TimurAutomation/identifying-codes-archimedean) | [v1.0.0](https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0) | — | [PDF](https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/paper.pdf) | [Read](https://timurautomation.github.io/mathematical-proofs/identifying-codes/) |
-| [Domination in Perforated and Recursive Graphs](https://github.com/TimurAutomation/recursive-perforated-graphs) | [v1](https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1) | [10.5281/zenodo.25009801](https://doi.org/10.5281/zenodo.25009801) | [PDF](https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.pdf) | [Read](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/) |
 <!-- current-publications:end -->
 
 <!-- current-summaries:start -->
+## [Domination in Perforated and Recursive Graphs](https://github.com/TimurAutomation/recursive-perforated-graphs)
+
+We investigate the minimum cardinalities of dominating sets and independent dominating sets in two families of finite grid graphs. In the first family, each occupied cell of an arbitrary finite square-grid mask is replaced by an eight-vertex cycle, with adjacency inherited from the integer lattice. Fixing the selected corners reduces the remaining port choices to Boolean implications. If the forced closures are consistent and, in independent mode, the chosen corners are independent, the minimum extension has size $|C|+f+\nu(J)$, where $C$ is the corner set, $f$ counts forced selected ports and $\nu(J)$ is a maximum matching in a bipartite reachability graph. Minimizing over corner labels gives both domination numbers, with an exact criterion for their equality. This reduction does not require connectedness or bounded width.
+
+For the finite Menger voxel graphs $G_n$, defined by ternary digit restrictions and face adjacency, we prove $\gamma(G_n)=i(G_n)=6$ for $n=1$ and $\gamma(G_n)=i(G_n)=4\cdot20^{n-1}+4$ for every $n\ge2$. The upper bound is attained by an independent parity construction; the unrestricted lower bound follows from a weighted neighborhood packing and a finite local verification valid at every level.
+
+[Article and proof materials](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/) · [Current release](https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1)
+
 ## [Sharp permutation-matrix support of semi-magic matrices over the field of three elements](https://github.com/TimurAutomation/myerson-permutation-matrix-support)
 
 For a semi-magic matrix over the three-element field $\mathbb{F}_3$, all row and column sums have a common value. Let $\beta(A)$ denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is $A$. We determine the worst-case value $\beta(n,3)$ exactly for every order $n\ge6$:
@@ -43,14 +51,6 @@ For full $m$-by-$m$ and $m$-by-$(m+1)$ rectangles, $m\ge3$, the numbers of minim
 We give a computer-assisted proof that the minimum density of a radius-one identifying code in the rhombitrihexagonal grid is $11/30$. The lower bound follows from an integer discharging certificate on adjacent triangle stars and matches a known periodic construction. We also obtain lower bounds $3183418181817/10^{13}$, $3560438128069/8276688000000$, and $41094989009/98155651209$ for the snub-square, truncated trihexagonal, and hexagonal grids, respectively. The certificates use finite local constraints, cancellation of overlap potentials, and verified obstructions to configurations of small surplus. We explain the passage from finite certificates to arbitrary codes on the infinite graphs, and identify limitations of two fixed-window discharging models.
 
 [Article and proof materials](https://timurautomation.github.io/mathematical-proofs/identifying-codes/) · [Current release](https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0)
-
-## [Domination in Perforated and Recursive Graphs](https://github.com/TimurAutomation/recursive-perforated-graphs)
-
-We investigate the minimum cardinalities of dominating sets and independent dominating sets in two families of finite grid graphs. In the first family, each occupied cell of an arbitrary finite square-grid mask is replaced by an eight-vertex cycle, with adjacency inherited from the integer lattice. Fixing the selected corners reduces the remaining port choices to Boolean implications. If the forced closures are consistent and, in independent mode, the chosen corners are independent, the minimum extension has size $|C|+f+\nu(J)$, where $C$ is the corner set, $f$ counts forced selected ports and $\nu(J)$ is a maximum matching in a bipartite reachability graph. Minimizing over corner labels gives both domination numbers, with an exact criterion for their equality. This reduction does not require connectedness or bounded width.
-
-For the finite Menger voxel graphs $G_n$, defined by ternary digit restrictions and face adjacency, we prove $\gamma(G_n)=i(G_n)=6$ for $n=1$ and $\gamma(G_n)=i(G_n)=4\cdot20^{n-1}+4$ for every $n\ge2$. The upper bound is attained by an independent parity construction; the unrestricted lower bound follows from a weighted neighborhood packing and a finite local verification valid at every level.
-
-[Article and proof materials](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/) · [Current release](https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1)
 <!-- current-summaries:end -->
 
 <details>

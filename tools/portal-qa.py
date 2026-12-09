@@ -47,6 +47,13 @@ main=[p for p in pages if '/evidence/' not in p]
 assert set(main)==primary
 work_pages={integrity.site_file(D,base,u).relative_to(D).as_posix():set(w['reader_pages']) for w in json.loads((D/'research-index.json').read_bytes())['works'] for u in w['reader_pages'].values()}
 for p in main:assert pages[p].alts==(work_pages.get(p,{'en','ru','es','ja','zh-Hans','zh-Hant'})|{'x-default'}),p
+# All localized homepages must show newest first by first public article date.
+works=json.loads((D/'research-index.json').read_bytes())['works']
+expected_order=[w['id'] for w in sorted(works,key=lambda w:w['work']['datePublished'],reverse=True)]
+for p in sorted(set(main)-set(work_pages)):
+ actual=re.findall(r'<li data-work="([^"]+)"', (D/p).read_text(encoding='utf8'))
+ assert actual==expected_order,(p,'research chronology',actual,expected_order)
+print('CATALOGUE CHRONOLOGY',expected_order,flush=True)
 print('STATIC',len(pages),'pages',n,'internal links',m['math_count'],'math expressions',flush=True)
 if args.static_only:
  receipt={'status':'PASS_STATIC_LOCAL','pages':len(pages),'links_checked':n,'broken':bad,'math':m['math_count'],'duplicate_ids':[(p,q.duplicates) for p,q in pages.items() if q.duplicates],'browser_qa':'NOT_RUN','publication':'local_only'}

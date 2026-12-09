@@ -4,75 +4,57 @@
   "updated": "2026-12-09",
   "projects": [
     {
-      "id": "identifying-codes-archimedean",
-      "repository": "https://github.com/TimurAutomation/identifying-codes-archimedean",
-      "release": "v1.0.0",
-      "doi": null,
-      "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+      "id": "recursive-perforated-graphs",
+      "repository": "https://github.com/TimurAutomation/recursive-perforated-graphs",
+      "release": "v1",
+      "doi": "10.5281/zenodo.25009801",
+      "landing_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
       "current_publication": {
-        "version": "1.0.0",
-        "release_tag": "v1.0.0",
-        "release_url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0",
-        "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
-        "doi": null,
-        "doi_status": "not_established",
-        "release_status": "stable",
-        "first_manuscript_date": "2026-11-29",
-        "first_public_article_date": "2026-11-29",
-        "revision_date": "2026-11-29",
-        "publication_status": "github_public",
-        "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+        "version": "v1",
+        "release_tag": "v1",
+        "release_url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1",
+        "source_commit": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
+        "doi": "10.5281/zenodo.25009801",
+        "doi_status": "registered_findable",
+        "release_status": "prerelease",
+        "first_manuscript_date": "2026-12-09",
+        "first_public_article_date": "2026-12-09",
+        "revision_date": "2026-12-09",
+        "publication_status": "github_and_zenodo_public",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
         "peer_review_status": "independent_peer_review_not_established",
-        "prior_landing_evidence": {
-          "landing_status": "deployed",
-          "landing_verified_commit": "6be5117914d7eb0250fc86eb9aaa575f72e32955"
-        },
         "assets": [
           {
-            "name": "identifying-codes-supplement-public.zip",
-            "size": 12481680,
-            "sha256": "a9b12d85a49f2c0c3e1a7caeb31b6b686e1d6fd16bf05d83fc7fc6e56a827d19",
-            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-supplement-public.zip"
+            "name": "Article.en.pdf",
+            "size": 77668,
+            "sha256": "6ac1fc0523ffc8211299b2f96aaa55fd1ae9bb609821df32227432ff3251f817",
+            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.pdf"
           },
           {
-            "name": "identifying-codes-tex-public.zip",
-            "size": 18823,
-            "sha256": "9d78e5e611ed0395426f28889a0b9e0d45450ca59acdfc5c4d18cf056e765928",
-            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-tex-public.zip"
+            "name": "Article.en.tex",
+            "size": 20516,
+            "sha256": "f402be2eb1043c4de9b84beaa51eaa408df15ea8d006634e80b7abf6d71e0d7c",
+            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.tex"
           },
           {
-            "name": "paper.pdf",
-            "size": 102037,
-            "sha256": "70ac21e8f2a8389c66c2803f34145f57105acdc937c354986e342bf5e3da5a03",
-            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/paper.pdf"
+            "name": "Recursive-Perforated-Graphs-Source-v1.zip",
+            "size": 13068201,
+            "sha256": "35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
+            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Recursive-Perforated-Graphs-Source-v1.zip"
           }
         ],
         "landing_status": "local_candidate_not_deployed",
-        "release_published_at": "2026-11-29T12:26:28Z"
+        "release_published_at": "2026-12-09T19:59:49Z",
+        "doi_registered_utc": "2026-12-09T20:59:57.000Z",
+        "concept_doi": "10.5281/zenodo.25009800",
+        "doi_url": "https://doi.org/10.5281/zenodo.25009801",
+        "archive_status": "public",
+        "source_archive_sha256": "35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
+        "source_archive_name": "Recursive-Perforated-Graphs-Source-v1.zip"
       },
       "historical_catalogue_record": {
-        "id": "identifying-codes-archimedean",
-        "repository": "https://github.com/TimurAutomation/identifying-codes-archimedean",
-        "release": "v1.0.0",
-        "observed_main": "2f358e09c24d79ef5107532e25eb300a4276f45a",
-        "status": "published_computer_assisted",
-        "formalization_pr": "https://github.com/TimurAutomation/identifying-codes-archimedean/pull/1",
-        "open_proposals": [
-          "https://github.com/lefttosolve2/open-math-agents/pull/91013",
-          "https://github.com/lefttosolve2/open-math-agents/pull/91033",
-          "https://github.com/lefttosolve2/open-math-agents/pull/91055"
-        ],
-        "navigation_url": "https://github.com/TimurAutomation/identifying-codes-archimedean",
-        "claim_record": "https://qed.bot/s/graphs-identifyingcoderhombitrihexagonal",
-        "landing_candidate": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
-        "first_manuscript_date": "2026-11-29",
-        "first_public_article_date": "2026-11-29",
-        "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
-        "landing_status": "deployed",
-        "landing_verified_commit": "6be5117914d7eb0250fc86eb9aaa575f72e32955",
-        "latest_public_release": "v1.0.0",
-        "latest_public_doi": null,
-        "release_scope": "published snapshot; no registered DOI established"
+        "initial_release": true,
+        "release_scope": "Initial GitHub release and registered Zenodo version; exact article and proof archive."
       }
     },
     {
@@ -334,57 +316,75 @@
       }
     },
     {
-      "id": "recursive-perforated-graphs",
-      "repository": "https://github.com/TimurAutomation/recursive-perforated-graphs",
-      "release": "v1",
-      "doi": "10.5281/zenodo.25009801",
-      "landing_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+      "id": "identifying-codes-archimedean",
+      "repository": "https://github.com/TimurAutomation/identifying-codes-archimedean",
+      "release": "v1.0.0",
+      "doi": null,
+      "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
       "current_publication": {
-        "version": "v1",
-        "release_tag": "v1",
-        "release_url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1",
-        "source_commit": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
-        "doi": "10.5281/zenodo.25009801",
-        "doi_status": "registered_findable",
-        "release_status": "prerelease",
-        "first_manuscript_date": "2026-12-09",
-        "first_public_article_date": "2026-12-09",
-        "revision_date": "2026-12-09",
-        "publication_status": "github_and_zenodo_public",
-        "landing_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+        "version": "1.0.0",
+        "release_tag": "v1.0.0",
+        "release_url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0",
+        "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+        "doi": null,
+        "doi_status": "not_established",
+        "release_status": "stable",
+        "first_manuscript_date": "2026-11-29",
+        "first_public_article_date": "2026-11-29",
+        "revision_date": "2026-11-29",
+        "publication_status": "github_public",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
         "peer_review_status": "independent_peer_review_not_established",
+        "prior_landing_evidence": {
+          "landing_status": "deployed",
+          "landing_verified_commit": "6be5117914d7eb0250fc86eb9aaa575f72e32955"
+        },
         "assets": [
           {
-            "name": "Article.en.pdf",
-            "size": 77668,
-            "sha256": "6ac1fc0523ffc8211299b2f96aaa55fd1ae9bb609821df32227432ff3251f817",
-            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.pdf"
+            "name": "identifying-codes-supplement-public.zip",
+            "size": 12481680,
+            "sha256": "a9b12d85a49f2c0c3e1a7caeb31b6b686e1d6fd16bf05d83fc7fc6e56a827d19",
+            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-supplement-public.zip"
           },
           {
-            "name": "Article.en.tex",
-            "size": 20516,
-            "sha256": "f402be2eb1043c4de9b84beaa51eaa408df15ea8d006634e80b7abf6d71e0d7c",
-            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.tex"
+            "name": "identifying-codes-tex-public.zip",
+            "size": 18823,
+            "sha256": "9d78e5e611ed0395426f28889a0b9e0d45450ca59acdfc5c4d18cf056e765928",
+            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-tex-public.zip"
           },
           {
-            "name": "Recursive-Perforated-Graphs-Source-v1.zip",
-            "size": 13068201,
-            "sha256": "35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
-            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Recursive-Perforated-Graphs-Source-v1.zip"
+            "name": "paper.pdf",
+            "size": 102037,
+            "sha256": "70ac21e8f2a8389c66c2803f34145f57105acdc937c354986e342bf5e3da5a03",
+            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/paper.pdf"
           }
         ],
         "landing_status": "local_candidate_not_deployed",
-        "release_published_at": "2026-12-09T19:59:49Z",
-        "doi_registered_utc": "2026-12-09T20:59:57.000Z",
-        "concept_doi": "10.5281/zenodo.25009800",
-        "doi_url": "https://doi.org/10.5281/zenodo.25009801",
-        "archive_status": "public",
-        "source_archive_sha256": "35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
-        "source_archive_name": "Recursive-Perforated-Graphs-Source-v1.zip"
+        "release_published_at": "2026-11-29T12:26:28Z"
       },
       "historical_catalogue_record": {
-        "initial_release": true,
-        "release_scope": "Initial GitHub release and registered Zenodo version; exact article and proof archive."
+        "id": "identifying-codes-archimedean",
+        "repository": "https://github.com/TimurAutomation/identifying-codes-archimedean",
+        "release": "v1.0.0",
+        "observed_main": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+        "status": "published_computer_assisted",
+        "formalization_pr": "https://github.com/TimurAutomation/identifying-codes-archimedean/pull/1",
+        "open_proposals": [
+          "https://github.com/lefttosolve2/open-math-agents/pull/91013",
+          "https://github.com/lefttosolve2/open-math-agents/pull/91033",
+          "https://github.com/lefttosolve2/open-math-agents/pull/91055"
+        ],
+        "navigation_url": "https://github.com/TimurAutomation/identifying-codes-archimedean",
+        "claim_record": "https://qed.bot/s/graphs-identifyingcoderhombitrihexagonal",
+        "landing_candidate": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+        "first_manuscript_date": "2026-11-29",
+        "first_public_article_date": "2026-11-29",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+        "landing_status": "deployed",
+        "landing_verified_commit": "6be5117914d7eb0250fc86eb9aaa575f72e32955",
+        "latest_public_release": "v1.0.0",
+        "latest_public_doi": null,
+        "release_scope": "published snapshot; no registered DOI established"
       }
     }
   ],

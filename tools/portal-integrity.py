@@ -80,6 +80,32 @@ def site_file(root,base,url):
     require(p.is_relative_to(root.resolve()),"site path escape")
     return p/"index.html" if p.is_dir() else p
 
+def overview_svg(site):
+    """Render the repository overview from the current catalogue, never a hand-maintained count."""
+    from html import escape
+    from textwrap import wrap
+    rows=sorted(site["works"],key=lambda w:w["work"]["datePublished"],reverse=True)
+    y=87; body=[]
+    for w in rows:
+        title=w["work"]["name"]
+        lines=wrap(title,width=63,break_long_words=False,break_on_hyphens=False)
+        h=max(70,23*len(lines)+36)
+        body.append(f'<g data-work="{escape(w["id"],quote=True)}"><rect x="28" y="{y}" width="844" height="{h}" rx="8" fill="#f3f6f9"/><rect x="28" y="{y}" width="6" height="{h}" rx="3" fill="#325f8b"/>')
+        for i,line in enumerate(lines):
+            body.append(f'<text x="47" y="{y+25+23*i}" font-size="17" font-weight="700">{escape(line)}</text>')
+        body.append(f'<text x="851" y="{y+25}" font-size="15" font-weight="600" text-anchor="end">{escape(w["work"]["datePublished"])}</text>')
+        body.append(f'<text x="851" y="{y+49}" font-size="14" text-anchor="end" fill="#475569">Version {escape(w["version"])}</text></g>')
+        y+=h+11
+    h=y+10
+    return '\n'.join([f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{h}" viewBox="0 0 900 {h}" role="img" aria-labelledby="title desc">',
+        '<title id="title">Mathematical research overview</title>',
+        f'<desc id="desc">{len(rows)} research works. Newest publications first. Each row gives the title, first publication date and current version.</desc>',
+        f'<rect width="900" height="{h}" rx="14" fill="#ffffff"/>',
+        '<g font-family="Arial, Helvetica, sans-serif" fill="#17283c">',
+        '<text x="28" y="38" font-size="26" font-weight="700">Mathematical research</text>',
+        f'<text x="28" y="65" font-size="16" fill="#475569">{len(rows)} versioned research works · preprints and evidence</text>',
+        *body,'</g></svg>',''])
+
 def catalogue_table(index,site):
     rows=unique(index["projects"],"repository")
     lines=["| Work / source repository | Current release | Version DOI | English PDF | Research page |","|---|---|---|---|---|"]
@@ -129,6 +155,8 @@ def validate_site(root,index,history,registered,site,manifest,readme):
     byrepo=catalogue_rows(index,history,registered)
     base=site["site"];D=Path(root)/"docs"
     works=unique(site["works"],"repository")
+    require(site["works"]==sorted(site["works"],key=lambda w:w["work"]["datePublished"],reverse=True),"research chronology")
+    require((Path(root)/"assets/research-overview.svg").read_text(encoding="utf8")==overview_svg(site),"repository overview drift")
     require(set(works)==set(byrepo),"site/root work population")
     require(replace_table(readme,catalogue_table(index,site))==readme,"root README current table drift")
     require(replace_block(readme,"current-summaries",repository_summaries(site))==readme,"root README summary drift")
@@ -179,7 +207,8 @@ def validate_site(root,index,history,registered,site,manifest,readme):
     urls=[e.text for e in ET.parse(D/"sitemap.xml").findall("s:url/s:loc",ns)]
     require(len(urls)==len(set(urls)),"duplicate sitemap URL")
     sitemap={site_file(D,base,u).relative_to(D).as_posix() for u in urls}
-    locales=set(next(iter(works.values()))["reader_pages"])
+    locales=set(read(Path(root)/"tools/portal-locales.json"))
+    require(locales and "en" in locales and all(set(w["reader_pages"])<=locales for w in works.values()),"site catalogue language population")
     roots={(l+"/" if l!="en" else "")+"index.html" for l in locales}
     require(sitemap==primary|roots,"sitemap primary population")
     generated=set(manifest["generated_pages"])

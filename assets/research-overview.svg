@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="445" viewBox="0 0 900 445" role="img" aria-labelledby="title desc">
 <title id="title">Mathematical research overview</title>
-<desc id="desc">Three research programs: identifying codes, permutation-matrix support, and domination in perforated grids. Each has a canonical source repository.</desc>
-<rect width="900" height="340" rx="14" fill="#ffffff"/>
+<desc id="desc">4 research works. Newest publications first. Each row gives the title, first publication date and current version.</desc>
+<rect width="900" height="445" rx="14" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif" fill="#17283c">
-<text x="28" y="38" font-size="26" font-weight="700" text-anchor="start" fill="#17283c">Mathematical research</text>
-<text x="28" y="65" font-size="16" font-weight="400" text-anchor="start" fill="#475569">Three research programs · versioned preprints and evidence</text>
-<rect x="28" y="87" width="844" height="70" rx="8" fill="#f3f6f9"/>
-<rect x="28" y="87" width="6" height="70" rx="3" fill="#325f8b"/>
-<text x="47" y="111" font-size="18" font-weight="700" text-anchor="start" fill="#17283c">Identifying codes</text>
-<text x="47" y="134" font-size="14" font-weight="400" text-anchor="start" fill="#475569">One exact density; three lower-bound improvements</text>
-<text x="860" y="111" font-size="15" font-weight="600" text-anchor="end" fill="#17283c">Identifying codes</text>
-<text x="860" y="135" font-size="15" font-weight="500" text-anchor="end" fill="#17283c">Exact density 11/30 (computer-assisted)</text>
-<rect x="28" y="168" width="844" height="70" rx="8" fill="#f3f6f9"/>
-<rect x="28" y="168" width="6" height="70" rx="3" fill="#476b8d"/>
-<text x="47" y="192" font-size="18" font-weight="700" text-anchor="start" fill="#17283c">Permutation support</text>
-<text x="47" y="215" font-size="14" font-weight="400" text-anchor="start" fill="#475569">Complete Lean proof; scientific preprint</text>
-<text x="860" y="192" font-size="15" font-weight="600" text-anchor="end" fill="#17283c">Finite fields</text>
-<text x="860" y="216" font-size="15" font-weight="500" text-anchor="end" fill="#17283c">β(n,3) = ⌈4n/3⌉, n ≥ 6</text>
-<rect x="28" y="249" width="844" height="70" rx="8" fill="#f3f6f9"/>
-<rect x="28" y="249" width="6" height="70" rx="3" fill="#7e5c40"/>
-<text x="47" y="273" font-size="18" font-weight="700" text-anchor="start" fill="#17283c">Domination and enumeration</text>
-<text x="47" y="296" font-size="14" font-weight="400" text-anchor="start" fill="#475569">One article; structural and counting results</text>
-<text x="860" y="273" font-size="15" font-weight="600" text-anchor="end" fill="#17283c">Graph theory</text>
-<text x="860" y="297" font-size="15" font-weight="500" text-anchor="end" fill="#17283c">Perforated grid graphs</text>
+<text x="28" y="38" font-size="26" font-weight="700">Mathematical research</text>
+<text x="28" y="65" font-size="16" fill="#475569">4 versioned research works · preprints and evidence</text>
+<g data-work="recursive-perforated-graphs"><rect x="28" y="87" width="844" height="70" rx="8" fill="#f3f6f9"/><rect x="28" y="87" width="6" height="70" rx="3" fill="#325f8b"/>
+<text x="47" y="112" font-size="17" font-weight="700">Domination in Perforated and Recursive Graphs</text>
+<text x="851" y="112" font-size="15" font-weight="600" text-anchor="end">2026-12-09</text>
+<text x="851" y="136" font-size="14" text-anchor="end" fill="#475569">Version v1</text></g>
+<g data-work="myerson"><rect x="28" y="168" width="844" height="82" rx="8" fill="#f3f6f9"/><rect x="28" y="168" width="6" height="82" rx="3" fill="#325f8b"/>
+<text x="47" y="193" font-size="17" font-weight="700">Sharp permutation-matrix support of semi-magic matrices over</text>
+<text x="47" y="216" font-size="17" font-weight="700">the field of three elements</text>
+<text x="851" y="193" font-size="15" font-weight="600" text-anchor="end">2026-12-03</text>
+<text x="851" y="217" font-size="14" text-anchor="end" fill="#475569">Version 1.0.3</text></g>
+<g data-work="domination"><rect x="28" y="261" width="844" height="70" rx="8" fill="#f3f6f9"/><rect x="28" y="261" width="6" height="70" rx="3" fill="#325f8b"/>
+<text x="47" y="286" font-size="17" font-weight="700">Domination and Enumeration in Perforated Block Grids</text>
+<text x="851" y="286" font-size="15" font-weight="600" text-anchor="end">2026-12-03</text>
+<text x="851" y="310" font-size="14" text-anchor="end" fill="#475569">Version v3</text></g>
+<g data-work="identifying-codes"><rect x="28" y="342" width="844" height="82" rx="8" fill="#f3f6f9"/><rect x="28" y="342" width="6" height="82" rx="3" fill="#325f8b"/>
+<text x="47" y="367" font-size="17" font-weight="700">Exact density and improved bounds for identifying codes in</text>
+<text x="47" y="390" font-size="17" font-weight="700">Archimedean grids</text>
+<text x="851" y="367" font-size="15" font-weight="600" text-anchor="end">2026-11-29</text>
+<text x="851" y="391" font-size="14" text-anchor="end" fill="#475569">Version 1.0.0</text></g>
 </g></svg>

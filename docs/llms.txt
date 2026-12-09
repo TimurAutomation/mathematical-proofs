@@ -3,6 +3,11 @@
 > Mathematical preprints, source manuscripts, exact statement readers and verification evidence. Localized readers are not separate publications.
 
 ## Research papers
+- [Domination in Perforated and Recursive Graphs](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/article.md): v1; original abstract and statement reader. Full proof materials are linked within.
+  - [Canonical article](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/) · [Version DOI](https://doi.org/10.5281/zenodo.25009801)
+  - [Metadata](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/metadata.jsonld)
+  - [Statements](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/statements.json)
+  - [Linkset](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/linkset.json)
 - [Sharp permutation-matrix support of semi-magic matrices over the field of three elements](https://timurautomation.github.io/mathematical-proofs/myerson/article.md): 1.0.3; original abstract and statement reader. Full proof materials are linked within.
   - [Canonical article](https://timurautomation.github.io/mathematical-proofs/myerson/) · [Version DOI](https://doi.org/10.5281/zenodo.24794302)
   - [Metadata](https://timurautomation.github.io/mathematical-proofs/myerson/metadata.jsonld)
@@ -18,11 +23,6 @@
   - [Metadata](https://timurautomation.github.io/mathematical-proofs/identifying-codes/metadata.jsonld)
   - [Statements](https://timurautomation.github.io/mathematical-proofs/identifying-codes/statements.json)
   - [Linkset](https://timurautomation.github.io/mathematical-proofs/identifying-codes/linkset.json)
-- [Domination in Perforated and Recursive Graphs](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/article.md): v1; original abstract and statement reader. Full proof materials are linked within.
-  - [Canonical article](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/) · [Version DOI](https://doi.org/10.5281/zenodo.25009801)
-  - [Metadata](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/metadata.jsonld)
-  - [Statements](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/statements.json)
-  - [Linkset](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/linkset.json)
 
 ## Machine-readable resources
 - [Research index](https://timurautomation.github.io/mathematical-proofs/research-index.json): current works, current asset hashes and exact version provenance.

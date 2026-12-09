@@ -336,7 +336,8 @@ def paper(lang,slug,c):
  return out
 for lang,t in L.items():
  cur=route(lang);out=header(cur,lang,t['home'])+'<header class="home-intro"><h1>'+E(t['home'])+'</h1><p>'+E(t['intro'])+'</p></header><section class="works" aria-labelledby="works"><h2 id="works">'+E(t['papers'])+' <span>2026</span></h2><ol class="paper-list">'
- for i,(slug,c) in enumerate(C.items()):
+ # New research first; keep original locale-array indices and stable ties.
+ for i,(slug,c) in sorted(enumerate(C.items()),key=lambda row:row[1][1]['public'],reverse=True):
   target_lang=lang if lang in work_langs(slug) else 'en'
   pdf='paper.pdf' if c['w']=='M7' else 'Article.ru.pdf' if target_lang=='ru' else 'Article.en.pdf'
   out+='<li data-work="'+slug+'"><div class="paper-date">'+date(c['public'],lang,True)+('<small>'+E(t['revised'])+' '+date(c['rev'],lang,True)+'</small>' if c['rev']!=c['first'] else '')+'</div><div><p class="discipline">'+E(c['discipline'] if c.get('english_only') else t['discipline'][i])+'</p><h3>'+link(cur,route(target_lang,slug),titles[slug][target_lang]+(' · EN' if target_lang!=lang else ''))+'</h3><p class="summary">'+E(c['summary'] if c.get('english_only') else t[c['w'].lower()])+'</p><div class="paper-links">'+link(cur,route(target_lang,slug),t['abstract'])+' '+link(cur,route(target_lang,slug)+'#results',t['results'])+' '+link(cur,pdf_link(c,pdf),'PDF · '+('RU' if '.ru.' in pdf else 'EN'))+' '+link(cur,route(target_lang,slug)+'#verification',t['verification'])+'</div></div></li>'
@@ -430,6 +431,7 @@ write(G/'portal-build-manifest.json',json.dumps({'schema':'academic-portal/1','s
 # The root README table is a projection of the same version identity, not a
 # fourth manually maintained catalogue. Validate the real generated consumer.
 site_index=rd(D/'research-index.json')
+write(G/'assets/research-overview.svg',integrity.overview_svg(site_index))
 for name,table in [('README.md',integrity.catalogue_table(catalogue,site_index)),('RESEARCH-INDEX.md',integrity.reference_table(catalogue,site_index))]:
  text=integrity.replace_table((G/name).read_text(encoding='utf8'),table)
  if name=='README.md':text=integrity.replace_block(text,'current-summaries',integrity.repository_summaries(site_index))

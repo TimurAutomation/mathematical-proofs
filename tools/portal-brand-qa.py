@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 G=Path(__file__).resolve().parents[1];D=G/'docs';out=Path(__import__('os').environ['PORTAL_QA_OUT'])/'portal-brand-qa' if __import__('os').environ.get('PORTAL_QA_OUT') else G.parent.parent/'portal-brand-qa';out.mkdir(exist_ok=True)
 LANGS=('en','ru','es','ja','zh-Hans','zh-Hant')
 WORKS={r['id']:r for r in json.loads((D/'research-index.json').read_bytes())['works']}
-SLUGS=tuple(WORKS)
+SLUGS=tuple(sorted(WORKS,key=lambda slug:WORKS[slug]['work']['datePublished'],reverse=True))
 def route(l,slug=''):
  return (l+'/' if l!='en' else '')+(slug+'/' if slug else '')+'index.html'
 class H(http.server.SimpleHTTPRequestHandler):

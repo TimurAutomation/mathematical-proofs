@@ -1,4 +1,4 @@
-"""Metadata adapter for the three exact manuscript sources. No publication side effects."""
+"""Metadata adapter for exact versioned manuscript sources. No publication side effects."""
 import re
 from html import escape
 from pathlib import Path
@@ -110,6 +110,7 @@ def artifacts(D,C,H,titles,site,author,orcid,langs,route,write,put):
  for slug,c in C.items():
   m=c['scholarly'];record=work_record(c,titles,site,author,orcid)
   records.append({'id':slug,'work':record,'status':'preprint','manuscript_date':c['first'],'release_published_at':release_time(c,c['tag']),'first_release_published_at':min(v['published_at'] for v in H[slug]),'first_work_published_at':min(v['published_at'] for v in H[slug] if v['published_at'][:10]==c['public'] and (slug!='domination' or v['tag']=='v3')),'version':c['version'],'doi':{'value':c['registration']['doi'],'status':'registered_findable','registered_utc':c['registration']['registered_utc'],'concept_doi':c['registration']['concept_doi'],'url':c['registration']['doi_url']} if c.get('registration') else None,'abstracts':m['abstracts'],'abstract_format':'markdown with TeX math','abstract_sources':m['sources'],'keywords':m['keywords'],'msc2020':m['msc'],'references':m['references'],'reader_pages':{l:site+route(l,slug).removesuffix('index.html') for l in c.get('languages',langs)},'repository':c['url'],'release':c['release'],'pdfs':[{'url':site+slug+'/'+a['name'],'sha256':a['sha256'],'bytes':a['size'],'language':'ru' if '.ru.' in a['name'] else 'en','role':'supplement' if a['name'].startswith('Supplement') else 'article'} for a in c['assets'] if a['name'].endswith('.pdf')]})
+ records.sort(key=lambda r:r['work']['datePublished'],reverse=True)
  for r in records:
   c=C[r['id']];r['discovery']=c['discovery'];discovery.metadata(c,r['work'],site,orcid,D,write)
  index={'schema':'https://schema.org/ScholarlyArticle','site':site,'title':'Timur Automation','works':records,'note':'Scholarly works, with available readers and current exact PDF identities. Registered version DOIs identify the matching published manuscript. Earlier release-family dates are distinct from the current manuscript revision.'}
