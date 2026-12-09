@@ -35,6 +35,12 @@ C={
 'domination':{'w':'M11','repo':'domination-in-perforated-grids','first':'2026-11-30','public':'2026-12-03','rev':'2026-12-08','version':'v3','doi':'10.5281/zenodo.24794960','tag':'v3-manuscript-20261208','oldref':'d16d6d9aad2aff3b7ff8428931f9342cad479f81','ref':'f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e','reader':'publication/readers/README.{}.md','pdfs':{'publication/unified/article.pdf':'Article.en.pdf','publication/ru/article.ru.pdf':'Article.ru.pdf'},'docs':[('publication/PUBLIC-CITATION-INDEX.md',1),('publication/FORMAL-STATEMENT-INDEX.md',2),('publication/FORMAL-DEPENDENCY-INDEX.md',3),('publication/VERIFICATION-SUPPLEMENT.md',4),('publication/census/README.md',5)],'history':[('1.0.0','2026-12-01','v1.0.0'),('1.1.0','2026-12-03','v1.1.0'),('1.1.1','2026-12-03','v1.1.1'),('3','2026-12-03','v3'),('3 · 2026-12-08','2026-12-08','v3-manuscript-20261208')]},
 'identifying-codes':{'w':'M7','repo':'identifying-codes-archimedean','first':'2026-11-29','public':'2026-11-29','rev':'2026-11-29','version':'1.0.0','tag':'v1.0.0','ref':'2f358e09c24d79ef5107532e25eb300a4276f45a','pdfs':{'paper.pdf':'paper.pdf'},'docs':[('supplement/README.md',0),('README.md',1)],'history':[('1.0.0','2026-11-29','v1.0.0')]}
 }
+short_works=rd(G/'tools/portal-english-works.json')
+for slug,c in short_works.items():
+ assert slug not in C and c['english_only'] and c['languages']==['en']
+ C[slug]=c
+ scholarly.SOURCE[c['w']]={'en':c['manuscript_source']};scholarly.MSC[c['w']]=c['msc']
+def work_langs(slug):return C[slug].get('languages',langs) if slug else langs
 for slug,c in C.items():c['slug']=slug;c['url']='https://github.com/TimurAutomation/'+c['repo'];c['release']=c['url']+'/releases/tag/'+c['tag']
 assert catalogue['schema']=='research-portfolio/2'
 for slug,c in C.items():
@@ -54,7 +60,12 @@ for slug,c in C.items():
 trees={}; sources={}; inputs={}
 for c in C.values():
  w=c['w'];ref=c['ref']
- if w=='M7':
+ if c.get('english_only'):
+  p=V/(w+'-tree.json')
+  if not p.exists():
+   x=gh('repos/TimurAutomation/'+c['repo']+'/git/trees/'+ref+'?recursive=1');assert not x['truncated'];write(p,json.dumps({'ref':ref,'blobs':{e['path']:e['sha'] for e in x['tree'] if e['type']=='blob'}}))
+  j=rd(p);assert j['ref']==ref;trees[(w,ref)]=j['blobs']
+ elif w=='M7':
   p=V/'M7-tree.json'
   if not p.exists():
    x=gh('repos/TimurAutomation/'+c['repo']+'/git/trees/'+ref+'?recursive=1');assert not x['truncated'];write(p,json.dumps({'ref':ref,'blobs':{e['path']:e['sha'] for e in x['tree'] if e['type']=='blob'}}))
@@ -140,8 +151,8 @@ def locale_nav(current,lang,slug):
 def header(current,lang,title,slug='',article=False,locales=True):
  t=L[lang];meta=''
  if locales:
-  meta='<link rel="canonical" href="'+puburl(current)+'">'+''.join(f'<link rel="alternate" hreflang="{l}" href="{puburl(route(l,slug))}">' for l in langs)+f'<link rel="alternate" hreflang="x-default" href="{puburl(route("en",slug))}">'
- if locales:meta+='<meta name="description" content="'+E(t[C[slug]['w'].lower()] if article else t['intro'])+'">'
+  meta='<link rel="canonical" href="'+puburl(current)+'">'+''.join(f'<link rel="alternate" hreflang="{l}" href="{puburl(route(l,slug))}">' for l in work_langs(slug))+f'<link rel="alternate" hreflang="x-default" href="{puburl(route("en",slug))}">'
+ if locales:meta+='<meta name="description" content="'+E((C[slug]['summary'] if C[slug].get('english_only') else t[C[slug]['w'].lower()]) if article else t['intro'])+'">'
  if article:
   c=C[slug];work=scholarly.work_record(c,titles,site,author,ORCID)
   ld={'@context':'https://schema.org',**work} if lang=='en' else {'@context':'https://schema.org','@type':'WebPage','@id':puburl(current)+'#reader','name':title,'url':puburl(current),'inLanguage':lang,'about':{'@id':work['@id']},'isPartOf':{'@type':'WebSite','url':site,'name':brand}}
@@ -152,9 +163,9 @@ def header(current,lang,title,slug='',article=False,locales=True):
    if c['scholarly']['keywords'].get('en'):fields['citation_keywords']='; '.join(c['scholarly']['keywords']['en'])
    meta+='\n'+''.join(f'<meta name="{key}" content="{E(val)}">' for key,val in fields.items())
   meta+=discovery.head(c,lang,site,ORCID,current,relative)
-  meta+='<meta property="og:type" content="article"><meta property="og:title" content="'+E(title)+'"><meta property="og:description" content="'+E(t[c['w'].lower()])+'"><meta property="og:url" content="'+E(puburl(current))+'">'
+  meta+='<meta property="og:type" content="article"><meta property="og:title" content="'+E(title)+'"><meta property="og:description" content="'+E(c['summary'] if c.get('english_only') else t[c['w'].lower()])+'"><meta property="og:url" content="'+E(puburl(current))+'">'
  if locales:meta+='<link rel="alternate" type="application/atom+xml" title="Research updates" href="'+relative(current,'atom.xml')+'"><link rel="describedby" type="application/json" href="'+relative(current,'research-index.json')+'">'
- return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="{integrity.robots_policy(indexing,locales)}"><title>{E(title)} | {brand}</title>{meta}<link rel="stylesheet" href="{relative(current,"vendor/katex/katex.min.css")}"><link rel="stylesheet" href="{relative(current,"style.css")}"><link rel="stylesheet" href="{relative(current,"portal.css")}"><link rel="stylesheet" href="{relative(current,"reading-design.css")}"><script src="{relative(current,"theme-init.js")}"></script><script defer src="{relative(current,"portal.js")}"></script></head><body><a class="skip" href="#content">{E(t["skip"])}</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="{relative(current,route(lang))}">{brand}</a><nav aria-label="{E(t["search"])}">{link(current,route(lang),t["search"])} <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav>{locale_nav(current,lang,slug) if locales else ""}<button class="theme-toggle" type="button" aria-label="{E(MODE_LABELS[lang][2])}" title="{E(MODE_LABELS[lang][2])}" aria-pressed="false"><span aria-hidden="true">☾</span></button></div></header><main id="content" class="shell">'
+ return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="{integrity.robots_policy(indexing,locales)}"><title>{E(title)} | {brand}</title>{meta}<link rel="stylesheet" href="{relative(current,"vendor/katex/katex.min.css")}"><link rel="stylesheet" href="{relative(current,"style.css")}"><link rel="stylesheet" href="{relative(current,"portal.css")}"><link rel="stylesheet" href="{relative(current,"reading-design.css")}"><script src="{relative(current,"theme-init.js")}"></script><script defer src="{relative(current,"portal.js")}"></script></head><body><a class="skip" href="#content">{E(t["skip"])}</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="{relative(current,route(lang))}">{brand}</a><nav aria-label="{E(t["search"])}">{link(current,route(lang),t["search"])} <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav>{locale_nav(current,lang,slug) if locales and len(work_langs(slug))>1 else ""}<button class="theme-toggle" type="button" aria-label="{E(MODE_LABELS[lang][2])}" title="{E(MODE_LABELS[lang][2])}" aria-pressed="false"><span aria-hidden="true">☾</span></button></div></header><main id="content" class="shell">'
 def footer(lang):return '</main><footer class="shell site-footer"><span>'+brand+'</span><span>'+E(L[lang]['scope'])+'</span></footer></body></html>\n'
 def section(key,title,body):return f'<section id="{key}"><h2>{E(title)}</h2>{body}</section>'
 def listlinks(current,items):return '<ul class="resource-list">'+''.join('<li>'+link(current,u,l)+'</li>' for u,l in items)+'</ul>'
@@ -176,7 +187,7 @@ def evidence(c,ref,n):
 def resolve(c,ref,name,cur,url,lang):
  u=urllib.parse.urlsplit(url)
  if u.scheme in ('http','https'):
-  if c.get('doi') and u.netloc=='doi.org' and u.path.strip('/')==c['doi']:
+  if u.netloc=='doi.org' and u.path.strip('/') in (c.get('doi'),c.get('reserved_doi')):
    return c['registration']['doi_url'] if c.get('registration') else relative(cur,route(lang,c['slug']))+'#citation'
   prefix='/TimurAutomation/'+c['repo']+'/'
   if u.netloc=='github.com' and u.path.startswith(prefix+'blob/'):
@@ -220,11 +231,13 @@ def render(s,c,ref,name,cur,lang,statement=False):
 titles={};reader={}
 for slug,c in C.items():
  titles[slug]={}
- for lang in langs:
+ for lang in work_langs(slug):
   if c['w']=='M7':titles[slug][lang]=L[lang]['m7title'];continue
   name=c['reader'].format(lang);s=text(c,c['ref'],name)
+  if c.get('english_only'):s=s.replace('\r\n','\n')
   assert s.startswith('# ');titles[slug][lang]=s.splitlines()[0][2:].strip()
-  headings=list(re.finditer(r'^## (.+)$',s,re.M));assert len(headings)==2,(slug,lang)
+  headings=list(re.finditer(r'^## (.+)$',s,re.M));assert (len(headings)>=2 if c.get('english_only') else len(headings)==2),(slug,lang)
+  if c.get('english_only'):assert [m[1].strip() for m in headings[:2]]==['Abstract','Main results']
   abstract=s[headings[0].end():headings[1].start()].strip()
   # Only duplicate navigation lines; scientific definitions and paragraphs retained.
   abstract='\n'.join(x for x in abstract.splitlines() if not (x.lstrip().startswith(('[','- [')) and (re.search(r'README\.[^.]+\.md',x) or '.pdf)' in x or 'FORMAL-STATEMENT-INDEX' in x or '/releases/tag/' in x or 'PUBLIC-CITATION-INDEX.md)' in x)))
@@ -235,7 +248,7 @@ for slug,c in C.items():
    for old,new in mapping:assert old in abstract,(slug,lang,old)
    lookup=dict(mapping)
    abstract=re.sub('|'.join(re.escape(old) for old,new in mapping),lambda m:lookup[m[0]],abstract)
-  reader[(slug,lang)]=(name,abstract,s[headings[1].end():].strip())
+  reader[(slug,lang)]=(name,'' if c.get('english_only') else abstract,s[headings[1].end():headings[2].start() if c.get('english_only') and len(headings)>2 else len(s)].strip())
 for slug,c in C.items():
  c['scholarly']=scholarly.load(c,text)
  if c.get('registration'):assert c['registration']['title']==titles[slug]['en'],(slug,'registered title mismatch')
@@ -258,7 +271,7 @@ for slug,c in C.items():
  bib='@misc{'+key+',\n  author = {Bakhodirkhodzhaev, Timur},\n  title = {'+title+'},\n  year = {2026},\n  howpublished = {Preprint},\n  note = {Version '+c['version']+'; manuscript dated '+c['first']+('; revised '+c['rev'] if c['rev']!=c['first'] else '')+'},\n'+('  doi = {'+c['registration']['doi']+'},\n' if c.get('registration') else '')+'  url = {'+(c['registration']['doi_url'] if c.get('registration') else c['release'])+'}\n}\n'
  write(D/slug/'citation.bib',bib);c['bib']=bib
 
-for c in C.values():c['discovery']=discovery.prepare(c,site,author,ORCID,langs,reader,titles,L,route,get,write,put,D,inputs)
+for c in C.values():c['discovery']=discovery.prepare(c,site,author,ORCID,work_langs(c['slug']),reader,titles,L,route,get,write,put,D,inputs)
 
 PAGE_UNIT={'en':'pp.','ru':'стр.','es':'págs.','ja':'ページ','zh-Hans':'页','zh-Hant':'頁'}
 FULL_VIEW={'en':'Continuous reading','ru':'Непрерывное чтение','es':'Lectura continua','ja':'通読','zh-Hans':'连续阅读','zh-Hant':'連續閱讀'}
@@ -278,7 +291,7 @@ def m7_table(t):
 def paper(lang,slug,c):
  t=L[lang];extra=EXTRA[lang];cur=route(lang,slug);i=list(C).index(slug);title=titles[slug][lang]
  out=header(cur,lang,title,slug,True)+'<div class="breadcrumb">'+link(cur,route(lang),t['all'])+'</div>'
- out+='<article class="manuscript"><header class="paper-header"><p class="discipline">'+E(t['discipline'][i])+'</p><h1>'+E(title)+'</h1><p class="byline"><a href="https://orcid.org/0009-0009-0068-8582">'+E(author_display(lang))+'</a></p><p class="edition">'+E(t['first'])+' '+date(c['first'],lang)+(' · '+E(t['revised'])+' '+date(c['rev'],lang) if c['rev']!=c['first'] else '')+'</p>'+('<p class="article-doi"><span>'+E(READING[lang][3])+'</span> '+link(cur,c['registration']['doi_url'] if c.get('registration') else '#citation',c['doi'])+'</p>' if c.get('doi') else '')+'</header>'
+ out+='<article class="manuscript"><header class="paper-header"><p class="discipline">'+E(c['discipline'] if c.get('english_only') else t['discipline'][i])+'</p><h1>'+E(title)+'</h1><p class="byline"><a href="https://orcid.org/0009-0009-0068-8582">'+E(author_display(lang))+'</a></p><p class="edition">'+E(t['first'])+' '+date(c['first'],lang)+(' · '+E(t['revised'])+' '+date(c['rev'],lang) if c['rev']!=c['first'] else '')+'</p>'+('<p class="article-doi"><span>'+E(READING[lang][3])+'</span> '+link(cur,c['registration']['doi_url'] if c.get('registration') else '#citation',c['doi'])+'</p>' if c.get('doi') else '')+'</header>'
  nav=[('abstract','abstract'),('results','results'),('verification','verification'),('materials','materials'),('citation','cite'),('history','history')]
  out+='<nav class="article-nav" aria-label="'+E(t['details'])+'">'+''.join(link(cur,'#'+k,t[l]) for k,l in nav)+link(cur,'#all',MODE_LABELS[lang][0],' class="all-sections" data-full-label="'+E(MODE_LABELS[lang][0])+'" data-compact-label="'+E(MODE_LABELS[lang][1])+'"')+'</nav><div class="paper-layout" id="all"><div class="paper-text">'
  if c['w']=='M7':
@@ -287,7 +300,7 @@ def paper(lang,slug,c):
   name,abstract,statements=reader[(slug,lang)]
   abstract=scholarly.remaining_reader_context(abstract,c['scholarly']['abstracts'].get(lang))
   ab,_=render(abstract,c,c['ref'],name,cur,lang);res,n=render(statements,c,c['ref'],name,cur,lang,True)
-  assert n==(12 if c['w']=='M10' else 11)
+  assert n==c.get('statement_count',12 if c['w']=='M10' else 11)
  if c['w']!='M7':res=compact_results(res,n,lang)
  original=c['scholarly']['abstracts'].get(lang)
  if original:
@@ -295,20 +308,20 @@ def paper(lang,slug,c):
   ab='<div class="manuscript-abstract">'+original_html+'</div>'+('<details class="reader-guide"><summary>'+E(scholarly.LABELS[lang][1])+'</summary>'+ab+'</details>' if ab.strip() else '')
  out+=section('abstract',t['abstract'] if original else scholarly.LABELS[lang][6],ab)+section('results',t['results'],res)
  reader_stats.append({'page':cur,'statements':n,'source':name})
- docs=[(evidence(c,c['ref'],name),t['proofs'][k]) for name,k in c['docs']]
- related=[ [('https://mathoverflow.net/a/499014','Myerson'),('https://doi.org/10.2307/2589146','Leep–Myerson (1999)'),('https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf','Öztürk (2026)')], [('https://oeis.org/A291775','OEIS A291775'),('https://github.com/lefttosolve2/open-math-agents/pull/77207','Left to Solve'),('https://isitsolved.com/journal/2611.00403/the-domination-number-of-the-finite-sierpinski-carpet-graph','IIS:2611.00403')], [('https://arxiv.org/abs/2610.32192v4','Sampaio'),('https://doi.org/10.5281/zenodo.24136377','Tsujimura'),('https://doi.org/10.3233/FI-242186','Salo–Törmä')] ][i]
- out+=section('verification',t['verification'],'<p>'+E(t['evidence'][i])+'</p><p class="source-note">'+E(t['original'])+'</p>'+listlinks(cur,docs)+'<h3>'+E(extra['related'])+'</h3><p>'+E(extra['relatedText'][i])+'</p><p class="resource-links">'+' · '.join(link(cur,u,l) for u,l in related)+'</p><p>'+E(extra['ai'][i])+'</p>')
+ docs=[(evidence(c,c['ref'],name),label) for name,label in c['evidence_docs']] if c.get('english_only') else [(evidence(c,c['ref'],name),t['proofs'][k]) for name,k in c['docs']]
+ related=c['related'] if c.get('english_only') else [ [('https://mathoverflow.net/a/499014','Myerson'),('https://doi.org/10.2307/2589146','Leep–Myerson (1999)'),('https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf','Öztürk (2026)')], [('https://oeis.org/A291775','OEIS A291775'),('https://github.com/lefttosolve2/open-math-agents/pull/77207','Left to Solve'),('https://isitsolved.com/journal/2611.00403/the-domination-number-of-the-finite-sierpinski-carpet-graph','IIS:2611.00403')], [('https://arxiv.org/abs/2610.32192v4','Sampaio'),('https://doi.org/10.5281/zenodo.24136377','Tsujimura'),('https://doi.org/10.3233/FI-242186','Salo–Törmä')] ][i]
+ out+=section('verification',t['verification'],'<p>'+E(c['evidence_text'] if c.get('english_only') else t['evidence'][i])+'</p><p class="source-note">'+E(t['original'])+'</p>'+listlinks(cur,docs)+'<h3>'+E(extra['related'])+'</h3><p>'+E(c['related_text'] if c.get('english_only') else extra['relatedText'][i])+'</p><p class="resource-links">'+' · '.join(link(cur,u,l) for u,l in related)+'</p><p>'+E(c['ai_text'] if c.get('english_only') else extra['ai'][i])+'</p>')
  files=file_items(c,lang,cur);downloads=[]
  for a in c['assets']:
   if a['name'].endswith('.pdf'):continue
   label=(t['proof'] if 'Proof-Exports' in a['name'] or 'supplement-public' in a['name'] else t['source'] if a['name'].endswith('.zip') else a['name'])
   u=c['url']+'/releases/download/'+c['tag']+'/'+a['name']
   downloads.append('<li>'+link(cur,u,label+' · '+a['name'])+'<small>'+str(round(a['size']/1024))+' KB · SHA-256 <code>'+a['sha256']+'</code></small></li>')
- out+=section('materials',t['materials'],'<p>'+E(t['m7note'] if c['w']=='M7' else t['pdfnote'])+'</p>'+files+'<h3>'+E(t['download'])+'</h3><p class="source-note">'+E(extra['archives'])+'</p><ul class="material-list">'+''.join(downloads)+'</ul><p class="resource-links">'+link(cur,c['url'],t['repository'])+' · '+link(cur,c['release'],t['release'])+' · '+link(cur,'#rights',t['rights'])+'</p><h3>'+E(discovery.LABELS[lang][0])+'</h3>'+listlinks(cur,[(slug+'/'+discovery.reader_name(lang),discovery.LABELS[lang][1]+' · Markdown'),(slug+'/metadata.jsonld',discovery.LABELS[lang][3]+' · JSON-LD'),(slug+'/statements.json',t['results']+' · JSON'),(slug+'/linkset.json','Linkset · JSON')]+[(a['url'].removeprefix(site),discovery.LABELS[lang][2]+' · '+a['language']+' · '+a['url'].split('/')[-1]) for a in c['discovery']['assets'] if a['role'].endswith('_source')]))
+ out+=section('materials',t['materials'],'<p>'+E(c['pdf_note'] if c.get('english_only') else t['m7note'] if c['w']=='M7' else t['pdfnote'])+'</p>'+files+'<h3>'+E(t['download'])+'</h3><p class="source-note">'+E(extra['archives'])+'</p><ul class="material-list">'+''.join(downloads)+'</ul><p class="resource-links">'+link(cur,c['url'],t['repository'])+' · '+link(cur,c['release'],t['release'])+' · '+link(cur,'#rights',t['rights'])+'</p><h3>'+E(discovery.LABELS[lang][0])+'</h3>'+listlinks(cur,[(slug+'/'+discovery.reader_name(lang),discovery.LABELS[lang][1]+' · Markdown'),(slug+'/metadata.jsonld',discovery.LABELS[lang][3]+' · JSON-LD'),(slug+'/statements.json',t['results']+' · JSON'),(slug+'/linkset.json','Linkset · JSON')]+[(a['url'].removeprefix(site),discovery.LABELS[lang][2]+' · '+a['language']+' · '+a['url'].split('/')[-1]) for a in c['discovery']['assets'] if a['role'].endswith('_source')]))
  orig=[(evidence(c,c['ref'],'CITATION.cff'),t['proofs'][6])]
  if c['w']=='M10':orig.append((evidence(c,c['ref'],'CITATION.bib'),t['proofs'][7]))
  out+=section('citation',t['cite'],'<p>'+E(author+'. '+titles[slug]['en']+'. '+c['version']+' (2026).')+'</p>'+('<p class="source-note">'+E(t['bibnote'])+' '+link(cur,c['registration']['doi_url'],c['registration']['doi'])+' · '+link(cur,'https://doi.org/'+c['registration']['concept_doi'],t['conceptdoi'])+'</p>' if c.get('registration') else '')+'<div class="citation-box"><div class="citation-actions"><span>BibTeX</span><button type="button" class="copy-bib" data-copied="'+E(t['copied'])+'" data-fail="'+E(t['fail'])+'">'+E(t['copy'])+'</button>'+link(cur,slug+'/citation.bib',t['download'],' download')+'</div><pre><code id="bibtex">'+E(c['bib'])+'</code></pre><span class="copy-status" role="status"></span></div>'+listlinks(cur,orig)+scholarly.citation_markup(c['scholarly'],lang,link,cur))
- hist='<p>'+E(extra['changes'][i])+'</p><div class="version-list">'
+ hist='<p>'+E(c['change_text'] if c.get('english_only') else extra['changes'][i])+'</p><div class="version-list">'
  for version in H[slug]:
   tag=version['tag'];current=tag==c['tag'];title=extra['current'] if current else extra['previous'];hist+='<details'+(' open' if current else '')+'><summary><strong>'+E(title)+' · '+E(tag)+'</strong> '+date(version['published_at'][:10],lang)+'</summary><ul class="resource-list">'
   for a in version['assets']:
@@ -317,18 +330,20 @@ def paper(lang,slug,c):
   hist+='</ul><p class="resource-links">'+link(cur,version['url'],t['release'])+'</p></details>'
  hist+='</div>'
  out+=section('history',t['history'],hist)
- license_names=['LICENSE','LICENSE-CC-BY-4.0.txt','NOTICE.md'] if c['w']=='M7' else ['LICENSE','LICENSE-ARTICLE.txt','THIRD-PARTY-NOTICES.md']
+ license_names=['LICENSE','LICENSING.md','THIRD-PARTY-NOTICES.md'] if c.get('english_only') else ['LICENSE','LICENSE-CC-BY-4.0.txt','NOTICE.md'] if c['w']=='M7' else ['LICENSE','LICENSE-ARTICLE.txt','THIRD-PARTY-NOTICES.md']
  lic=[(evidence(c,c['ref'],name),t['proofs'][8+j]) for j,name in enumerate(license_names) if name in trees[(c['w'],c['ref'])]]
- out+=section('rights',t['rights'],'<p>'+E(extra['rightsText'][i])+'</p>'+listlinks(cur,lic)+'<p class="resource-links">'+link(cur,'#materials',t['materials'])+'</p>')+'</div><aside class="paper-aside" aria-label="'+E(t['details'])+'"><div class="aside-block"><h2>'+E(t['read'])+'</h2>'+files+'</div><div class="aside-block"><h2>'+E(t['details'])+'</h2><dl><dt>'+E(t['version'])+'</dt><dd>'+E(c['version'])+'</dd>'+('<dt>MSC 2020</dt><dd>'+('05B20 · 15B33 · 15B36' if c['w']=='M10' else '05C69 · 05C30 · 05C85')+'</dd>' if c['w'] in ('M10','M11') else '')+'</dl><p class="source-note">'+E(t['type'])+'</p></div><div class="aside-block"><h2>'+E(t['materials'])+'</h2>'+listlinks(cur,[('#verification',t['verification']),('#citation',t['cite']),('#materials',t['download']),('#history',t['history'])])+'</div></aside></div></article>'+footer(lang)
+ out+=section('rights',t['rights'],'<p>'+E(c['rights_text'] if c.get('english_only') else extra['rightsText'][i])+'</p>'+listlinks(cur,lic)+'<p class="resource-links">'+link(cur,'#materials',t['materials'])+'</p>')+'</div><aside class="paper-aside" aria-label="'+E(t['details'])+'"><div class="aside-block"><h2>'+E(t['read'])+'</h2>'+files+'</div><div class="aside-block"><h2>'+E(t['details'])+'</h2><dl><dt>'+E(t['version'])+'</dt><dd>'+E(c['version'])+'</dd>'+('<dt>MSC 2020</dt><dd>'+('05B20 · 15B33 · 15B36' if c['w']=='M10' else '05C69 · 05C30 · 05C85')+'</dd>' if c['w'] in ('M10','M11') else ('<dt>MSC 2020</dt><dd>'+E(' · '.join(c['msc']))+'</dd>' if c.get('english_only') else ''))+'</dl><p class="source-note">'+E(t['type'])+'</p></div><div class="aside-block"><h2>'+E(t['materials'])+'</h2>'+listlinks(cur,[('#verification',t['verification']),('#citation',t['cite']),('#materials',t['download']),('#history',t['history'])])+'</div></aside></div></article>'+footer(lang)
  return out
 for lang,t in L.items():
  cur=route(lang);out=header(cur,lang,t['home'])+'<header class="home-intro"><h1>'+E(t['home'])+'</h1><p>'+E(t['intro'])+'</p></header><section class="works" aria-labelledby="works"><h2 id="works">'+E(t['papers'])+' <span>2026</span></h2><ol class="paper-list">'
  for i,(slug,c) in enumerate(C.items()):
-  pdf='paper.pdf' if c['w']=='M7' else 'Article.ru.pdf' if lang=='ru' else 'Article.en.pdf'
-  out+='<li data-work="'+slug+'"><div class="paper-date">'+date(c['public'],lang,True)+('<small>'+E(t['revised'])+' '+date(c['rev'],lang,True)+'</small>' if c['rev']!=c['first'] else '')+'</div><div><p class="discipline">'+E(t['discipline'][i])+'</p><h3>'+link(cur,route(lang,slug),titles[slug][lang])+'</h3><p class="summary">'+E(t[c['w'].lower()])+'</p><div class="paper-links">'+link(cur,route(lang,slug),t['abstract'])+' '+link(cur,route(lang,slug)+'#results',t['results'])+' '+link(cur,pdf_link(c,pdf),'PDF · '+('RU' if '.ru.' in pdf else 'EN'))+' '+link(cur,route(lang,slug)+'#verification',t['verification'])+'</div></div></li>'
+  target_lang=lang if lang in work_langs(slug) else 'en'
+  pdf='paper.pdf' if c['w']=='M7' else 'Article.ru.pdf' if target_lang=='ru' else 'Article.en.pdf'
+  out+='<li data-work="'+slug+'"><div class="paper-date">'+date(c['public'],lang,True)+('<small>'+E(t['revised'])+' '+date(c['rev'],lang,True)+'</small>' if c['rev']!=c['first'] else '')+'</div><div><p class="discipline">'+E(c['discipline'] if c.get('english_only') else t['discipline'][i])+'</p><h3>'+link(cur,route(target_lang,slug),titles[slug][target_lang]+(' · EN' if target_lang!=lang else ''))+'</h3><p class="summary">'+E(c['summary'] if c.get('english_only') else t[c['w'].lower()])+'</p><div class="paper-links">'+link(cur,route(target_lang,slug),t['abstract'])+' '+link(cur,route(target_lang,slug)+'#results',t['results'])+' '+link(cur,pdf_link(c,pdf),'PDF · '+('RU' if '.ru.' in pdf else 'EN'))+' '+link(cur,route(target_lang,slug)+'#verification',t['verification'])+'</div></div></li>'
  out+='</ol></section><p class="catalogue-note">'+E(t['scope'])+'</p><p class="resource-links">'+link(cur,'atom.xml',scholarly.LABELS[lang][4])+' · '+link(cur,'research-index.json',scholarly.LABELS[lang][5])+' · '+link(cur,'llms.txt','LLMs.txt')+'</p>'+footer(lang)
  generated[cur]=out
- for slug,c in C.items():generated[route(lang,slug)]=paper(lang,slug,c)
+ for slug,c in C.items():
+  if lang in work_langs(slug):generated[route(lang,slug)]=paper(lang,slug,c)
 done=set()
 while True:
  jobs=[(path,job) for path,job in pending.items() if path not in done]
@@ -351,7 +366,7 @@ while True:
     if s is None:body='<p>Binary source artifact. '+link(cur,rawpath,'Download exact file',' download')+'</p>'
     else:body='<pre class="source-code"><code>'+''.join('<span class="code-line" id="L'+str(i)+'"><a href="#L'+str(i)+'" class="line-no" aria-label="Line '+str(i)+'">'+str(i)+'</a><span>'+E(l)+'</span></span>\n' for i,l in enumerate(s.splitlines(),1))+'</code></pre>'
    body='<p class="source-note">Original English source · <code>'+E(ref[:12])+'</code> · '+link(cur,rawpath,'Download original',' download')+'</p>'+body
-  backmap={l:{'href':relative(cur,route(l,c['slug'])),'label':EXTRA[l]['back']} for l in langs}
+  backmap={l:{'href':relative(cur,route(l,c['slug'])),'label':EXTRA[l]['back']} for l in work_langs(c['slug'])}
   generated[cur]=header(cur,'en',title,c['slug'],locales=False)+'<div class="breadcrumb">'+link(cur,route('en',c['slug'])+'#verification','Back to paper · Verification',' data-portal-back="'+E(json.dumps(backmap,ensure_ascii=False))+'"')+'</div><article class="evidence-page"><h1>'+E(title)+'</h1><p class="source-note">'+E(n)+' · Git blob snapshot '+E(ref[:12])+'</p>'+body+'<p class="source-note">'+link(cur,c['url']+('/tree/' if n.endswith('/') else '/blob/')+ref+'/'+n.rstrip('/'),'Original technical repository')+'</p></article>'+footer('en')
   assert len(done)<300, 'unexpected evidence graph growth'
 print('Generated page templates',len(generated),'source viewers',len(done),'math expressions',len(math),flush=True)
@@ -399,12 +414,13 @@ ET.register_namespace('',ns);ET.register_namespace('xhtml',xhtml)
 urlset=ET.Element('{'+ns+'}urlset')
 for lang in langs:
  for slug in ['',*C]:
+  if lang not in work_langs(slug):continue
   cur=route(lang,slug);assert cur in generated
   item=ET.SubElement(urlset,'{'+ns+'}url')
   ET.SubElement(item,'{'+ns+'}loc').text=puburl(cur)
   # Explicit reviewed date of substantive discovery-layer update, not rebuild time.
   ET.SubElement(item,'{'+ns+'}lastmod').text='2026-12-09'
-  for alternate in [*langs,'x-default']:
+  for alternate in [*work_langs(slug),'x-default']:
    ET.SubElement(item,'{'+xhtml+'}link',{'rel':'alternate','hreflang':alternate,'href':puburl(route('en' if alternate=='x-default' else alternate,slug))})
 ET.indent(urlset,space='  ')
 put(D/'sitemap.xml',ET.tostring(urlset,encoding='utf-8',xml_declaration=True)+b'\n')
@@ -419,5 +435,5 @@ for name,table in [('README.md',integrity.catalogue_table(catalogue,site_index))
  if name=='README.md':text=integrity.replace_block(text,'current-summaries',integrity.repository_summaries(site_index))
  write(G/name,text)
 print('CROSS-SURFACE',json.dumps(integrity.run(G)),flush=True)
-print('BUILT',len(generated),'HTML pages;',len(math),'formulas; seven exact PDFs',flush=True)
+print('BUILT',len(generated),'HTML pages;',len(math),'formulas; exact PDFs',flush=True)
 

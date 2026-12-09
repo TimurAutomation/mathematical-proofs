@@ -1,0 +1,72 @@
+{
+  "recursive-perforated-graphs": {
+    "w": "recursive-perforated-graphs",
+    "repo": "recursive-perforated-graphs",
+    "first": "2026-12-09",
+    "public": "2026-12-09",
+    "rev": "2026-12-09",
+    "version": "v1",
+    "tag": "v1",
+    "ref": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
+    "reader": "README.md",
+    "pdfs": {
+      "Article.en.pdf": "Article.en.pdf"
+    },
+    "english_only": true,
+    "languages": [
+      "en"
+    ],
+    "statement_count": 2,
+    "reference_count": 6,
+    "msc": [
+      "05C69",
+      "05C70",
+      "05C85"
+    ],
+    "manuscript_source": "Article.en.tex",
+    "reserved_doi": "10.5281/zenodo.25009801",
+    "discipline": "Graph theory · Domination",
+    "summary": "Exact fixed-corner matching for arbitrary perforated grid masks and all-level domination of finite Menger voxel graphs.",
+    "evidence_text": "The two formal Lean proof targets were independently reproduced from the exact publication archive on Linux. Both included positive Comparator exports were accepted by NanoDa and the default Lean kernel. The finite certificates corroborate the analytic arguments; formal verification is not independent human peer review.",
+    "evidence_docs": [
+      [
+        "REPRODUCIBILITY.md",
+        "Reproduction instructions"
+      ],
+      [
+        "FinalHall.lean",
+        "Fixed-corner matching proof"
+      ],
+      [
+        "SolutionMenger.lean",
+        "All-level Menger proof"
+      ]
+    ],
+    "related": [
+      [
+        "https://doi.org/10.1112/jlms/s1-10.37.26",
+        "Hall (1935)"
+      ],
+      [
+        "https://doi.org/10.5281/zenodo.24794960",
+        "Domination and Enumeration in Perforated Block Grids"
+      ],
+      [
+        "https://oeis.org/A306244",
+        "OEIS A306244"
+      ]
+    ],
+    "related_text": "Hall's matching theorem and the preceding perforated-grid study provide context for the first result. The finite sequence prefix in OEIS A306244 is prior evidence for the Menger result, not an all-level proof. No priority claim is made.",
+    "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
+    "rights_text": "Original manuscript: CC BY 4.0; original software and Lean source: Apache-2.0, to the extent rights are held. Third-party terms are retained.",
+    "change_text": "Initial release: fixed-corner matching and gap characterization for arbitrary masks; exact ordinary and independent domination for all positive Menger levels.",
+    "pdf_note": "The English PDF contains the full mathematical proofs. This English statement reader is not a separate publication.",
+    "history": [
+      [
+        "v1",
+        "2026-12-09",
+        "v1"
+      ]
+    ]
+  }
+}

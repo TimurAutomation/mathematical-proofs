@@ -61,6 +61,11 @@
       "sha256": "8fe719b78647565a1644cdf165e1c0726bc8a3358702c1ab8aa148b2b0a83df5",
       "bytes": 9299
     },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/README.md": {
+      "git_blob": "5c19e31eec95207812a68fb599a33440968f604b",
+      "sha256": "d330f413a5b2543960600928a92edddf857555b1f7d77102e8522d343164af8a",
+      "bytes": 4499
+    },
     "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/article.tex": {
       "git_blob": "1cf5f732b6cacc4b2e72b1e0940dccb1abb75cf6",
       "sha256": "697b26259acc80bd1bb710f6d2ae7fb5ccf8e41b7189acc1d37f79715464b9c5",
@@ -85,6 +90,11 @@
       "git_blob": "14d369b16c7b6d776e89c927d1207dfdffff0373",
       "sha256": "eccf3471fef6a2af1f588a6121c1adc6cd8b3dec49ea8e97262cf940722e2c8e",
       "bytes": 31770
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/Article.en.tex": {
+      "git_blob": "44b8d02a98686843934412bfb4f4b98bd3b403e4",
+      "sha256": "f402be2eb1043c4de9b84beaa51eaa408df15ea8d006634e80b7abf6d71e0d7c",
+      "bytes": 20516
     },
     "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/supplement.tex": {
       "git_blob": "66c7aaec20f4599075eb73ee9bf2111223338bd2",
@@ -296,6 +306,61 @@
       "sha256": "c95cec5a3926becf49426c25bf736136f529aa193341021517443d06003db5d5",
       "bytes": 767
     },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/FinalHall.lean": {
+      "git_blob": "0563c1349e501fc270166a19344b1e2aed6a38a5",
+      "sha256": "7f35dc8114ff69d7cf59b3ac7152bfca9bf591202e47f13545c3687b8a6d7b26",
+      "bytes": 1112
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/ChallengeHall.lean": {
+      "git_blob": "94bf728b9ec0392681aa838b091a6a1c4aa1afc4",
+      "sha256": "2c75d2715ffe1d0ba0ca48b6b8bd2095804818eef0fdc8286acc3b9262244900",
+      "bytes": 1064
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/certificates/hall/junction-hall-independent.json": {
+      "git_blob": "61aa88fd6989ed72fdc72a2f8b75e250cf3c376b",
+      "sha256": "edad1a538037a3731837207418032b835f444d3faa56aeb2378692d66cd6d6db",
+      "bytes": 1762
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/SolutionMenger.lean": {
+      "git_blob": "69bc5c87bd9e1914fb5cee33dd320a821b590d8b",
+      "sha256": "2aa277e026bbb568b1bc5f5bbe1fec7a2837a88d9f251fdaf190bc895472427b",
+      "bytes": 3239
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/ChallengeMenger.lean": {
+      "git_blob": "b270911928e3188d891711541aa9115ee3fe1be2",
+      "sha256": "1416b5325d7b90913f2fde7ba79f6f7444fa0ca7919f86a260bb523f4aa957bc",
+      "bytes": 357
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/certificates/menger/menger-exact-all-level.json": {
+      "git_blob": "37d283aa00638b3089790d5d258647ddfff8d360",
+      "sha256": "fb6233b7cda4022c0c453b854d04dfafc9e4b43d9b2d3c4efdda24140c782c85",
+      "bytes": 1153
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/REPRODUCIBILITY.md": {
+      "git_blob": "2e3d78a6d0ec2e05c164a006c6b0f4b8d3b1ed78",
+      "sha256": "b4cef27da69cf6655849ca71c260652fc15199b1d2a5ea805e3704d6b53a3fcd",
+      "bytes": 2540
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/CITATION.cff": {
+      "git_blob": "4123e517663dde9453024a92c6237fa42adc6180",
+      "sha256": "b68f8bc90a4b78d95b1fb163e646667807e396477617ced765de15de2ce6012c",
+      "bytes": 700
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/LICENSE": {
+      "git_blob": "813da297567374691eaae7a88739dbbefd2afdfd",
+      "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+      "bytes": 9160
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/LICENSING.md": {
+      "git_blob": "0bd1852cefd01f089178628281fee67b859e2bb1",
+      "sha256": "8482d62f32343c635977f287bfee9f613a155a8b5cf3b619dc796fa96e91fa83",
+      "bytes": 409
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/THIRD-PARTY-NOTICES.md": {
+      "git_blob": "a0bc9a8c774e23c4c716d28600fd3a69d267ae9c",
+      "sha256": "59a1636790a0d9dd28ef9ff4de8e62fd87ae2317d12c9a7e8da9a901e57a803b",
+      "bytes": 594
+    },
     "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/ExactSupportSolutionDev.lean": {
       "git_blob": "114ed25ca36df4590c3ca64f8db2e5958bb1719b",
       "sha256": "fb76c0cebf1bc9c6e95ee204c7e4b362db025a30ffd596d2e9adb104ea539476",
@@ -481,6 +546,11 @@
       "sha256": "7c72cd6827af7c8e4c194083741549472368b0d5257eeaba2b7cf569fece0865",
       "bytes": 16150
     },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/licenses/CC-BY-4.0.txt": {
+      "git_blob": "13ca539f377dc705af32b8d2ce89262298ea2f06",
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "bytes": 17023
+    },
     "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/verification/comparator-exact-support-negative.json": {
       "git_blob": "031158b7e9b2ba584ec829eceac869fe7af8609a",
       "sha256": "4fa8b2185bfa6b55e7cad854662c95b030d181c5820233fc67e0dd39d24d6816",
@@ -506,6 +576,11 @@
     {
       "page": "identifying-codes/index.html",
       "statements": 4,
+      "source": "README.md"
+    },
+    {
+      "page": "recursive-perforated-graphs/index.html",
+      "statements": 2,
       "source": "README.md"
     },
     {
@@ -679,6 +754,19 @@
     "myerson/evidence/d5090e95d547/verification/comparator-exact-support.json.html",
     "myerson/evidence/d5090e95d547/verification/index.html",
     "myerson/index.html",
+    "recursive-perforated-graphs/evidence/67a1c3b8cd66/CITATION.cff.html",
+    "recursive-perforated-graphs/evidence/67a1c3b8cd66/ChallengeHall.lean.html",
+    "recursive-perforated-graphs/evidence/67a1c3b8cd66/ChallengeMenger.lean.html",
+    "recursive-perforated-graphs/evidence/67a1c3b8cd66/FinalHall.lean.html",
+    "recursive-perforated-graphs/evidence/67a1c3b8cd66/LICENSE.html",
+    "recursive-perforated-graphs/evidence/67a1c3b8cd66/LICENSING.md.html",
+    "recursive-perforated-graphs/evidence/67a1c3b8cd66/REPRODUCIBILITY.md.html",
+    "recursive-perforated-graphs/evidence/67a1c3b8cd66/SolutionMenger.lean.html",
+    "recursive-perforated-graphs/evidence/67a1c3b8cd66/THIRD-PARTY-NOTICES.md.html",
+    "recursive-perforated-graphs/evidence/67a1c3b8cd66/certificates/hall/junction-hall-independent.json.html",
+    "recursive-perforated-graphs/evidence/67a1c3b8cd66/certificates/menger/menger-exact-all-level.json.html",
+    "recursive-perforated-graphs/evidence/67a1c3b8cd66/licenses/CC-BY-4.0.txt.html",
+    "recursive-perforated-graphs/index.html",
     "ru/domination/index.html",
     "ru/identifying-codes/index.html",
     "ru/index.html",
@@ -692,7 +780,7 @@
     "zh-Hant/index.html",
     "zh-Hant/myerson/index.html"
   ],
-  "math_count": 826,
+  "math_count": 835,
   "formula_render_errors": 0,
   "pdf_pages": {
     "domination/Article.en.pdf": 20,
@@ -702,6 +790,7 @@
     "myerson/Article.ru.pdf": 13,
     "myerson/Supplement.en.pdf": 48,
     "myerson/Supplement.ru.pdf": 55,
+    "recursive-perforated-graphs/Article.en.pdf": 6,
     "myerson/history/v1.0.0/article.pdf": 9,
     "myerson/history/v1.0.1/article.pdf": 10,
     "myerson/history/v1.0.2/article.pdf": 12,
@@ -716,15 +805,15 @@
     "domination/history/v1.1.1/structural-paper.pdf": 11,
     "domination/history/v3/article.pdf": 16
   },
-  "pdf_references": 506,
-  "pdf_page_anchors": 194,
+  "pdf_references": 519,
+  "pdf_page_anchors": 196,
   "unmapped_source_links": [],
   "renderer": {
     "markdown_it": "4.0.0",
     "katex": "0.16.22"
   },
   "discovery": {
-    "sitemap_urls": 24,
+    "sitemap_urls": 25,
     "error_page": "404.html",
     "indexing": "release_primary_indexable"
   },

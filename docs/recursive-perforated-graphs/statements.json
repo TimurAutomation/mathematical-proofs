@@ -1,0 +1,37 @@
+{
+  "schema": "timur-automation/statement-reader/v1",
+  "work_id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#work",
+  "version_id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#version-v1-67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
+  "version": "v1",
+  "release_tag": "v1",
+  "source_commit": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
+  "scope": "Localized original reader statements and density bounds; no claim that every statement is a separate formal theorem. Original proof sources authoritative.",
+  "statements": [
+    {
+      "number": 1,
+      "kind": "statement",
+      "title": "Fixed-corner matching in perforated grids",
+      "source_markdown": "[Theorem 1 and proof](Article.en.pdf#page=2) · [Formal proof](FinalHall.lean) · [Statement](ChallengeHall.lean) · [Finite controls](certificates/hall/junction-hall-independent.json).\n\nFor every finite coarse mask H of eight-point rings with Manhattan adjacency, and a feasible fixed corner label C, the exact cost of the best extension is |C| + f + ν(J), where f counts forced selected ports and ν(J) is a maximum matching in the bipartite free implication-reachability graph. Independent mode additionally requires independent junction choices and consistent forced closures. Minimizing over all labels yields both global domination numbers. The minimum gap is the minimum, over labels, of the ordinary excess above its optimum plus the independent penalty; equality holds exactly at an ordinary-optimal label with zero independent penalty. The remaining outer label optimization need not be polynomial. See the continuation of Section 2 for the exact all-integer budget equivalence and gap formula.",
+      "id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#version-v1-67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371-result-1",
+      "reader_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#result-1",
+      "language": "en",
+      "source_commit": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
+      "source_path": "README.md",
+      "source_sha256": "d330f413a5b2543960600928a92edddf857555b1f7d77102e8522d343164af8a",
+      "markdown": "[Theorem 1 and proof](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.pdf#page=2) · [Formal proof](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/FinalHall.lean) · [Statement](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/ChallengeHall.lean) · [Finite controls](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/certificates/hall/junction-hall-independent.json).\n\nFor every finite coarse mask H of eight-point rings with Manhattan adjacency, and a feasible fixed corner label C, the exact cost of the best extension is |C| + f + ν(J), where f counts forced selected ports and ν(J) is a maximum matching in the bipartite free implication-reachability graph. Independent mode additionally requires independent junction choices and consistent forced closures. Minimizing over all labels yields both global domination numbers. The minimum gap is the minimum, over labels, of the ordinary excess above its optimum plus the independent penalty; equality holds exactly at an ordinary-optimal label with zero independent penalty. The remaining outer label optimization need not be polynomial. See the continuation of Section 2 for the exact all-integer budget equivalence and gap formula."
+    },
+    {
+      "number": 2,
+      "kind": "statement",
+      "title": "All-level Menger domination",
+      "source_markdown": "[Theorem 2 and proof](Article.en.pdf#page=3) · [Formal proof](SolutionMenger.lean) · [Statement](ChallengeMenger.lean) · [Weight certificate](certificates/menger/menger-exact-all-level.json).\n\nFor the discrete graph of retained ternary voxels with face adjacency, γ(G_n) = i(G_n) = 6 for n = 1, and γ(G_n) = i(G_n) = 4 × 20^(n−1) + 4 for every integer n ≥ 2. An explicit independent construction attains the unrestricted lower bound from a weighted packing certificate and the all-level local reduction. The formula is not inferred by extrapolation.",
+      "id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#version-v1-67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371-result-2",
+      "reader_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#result-2",
+      "language": "en",
+      "source_commit": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
+      "source_path": "README.md",
+      "source_sha256": "d330f413a5b2543960600928a92edddf857555b1f7d77102e8522d343164af8a",
+      "markdown": "[Theorem 2 and proof](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.pdf#page=3) · [Formal proof](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/SolutionMenger.lean) · [Statement](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/ChallengeMenger.lean) · [Weight certificate](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/certificates/menger/menger-exact-all-level.json).\n\nFor the discrete graph of retained ternary voxels with face adjacency, γ(G_n) = i(G_n) = 6 for n = 1, and γ(G_n) = i(G_n) = 4 × 20^(n−1) + 4 for every integer n ≥ 2. An explicit independent construction attains the unrestricted lower bound from a weighted packing certificate and the all-level local reduction. The formula is not inferred by extrapolation."
+    }
+  ]
+}

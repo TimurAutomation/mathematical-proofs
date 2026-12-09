@@ -306,5 +306,33 @@
         }
       ]
     }
+  ],
+  "recursive-perforated-graphs": [
+    {
+      "tag": "v1",
+      "published_at": "2026-12-09T19:59:49Z",
+      "prerelease": true,
+      "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 77668,
+          "digest": "sha256:6ac1fc0523ffc8211299b2f96aaa55fd1ae9bb609821df32227432ff3251f817",
+          "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 20516,
+          "digest": "sha256:f402be2eb1043c4de9b84beaa51eaa408df15ea8d006634e80b7abf6d71e0d7c",
+          "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.tex"
+        },
+        {
+          "name": "Recursive-Perforated-Graphs-Source-v1.zip",
+          "size": 13068201,
+          "digest": "sha256:35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
+          "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Recursive-Perforated-Graphs-Source-v1.zip"
+        }
+      ]
+    }
   ]
 }

@@ -76,14 +76,16 @@ try:
 finally:server.shutdown();server.server_close()
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','h':'http://www.w3.org/1999/xhtml'}
 urls=ET.parse(D/'sitemap.xml').getroot().findall('s:url',ns)
-assert len(urls)==24
+site_index=json.loads((D/'research-index.json').read_bytes());root_languages=json.loads((G/'tools/portal-locales.json').read_bytes());assert len(urls)==len(root_languages)+sum(len(w['reader_pages']) for w in site_index['works'])
 basepub='https://timurautomation.github.io/mathematical-proofs/'
-expected={basepub+('' if l=='en' else l+'/')+(s+'/' if s else '') for l in ('en','ru','es','ja','zh-Hans','zh-Hant') for s in ('','myerson','domination','identifying-codes')}
-assert {u.find('s:loc',ns).text for u in urls}==expected
+roots={l:basepub+('' if l=='en' else l+'/') for l in root_languages}
+expected={url:{**roots,'x-default':roots['en']} for url in roots.values()}
+for work in site_index['works']:
+ pages=work['reader_pages'];expected.update({url:{**pages,'x-default':pages['en']} for url in pages.values()})
+assert {u.find('s:loc',ns).text for u in urls}==set(expected)
 for u in urls:
- links=u.findall('h:link',ns);assert {v.get('hreflang') for v in links}=={'en','ru','es','ja','zh-Hans','zh-Hant','x-default'}
- assert all(v.get('href') in expected for v in links)
+ links=u.findall('h:link',ns);loc=u.find('s:loc',ns).text;assert len(links)==len(expected[loc]) and {v.get('hreflang'):v.get('href') for v in links}==expected[loc]
 m=json.loads((G/'portal-build-manifest.json').read_text(encoding='utf8'))
 integrity=__import__('importlib').import_module('portal-integrity');integrity.run(G)
 (out/'edge-receipt.json').write_text(json.dumps({'status':'PASS_LOCAL','checks':checks,'sitemap':len(urls),'indexing_profile':m['discovery']['indexing']},indent=2),encoding='utf8')
-print('PASS',len(checks),'edge-case browser journeys; 24 sitemap URLs; indexing profile verified',flush=True)
+print('PASS',len(checks),'edge-case browser journeys;',len(urls),'sitemap URLs; indexing profile verified',flush=True)

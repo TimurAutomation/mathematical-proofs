@@ -18,11 +18,16 @@
   - [Metadata](https://timurautomation.github.io/mathematical-proofs/identifying-codes/metadata.jsonld)
   - [Statements](https://timurautomation.github.io/mathematical-proofs/identifying-codes/statements.json)
   - [Linkset](https://timurautomation.github.io/mathematical-proofs/identifying-codes/linkset.json)
+- [Domination in Perforated and Recursive Graphs](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/article.md): v1; original abstract and statement reader. Full proof materials are linked within.
+  - [Canonical article](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/)
+  - [Metadata](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/metadata.jsonld)
+  - [Statements](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/statements.json)
+  - [Linkset](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/linkset.json)
 
 ## Machine-readable resources
-- [Research index](https://timurautomation.github.io/mathematical-proofs/research-index.json): three works, current asset hashes and exact version provenance.
+- [Research index](https://timurautomation.github.io/mathematical-proofs/research-index.json): current works, current asset hashes and exact version provenance.
 - [Combined English statement readers](https://timurautomation.github.io/mathematical-proofs/llms-full.txt): abstracts, statements, references and full proof links.
 - [Atom feed](https://timurautomation.github.io/mathematical-proofs/atom.xml): research updates.
 - [Sitemap](https://timurautomation.github.io/mathematical-proofs/sitemap.xml): localized reader URLs.
 
-Registered version DOIs in the index identify the corresponding public preprints; M07 has no registered DOI established. Inclusion here does not establish independent peer review.
+Registered version DOIs in the index identify the corresponding public preprints; Works without a confirmed registration are cited by their exact GitHub release. Inclusion here does not establish independent peer review.

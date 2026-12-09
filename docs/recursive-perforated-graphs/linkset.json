@@ -1,0 +1,124 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+      "item": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.tex",
+          "type": "application/x-tex",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.pdf",
+          "type": "application/pdf",
+          "hreflang": [
+            "en"
+          ]
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/metadata.jsonld",
+          "type": "application/ld+json"
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/statements.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/citation.bib",
+          "type": "application/x-bibtex"
+        }
+      ],
+      "author": [
+        {
+          "href": "https://orcid.org/0009-0009-0068-8582"
+        }
+      ],
+      "type": [
+        {
+          "href": "https://schema.org/ScholarlyArticle"
+        },
+        {
+          "href": "https://schema.org/AboutPage"
+        }
+      ],
+      "license": [
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "alternate": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/article.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "en"
+          ]
+        }
+      ],
+      "linkset": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/linkset.json",
+          "type": "application/linkset+json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.tex",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.pdf",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/article.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/metadata.jsonld",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/statements.json",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/citation.bib",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

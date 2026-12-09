@@ -1,12 +1,14 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
-import importlib,json,hashlib,subprocess,re,urllib.parse,functools,http.server,threading
-from playwright.sync_api import sync_playwright
-G=Path(__file__).resolve().parents[1];D=G/'docs';V=G.parent.parent/'portal-build-vendor';O=Path(__import__('os').environ['PORTAL_QA_OUT'])/'portal-scholarly-qa' if __import__('os').environ.get('PORTAL_QA_OUT') else G.parent.parent/'portal-scholarly-qa';O.mkdir(exist_ok=True)
+import importlib,json,hashlib,subprocess,re,urllib.parse,functools,http.server,threading,argparse
+parser=argparse.ArgumentParser();parser.add_argument('--static-only',action='store_true',help='No browser; does not satisfy visual QA');args=parser.parse_args()
+if not args.static_only:from playwright.sync_api import sync_playwright
+G=Path(__file__).resolve().parents[1];D=G/'docs';V=Path(__import__('os').environ.get('PORTAL_BUILD_INPUTS',G.parent.parent/'portal-build-vendor'));O=Path(__import__('os').environ['PORTAL_QA_OUT'])/'portal-scholarly-qa' if __import__('os').environ.get('PORTAL_QA_OUT') else G.parent.parent/'portal-scholarly-qa';O.mkdir(exist_ok=True)
 sch=importlib.import_module('portal-scholarly')
 m=json.loads((G/'portal-build-manifest.json').read_text(encoding='utf8'));index=json.loads((D/'research-index.json').read_text(encoding='utf8'))
-base=index['site'];slugs=('myerson','domination','identifying-codes');langs=('en','ru','es','ja','zh-Hans','zh-Hant');counts={'myerson':9,'domination':9,'identifying-codes':5}
+base=index['site'];short=json.loads((G/'tools/portal-english-works.json').read_bytes());slugs=('myerson','domination','identifying-codes',*short);langs=('en','ru','es','ja','zh-Hans','zh-Hant');counts={'myerson':9,'domination':9,'identifying-codes':5,**{s:c['reference_count'] for s,c in short.items()}}
+expected_langs=lambda s:tuple(short[s]['languages']) if s in short else langs
 def sha(b):return hashlib.sha256(b).hexdigest()
 def route(l,s=''):return (l+'/' if l!='en' else '')+(s+'/' if s else '')+'index.html'
 class P(HTMLParser):
@@ -20,7 +22,7 @@ class P(HTMLParser):
   if self.active:self.ld.append(json.loads(d))
  def handle_endtag(self,t):
   if t=='script':self.active=False
-assert len(index['works'])==3
+assert {r['id'] for r in index['works']}==set(slugs) and len(index['works'])==len(slugs)
 # Cross-surface release identity: the existing registration evidence must
 # agree with both catalogues and with current public version assets.
 import copy
@@ -65,7 +67,7 @@ for r in index['works']:
 assert negative==16
 ids=set();pdf_count=abstract_count=ref_count=0
 for r in index['works']:
- slug=r['id'];work=r['work'];w={'myerson':'M10','domination':'M11','identifying-codes':'M7'}[slug]
+ slug=r['id'];work=r['work'];w={'myerson':'M10','domination':'M11','identifying-codes':'M7',**{s:c['w'] for s,c in short.items()}}[slug]
  assert work['@id']==base+slug+'/#work' and work['@id'] not in ids
  ids.add(work['@id'])
  assert work['@type']=='ScholarlyArticle' and work['author']['name']=='Timur Bakhodirkhodzhaev'
@@ -75,19 +77,23 @@ for r in index['works']:
  if r['doi']:assert r['doi']['status']=='registered_findable' and work['identifier']['value']==r['doi']['value'] and r['doi']['url'] in work['sameAs']
  else:assert 'identifier' not in work
  assert len(r['references'])==counts[slug];ref_count+=len(r['references'])
- assert len(r['abstracts'])==(1 if w=='M7' else 2)
+ assert len(r['abstracts'])==(1 if w=='M7' or slug in short else 2) and set(r['reader_pages'])==set(expected_langs(slug))
  for l,a in r['abstracts'].items():
   source=r['abstract_sources'][l];k=w+'/'+source['commit']+'/'+source['path'];f=m['sources'][k]
   raw=(V/'blobs'/f['git_blob']).read_bytes()
   assert sha(raw)==f['sha256']
   assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==f['git_blob']
   src=raw.decode('utf-8-sig');assert sch.abstract_md(src,w,l)==a
-  if l=='en':assert sch.refs(src)==r['references']
-  if w!='M7':assert len(r['keywords'][l])==(6 if w=='M10' else 5) and all(0<len(x)<110 and '\\' not in x for x in r['keywords'][l])
+  if l=='en':assert sch.refs(src,counts[slug])==r['references']
+  if w!='M7':
+   if slug in short:
+    k=re.search(r'\\textbf\{Keywords[.:]\}\s*([^\n\\]+?)\.\s*\\par',src);assert k and r['keywords'][l]==[x.strip() for x in k[1].split(';')]
+   else:assert len(r['keywords'][l])==(6 if w=='M10' else 5)
+   assert all(0<len(x)<110 and '\\' not in x for x in r['keywords'][l])
   abstract_count+=1
  for a in r['pdfs']:
   raw=(D/a['url'].removeprefix(base)).read_bytes();assert len(raw)==a['bytes'] and sha(raw)==a['sha256'];pdf_count+=1
- for l in langs:
+ for l in expected_langs(slug):
   p=route(l,slug);q=P();q.feed((D/p).read_text(encoding='utf8'))
   assert q.meta['robots']==__import__('importlib').import_module('portal-integrity').robots_policy(m['discovery']['indexing'],True)
   assert len(q.ld)==1
@@ -101,12 +107,12 @@ for r in index['works']:
   else:
    assert not any(k.startswith('citation_') for k in q.meta)
    assert q.ld[0]['@type']=='WebPage' and q.ld[0]['inLanguage']==l and q.ld[0]['about']['@id']==work['@id']
-  assert {x.get('hreflang') for x in q.links if x.get('hreflang')}==set(langs)|{'x-default'}
+  assert {x.get('hreflang') for x in q.links if x.get('hreflang')}==set(expected_langs(slug))|{'x-default'}
   assert any(x.get('type')=='application/atom+xml' for x in q.links)
   assert any(x.get('rel')=='describedby' and x.get('type')=='application/json' for x in q.links)
-assert (pdf_count,abstract_count,ref_count)==(7,5,23)
+assert (pdf_count,abstract_count,ref_count)==(7+sum(len(c['pdfs']) for c in short.values()),5+len(short),23+sum(c['reference_count'] for c in short.values()))
 ns={'a':'http://www.w3.org/2005/Atom'};feed=ET.parse(D/'atom.xml').getroot();entries=feed.findall('a:entry',ns)
-assert len(entries)==3 and {e.find('a:id',ns).text for e in entries}==ids
+assert len(entries)==len(slugs) and {e.find('a:id',ns).text for e in entries}==ids
 for e in entries:
  r=next(r for r in index['works'] if r['work']['@id']==e.find('a:id',ns).text)
  assert e.find('a:published',ns).text==r['first_work_published_at'] and r['first_release_published_at']<=r['first_work_published_at']<=r['release_published_at']
@@ -114,6 +120,9 @@ for e in entries:
 assert all(r['work']['url'] in (D/'llms.txt').read_text(encoding='utf8') for r in index['works'])
 vf=D/'googlea538e0d1e59d3bf4.html'
 assert vf.read_bytes()==Path(r'C:\Yandex\googlea538e0d1e59d3bf4.html').read_bytes()
+if args.static_only:
+ receipt={'status':'PASS_STATIC_LOCAL','work_ids':sorted(ids),'source_abstracts':abstract_count,'source_references':ref_count,'exact_current_pdfs':pdf_count,'scholar_primary_pages':len(slugs),'localized_reader_pages':sum(len(expected_langs(s))-1 for s in slugs),'feed_entries':len(entries),'browser_qa':'NOT_RUN','verification_file_preserved':True,'registration_negative_controls':negative}
+ (O/'static-metadata-receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf8');print(json.dumps(receipt,ensure_ascii=False),flush=True);raise SystemExit(0)
 # Test the new scholarly presentation, not merely metadata syntax.
 class H(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
@@ -122,12 +131,13 @@ threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://1
 checks=[]
 try:
  with sync_playwright() as pw:
-  b=pw.chromium.launch()
+  b=pw.chromium.launch(headless=True)
   for width in (390,1440):
-   ctx=b.new_context(viewport={'width':width,'height':1000})
+   ctx=b.new_context(viewport={'width':width,'height':1000});ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(url) else route.abort())
    p=ctx.new_page()
    for l in langs:
     for s in slugs:
+     if l not in expected_langs(s):continue
      r=next(r for r in index['works'] if r['id']==s)
      p.goto(url+route(l,s),wait_until='load')
      if l in r['abstracts']:
@@ -149,6 +159,6 @@ try:
    ctx.close()
   b.close()
 finally:server.shutdown();server.server_close()
-receipt={'status':'PASS_LOCAL','work_ids':sorted(ids),'source_abstracts':abstract_count,'source_references':ref_count,'exact_current_pdfs':pdf_count,'scholar_primary_pages':3,'localized_reader_pages':15,'feed_entries':3,'checks':checks,'verification_file_preserved':True,'registration_negative_controls':negative}
+receipt={'status':'PASS_LOCAL','work_ids':sorted(ids),'source_abstracts':abstract_count,'source_references':ref_count,'exact_current_pdfs':pdf_count,'scholar_primary_pages':len(slugs),'localized_reader_pages':sum(len(expected_langs(s))-1 for s in slugs),'feed_entries':len(entries),'checks':checks,'verification_file_preserved':True,'registration_negative_controls':negative}
 (O/'metadata-receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding='utf8')
-print('PASS',len(checks),'browser scholarly checks; 3 work IDs; 5 pinned abstracts; 23 source references; 7 exact current PDFs',flush=True)
+print('PASS',len(checks),'browser scholarly checks;',len(slugs),'work IDs;',abstract_count,'pinned abstracts;',ref_count,'source references;',pdf_count,'exact current PDFs',flush=True)

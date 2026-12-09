@@ -4,12 +4,12 @@ from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 from urllib.parse import urlsplit,unquote,urljoin
 import hashlib,json,subprocess,re,http.server,functools,threading,urllib.request,collections,copy
-G=Path(__file__).resolve().parents[1];D=G/'docs';V=G.parent.parent/'portal-build-vendor';O=Path(__import__('os').environ['PORTAL_QA_OUT'])/'portal-discovery-qa' if __import__('os').environ.get('PORTAL_QA_OUT') else G.parent.parent/'portal-discovery-qa';O.mkdir(exist_ok=True)
+G=Path(__file__).resolve().parents[1];D=G/'docs';V=Path(__import__('os').environ.get('PORTAL_BUILD_INPUTS',G.parent.parent/'portal-build-vendor'));O=Path(__import__('os').environ['PORTAL_QA_OUT'])/'portal-discovery-qa' if __import__('os').environ.get('PORTAL_QA_OUT') else G.parent.parent/'portal-discovery-qa';O.mkdir(exist_ok=True)
 BASELINE='2474241e1d79cad9262b611d9f7925c694060e0f'
 def read(p):return json.loads(p.read_text(encoding='utf8'))
 def sha(b):return hashlib.sha256(b).hexdigest()
 M=read(G/'portal-build-manifest.json');I=read(D/'research-index.json');BASE=I['site'];L=read(G/'tools/portal-locales.json');LANGS=list(L)
-WORKS={'myerson':('M10',12),'domination':('M11',11),'identifying-codes':('M7',4)}
+short=read(G/'tools/portal-english-works.json');WORKS={'myerson':('M10',12),'domination':('M11',11),'identifying-codes':('M7',4),**{s:(c['w'],c['statement_count']) for s,c in short.items()}}
 def local(u):
  assert u.startswith(BASE),u
  path=unquote(urlsplit(u).path[len(urlsplit(BASE).path):])
@@ -58,10 +58,11 @@ def check_identity(r,meta):
  assert len(meta['associatedMedia'])==len(d['assets'])
  assert {x['contentUrl'] for x in meta['associatedMedia']}=={x['url'] for x in d['assets']}
  assert meta['license']=='https://creativecommons.org/licenses/by/4.0/' and meta['usageInfo']==w['url']+'#rights'
-assert {r['id'] for r in I['works']}==set(WORKS) and len(I['works'])==3
+assert {r['id'] for r in I['works']}==set(WORKS) and len(I['works'])==len(WORKS)
 all_ids=set()
 for r in I['works']:
- slug=r['id'];w,n=WORKS[slug];d=r['discovery'];work=r['work'];landing=work['url']
+ slug=r['id'];w,n=WORKS[slug];d=r['discovery'];work=r['work'];landing=work['url'];work_langs=short[slug]['languages'] if slug in short else LANGS
+ assert set(r['reader_pages'])==set(work_langs)
  meta=read(local(d['metadata_url']));check_identity(r,meta)
  assert d['statement_count']==n
  assert d['version_id'].startswith(landing+'#version-')
@@ -72,10 +73,10 @@ for r in I['works']:
  assert {x['href'] for x in primary['describedby']}=={d['metadata_url'],d['statements_url'],landing+'citation.bib'}
  for x in primary['item']+primary['alternate']:
   assert isinstance(x['hreflang'],list) and len(x['hreflang'])==1 and x['hreflang'][0] in LANGS
- assert {x['hreflang'][0] for x in primary['alternate']}==set(LANGS)
+ assert {x['hreflang'][0] for x in primary['alternate']}==set(work_langs)
  assert primary['author']==[{'href':work['author']['@id']}]
  assert primary['license']==[{'href':meta['license']}]
- assert len(primary['alternate'])==6
+ assert len(primary['alternate'])==len(work_langs)
  for a in d['assets']:
   b=local(a['url']).read_bytes();assert sha(b)==a['sha256'] and len(b)==a['bytes'],a['url']
   assert anchors[a['url']]['collection']==[{'href':landing,'type':'text/html'}]
@@ -93,10 +94,10 @@ for r in I['works']:
  assert re.fullmatch(r'[a-f0-9]{40}',st['source_commit'])
  assert d['version_id']==landing+'#version-'+st['release_tag']+'-'+st['source_commit']
  assert all(x['source_commit']==st['source_commit'] for x in st['statements'])
- assert len(st['statements'])==6*n
+ assert len(st['statements'])==len(work_langs)*n
  ids={a['id'] for a in st['statements']};assert len(ids)==n and not all_ids&ids
  all_ids|=ids
- for lang in LANGS:
+ for lang in work_langs:
   rd=next(a for a in d['readers'] if a['language']==lang);md=local(rd['url']).read_bytes()
   assert sha(md)==rd['sha256'] and len(md)==rd['bytes']
   txt=md.decode('utf8');assert 'not a separate publication or the complete proof manuscript' in txt
@@ -117,6 +118,8 @@ for r in I['works']:
    assert {urljoin(landing,a['href']) for a in h.links if a.get('rel')=='item'}=={a['url'] for a in d['assets']}
   else:assert h.ld[0]['@type']=='WebPage' and h.ld[0]['about']['@id']==work['@id'] and not any(k.startswith('citation_') for k in h.meta)
   if w!='M7':
+   if slug in short:
+    section=re.search(r'(?ms)^## Main results\s*\n(.*?)(?=^## |\Z)',original);assert section;original=section[1]
    headings=list(re.finditer(r'^### (\d+)\.\s+(.+)$',original,re.M));assert len(headings)==n
    for i,(a,m) in enumerate(zip(rows,headings)):
     b=original[m.end():headings[i+1].start() if i+1<n else len(original)].strip()
@@ -135,8 +138,8 @@ for r in I['works']:
    assert a['reader_url']==rd['reader_url']+'#result-'+str(a['number']) and a['source_sha256']==src['sha256']
   paths.add(rd['reader_url']);paths.add(rd['url']);counts['readers']+=1
  counts['work_records']+=1
-assert dict(counts)=={'exact_tex':7,'exact_current_pdf':7,'exact_statement_expressions':138,'readers':18,'work_records':3,'exact_bound_expressions':24},counts
-assert len(all_ids)==27
+assert dict(counts)=={'exact_tex':7+len(short),'exact_current_pdf':7+sum(len(c['pdfs']) for c in short.values()),'exact_statement_expressions':138+sum(c['statement_count']*len(c['languages']) for c in short.values()),'readers':18+sum(len(c['languages']) for c in short.values()),'work_records':len(WORKS),'exact_bound_expressions':24},counts
+assert len(all_ids)==sum(n for w,n in WORKS.values())
 for f in ('llms.txt','llms-full.txt'):
  txt=(D/f).read_text(encoding='utf8');check_local_links(txt)
  for r in I['works']:assert r['discovery']['readers'][0]['url'] in txt or (f=='llms-full.txt' and (local(r['discovery']['readers'][0]['url']).read_text(encoding='utf8').rstrip() in txt))
@@ -152,7 +155,8 @@ for p in protected:
   assert 'doi = {'+r['doi']['value']+'}' in bib and 'url = {'+r['doi']['url']+'}' in bib
  else:assert (G/p).read_bytes()==subprocess.check_output(['git','-C',str(G),'show',BASELINE+':'+p]),p
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'};sm=ET.parse(D/'sitemap.xml').getroot()
-assert len(sm)==24 and len({x.find('s:loc',ns).text for x in sm})==24
+expected_primary=len(LANGS)+sum(len(short[s]['languages']) if s in short else len(LANGS) for s in WORKS)
+assert len(sm)==expected_primary and len({x.find('s:loc',ns).text for x in sm})==expected_primary
 for x in sm:
  u=x.find('s:loc',ns).text;assert local(u).is_file() and x.find('s:lastmod',ns).text=='2026-12-09'
  paths.add(u)

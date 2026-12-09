@@ -1,9 +1,8 @@
 from pathlib import Path
 import argparse, concurrent.futures, functools, hashlib, http.server, json, re, threading, urllib.parse
 from html.parser import HTMLParser
-from playwright.sync_api import sync_playwright
 G=Path(__file__).resolve().parents[1];D=G/'docs'
-parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,required=True);args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,required=True);parser.add_argument('--static-only',action='store_true',help='No browser; does not satisfy visual QA');args=parser.parse_args()
 out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
 m=json.loads((G/'portal-build-manifest.json').read_text(encoding='utf8'));H=json.loads((G/'tools/portal-release-history.json').read_text(encoding='utf8'))
 class Page(HTMLParser):
@@ -45,9 +44,14 @@ assert not bad,bad[:10]
 assert sum(x.katex for x in pages.values())==m['math_count']
 assert not m['formula_render_errors'] and not m['unmapped_source_links']
 main=[p for p in pages if '/evidence/' not in p]
-assert len(main)==24
-for p in main:assert pages[p].alts=={'en','ru','es','ja','zh-Hans','zh-Hant','x-default'},p
+assert set(main)==primary
+work_pages={integrity.site_file(D,base,u).relative_to(D).as_posix():set(w['reader_pages']) for w in json.loads((D/'research-index.json').read_bytes())['works'] for u in w['reader_pages'].values()}
+for p in main:assert pages[p].alts==(work_pages.get(p,{'en','ru','es','ja','zh-Hans','zh-Hant'})|{'x-default'}),p
 print('STATIC',len(pages),'pages',n,'internal links',m['math_count'],'math expressions',flush=True)
+if args.static_only:
+ receipt={'status':'PASS_STATIC_LOCAL','pages':len(pages),'links_checked':n,'broken':bad,'math':m['math_count'],'duplicate_ids':[(p,q.duplicates) for p,q in pages.items() if q.duplicates],'browser_qa':'NOT_RUN','publication':'local_only'}
+ (out/'static-receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf8');print(json.dumps(receipt,ensure_ascii=False),flush=True);raise SystemExit(0)
+from playwright.sync_api import sync_playwright
 class Handler(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(D)))
@@ -94,7 +98,7 @@ try:
    page.screenshot(path=str(out/f'history-{width}.png'))
    assert not errors,errors
    journeys.append({'width':width,'language_same_result':True,'proof_local_and_return':True,'bibtex_exact_clipboard':True,'bibtex_exact_download':True,'history_local_pdf':True})
-   print('BROWSER',width,'24 pages and researcher journey passed',flush=True)
+   print('BROWSER',width,str(len(main))+' pages and researcher journey passed',flush=True)
    ctx.close()
   # Every original PDF is served from the same local origin and matches release SHA-256.
   request=browser.new_context().request

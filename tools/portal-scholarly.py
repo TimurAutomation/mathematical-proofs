@@ -34,7 +34,7 @@ def abstract_md(raw,w,lang):
  body=re.sub(r'\\\((.*?)\\\)',lambda m:'$'+m[1]+'$',body,flags=re.S)
  assert not re.search(r'\\(?:F|ceil|par|begin|end)\b',body)
  return body
-def refs(raw):
+def refs(raw,expected_count=None):
  body=raw.split(r'\begin{thebibliography}',1)[1].split(r'\end{thebibliography}',1)[0]
  items=re.split(r'\\bibitem\{([^}]+)\}\s*',body)[1:]
  out=[]
@@ -54,7 +54,7 @@ def refs(raw):
   t=re.sub(r'[;,\s.]+$','',t)+'.'
   assert '\\' not in t,(k,t)
   out.append({'key':k,'text':t,'urls':urls,'source_tex':s})
- assert len(out) in (5,9)
+ assert len(out)==expected_count if expected_count is not None else len(out) in (5,9)
  return out
 def load(c,text):
  w=c['w'];out={'abstracts':{},'sources':{},'keywords':{},'msc':MSC[w]}
@@ -68,7 +68,7 @@ def load(c,text):
    assert all(0<len(x)<110 and '\\' not in x for x in words)
    out['keywords'][lang]=words
   assert bool(k)==(w!='M7'),(w,lang,'keywords')
-  if lang=='en':out['references']=refs(raw)
+  if lang=='en':out['references']=refs(raw,c.get('reference_count'))
  return out
 def citation_markup(meta,lang,link,cur):
  l=LABELS[lang]
@@ -109,10 +109,10 @@ def artifacts(D,C,H,titles,site,author,orcid,langs,route,write,put):
  records=[]
  for slug,c in C.items():
   m=c['scholarly'];record=work_record(c,titles,site,author,orcid)
-  records.append({'id':slug,'work':record,'status':'preprint','manuscript_date':c['first'],'release_published_at':release_time(c,c['tag']),'first_release_published_at':min(v['published_at'] for v in H[slug]),'first_work_published_at':min(v['published_at'] for v in H[slug] if v['published_at'][:10]==c['public'] and (slug!='domination' or v['tag']=='v3')),'version':c['version'],'doi':{'value':c['registration']['doi'],'status':'registered_findable','registered_utc':c['registration']['registered_utc'],'concept_doi':c['registration']['concept_doi'],'url':c['registration']['doi_url']} if c.get('registration') else None,'abstracts':m['abstracts'],'abstract_format':'markdown with TeX math','abstract_sources':m['sources'],'keywords':m['keywords'],'msc2020':m['msc'],'references':m['references'],'reader_pages':{l:site+route(l,slug).removesuffix('index.html') for l in langs},'repository':c['url'],'release':c['release'],'pdfs':[{'url':site+slug+'/'+a['name'],'sha256':a['sha256'],'bytes':a['size'],'language':'ru' if '.ru.' in a['name'] else 'en','role':'supplement' if a['name'].startswith('Supplement') else 'article'} for a in c['assets'] if a['name'].endswith('.pdf')]})
+  records.append({'id':slug,'work':record,'status':'preprint','manuscript_date':c['first'],'release_published_at':release_time(c,c['tag']),'first_release_published_at':min(v['published_at'] for v in H[slug]),'first_work_published_at':min(v['published_at'] for v in H[slug] if v['published_at'][:10]==c['public'] and (slug!='domination' or v['tag']=='v3')),'version':c['version'],'doi':{'value':c['registration']['doi'],'status':'registered_findable','registered_utc':c['registration']['registered_utc'],'concept_doi':c['registration']['concept_doi'],'url':c['registration']['doi_url']} if c.get('registration') else None,'abstracts':m['abstracts'],'abstract_format':'markdown with TeX math','abstract_sources':m['sources'],'keywords':m['keywords'],'msc2020':m['msc'],'references':m['references'],'reader_pages':{l:site+route(l,slug).removesuffix('index.html') for l in c.get('languages',langs)},'repository':c['url'],'release':c['release'],'pdfs':[{'url':site+slug+'/'+a['name'],'sha256':a['sha256'],'bytes':a['size'],'language':'ru' if '.ru.' in a['name'] else 'en','role':'supplement' if a['name'].startswith('Supplement') else 'article'} for a in c['assets'] if a['name'].endswith('.pdf')]})
  for r in records:
   c=C[r['id']];r['discovery']=c['discovery'];discovery.metadata(c,r['work'],site,orcid,D,write)
- index={'schema':'https://schema.org/ScholarlyArticle','site':site,'title':'Timur Automation','works':records,'note':'Three scholarly works, with localized readers and current exact PDF identities. Registered version DOIs identify the matching published manuscript. Earlier release-family dates are distinct from the current manuscript revision.'}
+ index={'schema':'https://schema.org/ScholarlyArticle','site':site,'title':'Timur Automation','works':records,'note':'Scholarly works, with available readers and current exact PDF identities. Registered version DOIs identify the matching published manuscript. Earlier release-family dates are distinct from the current manuscript revision.'}
  write(D/'research-index.json',json.dumps(index,ensure_ascii=False,indent=2)+'\n')
  # Atom uses one entry per research work, stable ID across revisions.
  ns='http://www.w3.org/2005/Atom';ET.register_namespace('',ns)

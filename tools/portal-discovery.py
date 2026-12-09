@@ -16,14 +16,14 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def js(v):return json.dumps(v,ensure_ascii=False,indent=2)+'\n'
 def reader_name(lang):return 'article.md' if lang=='en' else 'reader.'+lang+'.md'
 def full_source_names(c):
- rows=[('en','article','paper.tex')] if c['w']=='M7' else [('en','article','article.tex'),('ru','article','translations/article.ru.tex'),('en','supplement','supplement.tex'),('ru','supplement','translations/supplement.ru.tex')] if c['w']=='M10' else [('en','article','publication/unified/article.tex'),('ru','article','publication/ru/article.ru.tex')]
+ rows=[('en','article',c['manuscript_source'])] if c.get('english_only') else [('en','article','paper.tex')] if c['w']=='M7' else [('en','article','article.tex'),('ru','article','translations/article.ru.tex'),('en','supplement','supplement.tex'),('ru','supplement','translations/supplement.ru.tex')] if c['w']=='M10' else [('en','article','publication/unified/article.tex'),('ru','article','publication/ru/article.ru.tex')]
  return [(l,k,n,('paper.tex' if c['w']=='M7' else ('Supplement' if k=='supplement' else 'Article')+'.'+l+'.tex')) for l,k,n in rows]
 def safe_links(s,c,name,lang,site):
  # Only link destinations change; preserve all mathematical prose and formulas.
  def repl(m):
   u=m[1];v=urlsplit(u)
   if v.scheme:
-   if v.netloc=='doi.org' and c.get('doi')==v.path.strip('/'):return ']('+(c['registration']['doi_url'] if c.get('registration') else site+c['slug']+'/#citation')+')'
+   if v.netloc=='doi.org' and v.path.strip('/') in (c.get('doi'),c.get('reserved_doi')):return ']('+(c['registration']['doi_url'] if c.get('registration') else site+c['slug']+'/#citation')+')'
    return m[0]
   if u.startswith('#'):return ']('+site+(lang+'/' if lang!='en' else '')+c['slug']+'/'+u+')'
   n=posixpath.normpath(posixpath.join(posixpath.dirname(name),unquote(v.path)))
@@ -69,7 +69,7 @@ def prepare(c,site,author,orcid,langs,reader,titles,L,route,get,write,put,D,inpu
    results=header+'\n'+'\n'.join(rows)+'\n\n'+L[lang]['m7scope']
   else:
    name,overview,raw=reader[(slug,lang)]
-   matches=list(re.finditer(r'^### (\d+)\.\s+(.+)$',raw,re.M));assert len(matches)==(12 if c['w']=='M10' else 11)
+   matches=list(re.finditer(r'^### (\d+)\.\s+(.+)$',raw,re.M));assert len(matches)==c.get('statement_count',12 if c['w']=='M10' else 11)
    assert [int(m[1]) for m in matches]==list(range(1,len(matches)+1))
    body=[]
    for i,m in enumerate(matches):
@@ -148,5 +148,5 @@ def llms(D,records,site,write):
   assert reader['language']=='en'
   lines+=['- ['+w['name']+']('+reader['url']+'): '+r['version']+'; original abstract and statement reader. Full proof materials are linked within.','  - [Canonical article]('+w['url']+')'+((' · [Version DOI]('+r['doi']['url']+')') if r.get('doi') else ''),'  - [Metadata]('+d['metadata_url']+')','  - [Statements]('+d['statements_url']+')','  - [Linkset]('+d['linkset_url']+')']
   full+=['','---','',(D/reader['url'].removeprefix(site)).read_text(encoding='utf8').rstrip()]
- lines+=['','## Machine-readable resources','- [Research index]('+site+'research-index.json): three works, current asset hashes and exact version provenance.','- [Combined English statement readers]('+site+'llms-full.txt): abstracts, statements, references and full proof links.','- [Atom feed]('+site+'atom.xml): research updates.','- [Sitemap]('+site+'sitemap.xml): localized reader URLs.','','Registered version DOIs in the index identify the corresponding public preprints; M07 has no registered DOI established. Inclusion here does not establish independent peer review.']
+ lines+=['','## Machine-readable resources','- [Research index]('+site+'research-index.json): current works, current asset hashes and exact version provenance.','- [Combined English statement readers]('+site+'llms-full.txt): abstracts, statements, references and full proof links.','- [Atom feed]('+site+'atom.xml): research updates.','- [Sitemap]('+site+'sitemap.xml): localized reader URLs.','','Registered version DOIs in the index identify the corresponding public preprints; Works without a confirmed registration are cited by their exact GitHub release. Inclusion here does not establish independent peer review.']
  write(D/'llms.txt','\n'.join(lines)+'\n');write(D/'llms-full.txt','\n'.join(full)+'\n')

@@ -1090,7 +1090,237 @@
         "version_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a",
         "statement_count": 4
       }
+    },
+    {
+      "id": "recursive-perforated-graphs",
+      "work": {
+        "@id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#work",
+        "@type": "ScholarlyArticle",
+        "name": "Domination in Perforated and Recursive Graphs",
+        "headline": "Domination in Perforated and Recursive Graphs",
+        "author": {
+          "@id": "https://orcid.org/0009-0009-0068-8582",
+          "@type": "Person",
+          "name": "Timur Bakhodirkhodzhaev",
+          "sameAs": "https://orcid.org/0009-0009-0068-8582"
+        },
+        "url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "version": "v1",
+        "abstract": "We investigate the minimum cardinalities of dominating sets and independent dominating sets in two families of finite grid graphs. In the first family, each occupied cell of an arbitrary finite square-grid mask is replaced by an eight-vertex cycle, with adjacency inherited from the integer lattice. Fixing the selected corners reduces the remaining port choices to Boolean implications. If the forced closures are consistent and, in independent mode, the chosen corners are independent, the minimum extension has size $|C|+f+\\nu(J)$, where $C$ is the corner set, $f$ counts forced selected ports and $\\nu(J)$ is a maximum matching in a bipartite reachability graph. Minimizing over corner labels gives both domination numbers, with an exact criterion for their equality. This reduction does not require connectedness or bounded width.\n\nFor the finite Menger voxel graphs $G_n$, defined by ternary digit restrictions and face adjacency, we prove $\\gamma(G_n)=i(G_n)=6$ for $n=1$ and $\\gamma(G_n)=i(G_n)=4\\cdot20^{n-1}+4$ for every $n\\ge2$. The upper bound is attained by an independent parity construction; the unrestricted lower bound follows from a weighted neighborhood packing and a finite local verification valid at every level.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "usageInfo": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#rights",
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.pdf",
+          "encodingFormat": "application/pdf"
+        },
+        "citation": [
+          {
+            "@type": "CreativeWork",
+            "name": "P. Hall, On representatives of subsets, J. London Math. Soc. 10 (1935), 26–30.",
+            "url": "https://doi.org/10.1112/jlms/s1-10.37.26"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "R. Diestel, Graph Theory, fifth ed., Springer, 2017, Section 2.1.",
+            "url": "https://doi.org/10.1007/978-3-662-53622-3"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "T. Bakhodirkhodzhaev, Domination and Enumeration in Perforated Block Grids, v3, 2026.",
+            "url": "https://doi.org/10.5281/zenodo.24794960"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "A. Bickle, Degrees of Menger and Sierpinski graphs, Congr. Numer. 227 (2016), 197–208.",
+            "url": "https://combinatorialpress.com/cn/vol227/"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "E. W. Weisstein, Menger Sponge Graph, MathWorld.",
+            "url": "https://mathworld.wolfram.com/MengerSpongeGraph.html"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "The On-Line Encyclopedia of Integer Sequences, A306244.",
+            "url": "https://oeis.org/A306244"
+          }
+        ],
+        "keywords": [
+          "domination number",
+          "independent domination",
+          "perforated grids",
+          "Hall deficiency",
+          "Menger graphs",
+          "formal verification"
+        ],
+        "about": [
+          {
+            "@type": "DefinedTerm",
+            "name": "MSC 2020 05C69",
+            "termCode": "05C69",
+            "inDefinedTermSet": "https://msc2020.org/"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "MSC 2020 05C70",
+            "termCode": "05C70",
+            "inDefinedTermSet": "https://msc2020.org/"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "MSC 2020 05C85",
+            "termCode": "05C85",
+            "inDefinedTermSet": "https://msc2020.org/"
+          }
+        ]
+      },
+      "status": "preprint",
+      "manuscript_date": "2026-12-09",
+      "release_published_at": "2026-12-09T19:59:49Z",
+      "first_release_published_at": "2026-12-09T19:59:49Z",
+      "first_work_published_at": "2026-12-09T19:59:49Z",
+      "version": "v1",
+      "doi": null,
+      "abstracts": {
+        "en": "We investigate the minimum cardinalities of dominating sets and independent dominating sets in two families of finite grid graphs. In the first family, each occupied cell of an arbitrary finite square-grid mask is replaced by an eight-vertex cycle, with adjacency inherited from the integer lattice. Fixing the selected corners reduces the remaining port choices to Boolean implications. If the forced closures are consistent and, in independent mode, the chosen corners are independent, the minimum extension has size $|C|+f+\\nu(J)$, where $C$ is the corner set, $f$ counts forced selected ports and $\\nu(J)$ is a maximum matching in a bipartite reachability graph. Minimizing over corner labels gives both domination numbers, with an exact criterion for their equality. This reduction does not require connectedness or bounded width.\n\nFor the finite Menger voxel graphs $G_n$, defined by ternary digit restrictions and face adjacency, we prove $\\gamma(G_n)=i(G_n)=6$ for $n=1$ and $\\gamma(G_n)=i(G_n)=4\\cdot20^{n-1}+4$ for every $n\\ge2$. The upper bound is attained by an independent parity construction; the unrestricted lower bound follows from a weighted neighborhood packing and a finite local verification valid at every level."
+      },
+      "abstract_format": "markdown with TeX math",
+      "abstract_sources": {
+        "en": {
+          "path": "Article.en.tex",
+          "commit": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371"
+        }
+      },
+      "keywords": {
+        "en": [
+          "domination number",
+          "independent domination",
+          "perforated grids",
+          "Hall deficiency",
+          "Menger graphs",
+          "formal verification"
+        ]
+      },
+      "msc2020": [
+        "05C69",
+        "05C70",
+        "05C85"
+      ],
+      "references": [
+        {
+          "key": "hall",
+          "text": "P. Hall, On representatives of subsets, J. London Math. Soc. 10 (1935), 26–30.",
+          "urls": [
+            "https://doi.org/10.1112/jlms/s1-10.37.26"
+          ],
+          "source_tex": "P. Hall, On representatives of subsets, \\emph{J. London Math. Soc.} 10 (1935), 26--30. \\href{https://doi.org/10.1112/jlms/s1-10.37.26}{\\underline{DOI}}."
+        },
+        {
+          "key": "diestel",
+          "text": "R. Diestel, Graph Theory, fifth ed., Springer, 2017, Section 2.1.",
+          "urls": [
+            "https://doi.org/10.1007/978-3-662-53622-3"
+          ],
+          "source_tex": "R. Diestel, \\emph{Graph Theory}, fifth ed., Springer, 2017, Section 2.1. \\href{https://doi.org/10.1007/978-3-662-53622-3}{\\underline{DOI}}."
+        },
+        {
+          "key": "previous",
+          "text": "T. Bakhodirkhodzhaev, Domination and Enumeration in Perforated Block Grids, v3, 2026.",
+          "urls": [
+            "https://doi.org/10.5281/zenodo.24794960"
+          ],
+          "source_tex": "T. Bakhodirkhodzhaev, \\emph{Domination and Enumeration in Perforated Block Grids}, v3, 2026. \\href{https://doi.org/10.5281/zenodo.24794960}{\\underline{DOI}}."
+        },
+        {
+          "key": "bickle",
+          "text": "A. Bickle, Degrees of Menger and Sierpinski graphs, Congr. Numer. 227 (2016), 197–208.",
+          "urls": [
+            "https://combinatorialpress.com/cn/vol227/"
+          ],
+          "source_tex": "A. Bickle, Degrees of Menger and Sierpinski graphs, \\emph{Congr. Numer.} 227 (2016), 197--208. \\href{https://combinatorialpress.com/cn/vol227/}{\\underline{Volume 227}}."
+        },
+        {
+          "key": "mathworld",
+          "text": "E. W. Weisstein, Menger Sponge Graph, MathWorld.",
+          "urls": [
+            "https://mathworld.wolfram.com/MengerSpongeGraph.html"
+          ],
+          "source_tex": "E. W. Weisstein, Menger Sponge Graph, MathWorld. \\href{https://mathworld.wolfram.com/MengerSpongeGraph.html}{\\underline{MathWorld}}."
+        },
+        {
+          "key": "oeis",
+          "text": "The On-Line Encyclopedia of Integer Sequences, A306244.",
+          "urls": [
+            "https://oeis.org/A306244"
+          ],
+          "source_tex": "The On-Line Encyclopedia of Integer Sequences, A306244. \\href{https://oeis.org/A306244}{\\underline{A306244}}."
+        }
+      ],
+      "reader_pages": {
+        "en": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/"
+      },
+      "repository": "https://github.com/TimurAutomation/recursive-perforated-graphs",
+      "release": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1",
+      "pdfs": [
+        {
+          "url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.pdf",
+          "sha256": "6ac1fc0523ffc8211299b2f96aaa55fd1ae9bb609821df32227432ff3251f817",
+          "bytes": 77668,
+          "language": "en",
+          "role": "article"
+        }
+      ],
+      "discovery": {
+        "assets": [
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.tex",
+            "role": "article_source",
+            "language": "en",
+            "media_type": "application/x-tex",
+            "sha256": "f402be2eb1043c4de9b84beaa51eaa408df15ea8d006634e80b7abf6d71e0d7c",
+            "bytes": 20516,
+            "source_commit": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
+            "source_path": "Article.en.tex",
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.pdf",
+            "role": "article",
+            "language": "en",
+            "media_type": "application/pdf",
+            "sha256": "6ac1fc0523ffc8211299b2f96aaa55fd1ae9bb609821df32227432ff3251f817",
+            "bytes": 77668,
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "readers": [
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/article.md",
+            "role": "statement_reader",
+            "language": "en",
+            "media_type": "text/markdown",
+            "sha256": "73f47b360b9aefa041cb4b9cc10d412cf07600e18a43c102922631775ea6ec12",
+            "bytes": 5591,
+            "source_path": "README.md",
+            "source_sha256": "d330f413a5b2543960600928a92edddf857555b1f7d77102e8522d343164af8a",
+            "source_commit": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
+            "scope": "original_manuscript_abstract",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/"
+          }
+        ],
+        "statements_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/statements.json",
+        "metadata_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/metadata.jsonld",
+        "linkset_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/linkset.json",
+        "work_id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#work",
+        "version_id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#version-v1-67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
+        "statement_count": 2
+      }
     }
   ],
-  "note": "Three scholarly works, with localized readers and current exact PDF identities. Registered version DOIs identify the matching published manuscript. Earlier release-family dates are distinct from the current manuscript revision."
+  "note": "Scholarly works, with available readers and current exact PDF identities. Registered version DOIs identify the matching published manuscript. Earlier release-family dates are distinct from the current manuscript revision."
 }
