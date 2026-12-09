@@ -99,6 +99,29 @@ try:
    assert not errors,errors
    journeys.append({'width':width,'language_same_result':True,'proof_local_and_return':True,'bibtex_exact_clipboard':True,'bibtex_exact_download':True,'history_local_pdf':True})
    print('BROWSER',width,str(len(main))+' pages and researcher journey passed',flush=True)
+   # English-only releases remain reachable from localized catalogues without
+   # manufacturing a translated scholarly identity. Test the actual new route.
+   work_index=json.loads((D/'research-index.json').read_bytes())
+   for work in work_index['works']:
+    if set(work['reader_pages'])!={'en'}:continue
+    slug=work['id'];page.goto(base+'ru/index.html',wait_until='load')
+    page.locator('.paper-list>li[data-work="'+slug+'"] h3 a').click();page.wait_for_load_state('load')
+    assert page.url.endswith('/'+slug+'/index.html') and page.locator('html').get_attribute('lang')=='en'
+    assert page.locator('a[data-language]').count()==0
+    assert page.locator('meta[name=citation_doi]').count()==int(bool(work['doi']))
+    page.locator('.article-nav a[href="#results"]').click()
+    count=work['discovery']['statement_count'];assert page.locator('.result-entry').count()==count
+    if count>1:
+     page.locator('#result-'+str(count)+'>summary').click();page.wait_for_function("location.hash==='#result-"+str(count)+"'")
+    page.locator('#result-'+str(count)+' a[href*="evidence/"]').first.click();page.wait_for_load_state('load')
+    assert '/evidence/' in page.url and 'from=result-'+str(count) in page.url
+    page.locator('[data-portal-back]').click();page.wait_for_load_state('load')
+    assert page.url.endswith('/'+slug+'/index.html#result-'+str(count))
+    page.locator('.article-nav a[href="#citation"]').click();page.locator('.copy-bib').click()
+    page.wait_for_function('document.querySelector(".copy-status").textContent.length>0')
+    assert page.evaluate('navigator.clipboard.readText()').replace('\r\n','\n')==page.locator('#bibtex').text_content()
+    assert not errors,errors
+    journeys.append({'width':width,'english_only_work':slug,'catalogue_fallback':True,'exact_result_proof_return':True,'bibtex_exact_clipboard':True})
    ctx.close()
   # Every original PDF is served from the same local origin and matches release SHA-256.
   request=browser.new_context().request

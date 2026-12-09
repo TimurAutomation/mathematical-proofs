@@ -4,11 +4,18 @@ from playwright.sync_api import sync_playwright
 G=Path(__file__).resolve().parents[1];D=G/'docs';out=Path(__import__('os').environ['PORTAL_QA_OUT'])/'portal-compact-qa' if __import__('os').environ.get('PORTAL_QA_OUT') else G.parent.parent/'portal-compact-qa';out.mkdir(exist_ok=True)
 baseline='0d08fb2747de4de37fe5ee1e361a44ff5df686a3'
 manifest=json.loads((G/'portal-build-manifest.json').read_text(encoding='utf8'))
+index=json.loads((D/'research-index.json').read_bytes());baseurl=index['site']
+reader_paths={u.removeprefix(baseurl)+'index.html':r for r in index['works'] for u in r['reader_pages'].values()}
+short=json.loads((G/'tools/portal-english-works.json').read_bytes())
 # Verify unchanged mathematical statements, including math markup and original links.
 preserved=0
 for row in manifest['reader_pages']:
  p=row['page']
  if 'identifying-codes/' in p:continue
+ if reader_paths[p]['id'] in short:
+  # New work has no historical DOM; source-statement equality is checked by
+  # portal-discovery-qa against its exact released reader, not invented history.
+  assert row['statements']==short[reader_paths[p]['id']]['statement_count'];continue
  old=subprocess.check_output(['git','-C',str(G),'show',baseline+':docs/'+p]).decode('utf8')
  new=(D/p).read_text(encoding='utf8')
  old=old.split('<section id="results">',1)[1].split('</section>',1)[0]
@@ -41,19 +48,21 @@ try:
     lang=p.locator('html').get_attribute('lang')
     times=p.locator('time[datetime]').evaluate_all("(xs)=>xs.map(x=>[x.getAttribute('datetime'),x.textContent.trim()])")
     assert times and all(re.fullmatch(r'2026-\d\d-\d\d',d) and d!=label and not re.fullmatch(r'\d+-\d+-\d+',label) for d,label in times),(path,times)
-    if path.endswith('/index.html') and any(x in path for x in ('myerson/','domination/','identifying-codes/')):
+    if path in reader_paths:
+     work=reader_paths[path]
      wait_section(p,'abstract')
      assert p.locator('.article-nav a[aria-current=location]').get_attribute('href')=='#abstract'
      assert p.locator('.paper-aside .file-list .pdf-link').first.is_visible()
-     if 'myerson/' in path or 'domination/' in path:
+     if work['doi']:
       assert p.locator('.article-doi a').count()==1
-      assert p.locator('.article-doi a').get_attribute('href')==('https://doi.org/10.5281/zenodo.24794302' if 'myerson/' in path else 'https://doi.org/10.5281/zenodo.24794960')
+      assert p.locator('.article-doi a').get_attribute('href')==work['doi']['url']
+     else:assert p.locator('.article-doi a').count()==0
      p.locator('.article-nav a[href="#results"]').click();wait_section(p,'results')
-     if 'identifying-codes/' not in path:
+     if work['id']!='identifying-codes':
       entries=p.locator('.result-entry')
       nums=entries.locator('.result-number').all_text_contents()
       assert nums==[str(x) for x in range(1,len(nums)+1)],(path,nums)
-      assert len(nums)==(12 if 'myerson/' in path else 11)
+      assert len(nums)==work['discovery']['statement_count']
       xs=entries.locator('.result-number').evaluate_all("(xs)=>xs.map(x=>Math.round(x.getBoundingClientRect().left))")
       assert len(set(xs))==1,(path,xs)
       assert p.locator('.result-entry[open]').count()==1

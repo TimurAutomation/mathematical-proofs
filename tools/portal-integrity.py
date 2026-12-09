@@ -86,7 +86,7 @@ def catalogue_table(index,site):
     for w in site["works"]:
         p=rows[w["repository"]];v=p["current_publication"]
         pdf=next(a for a in v["assets"] if a["name"] in ("Article.en.pdf","paper.pdf"))
-        doi="["+v["doi"]+"]("+v["doi_url"]+")" if v["doi"] else "Not established"
+        doi="["+v["doi"]+"]("+v["doi_url"]+")" if v["doi"] else "\u2014"
         lines.append("| ["+w["work"]["name"]+"]("+p["repository"]+") | ["+v["release_tag"]+"]("+v["release_url"]+") | "+doi+" | [PDF]("+pdf["url"]+") | [Read]("+v["landing_url"]+") |")
     return "\n".join(lines)
 
@@ -96,7 +96,7 @@ def reference_table(index,site):
     for w in site["works"]:
         v=rows[w["repository"]]["current_publication"]
         citation="["+v["doi"]+"]("+v["doi_url"]+")" if v["doi"] else "["+v["release_tag"]+"]("+v["release_url"]+")"
-        concept="["+v["concept_doi"]+"](https://doi.org/"+v["concept_doi"]+")" if v["doi"] else "Not established"
+        concept="["+v["concept_doi"]+"](https://doi.org/"+v["concept_doi"]+")" if v["doi"] else "\u2014"
         lines.append("| "+w["work"]["name"]+" | "+citation+" | "+concept+" | [Read]("+v["landing_url"]+") |")
     return "\n".join(lines)
 

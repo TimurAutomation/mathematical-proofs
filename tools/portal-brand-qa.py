@@ -3,7 +3,8 @@ import functools,http.server,threading,json,re,subprocess
 from playwright.sync_api import sync_playwright
 G=Path(__file__).resolve().parents[1];D=G/'docs';out=Path(__import__('os').environ['PORTAL_QA_OUT'])/'portal-brand-qa' if __import__('os').environ.get('PORTAL_QA_OUT') else G.parent.parent/'portal-brand-qa';out.mkdir(exist_ok=True)
 LANGS=('en','ru','es','ja','zh-Hans','zh-Hant')
-SLUGS=('myerson','domination','identifying-codes')
+WORKS={r['id']:r for r in json.loads((D/'research-index.json').read_bytes())['works']}
+SLUGS=tuple(WORKS)
 def route(l,slug=''):
  return (l+'/' if l!='en' else '')+(slug+'/' if slug else '')+'index.html'
 class H(http.server.SimpleHTTPRequestHandler):
@@ -33,7 +34,7 @@ def lum(s):
  return sum(a*(v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4) for a,v in zip((.2126,.7152,.0722),rgb(s)))
 try:
  with sync_playwright() as pw:
-  b=pw.chromium.launch()
+  b=pw.chromium.launch(headless=True)
   for w,h in ((1440,1000),(390,844),(320,780),(768,1000)):
    ctx=b.new_context(viewport={'width':w,'height':h})
    ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
@@ -52,6 +53,7 @@ try:
      g=bbox(p);group.append((l,g));geometry.append({'lang':l,'width':w,'theme':theme,'boxes':g})
      if w in (1440,390) and l=='ru':p.screenshot(path=str(out/f'home-{theme}-{w}.png'))
      for slug in SLUGS:
+      if l not in WORKS[slug]['reader_pages']:continue
       path=route(l,slug);load(p,path+'?theme='+theme);check(p,l,path,w,theme)
       if w in (1440,390) and l=='ru' and slug=='myerson':
        p.screenshot(path=str(out/f'article-{theme}-{w}.png'))

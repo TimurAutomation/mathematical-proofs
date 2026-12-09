@@ -40,6 +40,16 @@ for r in index['works']:
  assert 'historical_catalogue_record' in row
  if slug not in registered:
   assert r['doi'] is None and row['doi'] is None
+  if slug in short and short[slug].get('reserved_doi'):
+   reserved=short[slug]['reserved_doi']
+   assert 'doi = {'+reserved+'}' not in (D/slug/'citation.bib').read_text(encoding='utf8')
+   for name in ('index.html','article.md','metadata.jsonld','linkset.json','statements.json'):
+    assert reserved not in (D/slug/name).read_text(encoding='utf8'),name
+   for state in ('reserved','findable'):
+    fake={'doi':reserved,'version':r['version'],'release_url':r['release'],'state':state}
+    try:sch.bind_registration({'doi':reserved,'version':r['version'],'release':r['release']},fake,revision)
+    except ValueError:pass
+    else:raise AssertionError('Unconfirmed DOI registration accepted')
   continue
  d=registered[slug];c={'doi':r['doi']['value'],'version':r['version'],'release':r['release']}
  assert sch.bind_registration(c,d,revision)==d
@@ -60,11 +70,11 @@ for r in index['works']:
  else:raise AssertionError('accepted duplicate asset')
  bib=(D/slug/'citation.bib').read_text(encoding='utf8')
  assert 'doi = {'+d['doi']+'}' in bib and 'url = {'+d['doi_url']+'}' in bib
- for l in langs:
+ for l in expected_langs(slug):
   raw=(D/route(l,slug)).read_text(encoding='utf8')
   assert 'href="'+d['doi_url']+'"' in raw and 'href="https://doi.org/'+d['concept_doi']+'"' in raw
  assert d['doi_url'] in (G/'README.md').read_text(encoding='utf8')
-assert negative==16
+assert negative==8*len(registered)
 ids=set();pdf_count=abstract_count=ref_count=0
 for r in index['works']:
  slug=r['id'];work=r['work'];w={'myerson':'M10','domination':'M11','identifying-codes':'M7',**{s:c['w'] for s,c in short.items()}}[slug]
