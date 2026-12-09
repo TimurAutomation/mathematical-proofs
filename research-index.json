@@ -337,20 +337,20 @@
       "id": "recursive-perforated-graphs",
       "repository": "https://github.com/TimurAutomation/recursive-perforated-graphs",
       "release": "v1",
-      "doi": null,
+      "doi": "10.5281/zenodo.25009801",
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
       "current_publication": {
         "version": "v1",
         "release_tag": "v1",
         "release_url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1",
         "source_commit": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
-        "doi": null,
-        "doi_status": "not_established",
+        "doi": "10.5281/zenodo.25009801",
+        "doi_status": "registered_findable",
         "release_status": "prerelease",
         "first_manuscript_date": "2026-12-09",
         "first_public_article_date": "2026-12-09",
         "revision_date": "2026-12-09",
-        "publication_status": "github_public",
+        "publication_status": "github_and_zenodo_public",
         "landing_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
         "peer_review_status": "independent_peer_review_not_established",
         "assets": [
@@ -374,11 +374,17 @@
           }
         ],
         "landing_status": "local_candidate_not_deployed",
-        "release_published_at": "2026-12-09T19:59:49Z"
+        "release_published_at": "2026-12-09T19:59:49Z",
+        "doi_registered_utc": "2026-12-09T20:59:57.000Z",
+        "concept_doi": "10.5281/zenodo.25009800",
+        "doi_url": "https://doi.org/10.5281/zenodo.25009801",
+        "archive_status": "public",
+        "source_archive_sha256": "35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
+        "source_archive_name": "Recursive-Perforated-Graphs-Source-v1.zip"
       },
       "historical_catalogue_record": {
         "initial_release": true,
-        "release_scope": "First GitHub release; no registered DOI or deployed research page established."
+        "release_scope": "Initial GitHub release and registered Zenodo version; exact article and proof archive."
       }
     }
   ],

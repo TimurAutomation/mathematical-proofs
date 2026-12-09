@@ -1,6 +1,6 @@
 {
   "schema": "timur-automation/registered-publication-identities/v1",
-  "verified_utc": "2026-12-09T06:31:18.342651+00:00",
+  "verified_utc": "2026-12-09T21:02:21.660746+00:00",
   "works": {
     "myerson": {
       "doi": "10.5281/zenodo.24794302",
@@ -93,6 +93,38 @@
           "size": 4588124,
           "sha256": "996bccf69c254d6bd1cb738e8b97cab7333a3362950220423bac94992fda0b1e",
           "zenodo_checksum": "md5:c4ce06369c864fa3fe193f543ce85f00"
+        }
+      ]
+    },
+    "recursive-perforated-graphs": {
+      "doi": "10.5281/zenodo.25009801",
+      "concept_doi": "10.5281/zenodo.25009800",
+      "state": "findable",
+      "registered_utc": "2026-12-09T20:59:57.000Z",
+      "version": "v1",
+      "title": "Domination in Perforated and Recursive Graphs",
+      "release_url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1",
+      "doi_url": "https://doi.org/10.5281/zenodo.25009801",
+      "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25009801",
+      "archive_api": "https://zenodo.org/api/records/25009801",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 77668,
+          "sha256": "6ac1fc0523ffc8211299b2f96aaa55fd1ae9bb609821df32227432ff3251f817",
+          "zenodo_checksum": "md5:50d4756b245e533837c9acd0d8fc8c7e"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 20516,
+          "sha256": "f402be2eb1043c4de9b84beaa51eaa408df15ea8d006634e80b7abf6d71e0d7c",
+          "zenodo_checksum": "md5:052678f851cba0a482799299ba750954"
+        },
+        {
+          "name": "Recursive-Perforated-Graphs-Source-v1.zip",
+          "size": 13068201,
+          "sha256": "35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
+          "zenodo_checksum": "md5:1632e51ba6453507df7c2f5643b34601"
         }
       ]
     }

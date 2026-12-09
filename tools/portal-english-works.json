@@ -24,7 +24,6 @@
       "05C85"
     ],
     "manuscript_source": "Article.en.tex",
-    "reserved_doi": "10.5281/zenodo.25009801",
     "discipline": "Graph theory · Domination",
     "summary": "Exact fixed-corner matching for arbitrary perforated grid masks and all-level domination of finite Menger voxel graphs.",
     "evidence_text": "The two formal Lean proof targets were independently reproduced from the exact publication archive on Linux. Both included positive Comparator exports were accepted by NanoDa and the default Lean kernel. The finite certificates corroborate the analytic arguments; formal verification is not independent human peer review.",
@@ -67,6 +66,7 @@
         "2026-12-09",
         "v1"
       ]
-    ]
+    ],
+    "doi": "10.5281/zenodo.25009801"
   }
 }

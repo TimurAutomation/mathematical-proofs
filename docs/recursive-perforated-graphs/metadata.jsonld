@@ -56,6 +56,15 @@
       "url": "https://oeis.org/A306244"
     }
   ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.25009801"
+  },
+  "sameAs": [
+    "https://doi.org/10.5281/zenodo.25009801",
+    "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1"
+  ],
   "keywords": [
     "domination number",
     "independent domination",
