@@ -1,0 +1,154 @@
+from pathlib import Path
+from html.parser import HTMLParser
+from xml.etree import ElementTree as ET
+import importlib,json,hashlib,subprocess,re,urllib.parse,functools,http.server,threading
+from playwright.sync_api import sync_playwright
+G=Path(__file__).resolve().parents[1];D=G/'docs';V=G.parent.parent/'portal-build-vendor';O=Path(__import__('os').environ['PORTAL_QA_OUT'])/'portal-scholarly-qa' if __import__('os').environ.get('PORTAL_QA_OUT') else G.parent.parent/'portal-scholarly-qa';O.mkdir(exist_ok=True)
+sch=importlib.import_module('portal-scholarly')
+m=json.loads((G/'portal-build-manifest.json').read_text(encoding='utf8'));index=json.loads((D/'research-index.json').read_text(encoding='utf8'))
+base=index['site'];slugs=('myerson','domination','identifying-codes');langs=('en','ru','es','ja','zh-Hans','zh-Hant');counts={'myerson':9,'domination':9,'identifying-codes':5}
+def sha(b):return hashlib.sha256(b).hexdigest()
+def route(l,s=''):return (l+'/' if l!='en' else '')+(s+'/' if s else '')+'index.html'
+class P(HTMLParser):
+ def __init__(self):super().__init__();self.meta={};self.ld=[];self.active=False;self.links=[]
+ def handle_starttag(self,t,a):
+  a=dict(a)
+  if t=='meta' and a.get('name'):self.meta[a['name']]=a.get('content')
+  if t=='script' and a.get('type')=='application/ld+json':self.active=True
+  if t=='link':self.links.append(a)
+ def handle_data(self,d):
+  if self.active:self.ld.append(json.loads(d))
+ def handle_endtag(self,t):
+  if t=='script':self.active=False
+assert len(index['works'])==3
+# Cross-surface release identity: the existing registration evidence must
+# agree with both catalogues and with current public version assets.
+import copy
+from urllib.parse import urlsplit
+root_index=json.loads((G/'research-index.json').read_text(encoding='utf8'))
+registered=json.loads((G/'tools/portal-doi-registration.json').read_text(encoding='utf8'))['works']
+assert root_index['schema']=='research-portfolio/2'
+negative=0
+for r in index['works']:
+ slug=r['id'];work=r['work'];repo=r['repository'].rsplit('/',1)[1]
+ row=next(x for x in root_index['projects'] if x['id']==repo)
+ revision=row['current_publication']
+ assert row['release']==revision['release_tag'] and row['doi']==revision['doi'] and revision['release_url']==r['release']
+ assert revision['landing_status']=='local_candidate_not_deployed'
+ assert 'historical_catalogue_record' in row
+ if slug not in registered:
+  assert r['doi'] is None and row['doi'] is None
+  continue
+ d=registered[slug];c={'doi':r['doi']['value'],'version':r['version'],'release':r['release']}
+ assert sch.bind_registration(c,d,revision)==d
+ assert row['release']==revision['release_tag'] and row['doi']==d['doi']
+ assert d['title']==work['name'] and revision['publication_status']=='github_and_zenodo_public'
+ for key,value in [('doi','10.5281/zenodo.0'),('state','draft'),('version','wrong'),('release_url','https://github.com/wrong/release'),('concept_doi',d['doi']),('doi_url','https://example.com/')]:
+  wrong=copy.deepcopy(d);wrong[key]=value
+  try:sch.bind_registration(c,wrong,revision)
+  except ValueError:negative+=1
+  else:raise AssertionError(('accepted wrong registration',slug,key))
+ wrong=copy.deepcopy(d);wrong['assets'][0]['sha256']='0'*64
+ try:sch.bind_registration(c,wrong,revision)
+ except ValueError:negative+=1
+ else:raise AssertionError('accepted changed file digest')
+ wrong=copy.deepcopy(d);wrong['assets'].append(copy.deepcopy(wrong['assets'][0]))
+ try:sch.bind_registration(c,wrong,revision)
+ except ValueError:negative+=1
+ else:raise AssertionError('accepted duplicate asset')
+ bib=(D/slug/'citation.bib').read_text(encoding='utf8')
+ assert 'doi = {'+d['doi']+'}' in bib and 'url = {'+d['doi_url']+'}' in bib
+ for l in langs:
+  raw=(D/route(l,slug)).read_text(encoding='utf8')
+  assert 'href="'+d['doi_url']+'"' in raw and 'href="https://doi.org/'+d['concept_doi']+'"' in raw
+ assert d['doi_url'] in (G/'README.md').read_text(encoding='utf8')
+assert negative==16
+ids=set();pdf_count=abstract_count=ref_count=0
+for r in index['works']:
+ slug=r['id'];work=r['work'];w={'myerson':'M10','domination':'M11','identifying-codes':'M7'}[slug]
+ assert work['@id']==base+slug+'/#work' and work['@id'] not in ids
+ ids.add(work['@id'])
+ assert work['@type']=='ScholarlyArticle' and work['author']['name']=='Timur Bakhodirkhodzhaev'
+ assert work['author']['@id']=='https://orcid.org/0009-0009-0068-8582'
+ assert work['inLanguage']=='en' and work['abstract']==r['abstracts']['en']
+ assert r['status']=='preprint'
+ if r['doi']:assert r['doi']['status']=='registered_findable' and work['identifier']['value']==r['doi']['value'] and r['doi']['url'] in work['sameAs']
+ else:assert 'identifier' not in work
+ assert len(r['references'])==counts[slug];ref_count+=len(r['references'])
+ assert len(r['abstracts'])==(1 if w=='M7' else 2)
+ for l,a in r['abstracts'].items():
+  source=r['abstract_sources'][l];k=w+'/'+source['commit']+'/'+source['path'];f=m['sources'][k]
+  raw=(V/'blobs'/f['git_blob']).read_bytes()
+  assert sha(raw)==f['sha256']
+  assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==f['git_blob']
+  src=raw.decode('utf-8-sig');assert sch.abstract_md(src,w,l)==a
+  if l=='en':assert sch.refs(src)==r['references']
+  if w!='M7':assert len(r['keywords'][l])==(6 if w=='M10' else 5) and all(0<len(x)<110 and '\\' not in x for x in r['keywords'][l])
+  abstract_count+=1
+ for a in r['pdfs']:
+  raw=(D/a['url'].removeprefix(base)).read_bytes();assert len(raw)==a['bytes'] and sha(raw)==a['sha256'];pdf_count+=1
+ for l in langs:
+  p=route(l,slug);q=P();q.feed((D/p).read_text(encoding='utf8'))
+  assert q.meta['robots']==__import__('importlib').import_module('portal-integrity').robots_policy(m['discovery']['indexing'],True)
+  assert len(q.ld)==1
+  if l=='en':
+   assert q.ld[0]=={'@context':'https://schema.org',**work}
+   assert q.meta['citation_title']==work['name'] and q.meta['citation_author']==work['author']['name']
+   assert q.meta['citation_pdf_url']==work['encoding']['contentUrl'] and q.meta['citation_language']=='en'
+   assert q.meta['citation_publication_date']==((r['doi']['registered_utc'][:10] if r['doi'] else work['datePublished']).replace('-','/'))
+   assert urllib.parse.urlsplit(q.meta['citation_pdf_url']).path.rsplit('/',1)[0]+'/'==urllib.parse.urlsplit(work['url']).path
+   assert q.meta.get('citation_doi')==(r['doi']['value'] if r['doi'] else None)
+  else:
+   assert not any(k.startswith('citation_') for k in q.meta)
+   assert q.ld[0]['@type']=='WebPage' and q.ld[0]['inLanguage']==l and q.ld[0]['about']['@id']==work['@id']
+  assert {x.get('hreflang') for x in q.links if x.get('hreflang')}==set(langs)|{'x-default'}
+  assert any(x.get('type')=='application/atom+xml' for x in q.links)
+  assert any(x.get('rel')=='describedby' and x.get('type')=='application/json' for x in q.links)
+assert (pdf_count,abstract_count,ref_count)==(7,5,23)
+ns={'a':'http://www.w3.org/2005/Atom'};feed=ET.parse(D/'atom.xml').getroot();entries=feed.findall('a:entry',ns)
+assert len(entries)==3 and {e.find('a:id',ns).text for e in entries}==ids
+for e in entries:
+ r=next(r for r in index['works'] if r['work']['@id']==e.find('a:id',ns).text)
+ assert e.find('a:published',ns).text==r['first_work_published_at'] and r['first_release_published_at']<=r['first_work_published_at']<=r['release_published_at']
+ assert e.find('a:updated',ns).text==max(r['release_published_at'],(r['doi'] or {}).get('registered_utc','')) and e.find('a:summary',ns).text==r['abstracts']['en']
+assert all(r['work']['url'] in (D/'llms.txt').read_text(encoding='utf8') for r in index['works'])
+vf=D/'googlea538e0d1e59d3bf4.html'
+assert vf.read_bytes()==Path(r'C:\Yandex\googlea538e0d1e59d3bf4.html').read_bytes()
+# Test the new scholarly presentation, not merely metadata syntax.
+class H(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(D)))
+threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
+checks=[]
+try:
+ with sync_playwright() as pw:
+  b=pw.chromium.launch()
+  for width in (390,1440):
+   ctx=b.new_context(viewport={'width':width,'height':1000})
+   p=ctx.new_page()
+   for l in langs:
+    for s in slugs:
+     r=next(r for r in index['works'] if r['id']==s)
+     p.goto(url+route(l,s),wait_until='load')
+     if l in r['abstracts']:
+      assert p.locator('.manuscript-abstract').is_visible()
+      assert len(p.locator('.manuscript-abstract').inner_text())>350
+      if p.locator('.reader-guide').count():
+       assert not p.locator('.reader-guide').get_attribute('open')
+       p.locator('.reader-guide summary').click()
+       assert p.locator('.reader-guide').get_attribute('open') is not None
+     else:assert p.locator('.manuscript-abstract').count()==0
+     p.locator('.article-nav a[href="#citation"]').click()
+     p.locator('.scholarly-references').wait_for(state='visible',timeout=5000)
+     assert p.locator('.scholarly-references li').count()==counts[s]
+     assert not p.evaluate('document.documentElement.scrollWidth>innerWidth')
+     checks.append({'lang':l,'slug':s,'width':width})
+     if l=='en' and s=='myerson':
+      p.screenshot(path=str(O/f'references-{width}.png'))
+      p.locator('.article-nav a[href="#abstract"]').click();p.screenshot(path=str(O/f'abstract-{width}.png'))
+   ctx.close()
+  b.close()
+finally:server.shutdown();server.server_close()
+receipt={'status':'PASS_LOCAL','work_ids':sorted(ids),'source_abstracts':abstract_count,'source_references':ref_count,'exact_current_pdfs':pdf_count,'scholar_primary_pages':3,'localized_reader_pages':15,'feed_entries':3,'checks':checks,'verification_file_preserved':True,'registration_negative_controls':negative}
+(O/'metadata-receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding='utf8')
+print('PASS',len(checks),'browser scholarly checks; 3 work IDs; 5 pinned abstracts; 23 source references; 7 exact current PDFs',flush=True)

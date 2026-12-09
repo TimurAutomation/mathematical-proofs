@@ -1,9 +1,15 @@
 # Publications
 
-See the [research overview](README.md) for published papers, proofs, and open mathematical questions. The machine-readable [publication index](research-index.json) links the canonical research repositories.
+See the [research overview](README.md) for published papers, proofs, and open mathematical questions. The machine-readable [publication index](research-index.json) identifies the current public version of each work. Schema v2 separates earlier catalogue records from current releases and DOI identities.
 
-## Revised manuscripts
+## Current public manuscripts
 
-- [Myerson — article and mathematical supplement](docs/myerson/index.html)
-- [Domination — article and translation](docs/domination/index.html)
-- [Identifying codes — article and reproducibility](docs/identifying-codes/index.html)
+<!-- current-publications:start -->
+| Work | Current version citation | Concept DOI (all versions) | Research page |
+|---|---|---|---|
+| Sharp permutation-matrix support of semi-magic matrices over the field of three elements | [10.5281/zenodo.24794302](https://doi.org/10.5281/zenodo.24794302) | [10.5281/zenodo.24794301](https://doi.org/10.5281/zenodo.24794301) | [Read](https://timurautomation.github.io/mathematical-proofs/myerson/) |
+| Domination and Enumeration in Perforated Block Grids | [10.5281/zenodo.24794960](https://doi.org/10.5281/zenodo.24794960) | [10.5281/zenodo.24699662](https://doi.org/10.5281/zenodo.24699662) | [Read](https://timurautomation.github.io/mathematical-proofs/domination/) |
+| Exact density and improved bounds for identifying codes in Archimedean grids | [v1.0.0](https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0) | Not established | [Read](https://timurautomation.github.io/mathematical-proofs/identifying-codes/) |
+<!-- current-publications:end -->
+
+These are preprints, not claims of independent peer review.

@@ -1,0 +1,300 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+      "item": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.tex",
+          "type": "application/x-tex",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.tex",
+          "type": "application/x-tex",
+          "hreflang": [
+            "ru"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.tex",
+          "type": "application/x-tex",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.tex",
+          "type": "application/x-tex",
+          "hreflang": [
+            "ru"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf",
+          "type": "application/pdf",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.pdf",
+          "type": "application/pdf",
+          "hreflang": [
+            "ru"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.pdf",
+          "type": "application/pdf",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.pdf",
+          "type": "application/pdf",
+          "hreflang": [
+            "ru"
+          ]
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/metadata.jsonld",
+          "type": "application/ld+json"
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/statements.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/citation.bib",
+          "type": "application/x-bibtex"
+        }
+      ],
+      "author": [
+        {
+          "href": "https://orcid.org/0009-0009-0068-8582"
+        }
+      ],
+      "type": [
+        {
+          "href": "https://schema.org/ScholarlyArticle"
+        },
+        {
+          "href": "https://schema.org/AboutPage"
+        }
+      ],
+      "license": [
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "alternate": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/article.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.ru.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "ru"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.es.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "es"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.ja.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "ja"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.zh-Hans.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "zh-Hans"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.zh-Hant.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "zh-Hant"
+          ]
+        }
+      ],
+      "linkset": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/linkset.json",
+          "type": "application/linkset+json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.tex",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.tex",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.tex",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.tex",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.pdf",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.pdf",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.pdf",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/article.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.ru.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.es.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.ja.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.zh-Hans.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.zh-Hant.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/metadata.jsonld",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/statements.json",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/myerson/citation.bib",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

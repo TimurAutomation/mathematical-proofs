@@ -1,0 +1,3769 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=23mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mathematical supplement: Sharp permutation-matrix support of semi-magic matrices over the field of three elements},pdfsubject={DOI: 10.5281/zenodo.24794302; Exact worst-case permutation matrix decomposition modulo 3; Myerson's problem},pdfkeywords={semi-magic matrices, permutation matrix decomposition, finite fields, modulo 3, sparse linear combinations, Myerson's problem},pdfauthor={Timur Bakhodirkhodzhaev}}
+\DeclareMathSizes{12}{12}{9}{7}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{11}{11}{8}{8}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}\linespread{1.025}
+\setlength{\emergencystretch}{3em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+
+\title{Mathematical supplement: Sharp permutation-matrix support of semi-magic matrices over the field of three elements}
+\author{Timur Bakhodirkhodzhaev}
+\date{Revised 8 December 2026}
+\begin{document}
+\begin{center}\vspace*{-3mm}{\fontsize{18}{22}\selectfont\bfseries Mathematical supplement: Sharp permutation-matrix support of semi-magic matrices over the field of three elements\par}\vspace{2mm}{\normalsize Timur Bakhodirkhodzhaev\par}\vspace{1mm}{\normalsize\href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID: 0009-0009-0068-8582}}\par}\vspace{1mm}{\small Revised 8 December 2026\quad\href{https://doi.org/10.5281/zenodo.24794302}{\underline{Article DOI}}\par}\end{center}\vspace{1mm}
+This supplement contains the detailed proofs for the two upper-bound
+lemmas of the accompanying article. We use its definitions of
+semi-magic matrices over \(\F\), signed lists with budgets \(P,Q\),
+category rounding, the exact repair profile and repeated-row
+completion. References to numbered lemmas, equations (1) and (C),
+Section 3 and Figure 3 are to the article. References to Sections A--C
+and named cut equations are internal to this supplement.
+The article proves the nonzero-margin branch in order \(3m+2\);
+Section A completes the zero-margin branch, Section B proves the
+directional bound in order \(3m\), and Section C derives the
+reserve-network certificates used by both.
+
+\noindent\textbf{Proof roadmap.} Companion article: \href{Article.en.pdf}{\texttt{Article.en.pdf}}. For the common definitions and repair profile see Section 3 of the article. Start with \hyperref[sec:cut-data]{Section C} (certificate derivation), then read \hyperref[sec:supp-modtwo]{Section A} (Lemma 10) or \hyperref[sec:supp-modzero]{Section B} (Lemma 11). In B the common flow conditions precede the forward and backward constructions; the \hyperref[sec:backward-common]{factor preparation} and \hyperref[sec:complement]{complementary-cut lemma} connect the terminal cases. 
+
+\noindent This work was carried out with substantial assistance from GPT-6.2.
+\noindent\textit{License:} \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0 International}.
+
+\appendix
+\section{Orders congruent to two: zero common sum}\label{sec:supp-modtwo}
+For \(n=3m+2\), \(m\ge2\) and common sum zero, use equal budgets
+\((2m+1,2m+1)\) or asymmetric budgets \((2m,2m+3)\),
+\((2m+3,2m)\). A zero line is an entire row or column of zeros.
+Transposition lets us take a zero row if one exists.
+\subsection{The zero-line case}\label{sec:zero-line}
+Suppose, after transposition if necessary, that row \(i_0\) is zero.
+Write \(P_0=Q_0=2m+1\), \(\mu=(0,2,1)\), and let \(z_\ell,b_\ell\)
+count the zeros and twos on line \(\ell\). Put
+\(t^0_\ell=\sum_\ell\mu(A_{ij})/3\).
+The zero common margin makes these integers, and
+\[
+ 3(P_0-t^0_\ell)=2z_\ell+b_\ell-1\ge0.
+\]
+Indeed an all-one line has the wrong margin. Use the factor network of
+Section~3, with fixed degree \(t^0_\ell\), two-category
+cap \(P_0-t^0_\ell\), unit capacities on nonzero cells, and return
+capacity \(2D\), where \(D=\sum_i t^0_i=\sum_j t^0_j\).
+An integral circulation gives the centered signed lists with zero repairs.
+
+Otherwise the incoming-upper minus outgoing-lower cut difference is
+negative. The mixed-terminal cuts are nonnegative for the same reason
+as in Section~\ref{sec:cut-data}. For the other cuts use the
+normalization there, with \(k=0\) and fixed line degrees, transposing
+when both terminals are absent. With labels \(r_i,c_j\in\{0,1,2\}\)
+the normalized deficit is a negative integer \(L_0\).
+The row and column costs for labels \(0,1,2\) are
+\(t^0_\ell,P_0-t^0_\ell,0\); the normalized cell cost is \(\chi\)
+of Section~\ref{sec:cut-data}. By its cell identity,
+\[
+ 3L_0=S_0-N_1(r)-N_1(c),\qquad
+ S_0=\sum_{i,j}\{\rho(A_{ij},r_i,c_j)
+       +2[A_{ij}=0]([r_i=1]+[c_j=1])\}.
+\]
+Here \([E]\) denotes the indicator of \(E\). This follows by summing
+the cell identity using \(3t^0_\ell=\sum_\ell\mu\) and
+\(3(P_0-t^0_\ell)=\sum_\ell(2-\mu)-1\), and subtracting \(3D\).
+The zero cell costs in the label-\((1,1)\) rectangle are four;
+each nonzero cell there costs at least one. All other costs are
+nonnegative, so \(S_0\ge N_1(r)N_1(c)\). If both counts are positive,
+\(3L_0\ge-1\), since \(ab-a-b=(a-1)(b-1)-1\).
+Thus one label vector has no ones. Transpose if needed so that
+\(c_j\in\{0,2\}\); the score \(S_0\) is symmetric under this
+transposition.
+
+Put \(C=\{j:c_j=2\}\), \(v_j=1+[j\in C]\), and let \(R\) be
+\emph{all} rows equal to \(v\), \(h=|R|\). The contribution of a row
+of label \(p\) to \(S_0-N_1(r)\) is
+\[
+ s_i=\sum_j\rho(A_{ij},p,c_j)+(2z_i-1)[p=1].
+\]
+For \(p=1\), the nonzero-cell costs count exactly the mismatches
+with \(v\); a row with a zero has \(s_i\ge1\). For \(p=0,2\)
+all contributions are nonnegative. Hence \(s_i\ge-[i\in R]\)
+and \(h\ge3\). A repeated row has margin zero, so
+\(f=|C|\equiv1\pmod3\); consequently \(1\le f<n\).
+
+Let \(d\) count the zero-free rows. In fact
+\(s_i\ge [z_i=0]-2[i\in R]\).
+For repeated rows this follows from the preceding bound, and for
+rows with zeros it follows from nonnegativity. A zero-free
+nonrepeated row of label one differs from \(v\) at least twice:
+one mismatch would change the common residue sum. Its score is
+therefore at least one. A zero-free row of label zero costs at least
+one outside \(C\) (each outside entry contributes its positive
+\(\mu\)-mass); one of label two costs at least one on \(C\).
+Summation yields \(d+3\le2h\).
+This majority of repeated zero-free rows cannot occur in the
+transpose of a matrix with a zero row: every transposed row
+contains a zero in column \(i_0\).
+Thus, in the original orientation, either the centered budget
+succeeds or there are \(h\ge3\) equal zero-free rows with \(d+3\le2h\).
+
+\paragraph{Zero lines: choosing repairs and a preliminary selection.}
+In the latter case we will use \(P=2m+3,Q=2m\), possibly
+after negating \(A\). Let \(U_2\) and \(J_2\) be the rows and columns
+with at least two zeros. Every column has at least one zero.
+We construct disjoint row sets \(R,U\), a column set \(J\) with
+\(|U|=|J|\), and a binary array \(H\) of preselected cells, as follows.
+
+If \(J_2\ne\varnothing\), set \(q=\min(|U_2|,|J_2|)\).
+All zero rows can be included in a \(q\)-element subset \(U\) of
+\(U_2\): if there is just one zero row then \(q\ge1\); if there are
+at least two then \(J_2\) is the entire column set.
+Choose any \(q\)-element subset \(J\) of \(J_2\), and let \(H=0\).
+Every row outside \(R\cup U\) has at most one zero outside \(J\):
+if \(q=|U_2|\) it has at most one zero anywhere, while if
+\(q=|J_2|\) every zero of a nonzero row is in \(J_2\), owing to row
+\(i_0\). Negate \(A\) if necessary so that the repeated word has
+twos on at most half the columns outside \(J\). This preserves all
+zero sets, and interchanges ones and twos.
+
+If \(J_2=\varnothing\), each column has exactly one zero and every
+row other than \(i_0\) is zero-free. Negate if necessary so that the
+repeated word has at most \(n/2\) twos. Its number of twos is
+congruent to one modulo three, so choose a column \(j_0\) with
+\(v_{j_0}=2\). The number of ones in that column is congruent to
+\(2(n-1)\equiv2\pmod3\), hence at least two. Preselect two distinct
+ones in this column, defining \(H\) to be their indicator.
+Neither selected cell lies in a row of \(R\) or in row \(i_0\). Set \(U=\{i_0\}\),
+\(J=\{j_0\}\). Removing one two from the repeated word leaves
+at most half the outside columns equal to two, since
+\(2(f-1)\le n-2<n-1\).
+
+In either case let \(T\) be the remaining rows,
+\(O=J^c\), \(F=\{j:v_j=2\}\), \(C=F\cap O\),
+\(L=|T|\), \(f=|C|\), and \(e=d-h\). Then
+\[
+ |O|=h+L,\quad 2f\le h+L,\quad 0\le e\le h-3 .
+\]
+Each row of \(T\) has at most one zero in \(O\); \(U\) contains only
+rows with at least two zeros. The array \(H\) is supported on ones
+in \(T\times(J\cap F)\), with row degrees at most one and column
+degrees at most three. For every \(j\in J\) either \(z'_j\ge2\)
+or \(v_j=2\) and \(\sum_i H_{ij}\ge2\).
+
+We claim that there is a binary selection \(B\), supported on
+nonzero entries, whose row degrees are three on \(T\) and zero
+elsewhere. Write
+\[
+ E_j=\sum_i B_{ij},\qquad E^2_j=\sum_{i:A_{ij}=2}B_{ij}.
+\]
+It can be chosen so that
+\[
+ \begin{gathered}
+ E_j\le h,\quad E^2_j\le3,\qquad
+ \sum_{j:A_{ij}=2} B_{ij}\le2\quad\text{if }z_i=0,\\
+ j\in J\ \Longrightarrow\
+ E^2_j=0,\quad(z'_j\ge2\ \text{or }(v_j=2,\ E_j\ge2)),\\
+ \sum_{j\in F}E_j\ge3f-2h .
+ \end{gathered}
+\]
+If \(L=0\), use \(B=0\). There are no preselected cells; the
+column conditions hold, and \(2f\le h\) implies \(3f\le2h\).
+Otherwise take \(M=\max(4,L+1)\le h+L=|O|\).
+Choose an \(M\)-element subset \(S\) of \(O\) containing
+\(\min(M,f)\) columns of \(C\).
+Each active row \(i\in T\) has at least \(M-1\) nonzero cells in
+\(S\); choose exactly \(M-1\) of them. Give each chosen cell
+fractional weight \((3-\sum_j H_{ij})/(M-1)\) and give all
+others weight zero. These weights are in \([0,1]\), have the
+required integral row totals \(3-\sum_jH_{ij}\), and column
+totals at most \(3L/(M-1)\le3\).
+Integral bipartite flow gives a binary array on the same allowed
+cells with these row totals and column caps three. Add \(H\) to
+it; the supports are disjoint. Call the resulting array \(B_0\).
+
+Correct any zero-free row selecting three twos by moving one
+selected two to an unselected one in that row. Such a one exists:
+an all-two row has the wrong margin, and the three selected
+cells were all twos. This preserves row totals and nonzero support,
+never increases a two-selection and never removes a preselected
+one. There are at most \(e\) corrected rows, since the rows in
+\(R\) have no selections. Thus the resulting \(B\) has
+\(E_j\le3+e\le h\), two-degrees at most three in each column,
+and the desired two-degree and repair-column constraints.
+The total load of \(B_0\) is \(3L\); outside \(F\) it is at most
+\(3(M-\min(M,f))\), since \(H\) is supported in \(F\).
+Each correction loses at most one unit from \(F\).
+Consequently
+\[
+ \sum_{j\in F}E_j\ge 3L-3(M-\min(M,f))-e .
+\]
+When \(3f\le2h\) the last required inequality is automatic.
+Otherwise \(h<3L\) follows from \(2f\le h+L\).
+For \(L\ge3\), \(M=L+1\); if \(f\le M\), the right-hand side is
+\(3f-3-e\ge3f-2h\). If \(f>M\), it is \(3L-e\), and
+\(3f\le3(h+L)/2<h+3L\) with \(e\le h\) gives the result.
+For \(L=1,2\), \(h\ge3\), \(h<3L\) and
+\(2h<3f\le3(h+L)/2\) leave only
+\((L,h,f)=(2,4,3)\). Then \(M=4,e\le1\) and the displayed
+lower bound is at least two, which is \(3f-2h\).
+This completes the construction of \(B\).
+
+\paragraph{Zero lines: distributing the residual over repeated rows.}
+For a row put \(u_i=[i\in U]\), and for a column \(u'_j=[j\in J]\).
+They are balanced: \(\sum_i u_i=\sum_j u'_j\).
+Use the positive budget \(P=2m+3,Q=2m\) and the corresponding
+target \(t_\ell=(\sum_\ell\mu+3)/3\). Put
+\[
+ D_j=3(1-u'_j)-E_j,\qquad
+ x_{ij}=\frac{\mu(A_{ij})+B_{ij}+[i\in R]D_j/h}{3}.
+\]
+The total load of \(B\) is \(3L\), hence
+\(\sum_jD_j=3(n-|J|-L)=3h\).
+Since \(0\le E_j\le h\) and \(h\ge3\), we have
+\(-h\le D_j\le h\). On repeated rows \(\mu\in\{1,2\}\)
+and \(B=0\), while on other rows \(B\) is binary and supported
+on nonzero cells. Therefore \(0\le x_{ij}\le1\), with zero
+on every zero entry of \(A\).
+Summing over a row gives \(t_i-u_i\): a row of \(R\) receives
+three units of residual numerator, a row of \(T\) three units
+of \(B\), and a row of \(U\) neither. Summing over a column gives
+\(t_j-u'_j\), by the definition of \(D_j\).
+
+It remains to check the two-category caps of the exact profile
+with \(U_\ell=u_\ell,V_\ell=0\). On any line
+\[
+ 3(P-t_\ell)=b_\ell+2z_\ell+2.
+\]
+In a row of \(R\), three times the fractional two-subtotal equals
+\(b_i+\sum_{j\in F}D_j/h\).
+The bias bound gives \(\sum_{j\in F}D_j
+=3f-\sum_{j\in F}E_j\le2h\), as required.
+In a row of \(T\), the corresponding numerator is
+\(b_i+\sum_{j:A_{ij}=2}B_{ij}\).
+The extra term is at most two if the row is zero-free and
+at most three otherwise, so it is at most \(2z_i+2\).
+In a row of \(U\) it is zero, which is at most \(2z_i+2-6\)
+since \(z_i\ge2\).
+For a column the extra term is \(E^2_j+[j\in F]D_j\).
+Outside \(J\) this is at most three: if \(j\in F\) it is
+\(E^2_j+3-E_j\le3\); otherwise \(E^2_j\le3\).
+Every column has \(z'_j\ge1\), so the bound \(2z'_j+2\) holds.
+Inside \(J\), \(E^2_j=0\) and the term is
+\(-[j\in F]E_j\). If \(z'_j\ge2\) it is at most zero and
+thus at most \(2z'_j+2-6\). If \(z'_j=1\), the construction
+ensures \(j\in F,E_j\ge2\), giving the required bound \(-2\).
+We have proved the caps \(y_\ell\le P-t_\ell-2u_\ell\) on
+every line.
+
+The category-rounding lemma preserves the integral line degrees,
+the zero cells and the integral upper caps on residue-two
+subtotals. The rounded binary array, with balanced repairs
+\(U=u,V=0\), satisfies the exact profile
+(1). Lemma~5 yields signed lists
+of lengths \(P,Q\), totaling \(4m+3\).
+Negation exchanges the two signed lists and transposition
+transposes their permutations. This completes the zero-line
+case in every order \(3m+2\), \(m\ge2\), independently of
+the remaining nonzero-line constructions.
+
+\subsection{Nesting of opposite certificates}\label{sec:nested-reduction}
+Suppose no line is identically zero. Apply the asymmetric reserve
+network of Section~\ref{sec:cut-data}, with budgets \(2m,2m+3\),
+to both \(A\) and \(-A\) (represented again by residues).
+A successful circulation for either matrix gives the desired bound.
+Otherwise each matrix has a weak certificate, on rows or columns,
+by the arithmetic reduction of Section~\ref{sec:cut-data}.
+
+The certificates cannot be on the same axis. Indeed, each repeated-row
+set is a strict majority of the same set of zero-free rows, since
+negation preserves zeros. Thus the sets intersect. In a common row,
+the two distinguished-column sets must be complementary, because
+negation interchanges ones and twos. If their sizes are \(f,g\),
+this gives \(f+g=n\). But the respective repeated-row counts are
+at least \(3f,3g\) and at most \(n\), a contradiction.
+The column case follows by transposition.
+
+After transposition if needed the certificates are for \(A\) and
+\(-A^{\mathrm T}\). Write \(C,R\) for the distinguished columns
+and repeated rows of the first certificate (only rows of nonzero
+label count), and \(T,J\) for the distinguished columns and
+repeated rows of the second, viewed respectively as rows and
+columns of \(A\). All four sets are nonempty. On \(R\times J\)
+the two word constraints give
+\[
+ [j\in C]+[i\in T]=1 \qquad(i\in R,\ j\in J).
+\]
+Fixing first one row and then one column shows that either
+\(J\subseteq C,\ R\cap T=\varnothing\), or
+\(J\cap C=\varnothing,\ R\subseteq T\). In the second case replace
+\(A\) by \(-A^{\mathrm T}\), interchanging the certificates;
+the first alternative then holds. Negation and transposition
+preserve the desired bound. We work in this canonical orientation.
+
+Write \(f=|C|,\ h=|R|,\ g=|T|,\ k=|J|\). The weak certificates give
+\(f,g\equiv1\pmod3,\ h\ge3f,\ k\ge3g,\ k\le f\).
+In particular \(f\ge4\), \(h\ge12\). Every row of \(R\) is
+two on \(C\) and one elsewhere; every column of \(J\) is one
+on \(T\) and two elsewhere.
+
+We need two more quantitative consequences of the charges.
+For a row with nonzero label, each one on \(C\) contributes one
+to each of the two sums defining \(g_i\) in
+Section~\ref{sec:cut-data}. Its defect therefore dominates the
+number of such ones. A row of zero label contributes at most \(f\)
+ones there. There is at most one such row, so
+\[
+ \sum_{i,j}[j\in C,\ A_{ij}=1]\le G+f\le n-2f-1.
+\]
+For the secondary bound put \(B=-A^{\mathrm T}\), and denote its
+row labels by \(u_j\). Call an outside column \(j\notin C\)
+a hit if \(A_{ij}\ne0\) for some \(i\in T\), and let \(H\) be the
+number of hits. On a hit row of \(B\), the first sum defining
+its defect is at least \(h\), because the \(h\) entries from \(R\)
+are twos outside \(T\); the second sum plus one is at least two,
+because a hit supplies a nonzero entry inside \(T\).
+Thus its defect is at least two. In general a nonrepeated row
+has a defect of at least one, and a repeated row of nonzero label
+belongs to \(J\subseteq C\), so cannot be a hit. For any row \(j\)
+of \(B\) we consequently have
+\[
+ 1-2[u_j=0]-[j\in J]+[j\text{ is a hit}]
+ \le [u_j\ne0]g_j(B).
+\]
+For a zero label this follows simply because the left side is
+nonpositive. Summing and using the second certificate gives
+\(n-2N_0(u)-k+H\le G(B;u,v)\le n-3g-1\).
+Since \(N_0(u)\le1\),
+\[
+ H=|\{j\notin C:\exists i\in T,\ A_{ij}\ne0\}|
+ \le k-3g+1.
+\]
+These two bounds concern the actual entries, not freely
+selectable count vectors. Figure~3 displays
+the corresponding geometric constraints.
+
+
+
+\paragraph{Nonzero lines: exceptional orders.}
+The preceding reduction already settles orders eight and eleven,
+because a canonical configuration would require \(h\ge12\).
+We next dispose of orders fourteen and seventeen. In either
+order \(h\ge3f\) and \(f\equiv1\pmod3,\ f\ge4\) force \(f=4\).
+The inequalities \(3g\le k\le4\) imply \(g=1\);
+write \(T=\{\tau\}\). The hit bound gives \(H\le2\).
+Let \(D\) be the number of zero entries of row \(\tau\) outside \(C\).
+Then \(D=n-4-H\ge n-6\).
+At the \(k\ge3\) columns of \(J\) its entries are ones in \(C\).
+Each contributes one to both sums of the defect, and its positive
+zero count has \(w(z_\tau)\ge1\). Hence its defect is at least four.
+
+The primary row label of \(\tau\) cannot be zero. Otherwise all
+other rows have nonzero labels. At each of the \(D\) zero outside
+positions of \(\tau\), at least one other row differs from the
+outside word one: if all others were one, the column sum would
+be \(n-1\equiv1\pmod3\). For any other row, each column of \(J\)
+contains a two, so the second sum defining its defect, plus one,
+is at least \(2k+1\ge7\). The total charged defect is
+\(G\le n-13\le4\). Thus each of these rows has defect equal to
+the first sum, namely its number of nonzero mismatches with the
+word plus \(w(z)\). Since \(z\le2w(z)\), the number of outside
+mismatches (including zeros) is at most twice that defect.
+Summing gives \(D\le2G\le2(n-13)\), contradicting
+\(D\ge n-6\) in both orders.
+
+Therefore \(\tau\) is charged and \(4\le g_\tau\le G\le n-13\),
+ruling out order fourteen. In order seventeen \(g_\tau=G=4\).
+All other charged rows have zero defect and hence equal the
+repeated word. Also \(z_\tau\ge11\), so \(w(z_\tau)\ge2\)
+(in fact \(2z_\tau-3\lceil z_\tau/3\rceil\ge z_\tau-2\)).
+The first sum defining its defect is at least \(k+w(z_\tau)>4\).
+The second sum must therefore be three before adding one.
+Since the \(k\) ones on \(J\) each cost one, \(k=3\) and
+there are no further nonzero entries of \(\tau\) in \(C\).
+The hit bound now gives at most one nonzero entry outside \(C\).
+The three ones on \(J\) already sum to zero modulo three, so the
+row margin forces that outside entry to be zero as well.
+
+There must be a zero-label row \(\eta\ne\tau\): otherwise
+all sixteen other rows would equal the word and an outside
+column would sum to sixteen, contrary to its margin.
+It is unique, and the remaining fifteen rows are the repeated
+word. Column margins force row \(\eta\) to be two on \(J\)
+and zero elsewhere, since the fifteen equal rows contribute zero
+modulo three. We have classified every possible canonical
+configuration in order seventeen, up to relabeling.
+
+For completeness the resulting matrix has an explicit feasible
+fractional factor with budgets \(P=13,Q=10\) and zero repairs.
+Write \(c_j=[j\in C]\), \(b_j=[j\in J]\). Define \(x=F/45\) by
+\[
+ F_{ij}=\begin{cases}
+ 45b_j,&i=\tau,\\
+ 30b_j,&i=\eta,\\
+ 33-15c_j-2b_j,&\text{otherwise}.
+ \end{cases}
+\]
+Every entry is in \([0,45]\) and vanishes on the zero cells.
+The scaled row totals are \(135,90,495\), respectively, giving
+targets \(3,2,11\) from \(t_\ell=(\sum_\ell\mu+3)/3\).
+Their scaled two-subtotals are \(0,90,66\), respectively, below
+the caps \(450,495,90\). The scaled column totals are
+\(495-225c_j+45b_j\), giving exactly
+\(t_j=11-5c_j+b_j\).
+The scaled two-subtotal is \(270c_j\); for \(c_j=0\) the scaled cap
+is \(90\), and for \(c_j=1\) it is \(315-45b_j\ge270\).
+Thus the fractional selection satisfies all required integral
+degree targets and two-category caps. By category rounding and
+Lemma~5 it yields signed lists totaling
+\(13+10=23=4\cdot5+3\).
+This closes every order \(3m+2\) with \(2\le m\le5\).
+
+\subsection{The general nested construction}\label{sec:nested-general}
+Assume \(m\ge6\), retaining the canonical sets \(R,C,T,J\) above.
+Let \(I=R^c\) be the marked rows, \(r=|I|=n-h\), and \(N=n-f\).
+Write \(a_i,b_i,z_i\) for the counts of ones, twos and zeros in
+row \(i\), and \(F_i\) for its ones on \(C\).
+Let \(q\) count the marked rows with \(a_i\le2\).
+Use \(k=|J|\) and \(g=|T|\) as above (the symbol \(k\) here
+is a cardinality, not the reserve function \(k(z)\)).
+We have \(f\le m\), since \(3f\le h\le n=3m+2\).
+Also \(r\ge g\ge1\). Every row of \(T\) has at least \(k\ge3\)
+ones, so \(q+g\le r\).
+
+The two arms in the defect of a row are, explicitly,
+\[
+ F_i+|\{j\notin C:A_{ij}=2\}|+w(z_i),\qquad
+ F_i+2|\{j\in C:A_{ij}=2\}|+1.
+\]
+The first is at least \(N-|\{j\notin C:A_{ij}=1\}|-2\),
+by \(w(z_i)\ge z_i-2\). The second, for a row outside
+\(T\), is at least \(2k+1\), by the entries in \(J\).
+If \(r\ge4\), then \(n-3f\ge r\) and \(n-3f\equiv2\pmod3\),
+so \(N\ge2f+5\ge2k+5\).
+For a low-one marked row both arms are therefore at least
+\(2k+1\): it lies outside \(T\), and has at most two outside
+ones. Any other marked row of nonzero label has positive
+integer defect, hence at least one.
+The assigned lower charge on a low-one row is \(2k+1\),
+and on any other marked row it is one. At most one marked row
+has label zero, so the sum of assigned charges exceeds the
+charged defect \(G\) by at most \(2k+1\).
+Summing the lower charges yields
+\[
+ r+2kq\le G+(2k+1)\le n-3f+2k,\qquad
+ 2k(q-1)\le h-3f .
+\]
+Since \(k\ge3\) and \(h-3f\ge0\), this gives
+\(6q\le h-3f+6\), including \(q=0\).
+Thus \(2q+5\le 2m+3\), using \(h\le3m+2\),
+\(f\ge4\) and \(m\ge6\).
+If \(r\le3\), we have \(q\le r-g\le2\), giving the same
+required bound. These arguments prove the resource inequality
+\[
+ 2q+5\le P,\qquad P=2m+3,\quad Q=2m .
+\]
+
+\paragraph{General nested case: rounding the marked twos.}
+A low-one marked row is called long when \(b_i\ge3q\);
+all other marked rows are called short for this construction.
+For every marked two use fractional weight
+\[
+ \theta_{ij}=\frac13+
+ \begin{cases}
+ (3-a_i)/(3b_i),& i\text{ is long},\\
+ 0,&i\text{ is short};
+ \end{cases}
+\]
+set the weight to zero elsewhere. A long row has \(q\ge1\)
+and \(b_i>0\). Its increment is at most \(1/(3q)\).
+Thus all weights are in \([0,1]\). Long rows have integer
+degree \((b_i-a_i+3)/3\) by the margin congruence;
+short rows have degree \(b_i/3\).
+For each column \(j\), let \(B_j\) be its count of marked
+twos; its fractional load is between \(B_j/3\) and
+\((B_j+1)/3\), because at most \(q\) rows are long.
+For either column block \(K=C,C^c\), the total increment
+is at most \(q\), since a long row contributes increment
+\((3-a_i)/3\le1\) over all columns.
+
+Use a layered bipartite flow network with an arc from the
+source to each marked row, a unit arc for every marked-two
+cell to its column, an arc from each column to its block,
+and an arc from each of the two blocks to the sink.
+On a long row arc impose its exact integral degree; on a
+short row arc impose the floor and ceiling of \(b_i/3\).
+On a column arc impose bounds
+\(\lfloor B_j/3\rfloor,\ \lfloor(B_j+3)/3\rfloor\).
+On the block arc, writing \(B_K=\sum_{j\in K}B_j\),
+impose bounds
+\(\lfloor B_K/3\rfloor,\ \lceil B_K/3\rceil+q\).
+Close the network by a sink-to-source arc with bounds
+zero and \(n^2\).
+The column bound follows from
+\((B_j+1)/3\le\lfloor(B_j+3)/3\rfloor\) for integral \(B_j\);
+the two block bounds follow from the increment bound \(q\).
+Thus the displayed weights satisfy all bounds and conservation. Integral circulation gives binary
+marked-two selections \(Y^0\); unmarked rows are zero.
+For \(y_i=\sum_jY^0_{ij}\), their guarantees are
+\[
+ \begin{array}{ll}
+ 3y_i=b_i-a_i+3,&i\text{ long},\\
+ b_i-2\le3y_i\le b_i+2,&i\text{ short},
+ \end{array}
+\]
+and, with \(Y^0_j=\sum_i Y^0_{ij}\),
+\[
+ B_j-2\le3Y^0_j\le B_j+3,\qquad
+ B_K-2\le3\sum_{j\in K}Y^0_j\le B_K+3q+2.
+\]
+In particular these are simultaneous bounds on actual
+bits, not just independently chosen numerical profiles.
+
+\paragraph{General nested case: exact marked-row quotas and trimming.}
+Consider one marked row, suppressing its index.
+Use \(a,b,z,F,y\) as above, and let \(y_C\) be the number of
+its preliminary selected twos in \(C\). In particular
+\(F+y_C\le f\), and \(0\le y_C\le y\le b\).
+The target \(t=(2a+b+3)/3\) is an integer.
+Define
+\[
+ \begin{aligned}
+ Y&=\min\{y,\lfloor(P-F)/2\rfloor\},&
+ x&=\max\{F,\min(a,t-Y)\},\\
+ U&=\max\{0,t-x-Y\},&
+ V&=\max\{0,x+Y-t\}.
+ \end{aligned}
+\]
+We have \(0\le Y\le y\), \(F+2Y\le P\),
+\(F\le x\le a\), and \(Y\ge y_C\) because
+\(F+2y_C\le2f-F\le P\).
+Thus deleting exactly \(y-Y\) of the already selected outside
+twos realizes \(Y\), with no change on \(C\).
+The quotas \(x\) allow all \(F\) marked ones on \(C\) to be
+selected; outside-one routing will be proved separately.
+The degree identity \(x+Y=t+V-U\) holds by definition.
+To prove the required row cap it suffices to show
+\(x+2Y+3U\le P\), since this is precisely
+\(Y\le P-t-2U-V\) after using that identity.
+
+For a long row, \(t-y=a\) and
+\(3(t+y)=a+2b+6\le2n+6=3P+1\).
+As \(t+y\) is integral, \(t+y\le P\).
+Consequently \(F+2y\le a+2y=t+y\le P\),
+so no trimming occurs and \(x=a,U=V=0\).
+The cap follows.
+
+For a short row, the rounding bounds yield
+\(3(t+y)\le2a+2b+5\le3P\) and
+\(3(t-Y)\ge 2a+1\).
+If trimming occurs, \(F+2y>P\), and \(Y=\lfloor(P-F)/2\rfloor\).
+Since \(y\ge Y+1\), we get \(t-Y\le P-y-Y\le F\).
+In addition \(t-y<F\), hence
+\(2a+1\le3(t-y)\le3F-3\).
+It follows that \(a-F\le F-2\). In particular trimming implies
+\(x=F\) and \(U=0\).
+
+If \(U>0\), therefore, the row is short and untrimmed,
+\(x=a\), \(Y=y\), and \(V=0\).
+The inequality
+\(3U=2a+b+3-3a-3y\le5-a\) gives \(U=1,a\le2\).
+A short low-one row has \(b<3q\), so
+\(y\le\lceil b/3\rceil\le q\).
+This gives \(x+2Y+3U\le2q+5\le P\).
+If \(V>0\), the definition of \(x\) forces \(x=F\), \(U=0\),
+so the cap follows from \(F+2Y\le P\).
+Also
+\(3V=3F-3(t-Y)\le3F-2a-1\le F\).
+Finally if both repairs are zero, the cap follows from
+\(x+2Y=t+Y\le t+y\le P\).
+
+We have therefore proved all row constraints
+\[
+ x+Y=t+V-U,\quad Y\le P-t-2U-V,\quad
+ 0\le U\le1,\quad 0\le3V\le F .
+\]
+Only short low-one marked rows can have positive \(U\).
+A trim implies \(a-F\le F-2\).
+For a short row with \(b\le f-2\), \(3y\le b+2\le f\),
+so \(F+2y\le5f/3\le P\); long rows were already untrimmed.
+Thus no trimming is needed if \(b\le f-2\).
+
+Two further properties are useful for the next network.
+If \(a-F\ge F-1\), then
+\[
+ 3(x-F)\ge a-F.
+\]
+For a long row this follows from \(x=a\).
+For a short row both \(a-F\) and \(t-Y-F\) are
+at least \((a-F)/3\): for the second use
+\(3(t-Y-F)\ge2a+1-3F\ge a-F\).
+The definition of \(x\) gives the assertion.
+
+Call a row near the repeated word if it has exactly one zero
+in \(C\), one zero outside \(C\), no one in \(C\) and no two
+outside \(C\). Such a row has
+\(F=0,\ a=n-f-1=3m+1-f,\ b=f-1,\ z=2\).
+It is not long since \(a>2\).
+As \(f\equiv1\pmod3\), the rounding bounds force
+\(y=(f-1)/3\), and the row is untrimmed (directly,
+\(2y\le P\)).
+Moreover \(t-y=(2a+3)/3\le a\), giving
+\(3x=2a+3,\ U=V=0\).
+These exact properties also apply to any zero-label marked
+row that happens to have this pattern.
+
+On the repeated rows all marked selections and repairs are set
+to zero. This proves existence of the entire marked-row
+profile, including simultaneous preliminary column and block
+bounds and the restrictions on actual trimming. It does not
+yet assign column repairs or prove that the outside-one quotas
+can be routed; those are the next two admissions.
+
+\paragraph{General nested case: remaining resource inequalities.}
+Keep \(r=n-h,\ N=n-f\) and the number \(q\) of low-one
+marked rows. From the first resource argument we also have
+\[
+ N-3q\ge7,\qquad 3N-2k-9q\ge13.                    \tag{R}
+\]
+Indeed, if \(r\ge4\), then \(6q\le h-3f+6\), giving
+\(N-3q\ge(n+f)/2-3\) and
+\(3N-2k-9q\ge3n/2-f/2-9\), since \(h\le n\) and \(k\le f\).
+These lower bounds suffice using \(n=3m+2,\ 4\le f\le m,\ m\ge6\).
+If \(r\le3\), then \(q\le2\). The bounds are then at least
+\(2m-4\) and \(4m-12\) respectively; for \(m\ge7\) these
+suffice, and for \(m=6\) use \(f=4,\ k\le4\) directly.
+
+Let \(\nu\) count the near marked rows defined above, and
+\(r_0=r-\nu\). Call a marked row bad if it is outside \(T\)
+and its outside-one count is at most \(F_i-2\). Write \(b_*\)
+for the number of these bad rows. In the case \(h<P\) we claim
+\[
+ h-r_0\ge3f-1,\qquad h-r_0\ge g+3b_*+8.            \tag{G}
+\]
+Here \(r\ge m\ge6\) and \(r>f\), because \(h\le2m+2\)
+and \(3f\le h\) give \(f<m\).
+
+We justify the row charges needed for (G).
+A row in \(T\) has at least \(k\) ones in \(C\), and at
+least one outside zero: there are at most \(k-3g+1\)
+outside hit columns. Its defect is therefore at least \(k+1\).
+Every row in \(T\) is marked and is not near. For a row
+outside \(T\), the second defect arm is at least \(2k+1\).
+A charged marked row outside \(T\) has a defect of at least one.
+If its defect equals one, its first arm is one. With no
+zeros this would give exactly one nonzero mismatch from the
+repeated word, impossible by the margin congruence. With a
+positive number of zeros, \(w(z)\ge1\), and \(w(z)=1\) only
+for \(z=2\). Thus there are precisely two zeros and no nonzero
+mismatches. They must occupy one position in each block,
+since deleting two equal nonzero residues would change the
+margin. This is precisely a near row. All other charged
+marked rows outside \(T\) have a defect of at least two.
+
+A bad row is not near. Its first defect arm is at least
+\(N-F_i\ge n-2f\ge 2k+1\), using \(r>f,\ h\ge3f\);
+its second arm is at least \(2k+1\) as well.
+Hence, assigning ordinary marked rows a charge two, near
+rows a charge one, and adding \(k-1\) on the rows of \(T\),
+the lower charges are valid on every charged row.
+The one possible zero-label row can cost at most \(k+1\)
+in these assigned charges. Consequently
+\[
+ 2r-\nu+(k-1)g\le G+k+1.
+\]
+If we add a further \(2k-1\) units of charge on each bad row, the same
+argument gives
+\[
+ 2r-\nu+(k-1)g+(2k-1)b_*\le G+2k+1.
+\]
+Here the bad rows are disjoint from \(T\) and from the near
+rows. Using \(G\le n-3f-1\), we obtain
+\[
+ \begin{aligned}
+ h-r_0&\ge3f+(k-1)g-k,\\
+ h-r_0&\ge3f+(k-1)g+(2k-1)b_*-2k.
+ \end{aligned}
+\]
+The first bound implies \(h-r_0\ge3f-1\).
+If \(b_*=0\), this also implies \(h-r_0\ge g+8\)
+since \(f\ge4,\ 3g\le k\le f\).
+If \(b_*\ge1\), subtracting \(g+3b_*+8\) from the
+second lower bound gives
+\[
+ 3f+(k-2)g+(2k-4)b_*-2k-8
+ \ge 3f+k-14\ge0 .
+\]
+This proves (G).
+
+\paragraph{General nested case: capacities for balanced column repairs.}
+Let \(p\) count the short low-one marked rows; thus \(p\le q\)
+and \(p\le r_0\), because near rows have more than two ones.
+Write
+\[
+ U_*=\sum_i U_i,\qquad V_*=\sum_i V_i .
+\]
+The marked-row quotas and the primary ones bound give
+\[
+ 0\le U_*\le p,\qquad
+ 0\le3V_*\le n-2f-1.
+\]
+Let \(D\) be the outside columns on which every row of \(T\)
+is zero, and set \(d=|D|\). The secondary hit bound gives
+\[
+ d\ge N-k+3g-1.
+\]
+Since \(q+g\le r\) and \(h\ge3f\), this implies \(d\ge q\).
+We need the stronger slot inequality \(V_*\le d-U_*\).
+If \(h\ge P\), then
+\[
+ d-U_*\ge h-f-k+4g-1.
+\]
+Three times this lower bound minus \(n-2f-1\) is at least
+\(3h-4f+12g-2-n\), which is positive:
+\(f\le h/3,\ g\ge1,\ h\ge2m+3\) give a lower bound
+\(5h/3+10-n>0\).
+If \(h<P\), (G) gives \(U_*\le r_0\le h-3f+1\).
+Thus \(d-U_*\ge r+2f-k+3g-2\ge r+f+1\);
+using \(r\ge m\) again gives \(3(d-U_*)\ge n-2f-1\).
+Both cases establish the slot inequality.
+
+For each column \(j\) use \(A_j,B_j,Z_j\) for the numbers
+of marked ones, twos and zeros. Put \(Y_j=\sum_i Y_{ij}\)
+for the trimmed marked-two load, and define the integer
+capacity
+\[
+ c_j^*=\begin{cases}
+ 0,&j\in C,\\
+ P-t_j-Y_j,&j\notin C.
+ \end{cases}
+\]
+For \(j\notin C\), all repeated entries are ones, so the
+margin and \(a+b+z=n\) imply
+\[
+ 3t_j=2h+2A_j+B_j+3,\qquad
+ 3c_j^*=B_j+2Z_j+2-3Y_j .
+\]
+The preliminary column bound and trimming give
+\(3Y_j\le B_j+3\). Therefore \(3c_j^*\ge2Z_j-1\),
+so \(c_j^*\ge0\) by integrality. On \(D\) there are at least
+\(g\) marked zeros, whence \(c_j^*\ge1\).
+If \(g\ge4\), then \(c_j^*\ge3\) on \(D\) as well.
+
+We now prove
+\[
+ U_*\le\sum_j\lfloor c_j^*/2\rfloor .                \tag{H}
+\]
+For \(g\ge4\), the sum is at least \(d\ge q\ge U_*\).
+The other possibility is \(g=1\), since \(g\equiv1\pmod3\).
+If \(p=0\) there is nothing to prove. Assume \(p\ge1\).
+Write \(Z=\sum_{j\notin C}Z_j\) for the total outside zeros.
+The single row of \(T\) contributes at least \(d\) such
+zeros. A short low-one row has at most two ones and fewer
+than \(3q\) twos and is disjoint from \(T\); it therefore
+contributes at least \(N-3q-4\) outside zeros (a deliberately
+weaker lower bound than counting all its possible nonzeros).
+All repeated rows are zero-free. Hence
+\[
+ Z\ge d+(N-3q-4)p .
+\]
+The preliminary outside-block bound gives
+\(3\sum_{j\notin C}Y_j\le\sum_{j\notin C}B_j+3q+2\);
+consequently \(3\sum_j c_j^*\ge2Z+2N-3q-2\).
+Since \(2\lfloor c/2\rfloor\ge c-1\) for every nonnegative
+integer \(c\), and the capacities on \(C\) vanish,
+\[
+ 6\sum_j\lfloor c_j^*/2\rfloor\ge2Z-N-3q-2 .
+\]
+Subtracting \(6p\) from the last lower bound, and using
+\(d\ge N-k+2\), gives at least
+\[
+ N-2k-3q+2+2(N-3q-7)p
+ \ \ge\ 3N-2k-9q-12\ \ge\ 0 ,
+\]
+where the two inequalities use \(p\ge1\) and (R).
+This proves (H), since \(U_*\le p\).
+
+Finally allocate \(U_*\) positive repair units greedily to
+columns with capacities \(\lfloor c_j^*/2\rfloor\).
+Every integer total from zero to the sum of those capacities
+is attainable: fill each successive column up to its cap or
+the remaining total, whichever is smaller.
+Write the allocations as \(U'_j\). The remaining capacity
+\(c_j^*-2U'_j\) is nonnegative. Every column of \(D\) that
+has lost all its capacity has consumed at least one positive
+unit, so at most \(U_*\) such columns disappear.
+At least \(d-U_*\ge V_*\) distinct columns of \(D\) still
+have capacity at least one. Select \(V_*\) of them and let
+\(V'_j\) be their indicator.
+We have constructed actual separately balanced repairs,
+with both arrays zero on \(C\), and
+\[
+ \sum_j U'_j=U_*,\quad \sum_j V'_j=V_*,
+ \qquad U'_j,V'_j\ge0,\quad V'_j\le1,\quad
+ 2U'_j+V'_j\le c_j^* .
+\]
+This explicit construction proves the feasibility of the column repairs.
+The total half-capacity bound alone would not have guaranteed
+enough distinct columns for the negative repairs.
+
+\paragraph{General nested case: routing the outside ones.}
+For each marked row let \(a_i^{\rm out}=a_i-F_i\) and
+\(\xi_i=x_i-F_i\), with \(0\le \xi_i\le a_i^{\rm out}\).
+Assign weight \(\xi_i/a_i^{\rm out}\) to every outside-one
+cell of that row when \(a_i^{\rm out}>0\), and zero otherwise.
+All other cells receive zero. Denote the resulting fractional
+array by \(W^*\) and its column sums by \(w_j^*\).
+These weights are between zero and one and have exact row
+totals \(\xi_i\). For each outside column define the integer
+demand
+\[
+ d_j=t_j+V'_j-U'_j-Y_j .
+\]
+We will show \(d_j-h\le w_j^*\le d_j\).
+This permits rounding on exactly the allowed marked
+outside-one cells, with fixed row degrees \(\xi_i\) and
+column intervals \([\max(0,d_j-h),d_j]\).
+
+Fix an outside column and abbreviate \(A_j=a\) (its marked-one
+count), \(e=\sum_i Y^0_{ij}-Y_j\ge0\), and \(z_*=|\{i:
+i\text{ is near and }A_{ij}=1,\ i\notin R\}|\).
+There are at most \(r_0\) non-near marked rows, so
+\(0\le z_*\le a\), \(a-z_*\le r_0\), and \(a\le r\).
+The column target identity, the preliminary column rounding
+bounds, and \(V'_j\le1\) give
+\[
+ 3d_j\ge2h+2a-3U'_j,\qquad
+ 3(d_j-h)\le2a-h+8+3e.                              \tag{O}
+\]
+Indeed \(3t_j=2h+2a+B_j+3\) and
+\(B_j-2\le3(Y_j+e)\le B_j+3\).
+Also \(U'_j\le U_*\le q\).
+
+If \(h\ge P\), the repair cap gives
+\(d_j=t_j+V'_j-U'_j-Y_j\le P-3U'_j-2Y_j\le h\).
+Moreover \(a\le r,\ U'_j\le q\le r-g\), so
+\[
+ 2h-a-3U'_j\ge2h-4r+3g
+ =6h-4n+3g>0
+\]
+using \(h\ge2m+3,\ n=3m+2\). The first inequality of
+(O) gives \(d_j\ge a\), and \(0\le w_j^*\le a\)
+by the cell weights. This proves both interval bounds.
+
+Suppose now that \(h<P\).
+Call a marked outside-one cell exceptional if its row
+belongs to \(T\) or is bad as defined in the preceding
+resource estimate. Let \(b_j^*\) count such cells in this
+column. No row in \(T\) has any trimmed two: it has at least
+\(k\) ones in \(C\) and nonzero outside entries only in the
+at most \(k-3g+1\) hit columns, so its total number of twos
+is at most \(f-k+(k-3g+1)=f-3g+1\le f-2\).
+The no-trimming property proved above applies.
+Every actual trim therefore occurs in a bad row, because
+trimming implies the outside-one count is at most \(F_i-2\).
+A trimmed cell is a two, not a one, so it cannot also be
+an exceptional one in this same column. A row in \(T\)
+contributes at most one to \(b_j^*\) and zero to \(e\);
+a bad row contributes at most three to \(b_j^*+3e\);
+all other rows contribute zero. Thus
+\[
+ b_j^*+3e\le g+3b_* .
+\]
+
+An ordinary nonexceptional marked outside-one cell has
+weight at least \(1/3\), because the row's outside-one
+count is at least \(F_i-1\), and its quota was proved to
+be at least one third of that count. A near row is neither
+in \(T\) nor bad; each of its outside ones has weight
+exactly \(2/3+1/(N-1)\) by its explicit quota.
+All exceptional weights are nonnegative. It follows that
+\[
+ 3w_j^*\ge a-b_j^*+z_* .
+\]
+Using \(a-z_*\le r_0\), the bound on exceptional cells
+and trims, and (G), we obtain
+\[
+ 2a-h+8+3e\le a-b_j^*+z_* .
+\]
+Together with (O) this gives \(w_j^*\ge d_j-h\).
+
+For the upper bound, non-near cells have weight at most one,
+whereas the near cells have the exact weight just calculated.
+Consequently
+\[
+ 3w_j^*\le3a-z_*+\frac{3z_*}{N-1}
+           \le3a-z_*+3,
+\]
+because \(z_*\le r=n-h\le N-1\) follows from \(h\ge3f\).
+Since \(h<P\), we have \(r\ge m\ge6\), so the first resource
+argument gives \(6q\le h-3f+6\).
+Together with \(r_0\le h-3f+1\) from (G), this implies
+\[
+ 2h-r_0-3q-3
+ \ge \tfrac12 h+\tfrac92 f-7\ge0 .
+\]
+In particular \(2h-(a-z_*)-3U'_j-3\ge0\).
+The first inequality of (O) now gives
+\(3d_j\ge3a-z_*+3\ge3w_j^*\), proving the upper bound.
+
+In both density cases the fractional array is feasible in
+a bipartite flow network: source-to-row arcs have fixed
+integral degrees \(\xi_i\); only marked outside-one cells
+have unit row-to-column arcs; outside-column-to-sink arcs
+have the intervals proved above. These intervals are
+nonnegative and nonempty because the exhibited fractional
+load lies in them. A return arc of capacity \(n^2\) closes
+the circulation. Integral circulation supplies a binary
+array \(W\) with the same row degrees and with column
+residuals \(d_j-\sum_iW_{ij}\) between zero and \(h\).
+This proves the last existence admission.
+
+\paragraph{General nested case: completion of the repeated rows.}
+On each marked row use the disjoint union of the trimmed
+marked-two selections \(Y\), the outside-one selections
+\(W\), and every marked one in \(C\). Let \(B\) denote
+their binary array, zero on \(R\).
+The marked row equations and caps are those already proved.
+For an outside column the repeated entries are ones, so
+the needed residual degree is
+\(D_j=d_j-\sum_i W_{ij}\), between zero and \(h\).
+The column two-cap is exactly the proved repair cap:
+\(Y_j\le P-t_j-2U'_j-V'_j\), since none of the repeated
+entries are twos there.
+
+For \(j\in C\) there is no column repair and no \(W\).
+The needed residual is \(D_j=t_j-A_j-Y_j\);
+all repeated entries are twos.
+As the preliminary selections on \(C\) were not trimmed,
+\(B_j-2\le3Y_j\le B_j+3\).
+Using \(3t_j=h+2A_j+B_j+3\) gives
+\[
+ h-A_j\le3D_j\le h-A_j+5 .
+\]
+Here \(A_j\le h\): if \(h\ge P\) then
+\(A_j\le r\le m-1<h\), while if \(h<P\) there are no
+near ones in \(C\), so \(A_j\le r_0\le h-3f+1\).
+Since \(h\ge12\), the displayed bounds imply \(0\le D_j\le h\).
+The total two-degree required on this column is
+\(Y_j+D_j=t_j-A_j\).
+It is at most \(P-t_j\): writing \(Z_j\) for the marked zeros
+and using \(h+A_j+B_j+Z_j=n\) gives
+\[
+ 3(2t_j-A_j-P)=1-A_j-2Z_j\le1 .
+\]
+The left side is an integer multiple of three and is
+therefore nonpositive.
+
+All repairs on the repeated rows vanish; the repairs are separately
+balanced. The repeated-word target is \(t_R=(2n-f+3)/3\). Since \(3(P-t_R)=f+2\) and \(h\ge3f\),
+\[
+ 3\sum_{j\in C}D_j\le f(h+5)\le h(f+2).
+\]
+The marked row conditions, column intervals and two caps proved
+above are exactly the remaining hypotheses of Lemma~6.
+It gives signed lengths \(P=2m+3,Q=2m\).
+
+This completes the general nested case for all \(m\ge6\).
+Together with the exceptional orders and the zero-line
+case, the preceding classical arguments establish the
+zero-common-margin branch of order \(3m+2\).
+The nonzero-common-margin branches were proved in the accompanying
+article. This proves Lemma~10 together with that argument.
+
+
+\section{Orders divisible by three: directional cut admissions}\label{sec:supp-modzero}
+
+\subsection{Common flow and row-recovery conditions}\label{sec:common-tools}
+In the integral-capacity network let \(d_i\) be the capacities
+of all source-to-row arcs, and \(c(J)\) the minimized internal
+cut capacity for source-side rows \(J\), excluding source arcs.
+One integral flow meets integral minima \(0\le\lambda_i\le d_i\)
+and total \(\ge\sum_i d_i-L\), \(L\ge0\), precisely when
+\[
+ c(J)\ge\sum_{i\in J}\lambda_i,\qquad
+ c(J)+L\ge\sum_{i\in J}d_i\quad\text{for all }J .
+ \tag{B-flow}\label{eq:common-flow}
+\]
+These are the cut criteria for saturating the minima and for
+the required total, respectively. Saturate the minima first,
+restore capacities \(d_i\), and augment to a maximum flow.
+Simple augmenting paths never return to the source, preserving
+the minima. Likewise, if the forward network can saturate row
+supplies and its reverse can saturate column minima, reverse
+the latter partial flow and augment to full row supply.
+No simple augmenting path leaves the sink, so column minima hold.
+
+\paragraph{Positive row recovery.}
+Let \(n=3m,\ P=2m+2,\ Q=2m-2\), and take a row of common
+sum one modulo three, with counts \(a_1,b_1,z\) of ones, twos,
+zeros and integral target \(t=(2a_1+b_1+4)/3\).
+For rounded degree \(s\) and one subtotal \(x\), fix a nonnegative
+integer \(V\) and put \(U=t+V-s\). The degree equation in (1)
+is then automatic; its remaining row conditions are equivalent to
+\[
+ U\ge0,\qquad s+x\ge3(t+V)-P .
+ \tag{B-row}\label{eq:common-row}
+\]
+For \(V=0,\ t-k\le s\le t\), \(k\) integral and nonnegative,
+a scaled fractional one subtotal \(\ge2a_1+c\) suffices if
+\(c\ge2-2z+3k\): rounding gives
+\(x\ge\lfloor(2a_1+c)/3\rfloor\ge2t+k-P\).
+Here \(3(2t+k-P)=2a_1+2-2z+3k\).
+Thus use \((k,c)=(0,2)\) for \(z=0\), \((0,0)\) for \(z\ge1\),
+\((1,1)\) for \(z=2,3\), and \((2,0)\) for \(z\ge4\).
+An exactly filled trimmed row with \(V=0\) also works
+if its two subtotal is at most \(\lceil b_1/3\rceil\),
+since \(3(P-t)=b_1+2z+2\). For \(V>0\), selecting only
+\(t+V=F\le P\) ones suffices. No construction-specific
+charge inequality is needed for these local implications.
+
+\subsection{Orders divisible by three: directional reduction}\label{sec:directional}
+For integer representatives of \(A\), write \(W_K(A)\) for the existence of signed permutation lists with combined length at most \(K\), in the sense of Lemma~2. The initial network uses \(P=2m-1,Q=2m+1\), whose line difference is \(-2\equiv1\pmod3\). The complementary budget \(2m+2,2m-2\) has the same total and difference \(4\equiv1\pmod3\). Thus a failure of the first budget does not exclude the second. The reserve network of Section~\ref{sec:cut-data} uses the initial budget. Its exact cut theorem yields either \(W_{4m}(A)\), or a deficient-cut certificate with row and column labels \(r_i,c_j\), for \(A\) or its transpose. Transposition does not change the desired bound. Here \(c_j\in\{0,2\}\), \(r_i\in\{0,1,2\}\), and at most one row label is zero. Set \(C=\{j:c_j=2\}\), \(f=\card C\), and let \(R\) consist of the rows of nonzero label whose word is two on \(C\) and one elsewhere. Put \(h=\card R\) and call the other rows marked. The certificate implies \(f\equiv1\pmod3,\ f\ge1,\ h\ge2f+1\). It also includes a directional cut inequality and a bound on the total row charge. These conditions are part of the certificate, not additional assumptions on the input matrix. The charge and density inequalities, with their precise cell costs and zero counts, are written in Section~\ref{sec:cut-data}. The forward and backward inequalities distinguish which directed capacity inequality has failed; the forward case retains an extra reserve in the outside columns. The reduction must preserve this orientation. Discarding it and retaining only \(h\) and \(f\) would not justify the later repairs.
+
+\paragraph{One marked row, in every order.}
+Not all rows can be the repeated word: its constant columns
+would have sum zero in order \(3m\), contrary to common
+sum one. If \(h=n-1\), let \(i_0\) be the remaining row.
+The column congruences force that row to be zero on \(C\)
+and two outside \(C\). Write \(f=3l+1\), \(l\ge0\).
+The inequality \(2f+1\le h=3m-1\) gives \(2l+1\le m\).
+Use \(P=2m+2,Q=2m-2\), with no repairs.
+The row targets for the marked row and repeated word are
+\(m+1-l\) and \(2m+1-l\), respectively.
+The column targets are \(m+1\) on \(C\) and \(2m+1\) elsewhere.
+Choose \(m+1-l\) outside cells of the marked row; this is
+possible since \(0\le m+1-l\le3m-f\).
+Its entire degree is on twos, and is at most its cap
+\(P-(m+1-l)=m+1+l\).
+The remaining column degrees are \(m+1\) on \(C\) and
+\(2m+1-[j\text{ chosen}]\) outside, all between zero and \(h\)
+since \(m\ge2\). The column two-cap holds on \(C\) because
+\(m+1=P-(m+1)\); outside it is at least one.
+Finally the required total on \(C\) satisfies
+\[
+ h(P-t_R)-f(m+1)=2(m-2l-1)\ge0.
+\]
+Repeated-row completion (Lemma~6) gives the
+signed representation for either directional certificate.
+
+\paragraph{Two or three marked rows with one distinguished column.}
+Suppose \(C=\{j_0\}\), and \(r=n-h=2\) with \(m\ge2\),
+or \(r=3\) with \(m\ge3\).
+We prove the bound for every such matrix, without needing
+its directional charge. Keep \(P=2m+2,Q=2m-2\).
+Use the following fractional construction on the marked rows.
+For a row with \(a,b,z\) ones, twos and zeros, respectively,
+let \(s'=a+2b\) be its integer sum and \(t=(2a+b+4)/3\).
+Since \(s'\equiv1\pmod3\), either \(s'=1\) or \(s'\ge4\).
+Take scaled weights \(F_{ij}=\mu(A_{ij})+L_{ij}\), where
+\(0\le L_{ij}\le A_{ij}\) are integers.
+First set \(L_{ij_0}=A_{ij_0}\); then fill the remaining
+boost \(d-A_{ij_0}\), with \(d=\min(4,s')\), on outside
+ones first and outside twos second. The available capacities
+sum to \(s'-A_{ij_0}\), so this is possible.
+All repeated rows receive zero for now.
+If \(u=A_{ij_0}\) and \(v=[u=1]\), the boost on ones is
+\[
+ E=v+\min(d-u,a-v).
+\]
+In each marked row the sum of \(F\) is
+\(2a+b+d=3(t-U_i)\), with \(U_i=[s'=1]\).
+The one subtotal is \(2a+E\).
+If \(s'\ge4\) and \(z=0\), the congruence implies \(a\ge2\),
+and the formula gives \(E\ge2\).
+If \(z\ge1\), then \(E\ge0\ge2-2z\).
+Thus in both cases \(E\ge2-2z\), and
+\[
+ 2a+E\ge3(2t-P)=2a+2-2z.
+\]
+Round \(F/3\), on the marked rows only, preserving the
+integer row totals, and rounding each row and column
+category total and each column total to its floor or
+ceiling. Use the network in the proof of
+Lemma~3, replacing each fixed column arc by
+the floor/ceiling interval of its fractional total. The
+row arcs are fixed at their integer totals; the category
+arcs have floor/ceiling intervals and the return arc carries
+the integer total of all rows. The given fractional flow is
+feasible, so integral circulation applies. There is no
+further block constraint because \(C\) is a singleton.
+Denote the rounded bits by \(X\).
+The row's selected ones number at least \(2t-P\) for
+\(s'\ge4\), so its selected twos are at most \(P-t\).
+For \(s'=1\), there is a single one, fully selected;
+\(t=2,U_i=1\) and the two subtotal is zero, at most
+\(P-t-2U_i=P-4\). Thus every marked row satisfies
+(1) with its stated \(U_i\) and \(V_i=0\).
+
+For a column write \(a,b,z\) for the counts on marked rows
+only, and \(t\) for the full column target. The column
+scaled total lies between \(2a+b\) and \(3(a+b)\);
+on \(C\) it is exactly \(3(a+b)\), and its one subtotal
+is exactly \(3a\).
+Reserve one unit of column repair if an outside column
+has \(z\ge2\). On \(C\) reserve one unit if \(r=3\)
+and \(a+2b=1\). Otherwise reserve zero.
+Write \(\epsilon_j\) for this reserve. The complete list
+of possible count triples follows directly from
+\(a+b+z=r\) and the column congruence:
+\[
+\begin{array}{c|c|c|c|c}
+r&\text{position}&(a,b,z)&t&\epsilon_j\\ \hline
+2&\text{outside}&(0,0,2)&2m&1\\
+2&\text{outside}&(1,1,0)&2m+1&0\\
+2&C&(0,1,1)&m+1&0\\
+2&C&(2,0,0)&m+2&0\\ \hline
+3&\text{outside}&(0,2,1)&2m&0\\
+3&\text{outside}&(1,0,2)&2m&1\\
+3&\text{outside}&(2,1,0)&2m+1&0\\
+3&C&(0,2,1)&m+1&0\\
+3&C&(1,0,2)&m+1&1\\
+3&C&(2,1,0)&m+2&0
+\end{array}
+\]
+On every outside column the table gives
+\[
+ a+b+\epsilon_j\le t,\qquad
+ t-\lfloor(2a+b)/3\rfloor\le h,\qquad
+ b+2\epsilon_j\le P-t.
+\]
+For \(r=2\) the tight residual bound is \(2m\le3m-2\);
+for \(r=3\) it is \(2m\le3m-3\).
+On \(C\) the table gives \(a+b+\epsilon_j\le t\),
+\(t-(a+b)\le h\), and \(2t+\epsilon_j-P\le a\).
+These verify the needed column bounds for any rounded
+bits: if \(0\le U'_j\le\epsilon_j\), its remaining
+degree \(D_j=t-U'_j-\sum_iX_{ij}\) lies in \([0,h]\).
+Outside \(C\) its two subtotal is at most \(b\le P-t-2U'_j\);
+on \(C\) the full selected two subtotal is
+\(t-U'_j-a\le P-t-2U'_j\), using the exactly selected
+marked ones. Also \(D_{j_0}\le h=h(P-t_R)\) since
+\(t_R=2m+1\).
+
+It remains to show that the reserves can fund the row repairs.
+Let \(w_*\) count the marked rows of integer sum one,
+and \(K\) be the outside columns having at least two
+zeros. Every such row has at most one nonzero entry,
+so contributes at least \(n-2\) outside zeros.
+If \(r=2\), the table shows there are only zero-free
+outside columns or columns with two zeros. Hence
+\((n-2)w_*\le2|K|\), giving \(|K|\ge w_*\).
+For \(r=3\), there are at most \(1+2[j\in K]\) zeros
+per outside column. Thus
+\[
+ (n-2)w_*\le n-1+2|K|.
+\]
+For \(w_*\ge2\) this implies \(|K|\ge w_*\) since \(n\ge9\);
+for \(w_*=0\) it is unnecessary.
+The only remaining possibility is \(w_*=1,\ K=\varnothing\).
+Let \(i_0\) be the singleton-one row. We claim that no
+marked row has a two on \(C\). Otherwise take such a row
+\(i\ne i_0\). In each outside column there is at most one
+zero among the three marked rows and their sum is one
+modulo three. If the \(i_0\) entry is zero, the other
+two must both be two; if it is one, the other two sum
+to three and each is at least one. Therefore
+\(2-A_{ij}\le A_{i_0j}\) in every outside column.
+Summing gives \(\sum_j A_{ij}\in[2n-1,2n]\), since
+\(A_{ij_0}=2\). Neither possible integer is one modulo
+three. This contradiction proves the claim.
+The inside-column congruence and the absence of twos
+now force exactly one marked one on \(C\); the inside
+reserve is one. In all cases \(\sum_j\epsilon_j\ge w_*\).
+Allocate \(w_*\) units to distinct reserved columns.
+The resulting \(U'_j\) balance the \(U_i\), and all
+\(V\)'s vanish. Lemma~6 completes the
+repeated rows and yields the required signed lists.
+
+\paragraph{Small-order reduction.}
+For \(n=6\) any certificate has \(f=1,\ h\ge3\).
+A backward certificate has \(h\ge2f+3=5\), hence one
+marked row. In the forward case the preceding arguments
+cover \(h=4,5\). For \(h=3\) the forward resource inequality
+of Section~\ref{sec:cut-data}, with \(G\ge n-e-h\), gives
+\(E+K_C\le2e-2\). Thus \(e=1,E=K_C=0\), and the
+three-repeated-row construction below applies.
+For order nine, \(f=1\); the only remaining backward case
+has four marked rows, treated next.
+
+For a backward certificate the charge bounds in Section~\ref{sec:cut-data} give the stronger resource
+\[
+ e=0,\qquad
+ 0\le \sum_{i\notin R}(g_i-1)=G-(n-h)\le h-2f-3 .
+\]
+In particular \(h\ge2f+3\); each zero-free marked row contributes at least one unit to this resource. 
+
+\paragraph{The four-marked-row backward case in order nine.}
+We first record a charge bound for any backward certificate
+with \(f=1\). On a marked row let \(u=A_{ij_0}\) be its
+distinguished entry, \(b\) its outside-two count, and \(z\)
+its zero count. Since \(e=0\), the row is not the repeated
+word and has \(g_i\ge1\). The two arms of its charge are
+\[
+ [u=1]+b+w(z),\qquad [u=1]+2[u=2]+1.
+\]
+We claim \(g_i-1\ge u\).
+For \(u=0\) this is immediate. For \(u=1\) the second
+arm is two and \(b+w(z)\ge1\): if \(z>0\) this follows
+from \(w(z)>0\); if \(z=0\), the all-one row is not
+compatible with common sum one. For \(u=2\), the second
+arm is three and the row congruence gives \(b\equiv z
+\pmod3\). If \(z=0\), nonrepetition gives \(b\ge3\).
+For \(z=1,2,3,4\) the values of \(w(z)\) are \(2,1,3,2\)
+respectively, so \(b+w(z)\ge3\) by this congruence.
+For \(z\ge5\), use \(w(z)\ge z-2\ge3\).
+This proves the claim. Summing with the backward resource
+bound yields
+\[
+ \sum_{i\notin R} A_{ij_0}\le h-5 .
+\]
+For \(n=9\), the only backward case not already handled
+has \(h=5\). Hence every marked entry on \(C=\{j_0\}\)
+is zero.
+
+We now give the complete construction for these five
+repeated rows and four marked rows, with \(P=8,Q=4\).
+Let \(O=C^c\), of size eight. On the marked rows start
+with scaled weights \(F_{ij}=\mu(A_{ij})\), and add
+integer boosts \(L_{ij}\) in \([0,A_{ij}]\), only outside
+\(C\). Give each marked row a boost capacity four;
+require exactly four if its total number of zeros is at
+most three (call these rows mandatory).
+For an outside column let \(a,b,z\) count its marked ones,
+twos and zeros. The congruence \(a+2b\equiv2\pmod3\)
+and \(a+b+z=4\) give the complete list
+\[
+ (a,b,z)=(3,1,0),(0,4,0),(1,2,1),(2,0,2),(0,1,3).
+\]
+Set \(\epsilon_j=[z\ge2]\), and set \(\epsilon_{j_0}=2\).
+Use the outside column boost caps
+\[
+ H_j=14-3\epsilon_j,\qquad
+ B_j=2z+2-6\epsilon_j
+\]
+for the total and the two subtotal, respectively.
+Write \(E_*=\sum_j\epsilon_j\). We require total boost
+at least \(\max(0,16-3E_*)\).
+
+To show existence of the boosts, use a network with
+source-to-row arcs of capacity four, row-to-column arcs
+of capacity \(A_{ij}\) in the appropriate nonzero category,
+and column two arcs of capacity \(B_j\), followed by
+column total arcs of capacity \(H_j\).
+For a subset \(T\) of marked rows write \(q=|T|\), and
+\(x,y,w\) for its ones, twos and zeros in a particular
+outside column. Its minimized column cut contribution is
+\[
+ g_j(T)=\min\{H_j,x+\min(B_j,2y)\}.
+\]
+The five column patterns give \(B_j=2,2,4,0,2\),
+respectively. Since \(H_j\ge11\) and \(x+2y\le8\), the
+outer minimum is redundant. Each pattern therefore gives
+\[
+ \begin{split}
+ g_j(T)&\ge\min(2,q-w),\\
+ q=4&\ \Longrightarrow\ g_j(T)\ge2,\\
+ q=2&\ \Longrightarrow\ g_j(T)+3\epsilon_j\ge1,\\
+ q=3&\ \Longrightarrow\ g_j(T)+3\epsilon_j\ge2 .
+ \end{split}
+\]
+For the last two implications, when \(\epsilon_j=0\) there
+is at most one zero in the whole column, so the first
+bound suffices; otherwise the reserve contributes three.
+For the first bound, if \(z=2\) there are no twos;
+in the other patterns the two cap is at least two.
+
+For any subset of mandatory rows, the sum of its outside
+zeros is at most \(2q\), since each has its obligatory zero
+on \(C\). If \(q=1\), summing the first bound gives at least
+six. If \(q=2\), it gives at least \(16-2q=12\).
+If \(q=3\), use \(3\min(2,q-w)\ge6-2w\), giving
+\(3\sum_jg_j(T)\ge48-2(2q)=36\).
+If \(q=4\), the second bound gives at least sixteen.
+Thus every mandatory subset has capacity at least \(4q\).
+For any subset of all marked rows the cut conditions are
+\[
+ 4q\le6+\sum_{j\in O}(g_j(T)+3\epsilon_j)
+      =\sum_{j\in O}g_j(T)+3E_*.
+\]
+For \(q\le1\) the six alone suffice; for \(q=2,3,4\)
+the displayed column bounds give at least \(14,22,22\),
+respectively. Apply \eqref{eq:common-flow} with \(d_i=4\), minima four
+on mandatory rows and zero otherwise, and \(L=3E_*\).
+Both required cut families hold by the preceding estimates
+and monotonicity on the mandatory subsets. One integral boost
+therefore meets the mandatory minima and has total at least
+\(16-3E_*\).
+
+Put \(Z_{ij}=(\mu(A_{ij})+L_{ij})/3\) on the marked
+rows and zero on repeated rows. These weights are in
+\([0,1]\) and vanish on zero cells. Round with the same
+category circulation as above, but this time give both
+row and column line arcs their floor/ceiling intervals,
+and the return arc the floor/ceiling interval of the
+total weight. The fractional flow itself proves
+feasibility. For the resulting marked bits \(X\), set
+\(U_i=t_i-\sum_jX_{ij}\) on marked rows and zero
+elsewhere. All \(U_i\ge0\), since the scaled row sum is
+at most \(3t_i\).
+
+Use \eqref{eq:common-row} with \(V=0\). Every marked row
+has \(z\ge1\) and its scaled one subtotal is at least the
+baseline. Mandatory rows have exact degree; other rows
+have \(z\ge4\) and rounded shortfall at most two. The pairs
+\((0,0)\), \((2,0)\) therefore establish all row caps.
+
+The total fractional degree on the marked rows is
+\(\sum_{i\notin R}t_i- (16-\sum_{ij}L_{ij})/3\).
+By the boost lower bound and total-preserving interval
+rounding, \(\sum_i U_i\le E_*\).
+Allocate that many column repairs \(U'_j\) with
+\(0\le U'_j\le\epsilon_j\), balancing the row repairs.
+For an outside column the target is \(t_j=(14+2a+b)/3\).
+Its marked rounded degree lies between
+\(\lfloor(2a+b)/3\rfloor=t_j-5\) and \(t_j-\epsilon_j\),
+by its total boost cap. Thus its residual degree is
+between zero and five. Its two subtotal is at most
+\(\lceil(b+B_j)/3\rceil=8-t_j-2\epsilon_j\).
+These bounds imply the column constraints with the actual
+repair \(U'_j\). On \(C\) the marked selection is zero,
+the target is three, and the residual degree is
+\(3-U'_{j_0}\in[1,3]\); this is at most its cap
+\(8-3-2U'_{j_0}\) since \(U'_{j_0}\le2\).
+Finally the repeated-row target is seven, so its total
+available two-cap is \(5(8-7)=5\), more than the required
+residual on \(C\).
+Lemma~6 therefore yields twelve signed
+occurrences. This closes every backward certificate in
+order nine, including the last four-marked-row case.
+
+\paragraph{Removing forward certificates without a zero-label row.}
+Recall the symmetric cell cost \(\rho(a,p,q)\) from
+Section~\ref{sec:cut-data}. When \(e=0\), transposing the
+matrix and exchanging the two label vectors preserves the
+cell sum and the label-one charges. The original columns
+have only labels zero and two; the original rows have no
+zero label. Thus exactly the original outside-column
+reserve is removed from the score:
+\[
+ S(A;r,c)-S(A^{\mathrm T};c,r)=K_C\ge0.
+\]
+The remaining label-count term is unchanged. Consequently
+a forward certificate with \(e=0\) is already a backward
+certificate on the same matrix and labels. This implication
+does not transfer any extra forward reserve assumption to
+arbitrary backward certificates.
+
+\subsection{Exceptional forward certificates}\label{sec:forward}
+Suppose \(e=1\), let \(i_0\) be the zero-label row, and
+let \(W\) be the marked rows other than \(i_0\). Write
+\[
+ S_*=\sum_{i\in W}(g_i-1),\qquad
+ E=\sum_{j\notin C}\mu(A_{i_0j}),\qquad
+ B_*=\sum_{j\notin C}\max(z'_j-1,0).
+\]
+Each term is nonnegative, since no row of \(W\) is
+the repeated word. The actual forward inequality and
+\(G=|W|+S_*\) give
+\[
+ S_*+E+B_*\le S_*+E+K_C\le h-2f-1.                 \tag{F}
+\]
+Here \(B_*\le K_C\) follows from \(3k(z)\ge z-1\).
+Every zero-free row of \(W\) costs at least one unit of
+\(S_*\). The exceptional row is not zero-free since
+\(E\le h-2f-1<n-f\).
+If \(f=1\), the charge proof just given for a distinguished
+entry applies to every row of \(W\), independently of
+orientation, and gives
+\[
+ \sum_{i\in W}A_{ij_0}\le S_* .
+\]
+
+\paragraph{Three repeated rows, in arbitrary order.}
+If \(h=3\), then \(f=1\) and (F) forces \(S_*=E=K_C=0\).
+Thus the zero-label row has one at \(j_0\) and zeros
+outside; every row of \(W\) has zero at \(j_0\), and is
+nonzero at every outside column (where at most one zero
+is possible). Write \(N=n-1\), so \(|W|=N-3\).
+Use \(P=2m+2,Q=2m-2\). Select the exceptional one, with
+\(U_{i_0}=U'_{j_0}=1\), and all other repairs zero.
+On every outside cell of \(W\) use the fractional weight
+\[
+ \frac{\mu(A_{ij})+4/N}{3}.
+\]
+It lies in \([0,1]\) since \(N\ge5\).
+Every row in \(W\) has exactly one zero, and its degree
+is its target \(t\). If its number of twos is \(b\),
+the two subtotal is \(b(1+4/N)/3\le(b+4)/3=P-t\).
+For an outside column the marked contribution leaves
+the repeated degree \(2+4/N\in[0,3]\); that column also
+has exactly one zero, so the same two-subtotal estimate
+applies. At \(j_0\) the target is three, the residual
+degree is one and its cap is \(P-3-2=P-5\ge1\).
+The repeated word's two-cap is one and its required
+total on \(C\) is one, at most three. Hence
+Lemma~6 gives the claimed representation.
+This also completes the outstanding forward case for order six.
+
+\subsection{General directional admissions}\label{sec:general-directional}
+We first complete the exceptional forward certificates for
+\(m\ge3,\ h\ge4\), including order nine. The one-marked-row
+case and the two- and three-marked-row cases for \(f=1\)
+were established above.
+We use \(r=n-h\), \(O=[n]\setminus C\), and \(N=n-f\).
+The notation \(g_i\) and \(w(z)\) is the charge notation
+in Section~\ref{sec:cut-data}. All weights called scaled
+below are three times the fractional selections in Lemma~6.
+% Full exceptional forward admission from the accepted good-column construction.
+\paragraph{General exceptional forward certificates: preparing marked rows.}
+We now treat the remaining exceptional forward case, retaining
+(F). The argument below applies for \(h\ge4\), \(m\ge3\),
+and at least two marked rows. This includes \(h=4,5\)
+(with \(f=1\)); no additional height restriction is needed.
+The one-marked-row case and \(h=3\) were settled above.
+There cannot be exactly two marked rows: then
+\(h=n-2\equiv1\pmod3\), and every outside column where
+\(i_0\) is zero must also be zero in the other marked row.
+This would imply \(B_*\ge N-E\), where \(N=n-f\), contrary
+to (F). Hence \(r_*=n-h\ge3\), and
+\(N\ge f+4\). Write \(f=3l+1\), and use
+\(P=2m+2,Q=2m-2\) as before.
+
+For a marked row let \(F,T,a,b\) denote its counts of
+ones and twos on \(C\) and on its complement, respectively;
+let \(z\) be its number of zeros, and \(M=2a+b\).
+Its defect is
+\[
+ g_i=\min(F+b+w(z),\,F+2T+1).
+\]
+For an ordinary marked row (one in \(W\)), \(g_i\ge1\),
+and if \(z=0\) then \(g_i\ge2\), as proved in the
+appendix. If \(z>0\), \(g_i-1\ge F\).
+There is a stronger consequence of (F) for each ordinary
+marked row \(i\). Partition its outside zeros according to
+whether \(A_{i_0j}\) is nonzero or zero. The first class has
+size at most \(E\), since every nonzero exceptional entry
+contributes at least one unit of exceptional mass. Each
+column in the second class contains at least two zeros,
+so contributes at least one unit to \(B_*\). Thus
+\[
+ a+b\ge N-E-B_*\ge r_*+f+1+S_*
+ \ge r_*+f+1>f.                                      \tag{F-S}\label{eq:dir-f-s}
+\]
+In particular \(M\ge a+b>f\ge F\). Every ordinary row
+has integer sum at least four, and all its necessary
+trimming can be performed outside \(C\). No ordinary
+row needs a negative repair. The exceptional row is
+sparse, as already proved.
+
+Use scaled weights, with baseline \(\mu=(0,2,1)\).
+First select all marked ones in \(C\) completely, adding
+one scaled unit on each such cell. On every ordinary row
+set \(L_i=\max(0,F-4)\) and \(V_i=0\), and remove \(L_i\)
+units exclusively from its outside baseline weights.
+By \eqref{eq:dir-f-s}, their total \(M\) exceeds \(F\), so a greedy
+integer allocation suffices. No ordinary \(C\)-cell is
+trimmed. On the exceptional row instead put
+\[
+ L_{i_0}=\min(\max(0,F-4),T+M),\qquad
+ V_0=V_{i_0}=\max(0,F-4-T-M)/3 .
+\]
+The positive numerator is divisible by three:
+\(F+2T+a+2b\equiv1\pmod3\) implies
+\(F-T-2a-b-4\equiv0\pmod3\).
+Remove \(L_{i_0}\) units from the outside baseline
+and the \(C\)-twos, whose available mass is \(T+M\).
+No selected \(C\)-one is ever trimmed. For every marked
+row we have \(L_i+3V_i=\max(0,F-4)\).
+When \(V_0>0\) all these exceptional baseline weights
+have been exhausted: the row consists precisely of
+the fully selected \(C\)-ones. Its repaired degree is
+\(t_{i_0}+V_0=F\le f\le P\), and its two subtotal is
+zero. Here \(f\le P\) follows from \(2f+1\le h<n=3m\).
+
+Write \(D\) for the number of dense ordinary marked rows.
+Their excess charges and the exceptional formula give
+\[
+ D\le S_*,\qquad V_0>0\ \Longrightarrow\
+ 3V_0\le f-4-E .
+\]
+Also \(\max(0,F-4)\le g_i-1\) on each ordinary marked
+row, since \(g_i\ge F\) and \(g_i\ge1\).
+On \(i_0\) it is at most \(\max(0,f-4)\).
+For \(f\le4\) all trimming and surplus vanish;
+for \(f>4\), (F) bounds their weighted sum by
+\(S_*+f-4\le h-f-5\). Hence for \(h\ge4\),
+\[
+ \sum_{i\notin R}L_i+3V_0\le h-4.                    \tag{F-T}\label{eq:dir-f-t}
+\]
+
+On an ordinary row with \(F\le4\), the remaining boost
+is \(4-F\). On a dense row allocate
+\(o_i=\min(4-F,a)\) units to distinct outside ones.
+The number \(F+a\) is two modulo three (from the full
+row margin and the absence of zeros); thus either all
+the remaining boost is on ones, or \(F+a=2\) and
+exactly two units remain. In the latter case \(a\le2\);
+place both units on one outside two, in a column to
+be selected below. Thus the dense row receives at
+least two units on ones altogether. On a sparse
+ordinary row with \(F\le4\), leave its entire remaining
+demand \(4-F\) for the outside network below.
+
+The exceptional row is handled separately, without
+using any of the ordinary network's capacity. If its
+integer entry sum is one, select that one, and put
+\(U_{i_0}=1\); otherwise put \(U_{i_0}=0\).
+If \(F\le4\), after selecting its \(C\)-ones add
+\(\min(4,\sum_j A_{i_0j})-F\) units anywhere in its
+remaining cell capacities (zero on those already
+selected ones, \(A_{i_0j}\) elsewhere). Their sum
+is \(\sum_j A_{i_0j}-F\), which suffices. For \(F>4\)
+use only the trimming construction. All other row
+positive repairs are zero.
+
+These row operations keep scaled weights in \([0,3]\)
+and zero at zero cells. Their final totals, after
+the remaining boosts are routed, are
+\(3(t_i+V_i-U_i)\).
+For a line with \(b_{\rm all}\) twos and \(z\) zeros,
+\[
+ 3(P-t_i)=b_{\rm all}+2z+2.
+\]
+The required scaled two-cap is
+\(3(P-t_i)-6U_i-3V_i\).
+A sparse nonsingleton with no surplus or repair has
+\(z\ge1\), hence can add four units on twos; a dense
+row can add two. A trimmed row without surplus only
+decreases its two subtotal. A singleton has zero
+two subtotal, target two, and repaired cap
+\(P-4\ge0\). The exceptional surplus row has zero
+two subtotal and cap \(P-t_{i_0}-V_0=P-F\ge0\).
+Thus every marked row satisfies the exact profile
+after its outstanding boost is supplied.
+
+\paragraph{The good-column pool, repair slots, and all positive cuts.}
+Call an outside column good if its \(i_0\) entry is zero;
+let \(\mathcal G\) be their set. Since the exceptional
+outside support is at most \(E\),
+\(|\mathcal G|\ge N-E\).
+Only \(V_0\) negative repair units need column slots.
+The charge bounds imply
+\[
+ |\mathcal G|\ge D+V_0+B_*+r_*+2.                   \tag{F-P}\label{eq:dir-f-p}
+\]
+Indeed \(N-E-D-V_0-B_*-r_*=
+h-f-E-D-V_0-B_*\ge f+1-V_0\) by (F).
+This is at least two if \(V_0=0\), and the bound
+\(3V_0\le f-4-E\) gives the same conclusion otherwise.
+
+For an inside column let \(\alpha_j\) be its number
+of marked ones and \(z'_j\) its zero count. Because
+\(n\equiv0\pmod3\) and its margin is one,
+\(\alpha_j+2z'_j\equiv2\pmod3\), hence is at least two.
+If the exceptional row is a singleton, choose one
+positive-repair column \(K\), either an inside column
+with \(\alpha_j+2z'_j\ge5\), or an outside column
+with \(z'_j\ge2\). If none exists, use the independent
+exchange construction below. If there is no singleton,
+take \(K=\varnothing\). In the current construction
+write \(U'_j=[j\in K]\).
+Select \(V_0\) distinct good columns outside \(K\)
+and give each \(V'_j=1\), all other \(V'_j=0\).
+This is possible by \eqref{eq:dir-f-p}.
+
+Next assign distinct outside-two columns for the dense
+rows requiring the two-unit boost, from the remaining
+good columns, avoiding the repair columns. Each such row
+has at most two outside ones and no zeros, hence excludes
+at most two candidates. By \eqref{eq:dir-f-p} there are at least \(D+2\)
+remaining candidates before these placements (in fact
+at least \(D+B_*+r_*+1\)). There are at most \(D\) rows
+requiring placements, so sequential distinct choices exist.
+Let \(\mathcal S\) be the good columns after removing
+both kinds of repair slots and the assigned dense-two
+columns. Then
+\[
+ |\mathcal S|\ge B_*+r_*+1,\qquad
+ \sum_{j\in\mathcal S}\sum_{i\in W}[A_{ij}=0]\le B_* .
+\]
+The latter inequality holds because each such column
+already has a zero in \(i_0\); all ordinary zeros are
+therefore counted in the excess \(B_*\).
+
+Route every remaining sparse ordinary demand (at most
+four) into \(\mathcal S\), using cell capacity \(A_{ij}\)
+and total column capacity four. For a subset \(H\) of
+\(q\) active rows, let \(w_j\) count their zeros in column
+\(j\). The minimized column contribution is
+\(\min(4,\sum_{i\in H} A_{ij})\), at least
+\(\min(4,q)-w_j\).
+Hence the cut capacity is at least
+\[
+ |\mathcal S|\min(4,q)-B_*\ge4q
+ \qquad(q\ge1).
+\]
+For \(q\le4\), use \(|\mathcal S|\ge B_*+4\);
+for \(q\ge4\), use \(|\mathcal S|\ge B_*+r_*+1\)
+and \(q\le r_*\). The empty cut is trivial.
+The max-flow min-cut theorem and integrality now give
+all actual cell boosts simultaneously, including the
+cases with arbitrarily many active rows.
+Only good columns receive these boosts, so the exceptional
+row's independently chosen weights do not consume their
+capacities. The excluded columns allow the fixed dense
+two allocations and both sorts of repairs to coexist
+with this common flow.
+
+\paragraph{General exceptional forward: exact column recovery.}
+Let \(G_{ij}\) denote the constructed scaled weights on marked rows,
+with zero weights on \(R\). For each column write
+\[
+ \delta_j=\sum_{i\notin R}(G_{ij}-\mu(A_{ij})),\qquad
+ \delta_{2j}=\sum_{\substack{i\notin R\\ A_{ij}=2}}
+                   (G_{ij}-\mu(A_{ij})).
+\]
+The positive part of the corrections on an inside
+column is at most \(S_*+2\): an ordinary \(C\)-one
+contributes one only if \(g_i-1\ge1\), by sparsity
+or the dense charge bound; the exceptional row adds
+at most two units per cell. No ordinary other boosts
+are made there. On an outside column the positive
+part is at most \(D+4\): the dense-one contribution
+is at most \(D\), and the dense-two contribution,
+the routed boost, and the exceptional boost occur
+in disjoint column pools, each bounded by four.
+Every negative correction is part of the total
+trimming in \eqref{eq:dir-f-t}. Therefore
+\[
+ \begin{array}{ll}
+ j\in C:&-\sum_i L_i\le\delta_j\le S_*+2,\\
+ j\notin C:&-\sum_i L_i\le\delta_j\le D+4 .
+ \end{array}
+\]
+All \(C\)-ones are fully selected. On an outside
+column the two correction satisfies
+\[
+ \delta_{2j}+6U'_j+3V'_j\le2z'_j+2 .               \tag{F-C}\label{eq:dir-f-c}
+\]
+To see this, on a positive repair slot there are no
+ordinary two boosts (fixed or routed), and the singleton
+has no two; the required \(z'_j\ge2\) suffices.
+On a negative repair slot the exceptional entry is
+zero and ordinary two boosts are excluded, so \(z'_j\ge1\)
+suffices. On other good columns the two boosts total
+at most four, since the fixed and routed pools are
+disjoint; on non-good columns only the exceptional
+row can add two boost units. All trims can only reduce
+the two correction. These cases prove \eqref{eq:dir-f-c}.
+
+The required repeated degrees are
+\[
+ D_j=\begin{cases}
+ (h+4-\delta_j)/3-U'_j,&j\in C,\\
+ (2h+4-\delta_j)/3+V'_j-U'_j,&j\notin C .
+ \end{cases}
+\]
+On \(C\), \(V'_j=0\) and \(\delta_j+3U'_j\le
+S_*+5\le h-2f+4\le h+4\), proving nonnegativity.
+The trim bound \eqref{eq:dir-f-t} gives
+\(3D_j\le h+4+(h-4)=2h\le3h\).
+Since all marked ones on \(C\) are fully selected and
+the repeated entries are twos, the full two subtotal
+after repeated-row completion is \(t_j-U'_j-\alpha_j\).
+Moreover \(t_j=(n+\alpha_j-z'_j+4)/3\).
+Its required cap is \(P-t_j-2U'_j\), equivalent after
+substitution to \(3U'_j\le\alpha_j+2z'_j-2\).
+This was established by the congruence and slot choice.
+On the outside columns
+\(\delta_j+3U'_j-3V'_j\le D+7\le h-2f+6\le2h+4\);
+and \(-\delta_j+3V'_j\le h-4\) by \eqref{eq:dir-f-t}.
+Consequently \(0\le D_j\le h\).
+If \(b_j\) counts the twos in an outside column, all
+of them are marked. Its scaled two subtotal is
+\(b_j+\delta_{2j}\). Using
+\(3(P-t_j)=b_j+2z'_j+2\), its repaired two-cap is
+exactly \eqref{eq:dir-f-c}.
+Finally the sum of corrections over \(C\) is nonnegative:
+ordinary rows have no inside trimming by \eqref{eq:dir-f-s}, and
+the exceptional row's \(F\) one-boost units dominate
+its at most \(\max(0,F-4)\) trim units there.
+Thus
+\[
+ \sum_{j\in C}D_j\le f(h+4)/3\le h(l+1),
+ \qquad P-t_R=l+1 .
+\]
+The inequality follows from \(f=3l+1\) and
+\(h\ge2f+1\), since \(4f\le2h\).
+Repairs vanish on \(R\); the positive sums are zero or one
+on both sides, and the negative sums both \(V_0\).
+The established marked-row conditions and column bounds
+give Lemma~6, hence signed length \(P+Q=4m\).
+
+\paragraph{The singleton with no available repair slot.}
+It remains to consider the exceptional singleton \(i_0\)
+with its one at \(j_0\), such that all inside columns
+have \(\alpha_j+2z'_j=2\) and all outside columns
+have \(z'_j\le1\). On \(C\) the equality forces all
+ordinary marked entries to be twos, except for precisely
+one ordinary one at \(j_0\) if \(j_0\in C\).
+There are no ordinary zeros there. Outside \(C\)
+every ordinary marked entry is nonzero except possibly
+one zero at \(j_0\) if \(j_0\notin C\).
+Consequently
+\[
+ \sum_{i\in W}(F_i+z_i)\le1,
+\]
+and if any outside column has no zero this sum is zero.
+Every outside column other than \(j_0\) has one zero,
+namely at \(i_0\); the number of twos there is
+two modulo three by its margin, hence at least two.
+
+For a row of \(W\) with \(F=z=0\), the count \(b\) of
+outside twos is a positive multiple of three: the
+margin gives the congruence, and \(b=0\) would make
+the row repeated. Thus \(g_i\ge3\). A row with \(F=1\)
+and \(z=0\) is dense and costs at least two; one with
+\(F=0,z=1\) has \(b\equiv1\pmod3\), hence
+\(b+w(1)\ge3\), and also costs at least two.
+In all cases \(g_i-1\ge2-(F_i+z_i)\).
+Summing and applying (F) yields
+\[
+ 2|W|\le S_*+1\le h-2f\le h-2.                    \tag{F-X}\label{eq:dir-f-x}
+\]
+This constrains the actual geometry rather than assuming
+a large repeated block.
+
+We will create a repair slot by a same-color exchange.
+For each ordinary row, \(F+T=f\) and \(F+z\le1\).
+Define nonnegative boost quotas on the \(C\)-twos,
+outside ones and outside twos, respectively, by
+\[
+ x=\begin{cases}
+ \min(1,2(f-1)),&F=1,\\
+ 2,&F=z=0,\\
+ \min(4,2f),&F=0,\ z=1,
+ \end{cases}
+ \quad y=\min(4-F-x,a),\quad v=4-F-x-y .
+\]
+The row congruences give \(F+a\equiv z-1\) and
+\(T+b\equiv z+1\pmod3\).
+Here are the three cases explicitly.
+If \(F=z=0\), then \(a\ge2\) and \(b\ge3\);
+\(x=y=2,\ v=0\).
+If \(F=1,z=0\), then \(a\equiv1,\ b\equiv1\pmod3\).
+For \(f=1\) we have \(x=0\), \(y=\min(3,a)\),
+so \(v=2\) if \(a=1\) and zero otherwise;
+for \(f\ge4\), \(x=1,\ y=\min(2,a)\), so \(v\le1\).
+If \(F=0,z=1\), then \(a\equiv0,\ b\equiv1\pmod3\).
+For \(f=1\), \(x=2,\ y=\min(2,a)\), so \(v\) is two
+or zero; for \(f\ge4\), \(x=4,y=v=0\).
+These cases establish
+\[
+ 0\le x\le2T,\quad 0\le y\le a,\quad
+ 0\le v\le2(F+z),\quad x+v\le2z+2,
+ \quad b=1\ \text{or}\ b\ge3 .
+\]
+In particular only the at most one ordinary row
+with \(F+z>0\) could have \(b=1\).
+
+Choose a column \(j_*\notin C\), distinct from \(j_0\),
+also avoiding the unique outside two of that possible
+row with \(b=1\). Such a column exists since \(N\ge5\).
+It has at least two ordinary twos; choose two distinct
+rows containing them. Write \(u_i=1\) on these two rows
+and zero elsewhere. For each row allocate the \(x\)
+units on its \(C\)-twos (capacity two), and \(y\) on its
+outside ones (capacity one). Allocate \(v+u_i\) units
+on outside twos other than \(j_*\), with capacity two
+per cell. If \(b=1\) the sole two was avoided and \(u_i=0\);
+if \(b\ge3\) the remaining capacity is at least four.
+In either case \(v+u_i\le2(b-[A_{ij_*}=2])\).
+Subtract \(u_i\) from the baseline at \(j_*\).
+Together with selecting all \(C\)-ones, the total
+boost minus trim is \(F+x+y+v=4\), and the two
+correction is \(x+v\le2z+2\). Thus every ordinary
+row has the exact target and satisfies its two-cap,
+with weights in \([0,3]\). Select the exceptional one,
+with \(U_{i_0}=1,\ U'_{j_*}=1\); all negative repairs
+vanish.
+
+The total outside-two boost away from \(j_*\) is
+\(\sum_{i\in W}(v_i+u_i)\le4\). At \(j_*\) the
+two correction is exactly \(-2\), so adding the
+repair cost six gives four, within \(2z'_{j_*}+2=4\).
+On any other outside column with a zero the correction
+is at most four; if it is zero-free, all \(F_i+z_i=0\)
+and the boost total is at most two, as required.
+This proves \eqref{eq:dir-f-c} in the exchange case as well.
+
+Every column's total correction lies between
+\(-2[j=j_*]\) and \(2|W|+1\le h-1\), by \eqref{eq:dir-f-x},
+including the exceptional one. The inside corrections
+are nonnegative and all inside ones fully selected.
+Using the same repeated-degree formulas, the inside
+degrees are between zero and \(h\), with the two-cap
+from \(\alpha_j+2z'_j=2\). The outside degrees are
+nonnegative since \(\delta_j+3U'_j\le h+2\le2h+4\),
+and at most \(h\) because
+\(-\delta_j-3U'_j\le0\) and \(h\ge4\).
+The outside two-cap follows from \eqref{eq:dir-f-c}; the inside
+aggregate is again at most \(f(h+4)/3\le h(l+1)\).
+Hence Lemma~6 concludes, without
+invoking a backward construction.
+
+The exceptional forward proof is now complete, including
+order nine: the cases with at most three marks and \(h=3\)
+were proved above, and all other exceptional forward cases
+have \(h\ge4\) and \(m\ge3\). Forward certificates without
+an exceptional row reduce to backward certificates by the
+score transfer. Backward certificates in orders six and nine
+were already settled, so only \(m\ge4\) remains below.
+There are at least two marked rows, and at least four if \(f=1\),
+by the few-mark completions. The low-zero singleton fallback
+in this backward regime is treated separately below.
+
+
+\subsection{Backward certificates: direct admissions}\label{sec:backward-direct}
+For a backward certificate all marked rows differ from
+the repeated word, and there is no exceptional label.
+Write \(I\) for the marked rows and \(O=C^c\).
+The backward resource, in the notation above, is
+\[
+ S=\sum_{i\in I}(g_i-1)\le h-2f-3,\qquad
+ h\ge2f+3.                                             \tag{B-R}\label{eq:dir-b-r}
+\]
+Each summand is nonnegative, at least one on a dense
+marked row and at least \(F_i\) on a sparse marked row.
+The cases of one marked row and orders six and nine
+have already been covered. Suppose a marked row \(i_0\)
+has integer entry sum one, and every outside column
+has at most one zero. Designate this row as exceptional
+for the construction of (F), without changing the
+matrix or repeated rows. Then
+\[
+ S_* = S-(g_{i_0}-1),\qquad
+ E\le2,\qquad B_*=0,\qquad
+ S_*+E+B_*\le h-2f-1.
+\]
+Every other marked row retains the required ordinary
+charge and differs from the repeated word. The
+exceptional row is a singleton, and the hypotheses
+of the general exceptional construction hold
+(\(m\ge3,\ h\ge5\); the previously settled cases
+remain available). That construction, including its
+no-slot exchange if necessary, gives the original
+signed representation. No forward score or forward
+label condition is asserted for the original backward
+certificate: only the exact hypotheses of the
+construction are used.
+
+\paragraph{Backward certificates with a genuine surplus row.}
+For each marked row use the counts \(F,T,a,b,z\) and
+\(M=2a+b\) defined above. Set
+\[
+ V_i=\frac{\max(0,F_i-4-T_i-M_i)}3,\qquad
+ L_i=\min\{\max(0,F_i-4),T_i+M_i\}.
+\]
+The congruence of the row sum makes \(V_i\) integral,
+and \(L_i+3V_i=\max(0,F_i-4)\).
+Suppose \(V_W>0\) for a marked row \(W\). The positive
+numerator is at least three, so \(F_W\ge7\), \(f\ge7\)
+and \(a_W+b_W\le M_W\le f-7\). Since \(N=n-f>f\),
+\(W\) has zeros and its ordinary excess charge is at
+least \(F_W\). Hence
+\[
+ h\ge 2f+10,\quad
+ L=a_W+b_W\le f-7,\quad
+ D\le S,\quad V=\sum_{i\in I}V_i,
+\]
+where \(D\) counts dense marked rows. In this backward
+branch we have no bound of type (F) on outside zeros;
+in particular multiple ordinary \(V_i\) may be positive.
+
+Use \(P=2m+2,Q=2m-2\). Put the scaled baseline
+\(\mu(A_{ij})\) on marked cells. Fully select every
+marked one in \(C\), adding one unit on each such
+cell. For \(F_i>4\), trim \(L_i\) units using the
+actual baseline capacities on outside cells and
+\(C\)-twos. If \(V_i>0\), this exhausts those capacities;
+the row consists precisely of its fully selected
+\(C\)-ones and has degree \(t_i+V_i=F_i\le f\le P\).
+For \(F_i\le4\) and a dense row, allocate
+\(\min(4-F_i,a_i)\) units to outside ones first.
+The full one count is two modulo three. The remaining
+demand is therefore either zero or two. In the latter
+case \(F_i+a_i=2\), \(a_i\le2\), and both units go on
+one outside two. Write \(d_{2i}=2\) for such a row
+and zero otherwise. For a sparse row with \(F_i\le4\)
+leave the residual demand \(d_i=4-F_i\) to the
+outside network. All other residual demands are zero.
+
+The fixed two-boost charge satisfies \(d_{2i}\le
+g_i-1\) when it is positive: \(F_i\le2\), \(T_i=f-F_i\),
+\(b_i=N-a_i\ge N-2\), so both arms of \(g_i\)
+are at least three. In all other rows
+\(L_i+3V_i\le g_i-1\) by nonnegativity and \(g_i\ge F_i\).
+The classes with \(d_{2i}>0\) have \(L_i=V_i=0\).
+Thus the single resource estimate is
+\[
+ \sum_i L_i+3V+\sum_i d_{2i}\le S.                    \tag{B-S}\label{eq:dir-b-s}
+\]
+Every \(V_i>0\) row is inactive, in particular \(W\).
+Choose \(V\) distinct columns outside \(C\) where \(W\)
+is zero, and set \(V'_j=1\) there. This is possible
+since there are at least \(N-L\) choices and
+\(3V\le S\le h-2f-3\).
+Assign the dense two boosts to distinct outside
+columns avoiding these slots. Each row needing one
+excludes at most two other columns, and
+\(N-V-2\ge r\), where \(r=n-h\), by \eqref{eq:dir-b-r}.
+There are at most \(r\) such rows, so greedy distinct
+assignment suffices.
+
+Let \(p_j\) be the total positive fixed outside
+boost, \(p_{2j}\) its two part, \(H=2h+4\), and
+\(\lambda_j=p_{2j}+3V'_j\). We have
+\(p_j\le D+2,\ p_{2j}\le2,\ \sum_{j\in O}\lambda_j\le S\),
+and a negative-repair slot has a zero in \(W\)
+and no fixed two boost. Put
+\[
+ u_j=\min\left\{
+ \left\lfloor\frac{H-p_j-5}{3}\right\rfloor,
+ \max\left(0,\left\lfloor\frac{z'_j-1}{3}\right\rfloor\right)
+ \right\},\quad j\in O .
+\]
+If their sum is below eight, raise zero \(u_j\) to
+one at available columns with \(z'_j\ge2\) and
+\(\lambda_j=0\), stopping at eight or when no such
+column remains. Call the changed columns special,
+and let \(s_0\le8\) be their number. The first
+floor is at least two by \eqref{eq:dir-b-r} and \(p_j\le D+2\).
+Consequently a nonspecial column with \(u_j=0\)
+has \(z'_j\le3\), and one with \(u_j=1\) has
+\(z'_j\le6\). A special column has two or three zeros.
+All outside total caps \(H-p_j-3u_j\) are at least five.
+The two cap \(2z'_j+2-6u_j-\lambda_j\) is nonnegative:
+on a nonspecial column with a zero the uncorrected
+cap is at least four, and \(\lambda_j\le3\); on a
+zero-free column \(V'_j=0\) and \(p_{2j}\le2\).
+On special columns the cap is zero or two.
+
+\paragraph{One integral boost satisfying both cut families.}
+The active rows are the sparse rows of positive
+residual demand. A row is mandatory if its full zero
+count is at most three. It must receive all \(d_i\)
+units; every other active row may receive any integer
+amount between zero and \(d_i\le4\). For a subset
+\(J\) of active rows, put \(q=|J|\) and write
+\(a_{Jj},b_{Jj},z_{Jj}\) for its outside column
+counts. The minimized cut contribution of column \(j\)
+in the category network is exactly
+\[
+ c_j(J)=\min\{H-p_j-3u_j,\;
+       a_{Jj}+\min(2b_{Jj},2z'_j+2-6u_j-\lambda_j)\}.
+\]
+It suffices to prove
+\[
+ \sum_{j\in O}(c_j(J)+3u_j)\ge4q,\qquad
+ \sum_{j\in O}c_j(J)\ge4q\quad
+ \text{if all rows are mandatory}.            \tag{B-C}\label{eq:dir-b-c}
+\]
+The first inequality may include all active subsets;
+the second is only for mandatory subsets. Here is a
+proof with the actual slot losses retained.
+
+For \(q\ge7\), temporarily omit \(\lambda_j\).
+On a nonspecial column with a zero, if \(u_j=0\)
+at least four of the \(q\) entries are nonzero and
+the two cap is at least four. If \(u_j=1\) at least
+one entry is nonzero and the two cap is at least four;
+the reserve supplies three more units. If \(u_j\ge2\)
+the credit alone suffices. Thus \(c_j+3u_j\ge4\)
+before loss. A zero-free column contributes at least
+two, and a special column at least three including its
+credit. There are at most \(L\) zero-free columns.
+Restoring \(\lambda_j\) decreases the minimum by at
+most \(\lambda_j\). Therefore the first sum is at
+least \(4N-2L-S-s_0\), which exceeds \(4r\) because
+\[
+ 4(h-f)-2(f-7)-(h-2f-3)-8=3h-4f+9>0 .
+\]
+For \(1\le q\le6\), if \(\sum u_j\ge8\) the credit
+alone suffices. Otherwise there are at most seven
+columns with positive \(u_j\). Omit the at most \(L\)
+nonzeros of \(W\), columns with \(\lambda_j>0\)
+(at most \(S\)), and these at most seven columns.
+At least \(N-L-S-7\ge r+3\) remain. Each has
+\(z'_j=1\), by exhaustion of special slots and the
+zero in \(W\); all active entries there are nonzero,
+and there is no reserve or loss. Each contributes
+at least \(\min(q,4)\), giving \(4q\).
+The empty subset is immediate.
+
+For the mandatory inequalities, \(\sum_{j\in O}
+z_{Jj}\le3q\). If \(q\ge4\), before losses each
+nonspecial column with a zero contributes at least
+\(\min(4,q-z_{Jj})\ge4-4z_{Jj}/q\).
+Zero-free columns lose at most two from this
+baseline. Special columns lose at most four.
+Consequently
+\(\sum c_j\ge4N-2L-12-S-4s_0\).
+Since \(W\) is inactive, \(q\le r-1\); subtracting
+\(4q\) leaves at least \(3h-4f-23>0\).
+For \(q=2,3\) use the baseline
+\(\min(2,q-z_{Jj})\ge2-2z_{Jj}/q\).
+The resulting sum is at least
+\(2N-6-S-2s_0\ge h+2r-19\ge4q\), since
+\(h\ge24\) and \(r\ge q+1\).
+For a single mandatory row, there are at least
+\(N-3\) supported outside entries. The fixed-two
+slots number at most \(r-2\) (both \(W\) and the
+mandatory row are sparse), negative-repair slots at
+most \(S/3\), and specials at most eight. Every
+remaining supported cell contributes at least one.
+Their number is at least
+\[
+ N-3-(r-2)-S/3-8
+ \ge (2h-f+3)/3-9\ge4 ,
+\]
+using \(h\ge2f+10,\ f\ge7\). This proves \eqref{eq:dir-b-c}.
+
+Apply \eqref{eq:common-flow} with
+\(\lambda_i=d_i\) on mandatory rows and zero elsewhere,
+\(L=3\sum_Ou_j\). The inequalities \eqref{eq:dir-b-c} imply
+both required families: for the minimum family restrict any
+subset to its mandatory rows, using monotonicity of cut capacity.
+Thus one integral boost has
+\(E_{\rm flow}\ge\sum_i d_i-3\sum_Ou_j\)
+and saturates all mandatory demands.
+
+\paragraph{Balanced repairs after rounding.}
+Add the boosts to the fixed marked weights and divide
+by three. Round using an integral circulation: the
+row total and its two category arcs, each column
+total and its two category arcs, the two block totals
+on \(C,O\), each supported cell and the return arc
+are given their fractional floor/ceiling intervals.
+The fractional flow itself proves feasibility. Integral
+circulation preserves these brackets and all zero
+cells; fully selected cells remain one. Denote the
+rounded marked bits by \(X\).
+
+Use the positive row recovery inequality \eqref{eq:common-row}.
+For untrimmed rows the scaled one subtotal is at least its baseline.
+Dense completed rows have two extra units of weight on ones; sparse rows with
+\(z\le3\) are completed, while \(z\ge4\) gives a rounded shortfall
+at most two because \(d_i\le4\). Thus the corresponding
+\((k,c)\) pairs apply. Trimmed rows have exact degree;
+if \(V_i=0\) their two subtotal does not exceed the rounded
+baseline, and if \(V_i>0\) only the \(F_i=t_i+V_i\le P\) ones
+remain. This proves every row cap with
+\(U_i=t_i+V_i-s_i\ge0\), where \(s_i\) is the rounded degree.
+
+Global rounding ensures
+\[
+ \sum_i U_i\le
+ \left\lceil(\sum_i d_i-E_{\rm flow})/3\right\rceil
+ \le\sum_{j\in O}u_j .
+\]
+Distribute this integer total among the outside
+column reserves, with \(0\le U'_j\le u_j\);
+no \(U'_j\) or \(V'_j\) occurs on \(C\).
+The negative repair totals already balance.
+There are no repairs on repeated rows.
+
+On \(C\) the net fixed correction in column \(j\)
+has absolute value at most \(S\): marked one boosts
+are charged to their row excess, and all trims
+are bounded by \eqref{eq:dir-b-s}. Its repeated degree after
+rounding is in the floor/ceiling bracket of
+\((h+4-\delta_j)/3\), hence in \([0,h]\).
+All marked \(C\)-ones are fully selected, so the
+column two-cap follows from
+\(3(P-2t_j+\alpha_j)=\alpha_j+2z'_j-2\ge0\)
+by the column congruence. Net total correction
+over \(C\) is nonnegative: each row's inside trim
+is at most its inside one boost. The simultaneous
+block rounding gives
+\[
+ \sum_{j\in C}D_j\le\left\lceil f(h+4)/3\right\rceil
+ \le h(l+1)=h(P-t_R).
+\]
+On \(O\) the repeated degree before positive repair
+is in the bracket of \((H+3V'_j-\delta_j)/3\),
+where \(\delta_j\) is the net marked correction.
+The total boost cap gives a lower bound \(u_j\);
+\eqref{eq:dir-b-s} gives an upper bound \(h\). Both bounds are
+integers and survive rounding. Subtracting \(U'_j\)
+leaves a degree in \([0,h]\). The two subtotal
+before rounding is at most
+\((b_j+2z'_j+2-3V'_j-6u_j)/3\); its ceiling is
+at most \(P-t_j-V'_j-2U'_j\), an integer.
+The marked-row conditions, balanced repairs and all column
+bounds thus give Lemma~6 and signed length \(4m\).
+This completes the genuine-surplus backward branch
+for arbitrary \(f\) and arbitrary total \(V\).
+The zero-\(C\) branch and the no-surplus residual
+must not import these surplus-specific cut estimates.
+
+\subsection{Zero marked block on the distinguished columns}\label{sec:zero-c}
+Suppose every marked entry on \(C\) is zero.
+We prove the signed bound without a forward resource
+or a bound on the number of different marked rows.
+As before \(n=3m\ge12,\ f=3l+1,\ r=n-h,\ N=n-f\).
+The \(C\)-column congruence gives \(h=3k+2\),
+\(r\equiv1\pmod3\). Since \(h\ge2f+1\), it follows
+that \(h\ge2f+3,\ h-f\ge4\). The one-marked-row
+case was settled above; now \(r\ge4,\ N\ge11\).
+Put \(K=(h-2f)/3=k-2l\ge1\).
+All zero counts on marked rows include their \(f\)
+zeros in \(C\).
+
+Use the positive sign \(P=2m+2,Q=2m-2\).
+The scaled baseline on a marked cell is \(\mu(A_{ij})\).
+Allow boosts of at most \(A_{ij}\) per cell on \(O\),
+with row total at most four, and with total four
+mandatory when the full row has at most three zeros.
+There is no marked boost on \(C\). Set
+\[
+ c=\min((h+4)/3,(2r-2)/3),\quad
+ u_j=\min\{\lfloor2h/3\rfloor,
+                \max(0,\lfloor(z'_j-1)/3\rfloor)\}.
+\]
+Each \(C\) column has reserve \(c\ge2\).
+Set \(H=2h+4\). The outside total and two-boost caps
+are \(H-3u_j\) and \(2z'_j+2-6u_j\).
+If \(fc+\sum u_j<4\), raise zero outside reserves to
+one at columns with \(z'_j=2,3\) until the reserve
+total reaches four or no such column remains.
+At most two columns become special, at most one if
+\(r\ge7\), and none if \(f\ge4\).
+If \(r=4\) and every row is mandatory, omit specials:
+saturating all mandatory demands is sufficient.
+On every column the total cap is at least five
+(\(h\equiv2\pmod3\)). Nonspecial two caps are at least
+four when \(z'_j>0\), at least two when \(z'_j=0\).
+On specials the two cap is zero or two.
+
+For a marked subset \(T\) of size \(q\) define the
+exact minimized boost-cut contribution
+\[
+ g_j(T)=\min\{H-3u_j,\ a_{Tj}+
+                 \min(2b_{Tj},2z'_j+2-6u_j)\}.
+\]
+The two required cut conditions are
+\[
+ \sum_O g_j(T)+3fc+3\sum_Ou_j\ge4q,\qquad
+ \sum_O g_j(T)\ge4q\ \text{if the subset is mandatory}.     \tag{Z-P}\label{eq:dir-z-p}
+\]
+Apply \eqref{eq:common-flow}, with mandatory minima four
+and allowance \(3(fc+\sum u_j)\); the mandatory-subset
+condition implies the general minimum condition by monotonicity.
+If all rows are mandatory, no special allocation is needed.
+
+Round the marked selection by the category and
+block circulation used above. The local row recovery \eqref{eq:common-row} applies
+with \(V=0\): all rows are sparse, mandatory rows are filled
+exactly, and the others have shortfall at most two and
+\(z\ge4\). Thus integral positive repairs
+\(U_i\ge0\) satisfy every row cap, and their sum
+is at most \(fc+\sum u_j\). Allocate that sum among
+the indicated \(C,O\) reserves. On \(C\) the repeated
+degree is \((h+4)/3-U'_j\), in \([0,h]\); the
+column two-cap follows from \(3U'_j\le2r-2\).
+The repeated \(C\) total is at most
+\(f(h+4)/3\le h(l+1)\), since \(4f\le2h\).
+On \(O\) the residual repeated degree before repair
+is in the floor/ceiling bracket of
+\((H-\text{boost}_j)/3\), between \(u_j\) and \(h\);
+the upper bound uses \(h\ge5\).
+The column two cap follows from the boost cap and
+integrality exactly as above. The balanced profile
+recovers signed permutations of total length \(4m\).
+It remains to show that a failure of \eqref{eq:dir-z-p} permits
+the opposite sign on the same matrix.
+
+\paragraph{Geometry forced by a deficient positive cut.}
+For a nonspecial column with a zero,
+\(g_j\ge\min(4,q-z_{Tj})\); a zero-free column has
+\(g_j\ge\min(2,q)\). For \(q\ge7\), the credited
+contribution \(g_j+3u_j\) is at least four on a
+nonspecial column with a zero (if \(u=0\) then
+\(z'\le3\); if \(u=1\) then \(z'\le6\); if \(u\ge2\)
+the credit alone suffices). It is at least three
+on a special, and at least four on a zero-free
+column with at least two ones in \(T\), otherwise
+at least two. Every credited contribution is at
+least two. If \(d\) counts the zero-free columns
+with at most one \(T\)-one, then
+\[
+ \sum_O(g_j+3u_j)+3fc\ge
+ \max\{2N+3fc,\,4N-2d-2+3fc\}.                       \tag{Z-G}\label{eq:dir-z-g}
+\]
+Moreover, if \(z'\ge7\), the surplus above four
+is at least \(\min(2h-6,z'-7)\), by
+\(3u\ge\min(2h-2,z'-3)\).
+
+For \(q=4\) each credited outside contribution is
+at least one; for \(q=5,6\) it is at least two,
+by the same \(u=0\) versus \(u\ge1\) distinction.
+Since \(N\ge11,3fc\ge6\), these subsets pass.
+For \(q=1\) the \(C\) credit suffices. For \(q=2,3\)
+a reserve total at least four suffices; otherwise,
+after special allocation at most one column has
+two or more zeros, and each other column supplies
+at least \(\min(2,q-1)\) before credit. In the
+all-mandatory exception only the mandatory tests
+are needed. Thus a global failure satisfies
+\[
+ q\ge7,\qquad q>N/2,\qquad
+ d>2(N-q)+2\ge2(h-f)+2\ge10.                          \tag{Z-GF}\label{eq:dir-z-gf}
+\]
+Here the strict inequalities follow from \eqref{eq:dir-z-g}
+and the actual deficient cut, not from an arbitrary
+large subset.
+
+Mandatory rows can occur only for \(f=1\), and have
+at most two outside holes each. For mandatory \(T\)
+with \(q\ge2\), the ordinary baseline
+\(\min(2,q-z_{Tj})\ge2-2z_{Tj}/q\) gives
+\[
+ \sum_Og_j\ge2N-4-2s_0,\quad
+ \sum_Og_j\ge4N-2d_0-8-4s_0\quad(q\ge4),              \tag{Z-M}\label{eq:dir-z-m}
+\]
+where \(s_0\) counts specials and \(d_0\) all zero-free
+outside columns. The second bound uses
+\(\min(4,q-z_{Tj})\ge4-4z_{Tj}/q\); dense columns
+lose at most two, special columns at most four.
+For \(q=1\), at least \(N-2-s_0\) supported nonspecial
+cells suffice. The first bound proves \(q=2,3\).
+For \(q=4\) it suffices when \(N\ge14\), or
+\(N=11,r\ge7,s_0\le1\); if \(r=4\) all four
+mandatory rows imply no specials. Therefore a
+mandatory failure has \(q\ge5,r\ge7,s_0\le1\)
+and \(q>(N-4)/2\); the latter even follows with
+\(N-3\) replacing \(N-4\). These inequalities
+imply \(d_0\ge3\) by \eqref{eq:dir-z-m}, and \(K<q\).
+In both kinds of failure at least three outside
+columns are zero-free, so every marked row has
+outside mass at least three.
+
+\paragraph{Admission of the opposite-sign repairs.}
+Now take \(P=2m-1,Q=2m+1\), with no negative
+repairs. The marked \(C\) block remains zero.
+Place \(K\) positive column repairs on any one
+column of \(C\), zero elsewhere. This is feasible:
+\(3K=h-2f\le h-2\) and \(3K\le2r+1\).
+For global failure the second inequality follows
+from \(q>N/2,q\le r\), giving \(h-f<r\);
+for mandatory failure \(f=1\),
+\(q>(N-4)/2\) implies \(h<r+5\le2r+3\).
+The repeated \(C\) quotas are \(k-U'_j\), all
+nonnegative, at most \(h\), with sum \(fk-K=hl\).
+The last identity follows from \(f=3l+1,h=3k+2\).
+The two-cap on each \(C\) column is precisely
+\(3U'_j\le2r+1\).
+
+We claim that the deficient \(T\) has at least \(K\)
+rows with five or more outside twos. For a global
+failure \(K<q\) follows from \(h-f<q\) or directly
+from \(N<2q\), \(r\ge q\), \(h-f=N-r<q\).
+If fewer than \(K\) are eligible, there are
+\(L_0\ge q-K+1\ge2\) rows with at most four twos.
+On the \(d\) bad dense columns they have at least
+\(d-4\) ones apiece, while each such column has at
+most one \(T\)-one. Thus \(L_0(d-4)\le d\), impossible
+for \(d>10\).
+
+For a mandatory failure each low-two row has at
+least \(N-6\) outside ones. The contributions from ones
+alone give \(\sum g_j\ge\min(5,L_0)(N-6)\), since
+the total cap is at least five and each column has
+at most \(L_0\) such ones. Indeed
+\(\min(5,x)\ge x\min(5,L_0)/L_0\) for \(0\le x\le L_0\).
+Here \(L_0\ge q-K+1\ge(4q-N+4)/3>(N-4)/3\).
+For \(N\ge17\), \(L_0\ge5\) and
+\(5(N-6)\ge4(N-4)\ge4q\).
+For \(N=14\) the failure has \(r\ge7\), \(q\ge6\),
+\(h=5\) or \(8\), \(K\le2\); again \(L_0\ge5\).
+For \(N=11\), \(r=7,h=5,K=1\); all \(q\) rows
+would be low-two. In this case \(z'_j\le7,u_j\le2\),
+so total caps are at least eight, and the contributions from ones
+give at least \(5q\). These are all
+possible \(N\equiv2\pmod3\). Each contradicts failure.
+
+Choose any \(K\) eligible rows in the deficient
+subset and give each \(U_i=1\); the others have
+\(U_i=0\). The exact marked outside factor
+with cell capacity three on every nonzero has
+row totals and row-two caps
+\[
+ D_i=2a_i+b_i-2-3U_i,\qquad W_i=b_i+2z_i-1-6U_i
+\]
+and column total intervals and two caps
+\[
+ [\max(0,T_j-3h),T_j],\qquad
+ T_j=2h+2a_j+b_j-2,\quad E_j=b_j+2z'_j-1.
+\]
+Every quantity is nonnegative: unrepaired rows
+have mass at least three and \(z_i\ge1\); repaired
+rows have \(b_i\ge5\) and \(z_i\ge1\).
+On outside columns with no zeros the margin
+forces \(b_j\equiv1\pmod3\); otherwise \(2z'_j\ge2\).
+Also \(3U_i\le2z_i+1\). These are the original
+negative line targets and category caps after
+subtracting the zero \(C\) block.
+
+\paragraph{Every upper cut of the negative factor passes.}
+For clarity, let \(A_{Bj},B_{Bj}\) count ones and
+twos in a set \(B\) of marked rows, and let bars
+denote complements within the marked rows.
+Use the network with source-row capacity \(D_i\),
+row-two capacity \(W_i\), nonzero cell capacity three,
+column-two capacity \(E_j\), and column-sink
+capacity \(T_j\). Ignore the lower totals temporarily.
+Normalize a source-side cut so that included row-two
+nodes form \(E\subset I\) within included row nodes
+\(I\), and included column nodes also include their
+column-two nodes. Adding the latter removes a
+nonnegative incoming cut contribution and incurs
+no outgoing column-two arc; removing row-two nodes
+whose row is excluded has the analogous property.
+Partition outside columns into \(J,K_c,L_c\):
+both nodes, two-node only, neither.
+Write \(D_0=I\setminus E\), and subtract the
+total row demand from the cut capacity.
+Expanding the row capacities and collecting the
+cell counts gives the exact slack
+\[
+\begin{aligned}
+ &\sum_{i\in D_0}(1+2z_i-3U_i)+
+ \sum_{i\in E}(2+3U_i)\\
+ &+\sum_{j\in J}(2A_{\bar I j}+B_{\bar E j}+2h-2)\\
+ &+\sum_{j\in K_c}(A_{Ij}+B_{\bar E j}+2z'_j-1)
+ +\sum_{j\in L_c}(A_{Ij}+2B_{Ej}).
+\end{aligned}                                                    \tag{Z-U}\label{eq:dir-z-u}
+\]
+If \(D_0\ne\varnothing\), the \(K_c\) terms are
+nonnegative since the first two counts contain
+at least the nonzeros of \(D_0\); all other terms
+are nonnegative. For \(I=\varnothing\), the \(K_c\)
+terms are \(b_j+2z'_j-1\ge0\).
+Thus only \(E=I\ne\varnothing\) can be bad.
+For such \(I\) minimize the column terms separately.
+The minimum is negative only when it is \(-1\),
+at a zero-free column with two-support exactly \(I\).
+All other costs are nonnegative integers. If \(t=|I|\),
+\(b_0\) is the number of columns in that dense group
+and \(p_0\) counts positive-cost columns, failure
+requires \(b_0>p_0+2t\).
+In particular \(t\equiv1\pmod3\) by the margin.
+Every other dense group has positive cost: its
+two-support differs from \(I\) by at least two
+positions (sizes are both one modulo three);
+the \(K_c\) cost is that distance minus one,
+and the other costs are positive.
+
+We show this dense group contradicts the actual
+deficient positive cut \(T\). On its \(b_0\) columns,
+\(g_j(T)\ge\min(2,q)\), and for \(q>t\),
+\(g_j(T)\ge\min(H,q,q-t+2)\): at most \(t\) of
+the entries are twos, and the two cap is two.
+For \(q\le t\), since a deficient cut has \(q\ge5\),
+these columns alone give \(2b_0>4q\).
+For \(q=t+1,t+2,t+3\) with \(t\ge4\) the respective
+bounds \(3,4,5\) times \(b_0\ge2t+1\) exceed \(4q\).
+For \(q\ge7,q>t+3\), group columns contribute
+at least six, other dense columns at least two
+and number at most \(p_0\).
+For a global cut add the remaining nondense
+credit baseline four minus special loss at most two:
+\[
+ 4N+2b_0-2p_0-2+3fc\ge4q .
+\]
+For a mandatory cut instead use the hole budget
+as in \eqref{eq:dir-z-m} with total loss at most sixteen:
+\(4N+2b_0-2p_0-16\ge4r\), since \(h-f\ge4\).
+The only leftover mandatory cases are \(t=1,q=5,6\);
+group columns then contribute at least \(q\).
+Using baseline two and hole/special loss at most
+eight gives \(2N-8+(q-2)b_0\ge4q\), since
+\(N\ge11,b_0\ge3\). All contradict the same failure.
+Thus all negative upper cuts pass.
+
+\paragraph{Every lower cut of the negative factor passes.}
+Reverse the network to test saturation of the
+positive column lower totals \(\max(0,T_j-3h)\)
+under the same row and category caps. Take a set
+\(J\) of included columns with positive lower demand,
+\(E\subseteq J\) its included two nodes (a column's
+two node not associated with an included column
+can be removed without increasing the cut).
+Write \(D_0=J\setminus E\). Normalize included row
+nodes to include their row-two nodes, and partition
+marked rows into \(I,K_r,L_r\), both nodes, two-node
+only, neither. For sets of rows and columns write
+\(A_{B,F},B_{B,F},Z_{B,F}\) for the corresponding
+one, two and zero counts. Subtracting the total
+positive column lower demands from the cut and
+expanding gives
+\[
+\begin{aligned}
+ &(h+2)|J|-|D_0|+\sum_{i\in K_r}(2z_i-1-6U_i)
+       -2|I|-3U(I)+2Z_{I_{\rm all},D_0}\\
+ &+2A_{I,O\setminus J}+B_{I,O\setminus J}+B_{I,D_0}\\
+ &+B_{K_r,O\setminus J}+A_{K_r,J}+B_{K_r,D_0}\\
+ &+A_{L_r,J}+2B_{L_r,E}.                              \end{aligned}
+\tag{Z-L}\label{eq:dir-z-l}
+\]
+Here \(I_{\rm all}\) denotes all marked rows.
+For example the reverse cut contribution before
+cancellation is the sum of included row totals
+\(D_i\), included row-two-only caps \(W_i\),
+three times each crossing nonzero cell, the column
+two caps on \(D_0\), minus \(\sum_{j\in J}(T_j-3h)\).
+Substitution of the displayed line targets yields
+\eqref{eq:dir-z-l}.
+
+Suppose the slack is negative and put \(j_*=|J|\ge1\).
+Let \(S_0\) be the \(p\) rows of \(I\) whose combined
+row term
+\(-2-3U_i+2a_{i,O\setminus J}+b_{i,O\setminus J}
++b_{i,D_0}\) is negative. Their outside-\(J\)
+mass is at most \(1+3U_i\), so their support there
+is at most four and its aggregate at most \(p+3K\).
+The other \(I\) terms are nonnegative, and an
+unrepaired \(K_r\) term is nonnegative. A repaired
+\(K_r\) term is at least \(-5\).
+Consequently for \(j_*\ge2\),
+\((h+1)j_*<2p+5K\), using disjointness of the row
+groups. If \(j_*=1\), each repaired row has at least
+four twos outside \(J\), hence its combined \(I\)
+or \(K_r\) deficit is at most one, giving
+\(h+1<2p+K\).
+Both imply \(p\ge3\), using \(h\ge5,3K=h-2f\le h-2\).
+Also \(j_*<p\), since
+\(j_*<(2p+5K)/(h+1)\le p/3+5/3<p\).
+As \(r\le N-4\),
+\(j_*<(N+1)/3\), hence \(N-j_*>7\) or at least
+\(N-j_*\ge8\). The \(S_0\) rows therefore have at
+least four zeros outside \(J\) together with \(C\),
+so none is mandatory. Any one of them bounds the
+number of dense outside columns by \(d_0\le j_*+4\).
+
+For a mandatory deficient cut we now have
+\(q\le r-p\). Formula \eqref{eq:dir-z-m} gives
+\(4N-2d_0-16\ge4(r-p)\), since
+\(d_0+8\le j_*+12\le2(h-f+p)\);
+contradiction. For a global deficient cut, if
+\(j_*+4\le2(h-f)\), \eqref{eq:dir-z-g} gives at least \(4r\).
+Otherwise \(j_*\ge2(h-f)-3\ge5\), and
+\[
+ p>((h+1)5-5K)/2\ge(10h+25)/6,\qquad p\ge13.
+\]
+For each column outside \(J\) let \(k_j\) count
+its nonzeros in \(S_0\). It has \(z'_j\ge p-k_j\).
+If \(k_j\le3\), then \(z'_j\ge10\) and its surplus
+above the credited baseline four is at least
+\(4-k_j\), by the estimate following \eqref{eq:dir-z-g}.
+If \(k_j\ge4\) the claimed bonus \(4-k_j\) is
+nonpositive, so adds no extra requirement to the
+column's existing baseline. Thus the aggregate
+additional bonus is at least \(4(N-j_*)-p-3K\).
+Adding it to the baseline \(4N-2d_0-2+3fc\)
+exceeds \(4r\): even dropping the positive net
+\(C\) credit gives the excess lower estimate
+\[
+ \begin{aligned}
+ &4r+8(h-f)-6j_*-p-3K-8\\
+ &\quad>4r-3p+8(h-f)-8K-8\\
+ &\quad\ge r+8(h-f-K-1)>0 ,
+ \end{aligned}
+\]
+where \(6j_*<2p+5K,\ p\le r\), and
+\(h-f-K=(2h-f)/3\ge3\).
+This also contradicts the same deficient positive
+cut. Hence no negative lower obstruction exists.
+
+By the simultaneous row/column conclusion following
+\eqref{eq:common-flow}, the upper and lower tests give one integral
+factor meeting both bounds.
+Divide the marked weights by three. The balanced repairs,
+column bounds and repeated \(C\) total \(hl\) give Lemma~6.
+The two signs both have \(P+Q=4m\). Thus every
+zero-\(C\) case has the claimed signed bound,
+without imposing the exceptional forward resource.
+
+\subsection{Common positive preparation}\label{sec:backward-common}
+Return to the positive budget \(P=2m+2,\ Q=2m-2\).
+We retain \eqref{eq:dir-b-r}, put \(e_i=g_i-1\), and assume
+that the marked block on \(C\) is nonzero and
+\(F_i\le4+2a_i+b_i+T_i\) on every marked row.
+Here \(T_i\) counts its \(C\)-twos; subsets of marked rows are written \(T_*\) or \(J_*\).
+In particular no genuine surplus is present.
+We have \(h\ge6\): if \(h=5\), \eqref{eq:dir-b-r} forces
+\(f=1,S=0\), whereas a nonzero marked \(C\)-entry
+has positive charge, as shown below.
+
+We construct nonnegative integral row plans
+\((x,y,t,d,\lambda,L)\). The first three entries
+are fixed \(C\)-two, \(O\)-one and \(O\)-two
+boost amounts; \(d\) is remaining outside demand,
+\(\lambda\) its mandatory minimum, and \(L\) a
+trim of baseline mass. Always fully select all
+marked \(C\)-ones, contributing \(F\) boost units.
+Put \(c_2=T\min(2,e_i)\). The row plans satisfy
+\[
+ 0\le x\le c_2,\quad 0\le y\le a,\quad 0\le t\le2b,
+ \quad 0\le\lambda\le d,\qquad
+ F+x+y+t+d-L=4.                                    \tag{P-B}\label{eq:dir-p-b}
+\]
+If \(F>4\), set \(L=F-4\), all other amounts zero.
+There is enough trim capacity on \(O\) and on
+\(C\)-twos by the no-surplus condition; \(L\le e_i\).
+Otherwise \(L=0\).
+
+For \(f=1\), \(F+T\le1\). The congruences
+\(F+a\equiv z-1\) and \(T+b\equiv z+1\pmod3\)
+and \(w(z)\ge1\) for \(z>0\) give \(e_i\ge F+2T\).
+Indeed \(e_i=F+\min(b+w(z),2T+1)-1\);
+for \(T=1\) we need \(b+w(z)\ge3\).
+For \(z=0,1,2,3,4\) this follows by substituting
+\(b\equiv z\) and \(w=0,2,1,3,2\), respectively,
+using the dense charge condition when \(z=0\).
+For \(z\ge5\), \(w(z)\ge3\).
+For \(T=0\) the sparse bound is immediate, and
+the dense bound follows from \(b\equiv1\).
+Thus \(x=2T\) is permitted.
+If \(F+T>0\) and \(z\le1\), set
+\(y=\min(4-F-x,a)\), \(t=4-F-x-y\), \(d=\lambda=0\).
+The one-count congruence implies that any
+positive \(t\) is at most two and \(a\le2\);
+there is at most one outside hole. When \(z=0\),
+\(F+y\ge2\). For all remaining rows set \(t=0\),
+\(y=1\) if \(T=1,z\in\{2,3\}\), otherwise zero,
+and \(d=4-F-x-y\). The one-count congruence
+ensures the required one exists. Set \(\lambda=d\)
+exactly for \(F=T=0,z\le3\), otherwise zero.
+Thus mandatory rows are precisely the marked
+\(C\)-zero rows with at most two outside holes
+and each has residual demand four.
+
+For \(f\ge4\), if \(z=0,F\le4\), put \(x=0\),
+\(y=\min(4-F,a)\), \(t=4-F-y\), \(d=0\).
+Because \(F+a\equiv2\), either \(t=0\), or
+\(F+a=2,t=2\). In the latter case \(a\le2\),
+\(b=N-a\), \(N\ge f+3\), and \(e_i\ge2\).
+In both cases \(F+y\ge2\).
+If \(z>0,F+T=f,F\le4\), put \(x=4-F\),
+all outside amounts zero. This fits \(c_2\):
+\(e_i\ge F\); for \(F=0\), \(b\equiv z\) implies
+\(b+w(z)\ge3\), by the same five small zero-count
+values above and \(w(z)\ge3\) for \(z\ge5\).
+Hence \(e_i\ge2\) if \(F=0\); if \(e_i=1\)
+then \(F=1,T=f-1\ge3\).
+For \(z=1,F+T<f\), there is exactly one \(C\)
+hole and no outside holes. Set
+\(x=\min(4-F,c_2)\), \(y=\min(4-F-x,a)\),
+\(t=4-F-x-y\), \(d=0\). If \(t>0\), the charge
+\(e_i=F+\min(b+2,2T+1)-1\) and \(F+T=f-1\)
+force \(T=0,F=3,f=4,a=0,t=1\).
+To see this, if \(T>0\) and \(e_i\ge2\), then
+\(c_2=2T\) covers \(4-F\), since \(F+T\ge3\).
+If \(e_i<2\), then \(F=0,b=0,e_i=1\)
+and \(a=N\) supplies all missing units.
+The remaining \(T=0\) case with \(F\le4\)
+has \(F=f-1=3\).
+Thus \(t\le e_i\) whenever it is positive.
+
+In the remaining case \(f\ge4,z\ge2,F+T<f,F\le4\)
+put
+\[
+ y={\bf1}_{F=0,\ z\le3},\quad
+ x=\min(c_2,\max(0,4-F-a-2b)),\quad
+ t=0,\quad d=4-F-x-y,\quad\lambda=0 .
+\]
+When \(y=1\) the one-count congruence gives \(a\ge1\),
+and \(F+y\le4\). Except for an integer singleton-one
+row, the full boost capacity is at least four
+(it is positive and one modulo three).
+If \(T>0\) and \(e_i<2\), the first arm of the
+charge gives \(b+w(z)+F\le2\); \(w(z)\ge1\) and
+\(z\le2w(z)\) give \(z\le4\).
+Then \(a+b\ge N-4\ge3\), and in fact
+\(N=h+r-f\ge f+4\ge8\), so \(a+b\ge4\).
+No extra \(C\)-two boost is necessary in this
+case. If \(e_i\ge2\) the entire \(2T\) capacity
+is available; if \(T=0\) the outside capacity
+alone suffices. Thus for every nonsingleton
+\(d\le a+2b-y\).
+All active rows are sparse and have a \(C\)-hole.
+There are no mandatory rows for \(f\ge4\).
+For \(z=2,3\) every active row has \(F+y\ge1\).
+The only uncharged fixed outside one boosts occur
+when \(e_i=0,y=1\), whence \(F=0,z=2,b=0\)
+(the nonfull \(C\) condition and \(f\ge4\) give
+\(T>0\), so \(w(z)=1\)).
+They have at most one outside hole.
+
+\paragraph{Simultaneous fixed weights and the protected column.}
+Let \(K_0\subseteq O\) have at most one element.
+If a singleton-one marked row exists and some
+outside column has at least two zeros, choose
+one such column as \(K_0\); otherwise take it empty.
+Rows with \(t>0\) are inactive and forbid at most
+three outside columns (at most two ones and one
+hole). Since \(N-r=h-f\ge4\), after excluding
+\(K_0\) they each have at least \(r\) eligible
+outside two cells. Choose an injective placement
+of their fixed two boosts, maximizing the number
+assigned to columns having zeros. Existence
+follows by greedy injection and then finite
+maximization. If some slot is on a dense column,
+every unused nondense column is either protected
+or forbidden for that row: otherwise moving that
+one slot improves the maximum. Hence at most
+\(3+|K_0|\) nondense columns remain unused.
+This argument is independent of the reserve setting.
+
+Choose uncharged one boosts injectively among
+their supported outside ones; each eligible row
+has at least \(N-1\ge r\) such cells. All other
+one boosts may be chosen separately within their
+cell capacities. Allocate \(C\)-two boosts with
+cell capacity \(\min(2,e_i)\), and trims with
+baseline capacity on \(O\) and \(C\)-twos.
+These allocations concern disjoint cell categories
+or disjoint row regimes. Let \(G\) be the resulting
+scaled fixed marked selection and \(\nu_{ij}\)
+the fixed outside one-boost array. Let \(\delta_j\)
+be its net correction from the marked baseline
+and \(\rho_j\) the fixed outside two boost in
+column \(j\). The column bounds are
+\[
+ -S\le\delta_j\le S+1,\quad \delta_j\le S\ (j\in C),
+ \quad 0\le\rho_j\le2,\quad \rho_j=0\ (j\in K_0).
+                                                               \tag{P-W}\label{eq:dir-p-w}
+\]
+For the lower bound use \(\sum L_i\le S\).
+For the upper bound each charged correction on
+a cell is at most \(e_i\), and at most one extra
+uncharged one unit occurs per column. For \(f=1\)
+there are no uncharged fixed ones and the possible
+excess is a two slot of size at most \(e_i+1\);
+injectivity bounds it by one per column. Inside
+\(C\) even this extra unit never occurs. Net
+correction over \(C\) is nonnegative row by row:
+the inside one boosts cover every inside trim.
+For \(f\ge4\), \(\sum\rho_j\le S\).
+For \(f=1\), \(\sum\rho_j\le2(a_C+b_C)\),
+where \(a_C,b_C\) are the marked counts on its
+sole column. In either case
+\(\sum\rho_j\le2(r-|J_*|)\) for any active subset
+\(J_*\), because all fixed two slots belong to
+inactive rows.
+
+\paragraph{Reserves with or without extra slots.}
+Put \(H^0_j=2h+4-\delta_j\) on \(O\);
+by \eqref{eq:dir-p-w} and \eqref{eq:dir-b-r}, \(H^0_j\ge14\).
+Define
+\[
+ \begin{aligned}
+ c_j&=\min\{\lfloor(h+4-\delta_j)/3\rfloor,
+                  (\alpha_j+2z'_j-2)/3\}\ (j\in C),\\
+ u_j^0&=\min\{\lfloor(H^0_j-5)/3\rfloor,
+                  \max(0,\lfloor(z'_j-1)/3\rfloor)\}\ (j\in O).
+ \end{aligned}
+\]
+Here \(\alpha_j\) counts marked ones, \(z'_j\)
+marked zeros. The second \(C\) quantity is a
+nonnegative integer by the column congruence
+\(\alpha_j+2z'_j\equiv2\pmod3\).
+Both first quantities are nonnegative by \eqref{eq:dir-p-w}.
+Let \(C_0=\sum_Cc_j\). With the extra setting on,
+choose \(\min(\#\mathcal A,\max(0,4-C_0-\sum u^0))\)
+distinct special columns from
+\(\mathcal A=\{j\in O:2\le z'_j\le3,\rho_j=0\}\).
+With the setting off choose none. Denote the
+special set by \(J\), \(u_j=u^0_j+{\bf1}_{j\in J}\).
+Then
+\[
+ H_j=H^0_j-3u_j,\quad B_j=2z'_j+2-6u_j-\rho_j,\quad
+ R_0=C_0+\sum_O u_j.                                 \tag{P-R}\label{eq:dir-p-r}
+\]
+The base clipping threshold is at least three.
+All \(H_j\ge5,B_j\ge0\), by splitting dense,
+nonspecial with a zero, and special columns.
+On a nonspecial zero column the uncorrected
+two cap is at least four, on a dense column
+it is two; a special has \(u=1,z'=2,3,\rho=0\).
+Nonspecial \(u=0\) implies \(z'\le3\);
+\(u=1\) implies \(z'\le6\).
+Also \(3u\ge\min(9,z'-3)\) if \(z'\ge7\).
+There are at most four specials and
+\(|J|\le\max(0,4-C_0)\), and \(|J|\le R_0\).
+With extra on, \(R_0<4\) implies every column
+with \(\rho_j=u_j=0\) has at most one zero.
+With extra off no such exhaustion assertion
+is made. These are distinct hypotheses.
+In particular, when a protected column with at
+least two zeros exists and extra is on,
+\(R_0\ge1\): either its base reserve is positive,
+or the exhaustion statement would be violated.
+If all outside columns instead have at most
+one zero and a singleton row occurs, the
+same-matrix bridge of the direct backward construction applies.
+
+\paragraph{Exact positive flow or an actual deficient cut.}
+Let \(X=\{i:d_i>0\}\). For active outside cells
+the remaining capacity is \(A_{ij}-\nu_{ij}\);
+all other remaining capacities are zero. Indeed
+active rows have no trim or fixed two boost and
+only the fixed one boost can occupy an outside
+cell. For a subset \(T_*\subseteq X\), write
+\[
+ \widehat g_j=\min\{H_j,a_{T_*j}-\sum_{i\in T_*}\nu_{ij}
+                      +\min(2b_{T_*j},B_j)\},\qquad
+ g_j=\min\{H_j,a_{T_*j}+\min(2b_{T_*j},B_j)\}.
+\]
+The first is the actual minimized column cut.
+The second is an idealized capacity used only
+to bound a failure; the column caps and the
+subset remain exactly the same.
+The source-to-row capacities are \(d_i\), and the row minima
+are \(\lambda_i\). Minimizing the column cuts after fixing the
+source-side rows gives the following two actual cut families
+\[
+ \sum_O\widehat g_j\ge\sum_{i\in T_*}\lambda_i,\qquad
+ \sum_O\widehat g_j+3R_0\ge\sum_{i\in T_*}d_i .
+\]
+If both hold, \eqref{eq:common-flow} gives one integral
+boost meeting all minima and total at least \(\sum d_i-3R_0\).
+Round by the category, line, block and global circulation.
+For each marked row apply \eqref{eq:common-row} with \(V=0\)
+and \(t=v_i=(2(F+a)+T_i+b+4)/3\).
+Its shortfall is at most
+\(\lceil(d_i-\lambda_i)/3\rceil\).
+Trimmed rows have exact degree and two subtotal no greater
+than the rounded baseline; dense rows have exact degree
+and \(F+y\ge2\). One-hole rows have exact degree.
+For \(z=2,3\) an incomplete row has \(F+y\ge1\) and
+\(d_i\le3\), giving \((k,c)=(1,1)\); for \(z\ge4\)
+use \((2,0)\). Untrimmed completed sparse rows use \((0,0)\).
+All row caps hold, with \(U_i=v_i-s_i\ge0\).
+The global rounding
+bounds \(\sum U_i\le R_0\); allocate this integer
+sum among the column reserves.
+
+All marked \(C\)-ones are fixed at one. Their
+column cap is therefore \(3U'_j\le\alpha_j+2z'_j-2\).
+On \(C\) before repair the residual repeated
+degree lies in the bracket of \((h+4-\delta_j)/3\),
+and on \(O\) in the bracket of
+\((H^0_j-\text{added boost}_j)/3\).
+The reserve definitions give the lower bounds \(c_j,u_j\).
+For the upper bounds, \(-\delta_j\le S\le h-2f-3\) gives
+\(h+4-\delta_j\le2h-2f+1\le3h\) and
+\(H^0_j\le3h-2f+1\le3h\). Added boosts are nonnegative.
+All interval endpoints for the repeated degree are integral,
+so the rounding brackets preserve them. Subtracting the
+allocated repair leaves a degree in \([0,h]\).
+The outside scaled two subtotal is at most
+\(b_j+\rho_j+B_j=3(P-v_j-2u_j)\), an integer
+multiple of three, so the bound survives rounding.
+The total repeated degree on \(C\) is at most
+\(\lceil f(h+4)/3\rceil\le h(l+1)\), by block
+rounding and nonnegative inside correction.
+Indeed \(f=3l+1\) and \(h\ge2f+3\) give
+\(f(h+4)\le3h(l+1)\), and the right-hand quota
+\(h(l+1)\) is integral. Positive repairs only
+decrease the residual repeated degree.
+The balanced profile gives the original signed
+representation with length \(4m\), as above.
+
+Otherwise choose one failed subset of the actual
+network. Remove rows with zero corresponding
+demand; this does not increase its cut capacity
+and preserves the failed inequality. It is
+nonempty by nonnegativity. In a mandatory failure
+all remaining rows have \(\lambda_i=d_i=4\) and
+\(\nu_{ij}=0\); hence
+\[
+        \sum_Og_j<4|T_*|.                              \tag{P-M}\label{eq:dir-p-m}
+\]
+In a global failure, write \(v_j=\sum_{i\in T_*}\nu_{ij}\).
+The cell constraints give \(0\le v_j\le a_{T_*j}\), and
+\[
+ 0\le g_j-\widehat g_j
+ =\min(H_j,w_j)-\min(H_j,w_j-v_j)\le v_j,
+ \qquad w_j=a_{T_*j}+\min(2b_{T_*j},B_j).
+\]
+Since \(\sum_O\nu_{ij}=y_i\) and active rows have \(t_i=L_i=0\),
+\eqref{eq:dir-p-b} gives \(d_i+y_i=4-F_i-x_i\).
+Adding the loss bound to the strict actual deficiency therefore
+gives, for this same subset,
+\[
+        \sum_Og_j+3R_0<\sum_{i\in T_*}(4-F_i-x_i).       \tag{P-G}\label{eq:dir-p-g}
+\]
+The filtered subset retains its strict actual deficiency,
+and the transferred inequalities use that same subset, matrix,
+row plans, placements, protected column, special set, losses
+and reserves.
+There is no assertion that a relaxed failed
+inequality is itself sufficient to fail the actual
+network. The terminal complementary arguments
+must consume these data with their actual setting;
+they may neither choose a different matrix nor
+use the special exhaustion property when extra
+is off. This is the common backward dichotomy.
+
+\subsection{Multiple-column terminal construction}\label{sec:backward-multi}
+Assume \(f\ge4\), use the extra setting on in \eqref{eq:dir-p-r},
+and retain the actual protected column if it exists.
+The singleton low-zero case is covered by the direct backward construction.
+There are no mandatory rows. Let \(T_*\) be the actual
+deficient subset in \eqref{eq:dir-p-g}, \(q=|T_*|\),
+\(P_2=\sum_O\rho_j\), \(d_2=\#\{j:\rho_j>0\}\)
+and \(s_0=|J|\). We have \(h-f\ge7\),
+\(d_2\le r-q,\ P_2\le\min(S,2(r-q))\).
+
+If \(q=1\) and \(R_0\ge2\), the credit suffices.
+If \(R_0\le1\) and a fixed two slot is dense,
+at most four nondense columns are unassigned
+by preferred injection. Thus at least
+\(N-d_2-4\ge h-f-3\ge4\) unblocked dense columns
+support the row, each with capacity at least one.
+Otherwise every nonspecial column has a two
+cap at least two after slot loss (dense columns
+have no loss, nondense have uncorrected cap
+at least four). A nonsingleton has enough ideal
+outside capacity for \(4-F-x\): the positive row plan
+gives \(a+2b\ge d+y=4-F-x\), and every nonspecial
+column with an available two-cap of at least two
+and total cap at least five admits the full capacity
+of its individual cell. If \(R_0=0\),
+there are no specials; if \(R_0=1\), at most
+one special can lose at most two units of the
+singleton subset's capacity, covered by credit
+three. For a singleton-one row the protected
+column gives \(R_0\ge1\). If the one is in \(C\)
+the ideal demand is at most three; otherwise
+its supported outside one and the credit suffice.
+All \(q=1\) cases contradict \eqref{eq:dir-p-g}.
+
+For \(2\le q\le6\), when \(R_0<4\), exhaustion
+leaves at least \(N-d_2-R_0\) columns with
+\(\rho=u=0,z'\le1\). Each gives
+\(g_j\ge\min(2,q-1)\).
+For \(q=2\) the resulting capacity including
+credit is at least \(N-d_2+2R_0\ge h-f+q\ge9\);
+for \(3\le q\le6\) it is at least
+\(2(N-d_2)+R_0\ge2(h-f+q)\ge4q\).
+If \(R_0\ge4\), credit alone handles \(q=2,3\).
+For \(q=4\), before slot loss each outside
+column contributes \(g_j+3u_j\ge1+2u_j\):
+if \(u=0\), \(z'\le3\) and there is at least one
+supported entry; otherwise the credit suffices.
+Thus the credited total is at least
+\(N-P_2+2R_0\ge r+f+11\ge16\), since \(r\ge4\).
+For \(q=5,6\) the same reasoning gives
+\(g_j+3u_j\ge2+u_j\) before loss, and hence
+\(2N-P_2+R_0\ge2(h-f+q)+4\ge4q\).
+Thus any deficiency has \(q\ge7\).
+
+\paragraph{Negative admission on that same deficient subset.}
+For \(q\ge7\), on nonspecial nondense columns
+the credited contribution before slot loss is
+at least four, using \(u=0,1,\ge2\) as in \eqref{eq:dir-z-g}.
+It is at least three on specials and two on
+dense columns, or four when a dense column
+has at least two ones in \(T_*\).
+Let \(d_b\) count the dense columns with at most
+one \(T_*\)-one. Restoring the slot losses gives
+\[
+ \sum_O(g_j+3u_j)+3C_0
+ \ge\max(2N-P_2,\ 4N-2d_b-P_2-s_0+3C_0).
+                                                               \tag{M-G}\label{eq:dir-m-g}
+\]
+Since \eqref{eq:dir-p-g} is strictly below \(4q\),
+\(P_2\le2(r-q)\), and \(s_0\le4\), its first
+lower bound gives \(2q+2(h-f)<4q\).
+The second gives
+\(2d_b>4(h-f)+2(r-q)-s_0+3C_0\).
+Thus \(q>h-f\) and \(d_b>2(h-f)-2\ge12\).
+Every marked row has outside support at least
+\(d_b\), because these columns are dense.
+Every row of \(T_*\) has a \(C\)-hole.
+
+Take \(P=2m-1,Q=2m+1\),
+\(K=\lceil(h-2f)/3\rceil\).
+Column repairs on \(C\) may have integer caps
+\[
+ c_j^-=\min\{\lfloor(h-2)/3\rfloor,
+                         \lfloor(2z'_j+1)/3\rfloor\}.
+\]
+The first cap is at least \(K\), since \(f\ge4\).
+The sum of the untruncated second caps is at
+least \((2\sum_C z'_j-f)/3\ge(2q-f)/3\).
+Every row in \(T_*\) has a \(C\)-hole, which gives
+the middle inequality. Since \(q\ge h-f+1\),
+\(2q-f\ge2h-3f+2\ge h-2f+2\ge3K\).
+Hence these caps have sum at least \(K\).
+Therefore the truncated caps supply total \(K\):
+if any truncation occurs at a cap at least \(K\),
+that column alone suffices; otherwise sum the caps.
+Choose \(K\) distinct repair rows in \(T_*\) with
+\(b_i\ge6\). They exist: if fewer than \(K\) rows
+qualify, \(L_0\ge q-K+1\ge2\) rows have at most
+five outside twos. Each has at least \(d_b-5\)
+ones on the bad dense columns, each column having
+at most one \(T_*\)-one. This forces
+\(L_0(d_b-5)\le d_b\), impossible for \(d_b>12\).
+Set \(U_i=1\) on the chosen sparse rows, zero
+elsewhere, and distribute the \(K\) column repairs
+within the \(C\) caps; no outside column repairs
+and no negative repairs are used.
+
+On \(C\) use the scaled baseline, with the following
+degree-neutral exception. Let \(Z_0\) contain all
+dense marked rows with \(b_i=0\), and \(\chi_i\)
+its indicator. Such a row has \(F_i\equiv0\pmod3\)
+and charge \(F_i-1\ge1\), hence \(F_i\ge3\),
+and \(T_i\ge1\) since \(f\equiv1\).
+Thus \(2|Z_0|\le S\). Trim one unit from a \(C\)-two,
+add one to a \(C\)-one of each such row.
+Choose the boosted one only on a column with
+\(h-2-3U'_j\ge|Z_0|\). At most one column
+violates this inequality: two would imply
+\(3K>2(h-2-|Z_0|)\). But the latter quantity
+is at least \(2h-4-S\ge h+2f-1\ge3K\),
+using \eqref{eq:dir-b-r} and \(3K\le h-2f+2\).
+This is a contradiction. Each row has at least
+three \(C\)-ones and so can avoid the risky column.
+The repairs and these rows are disjoint.
+
+Let \(\beta_j,\tau_j\) count these inside boosts
+and trims. The repeated \(C\) degree is
+\((h-2+\tau_j-\beta_j)/3-U'_j\), in \([0,h]\)
+by the safe-column choice and \(|Z_0|\le S/2\).
+The two cap follows by cancellation:
+the scaled two subtotal is
+\(h+b_j-2-\beta_j-3U'_j\), where \(b_j\)
+counts the marked \(C\)-twos, and the required
+cap is \(h+b_j+2z'_j-1-6U'_j\).
+The cap on \(U'_j\) suffices.
+The repeated \(C\) sum is
+\(f(h-2)/3-K\le hl\), since the trims and boosts
+balance. This is the repeated row two-cap for
+the negative sign \(P=2m-1,Q=2m+1\).
+
+We now give one complementary-cut proof also
+usable in the single-column terminal argument.
+For this multiple-column case let
+\(\delta_{1i}=\chi_i,\delta_{2i}=-\chi_i\),
+\(\delta_i=0\), and put \(a_+=0\).
+The single-column case below will supply its
+own inside corrections with the same interface.
+
+\subsection{Common complementary-cut lemma}\label{sec:complement}
+Retain the same matrix and actual deficient
+positive subset \(T_*\), \(q\ge7\).
+For global failure the positive demand is at
+most \(4q\). The columnwise proof of
+\eqref{eq:dir-m-g} uses only \(q\ge7\), the actual
+reserve bounds, and the slot losses. It therefore
+applies also to \(f=1\), with its actual \(h,f\);
+the multiple-column consequences \(h-f\ge7\)
+and \(d_b>12\) are not assumed in that case. For mandatory failure, possible only
+when \(f=1\), each row in \(T_*\) has \(C=0\)
+and at most two outside holes, with \(s_0\le1\).
+On nonspecial nondense columns their uncredited
+capacity is at least
+\(\min(4,q-z_{T_*j})-\rho_j\); hence summing
+the hole loss costs at most eight, as in \eqref{eq:dir-z-m}.
+The special loss from that baseline is at most
+four each. All positive slots are on inactive
+rows, \(P_2\le2(r-q)\). Dense columns have
+\(u=0,H_j\ge6\).
+
+For the negative factor use exactly \(K\) sparse
+repair rows with \(b_i\ge6\), \(U_i=1\), others zero.
+The inside selection changes from baseline by
+\(\delta_{1i}\) on ones and \(\delta_{2i}\) on twos;
+write \(\delta_i=\delta_{1i}+\delta_{2i}\).
+In the multiple-column case these are as above.
+In the single-column case assume the following
+conditions, established in its admission below:
+\(-1\le\delta_i\le1\), \(\delta_i=0\) on repair
+rows, positive corrections supported on \(C\)-ones
+whose number is \(a_+\), every subset has
+\(\sum\delta_i\ge-2\), and a sum \(-2\) requires
+two trimmed \(C\)-two rows in that subset.
+For either case require \(\delta_{2i}\le0\), \(3K\le h\), and
+\[
+ 1+2z_i-3U_i+\delta_{1i}\ge0,\quad
+ 2+3U_i+\delta_i\ge1.
+\]
+Let \(D\) count dense marked rows. For \(f\ge4\),
+\(D+P_2\le2S\); for \(f=1\), with \(a_+,b_C\)
+the marked one/two counts on \(C\), require
+\(a_++2b_C\le h-5,\ D\le a_++b_C,\ 
+P_2\le2(a_++b_C),\ 3K\le h-a_+\).
+No further forward zero-budget is assumed.
+The negative outside row totals and caps are
+\[
+ D_i^-=2a_i+b_i-2-3U_i-\delta_i,\qquad
+ W_i^-=b_i+2z_i-1-6U_i-\delta_{2i},
+\]
+with the same column interval and two cap as
+in \eqref{eq:dir-z-l}: \(T_j=2h+2a_j+b_j-2\),
+\(E_j=b_j+2z'_j-1\).
+All local quantities must be nonnegative.
+For the multiple-column case, \(D_i^-\ge0\)
+by dense support and repair eligibility; for
+\(W_i^-\), sparse rows and repair rows meet
+the bound, dense rows with \(b_i\ge1\) do too,
+and the \(\chi_i=1\) correction handles the
+remaining dense rows. The column nonnegativity
+is the margin argument of the zero-\(C\) case.
+
+\paragraph{Common complementary-cut lemma: negative upper cuts.}
+Normalize cuts of the negative upper network
+as in \eqref{eq:dir-z-u}. In the upper-cut slack the coefficient of a row demand is
+\(-1\) for \(i\in I\) and zero otherwise; its two-cap occurs
+once for \(i\in D_0=I\setminus E\), and not elsewhere.
+Replacing the zero-\(C\) quantities \(D_i,W_i\) by
+\(D_i-\delta_i,W_i-\delta_{2i}\) therefore adds
+\(\delta_i-\delta_{2i}=\delta_{1i}\) on \(D_0\) and
+\(\delta_i\) on \(E\). This gives \eqref{eq:dir-z-u}
+with exactly these two row corrections. All column terms are unchanged.
+If \(D_0\ne\varnothing\), the \(K_c\) terms
+are nonnegative as before; the row terms are
+nonnegative by admission. Empty \(I\) is trivial.
+Thus a negative upper cut has \(E=I\ne\varnothing\).
+Let \(t=|I|\), \(b_0\) the count of its cost \(-1\)
+columns (dense and exact two-support \(I\)),
+and \(p_0\) the number of positive-cost columns.
+Then \(b_0>p_0+2t+\sum_{i\in I}\delta_i\),
+so \(b_0\ge p_0+2t-1\).
+Every other dense column costs at least one,
+by the same support-distance argument as above.
+Set \(s=|T_*\setminus I|\). On these \(b_0\)
+columns the positive capacity is at least
+\(\min(6,s+2)-\rho_j\), because \(q\ge7\).
+Only inactive fixed-two rows of \(I\) can
+have preboosted there, so their total loss
+is at most \(2|I\setminus T_*|=2(t-q+s)\).
+All of the following estimates are on this
+same \(T_*\).
+
+If \(q\le t,s=0,t>q\), the group gives
+\(2(2t-1)-2(t-q)\ge4q\). If \(t=q,s=0\),
+then \(I=T_*\) and group loss is zero.
+Unless \(\sum_I\delta_i=-2\), \(b_0\ge2q\).
+In the exceptional case the two trimmed \(C\)-two
+rows lower global positive demand by four
+(\(x=2\) each), while a mandatory set cannot
+contain them. Capacity \(2b_0\ge4q-2\) suffices.
+If \(q\le t,s=1,2\), group capacity is at least
+\(3(2t-1)-2(t-q+s)\ge6q-7\ge4q\).
+If \(q\le t,s\ge3\), it is at least
+\(5(2t-1)-2t\ge4q\).
+If \(q>t,1\le s\le3\), then \(t\ge q-s\).
+The group gives
+\((s+2)(2t-1)-2(t-q+s)\ge4q\);
+subtracting \(4q\), the bound reduces to
+\(2sq-2s^2-5s-2\ge0\) for \(q\ge7\).
+
+In the remaining case \(s\ge4\), group columns
+give six before loss, other dense columns at
+least two and number at most \(p_0\).
+The global baseline including credit is
+\(4N+2b_0-2p_0-P_2-s_0\ge4q\), since
+\(b_0-p_0\ge2t-1\),
+\(N-q=h-f+r-q\), and \(P_2\le2(r-q)\).
+In the mandatory case the hole/special losses
+give \(4N+2b_0-2p_0-8-P_2-4s_0\ge4q\),
+using \(f=1,h\ge6,s_0\le1\).
+Every case contradicts the actual positive
+deficiency. Thus every negative upper cut passes.
+
+\paragraph{Common complementary-cut lemma: negative lower cuts.}
+Use the reverse lower-demand cancellation \eqref{eq:dir-z-l}.
+In the reverse cut, the included row nodes \(I\) contribute
+their row demands and the two-node-only rows \(K_r\) their
+two-caps, each once. Substituting \(D_i-\delta_i\) and
+\(W_i-\delta_{2i}\) into that expansion therefore adds
+\(-\delta_i\) on \(I\) and \(-\delta_{2i}\) on \(K_r\);
+the column lower demands and cell crossings are unchanged. Let \(j_*=|J_-|\ge1\)
+where \(J_-\) is the set of positive lower-demand
+columns in the normalized cut, and \(S_0\) the
+\(p\) rows of \(I\) with negative combined row
+term. Each such row has outside-\(J_-\) mass
+at most \(1+3U_i+\delta_i\); because repaired
+rows have \(\delta_i=0\), its support there is at
+most four, and aggregate support at most
+\(p+3K+a_+\). A repaired row contributes at most
+five deficit units in either row group, a
+nonrepair dense \(K_r\) row at most one,
+a nonrepair sparse \(K_r\) row none.
+(The stated inside corrections give
+\(\delta_{2i}\le0\) in both cases.)
+A negative cut thus implies
+\[
+ (h+1)j_*<2p+a_++5K+D.                                \tag{M-L}\label{eq:dir-m-l}
+\]
+Moreover \(p\ge1\): if \(p=0\), for \(j_*\ge3\)
+only \(K_r\) deficits remain, at most
+\(5K+D<3(h+1)\). For \(j_*=1,2\), each repair
+row has at least five or four twos outside
+\(J_-\), so its \(K_r\) deficit is at most
+zero or one respectively. The total is at
+most \(D\) or \(K+D\), less than
+\((h+1)j_*\). These contradict negative slack.
+Any one \(S_0\) row therefore bounds the number
+of dense outside columns by \(j_*+4\).
+
+For a global positive deficiency the credited
+baseline now gives at least
+\[
+ 4N-2(j_*+4)-P_2-s_0
+ \ge4q+4(h-f)-2j_*-12.
+\]
+Hence \(j_*>2(h-f)-6\), so \(j_*\ge9\) for
+\(f\ge4\) and \(j_*\ge5\) for \(f=1\).
+For \(f\ge4\), \(5K+D\le8h/3\).
+For \(f=1\), writing \(a=a_+\), we have
+\(a+5K+D\le(13h-15)/6\), by the interface
+bounds \(3K\le h-a,D\le a+b_C,a+2b_C\le h-5\).
+For \(f\ge4\), \(h\ge2f+3\ge11\) and \(j_*\ge9\)
+give \(2p>9(h+1)-8h/3\), hence \(p\ge13\).
+For \(f=1\), \(h\ge6\) and \(j_*\ge5\) give
+\(2p>5(h+1)-(13h-15)/6=(17h+45)/6\ge147/6\).
+This also gives \(p\ge13\).
+
+For each column outside \(J_-\), write \(k_j\)
+for its number of supported cells in \(S_0\).
+Then \(z'_j\ge p-k_j\). If \(k_j\le3\),
+\(z'_j\ge10\), so it is nonspecial nondense.
+Its additional credited surplus above four,
+before slot loss, is at least
+\(\min(9,z'_j-3)-4\ge4-k_j\), by \eqref{eq:dir-p-r}.
+If \(k_j\ge4\) no bonus is required.
+The aggregate bonus is at least
+\(4(N-j_*)-p-3K-a_+\). Together with the
+credited baseline, its difference from \(4r\)
+is at least
+\[
+ 4r+8(h-f)-6j_*-p-3K-a_+-P_2-s_0-8.
+\]
+Since \(h\ge6\), \eqref{eq:dir-m-l} implies
+\(6j_*<2p+a_++5K+D\).
+Substitution, followed by \(p\le r\) and \(s_0\le4\),
+gives the strict lower bound:
+\[
+ r+8(h-f-K)-2a_+-D-P_2-12.
+\]
+For \(f\ge4\) this is at least
+\(r+(10/3)h-4f-6>0\) by \(K\le h/3\)
+and \(D+P_2\le2(h-2f-3)\).
+For \(f=1\) it is at least
+\(r+(7/3)h+(2/3)a-5>0\) by \(3K\le h-a\)
+and \(D+P_2\le3(h-5)\).
+Thus the global positive cut could not fail.
+
+For a mandatory positive deficiency only \(f=1\)
+is relevant. From \eqref{eq:dir-m-l} and
+\(a+5K+D\le(13h-15)/6\), \(j_*\le2p\):
+it is immediate for \(j_*=1,2\), and for
+\(j_*\ge3\), \(h j_*>(13h-15)/6\).
+Also
+\[
+ j_*<2r/7+13/6\le r+h-8=N-7
+\]
+since \(h\ge6,r\ge q\ge7\).
+Thus \(j_*\le N-8\).
+Every \(S_0\) row has at least four outside holes,
+so none is in the mandatory \(T_*\) or among
+the inactive fixed-two rows (these have at most
+one outside hole). If there are \(L_2\) such
+slot rows, \(q\le r-p-L_2,\ P_2\le2L_2\).
+The mandatory baseline is
+\(4N-2(j_*+4)-8-P_2-4s_0\).
+Subtract \(4q\) and use the disjoint counts:
+the difference is at least
+\(4h+4p-2j_*-20-4s_0\ge0\)
+by \(h\ge6,j_*\le2p,s_0\le1\).
+Again a contradiction. This proves all negative
+lower cuts for either regime.
+
+The upper and lower tests give one integral factor by the
+simultaneous row/column conclusion following \eqref{eq:common-flow}.
+Together with the admitted \(C\) selection and
+balanced repairs, uniform repeated completion
+and the fixed-profile recovery yield signed
+length \(P+Q=4m\). This finishes the
+multiple-column case. The one-column case
+will use precisely this lemma, after proving
+its own small-cut and inside-repair admission.
+
+\subsection{Single-column terminal construction}\label{sec:backward-single}
+Write \(C=\{j_C\}\), and let \(a,b,z_C=r-a-b\) count its
+marked ones, twos and zeros. In this paragraph these are column
+counts, not the outside row counts \(a_i,b_i\).
+The positive row gate gives \(a+2b\le S\le h-5\), and
+\(a+b>0\), \(h\ge6\), \(2h+a+2b\equiv1\pmod3\).
+Every dense marked row has nonzero \(C\), so \(D\le a+b\).
+Indeed a dense \(C\)-zero row would contain a zero.
+The sole inside reserve is
+\[
+ c=\min\{\lfloor(h+4-a-2b)/3\rfloor,(a+2z_C-2)/3\}.
+\]
+It is a nonnegative integer, with first entry at least three.
+Before choosing any reserves, select the extra setting as follows:
+use extra off exactly when \(h=7,r=8,a=2,b=0\) and
+all six \(C\)-zero marks have at most three full-row zeros.
+Use extra on otherwise. The special-free case is justified
+below without assuming exhaustion for the extra-off setting. Keep the protected column
+if one exists. If all outside zero counts are at most one
+and a singleton mark occurs, the low-zero singleton bridge already applies.
+For \(h=6\), the charge and column congruence force
+\(a=1,b=0,r\ge6,c\ge3\).
+
+We first exclude all mandatory small subsets; that argument uses
+the actual caps and number of specials, not reserve exhaustion.
+It then disposes of the special-free input before the global
+small-cut bounds.
+
+\subsection{Mandatory small cuts: exhaustive scalar bounds}\label{sec:small-affine}
+Every mandatory row is a \(C\)-zero mark with at most
+two outside holes. Its full one count is congruent
+to its full zero count minus one modulo three.
+Consequently the total number of ones on a mandatory
+subset is at least its total outside holes.
+For \(q=1\) the crude capacity bound is
+\(N-2-d_2-s_0\); for \(2\le q\le6\) it is
+\(2N-4-P_2-2s_0\), using at most \(2q\) holes
+and the pointwise lower bound \(\min(2,q-z_{T_*j})\)
+before slot and special losses. These suffice when
+\(h\ge13\), using \(d_2\le r-q\), or \(r\ge14\),
+using \(d_2\le a+b\le h-5\), with \(s_0\le4\).
+
+For the remaining range the following finite arithmetic
+certificates are explicit. They enumerate column counts,
+not matrices. Define \(s_m=\max(0,4-c)\).
+Enumerate \(6\le h\le12,\ 1\le r\le13,\ a,b\ge0\),
+\(0<a+b\le r,\ a+2b\le h-5\),
+\(h+r\ge12,\ h+r\equiv0,\ 2h+a+2b\equiv1\pmod3\),
+and \(1\le q\le\min(6,r-a-b)\).
+Retain only tuples where
+\[
+ N-2-a-b-s_m<4q\quad(q=1),\qquad
+ 2N-4-2(a+b)-2s_m<4q\quad(q\ge2).
+\]
+There are exactly the thirteen tuples in the table.
+For an actual outside column write \(x,y,z\) for its
+one, two, zero counts in \(T_*\) and \(x',y',z'\)
+for those in its complement among marks.
+They are nonnegative integers satisfying
+\(x+y+z=q,\ x'+y'+z'=r-q\) and
+\(h+x+x'+2(y+y')\equiv1\pmod3\).
+Let \(p,s\) be the slot and special indicators.
+If \(p=1\) then \(y'\ge1\), since a slot belongs
+to an inactive row; if \(s=1\) then \(p=0\) and
+\(z+z'\in\{2,3\}\). An actual column has ideal capacity
+at least
+\[
+ k=\min(5,x+\min(2y,B-2p)),\qquad
+ B=\begin{cases}
+ 2(z+z')+2-6,&s=1,\\
+ 2,&s=0,\ z+z'=0,\\
+ 4,&s=0,\ z+z'>0 .
+ \end{cases}
+\]
+For each table row the affine inequality
+\[
+ d k\ge\gamma-A_0z-B_0p-C_0s+E_0(x-z)                 \tag{S-A}\label{eq:dir-s-a}
+\]
+holds on every such column. All coefficients are integers.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr|rrrrrr}
+\(h\)&\(r\)&\(a\)&\(b\)&\(q\)&\(s_m\)&
+\(d\)&\(\gamma\)&\(A_0\)&\(B_0\)&\(C_0\)&\(E_0\)\\ \hline
+6&6&1&0&4&1&2&4&0&3&3&1\\
+6&6&1&0&5&1&2&5&0&3&3&1\\
+6&9&1&0&6&1&3&6&0&6&6&1\\
+7&5&0&1&4&2&2&4&0&3&3&1\\
+7&5&2&0&3&2&3&6&1&6&6&1\\
+7&8&0&1&6&1&3&6&0&6&6&1\\
+7&8&2&0&5&1&5&10&0&10&10&2\\
+7&8&2&0&6&\(0^*\)&3&6&0&6&0&1\\
+8&4&3&0&1&3&1&1&1&1&0&0\\
+8&7&1&1&5&1&2&4&0&4&2&1\\
+8&10&3&0&6&1&3&6&0&6&6&1\\
+9&3&0&2&1&4&1&1&1&0&0&0\\
+9&9&2&1&6&1&3&6&0&6&6&1
+\end{tabular}
+\end{center}
+Here the star means the original crude-bound exception
+has \(s_m=1\), but the chosen scheme has no specials.
+For complete reproducibility, the verification of \eqref{eq:dir-s-a}
+consists of the following bounded loops for each row:
+\[
+ \begin{aligned}
+ &0\le x\le q,\quad 0\le y\le q-x,\quad z=q-x-y;\\
+ &0\le x'\le r-q,\quad 0\le y'\le r-q-x',\quad z'=r-q-x'-y'.
+ \end{aligned}
+\]
+Discard the wrong column residues; take both values of
+\(p,s\), discard inadmissible pairs as specified above,
+and for the starred row take only \(s=0\).
+Substitution in the displayed formula for \(k\)
+gives \eqref{eq:dir-s-a}. The supplementary script
+\texttt{verify-small-cuts.py} reads the displayed table
+from the TeX source and verifies every admissible local
+substitution and the aggregate inequality using only integer arithmetic.
+
+On summing \eqref{eq:dir-s-a} over the actual columns, use
+\(\sum z\le2q,\ \sum p\le a+b,\ \sum s\le s_m\)
+and \(\sum x\ge\sum z\).
+In every table row direct substitution gives
+\(N\gamma-2qA_0-(a+b)B_0-s_m C_0\ge4dq\).
+Therefore the mandatory capacity is at least \(4q\).
+
+The starred input is selected from the matrix before the reserves
+are constructed. It has \(h=7,r=8,a=2,b=0\), all six \(C\)-zero
+marks mandatory, \(c=3\), and no special columns. The preceding
+mandatory estimates apply without reserve exhaustion, also to
+the starred tuple. For any active subset \(Q_*\), put
+\(T_0=\{i\in Q_*:A_{ij_C}=0\}\).
+Monotonicity gives \(\sum_O g_j(Q_*)\ge4|T_0|\);
+this also holds for empty \(T_0\) by nonnegativity.
+A mandatory deficient subset would consist entirely of such
+rows, which is impossible. A global subset has at most two
+additional \(C\)-one rows of ideal demand at most three each.
+Since \(3R_0\ge3c=9\), a global deficiency is impossible too.
+Thus the special-free construction succeeds. In all other
+inputs the starred mandatory subset cannot occur, since six
+mandatory \(C\)-zero marks would force exactly this input.
+From now on extra is on. The following global small-cut
+arguments may therefore use reserve exhaustion.
+
+\paragraph{Global small cuts with extra reserves on.}
+For a global deficient \(T_*\) put \(q=|T_*|\), and retain
+\(P_2,d_2,s_0,R_0\) from the multiple-column argument.
+The injective fixed-two slots give
+\(d_2\le\min(a+b,r-q)\) and \(P_2\le2d_2\).
+When \(q=1\), credit alone suffices for \(R_0\ge2\).
+If a dense column receives a slot, preferred placement
+leaves at most \(3+|K_0|\) nondense columns unassigned,
+where \(K_0\) is the protected set of at most one column.
+There are therefore at least
+\(N-d_2-3-|K_0|\ge h-3-|K_0|\) unblocked dense columns.
+Each supports the row with capacity at least one.
+For \(h\ge7,K_0=\varnothing\) this suffices;
+when \(K_0\ne\varnothing\) its reserve gives \(R_0\ge1\)
+and the count plus credit suffices. For \(h=6\) use \(c\ge3\).
+If no dense column receives a slot, every nonspecial
+column retains two-cap at least two. For a nonsingleton the active-row plan gives
+\(a_i+2b_i\ge d_i+y_i=4-F_i-x_i\), so the outside
+ideal cell capacity covers its demand.
+Specials can remove at most \(2s_0\le2R_0\) units,
+covered by credit. A singleton has \(R_0\ge1\):
+its sole one on \(C\) leaves demand three, or its
+outside one provides one unit in addition to credit.
+Thus no global singleton subset fails.
+
+For \(2\le q\le6\) and \(R_0<4\), exhaustion gives at
+least \(N-d_2-R_0\) unblocked columns with \(u=\rho=0,z'\le1\),
+each contributing at least \(\min(2,q-1)\).
+Including credit gives \(h+1+2R_0\ge8\) for \(q=2\),
+and \(2(h-1+q)+R_0\ge4q\) for \(3\le q\le6\).
+The \(h=6\) boundary uses \(c\ge3\).
+For \(R_0\ge4\), credit suffices at \(q=2,3\).
+The column estimates used in the multiple-column case give at \(q=4\)
+\(N-P_2+2R_0\ge16\):
+indeed \(N-P_2\ge h+r-1-2\min(r-q,h-5)\ge q+4\).
+At \(q=5,6\) the bound is
+\(2N-P_2+R_0\ge2(h-1+q)+4\ge4q\).
+The extra-on condition was established before these arguments.
+
+\paragraph{Single-column negative admission on the actual large cut.}
+Any actual positive failure now has \(q\ge7\).
+For a global failure let \(q_0,q_1,q_2\) count its
+\(C\)-zero, one and two rows. The ideal demand is
+\(4q-q_1-2q_2\), because \(F\) is the indicator
+of a marked \(C\)-one and \(x=2T\) is twice the
+indicator of a marked \(C\)-two. From \eqref{eq:dir-m-g} and the inactive-slot bound,
+\[
+ 4q-q_1-2q_2>2N-P_2\ge2q+2h-2,
+ \qquad 2q_0>h+3.
+\]
+Indeed \(2q_0+q_1>2h-2\) by the displayed
+inequality, and \(q_1\le a\le h-5\).
+Also the second bound of \eqref{eq:dir-m-g},
+with \(P_2\le2(r-q)\) and \(s_0\le4\),
+gives \(2d_b>4(h-1)+2(r-q)-4\),
+so \(d_b>2h-4\).
+For a mandatory failure \(q_0=q\ge7\), \(c\ge3\)
+and \(s_0\le1\). The uncredited column bounds give
+\[
+ \sum_Og_j\ge2N-4-P_2-2s_0,\qquad
+ \sum_Og_j\ge4N-2d_b-8-P_2-4s_0 .
+\]
+Thus \(q>h-3-s_0\ge h-4\) and \(d_b>2h-8\).
+Both kinds of failure imply \(d_b\ge5\): in the
+mandatory case use \(h\ge6\) and the strict bound
+\(d_b>2h-8\). Every marked row therefore has outside
+support at least five. In the global case \(z_C\ge
+q_0>(h+3)/2\); in the mandatory case \(z_C\ge q\ge7\)
+and \(q>h-4\), giving \(2z_C>h\) both for \(h\ge8\)
+and for \(h=6,7\).
+
+Choose the negative totals \(P=2m-1,Q=2m+1\) and
+\[
+ K=\lfloor(h-a)/3\rfloor
+   =\lceil(h-2-a)/3\rceil\ge1,\qquad
+ \epsilon=3K-(h-2-a)\in\{0,1,2\}.
+\]
+Select every \(C\)-one with scaled weight three
+and every \(C\)-two with baseline weight one.
+Remove \(\epsilon\) units from distinct \(C\)-twos first,
+then any remainder from a single \(C\)-one.
+If \(a=0\), the column congruence
+\(2h+2b\equiv1\pmod3\) gives \(b\equiv2-h\equiv
+\epsilon\pmod3\). Since \(0\le\epsilon\le2\) and
+\(b\ge0\), this implies \(b\ge\epsilon\).
+If \(a>0\), the remaining removal is at most two
+units from a cell of scaled weight three. Thus the
+selection always exists and all weights stay in \([0,3]\). Put \(U'_{j_C}=K\).
+The repeated quota on \(C\) is exactly zero by the
+definition of \(\epsilon\); its two cap is equivalent
+to \(3K\le2z_C+a+1-\epsilon_1\), where \(\epsilon_1\le2\)
+is the removal from ones. This follows from
+\(2z_C>h\) and \(3K\le h-a\).
+For the changes \(\delta_{1i},\delta_{2i},\delta_i\)
+from baseline we have \(-1\le\delta_i\le1\),
+\(\delta_{2i}\le0\), \(\delta_i=0\) on \(C\)-zero rows,
+and positive changes only on \(C\)-one rows.
+Every subset has correction sum at least \(-2\);
+a sum of \(-2\) requires two distinct trimmed \(C\)-two
+rows, since trimming two units on a boosted one leaves
+change only \(-1\).
+
+We need \(K\) distinct \(C\)-zero rows of the actual
+deficient set with outside two count at least six.
+For global failure \(q_0>(h+3)/2>K\).
+If fewer qualify, at least \(L=q_0-K+1\ge2\) rows
+have at most five outside twos. Their ones on the bad
+dense columns imply \(L(d_b-5)\le d_b\).
+For \(h\ge7\), \(d_b>10\), a contradiction.
+For \(h=6\), \(a=1,K=1,q_0\ge5,d_b\ge9\);
+the same inequality is impossible with \(L\ge5\).
+For mandatory failure and \(h\ge9\), \(q>K,d_b>10\)
+give the same contradiction. For \(6\le h\le8\),
+\(K\le2\) and \(L=q-K+1\ge6\).
+Each low-two mandatory row has at least \(N-7\) outside
+ones. Summing the clipped one counts gives
+\(\sum g_j\ge\min(5,L)(N-7)=5(N-7)\ge4q\):
+indeed for each column with \(x\le L\) such ones,
+\(\min(5,x)\ge5x/L\); and \(r\ge q+1\) gives
+\(5(N-7)-4q\ge5h+r-36\ge0\), with \(r\ge9\) if \(h=6\).
+This also contradicts failure.
+
+Set \(U_i=1\) on any \(K\) such rows and zero otherwise.
+No negative repairs or outside column repairs are needed.
+The common negative row quantities \(D_i^-,W_i^-\)
+are nonnegative: all marks have at least five outside
+nonzeros, repaired rows have \(b_i\ge6,z_i\ge1,\delta_i=0\),
+and unrepaired sparse rows satisfy the two cap.
+For dense marks a \(C\)-one has \(b_i\ge1\);
+a \(C\)-two differs from the repeat row and has \(b_i\ge3\),
+by its row congruence. The inside corrections do not
+increase the negative two requirement. The upper-cut
+row terms in the common lemma are nonnegative because
+\(\delta_{1i}\ge-1\) and repairs occur only on sparse
+\(C\)-zero rows. With \(a_+=a\), all the other hypotheses
+of that lemma follow from the charge bounds and
+\(3K\le h-a\). In particular all inactive fixed-two
+rows have at most one outside hole. The mandatory
+case uses its uncredited inequality, the global case
+its credited inequality. The common complementary-cut
+argument therefore gives a simultaneous negative
+factor on the very same matrix and deficient subset.
+Uniform repeated completion and signed recovery give
+support at most \(P+Q=4m\).
+
+\paragraph{Exhaustion of the backward residual.}
+Zero \(C\), positive-surplus admission, and the low-zero
+singleton bridge were established in the direct backward constructions. For every
+remaining input the common positive preparation either
+recovers a signed decomposition or produces an actual
+deficient cut. With \(f\equiv1\pmod3\), either \(f=1\)
+or \(f\ge4\); the respective terminal proofs now
+exhaust these possibilities. Thus no backward weak
+witness remains for \(n=3m\ge12\). This completes the backward part of the directional reduction; the earlier small-order and other-residue arguments remain in force.
+
+The exceptional forward construction and the direct and
+complementary backward constructions discharge all certificates
+from the directional reduction. Transposition and the signed-list
+equivalence then give Lemma~11 in its original domain.
+
+
+
+\section{Reserve networks and exact cut data}\label{sec:cut-data}
+
+The following definitions unpack the certificates used in Sections A and B. The finite network construction and its reduction from an actual failed cut to a weak certificate are given explicitly below; the subsequent admissions for orders congruent to two and the directional case are given in Sections A and B, respectively. In particular, a weak certificate is a consequence of the cut analysis, not a sufficient condition for infeasibility.
+
+\subsection{The reserve network}\label{sec:reserve-network}
+Use the two nonzero categories as in Lemma~5. Let \(z_\ell\) count the zeros on line \(\ell\), and define
+\[
+ k(z)=
+ \begin{cases}
+ 0,&z\le1,\\
+ \ceil{z/3},&z\ge2,
+ \end{cases}
+ \qquad w(z)=2z-3k(z).
+\]
+With \(t_\ell\) from Section~3, replace the fixed line degree in the factor network by the interval \([t_\ell,t_\ell+k(z_\ell)]\), and cap the residue-two degree at \(P-t_\ell-k(z_\ell)\). Cell capacities are one on nonzero entries and zero otherwise. The return arc has interval \([0,2\sum_i t_i]\), summing over rows. Here the common margin and the nonzero-line hypothesis give nonnegative integral \(t_\ell\): the \(\mu\)-mass of each line is at least three in order \(3m+2\) with sum zero, and at least two in order \(3m\) with sum one. For the corresponding initial budgets \(2P+Q=2n-1\). If a line contains \(v_\ell\) twos, its cap therefore satisfies
+\[
+ 3(P-t_\ell-k(z_\ell))=2z_\ell+v_\ell-1-3k(z_\ell)
+                      =w(z_\ell)+v_\ell-1\ge0 .
+\]
+Indeed the all-one line has the wrong margin, and \(w(z)\ge1\) for \(z\ge1\). Thus every arc interval has nonnegative integral consistent bounds. Equality of the total row and column \(\mu\)-masses also gives equality of the total row and column targets.
+
+An integral circulation in this network produces a binary selection \(X\) with line degrees \(d_\ell\) and residue-two degrees \(y_\ell\). To see directly why it suffices, take \(U_\ell=0\) and \(V_\ell=d_\ell-t_\ell\). Then \(0\le V_\ell\le k(z_\ell)\), and \(V\) is balanced because the row and column totals of both \(d\) and \(t\) agree. Moreover
+\[
+ y_\ell\le P-t_\ell-k(z_\ell)
+          \le P-t_\ell-V_\ell .
+\]
+Thus both conditions in (1) hold and Lemma~5 produces the signed lists. The network imposes a stronger sufficient cap than the exact factor formulation; its failure does not rule out other repair profiles.
+
+\paragraph{Costs and labels.}
+In the following formulas \(A\) is represented by residues in \(\{0,1,2\}\). For labels \(r_i,c_j\) in that set, put
+\[
+ \rho(a,p,q)=
+ \begin{cases}
+ 0,&a=0,\\
+ \one_{\{p\ge1,\ q\ge1\}}+2\one_{\{p=q=0\}},&a=1,\\
+ 2\one_{\{p=q=2\}}+\one_{\{p\le1,\ q\le1\}},&a=2.
+ \end{cases}
+\]
+Write \(z_i\) for the number of zeros in row \(i\), and \(z'_j\) for the number in column \(j\). The row defect and total charge used in the weak certificates are
+\[
+ \begin{aligned}
+ g_i&=\min\left\{
+       \sum_j\rho(A_{ij},1,c_j)+w(z_i),\
+       \sum_j\rho(A_{ij},2,c_j)+1
+       \right\},\\
+ G(A;r,c)&=\sum_{i:r_i\ne0}g_i .
+ \end{aligned}
+\]
+For the directional cut inequalities, use the score
+\[
+ \begin{aligned}
+ S(A;r,c)={}&\sum_{i,j}\rho(A_{ij},r_i,c_j)
+          +\sum_{i:r_i=1} w(z_i)\\
+ &+\sum_{j:c_j=0}3k(z'_j)+\sum_{j:c_j=1}w(z'_j).
+ \end{aligned}
+\]
+The two scores \(S(A;r,c)\) and \(S(A^{\mathrm T};c,r)\) must be distinguished: the row and column charges are not symmetric.
+
+\subsection{Deriving a certificate from a failed cut}\label{sec:certificate-derivation}
+For a vertex set \(H\), write its incoming upper capacities minus its outgoing lower bounds as \(\Delta(H)\). Failure of the circulation gives \(\Delta(H)<0\) (use the complement of the set in (C)). If \(H\) contains the source but not the sink, the return arc enters \(H\) with capacity \(2\sum_i t_i\), which is at least the sum of all outgoing lower bounds. If \(H\) contains the sink but not the source, no arc with a positive lower bound leaves \(H\). Thus a negative cut contains either both terminals or neither.
+
+For equal terminal membership the total row and column targets
+coincide, \(D=\sum_i t_i=\sum_j t_j\).
+When both terminals belong to \(H\), let \(a_i,a'_i,b_j,b'_j\) be the indicators of membership in its complement for the row, residue-two row, column and residue-two column vertices. When both terminals are absent, transpose the matrix and use indicators of membership in \(H\) with rows and columns exchanged. In either orientation put \(D=\sum_i t_i\), \(q_\ell=P-t_\ell-k(z_\ell)\). The resulting cut difference is the sum of
+\[
+ \begin{aligned}
+ &(1-a_i)t_i+a_i(1-a'_i)q_i &&\text{over rows},\\
+ &b_j(t_j+k(z'_j))+b'_j(1-b_j)q_j &&\text{over columns},\\
+ &\one_{\{A_{ij}=1,\ a_i=1,\ b_j=0\}}+
+   \one_{\{A_{ij}=2,\ a'_i=1,\ b'_j=0\}} &&\text{over cells},
+ \end{aligned}
+\]
+minus \(D\). For example with both terminals inside, a row outside
+\(H\) contributes \(-t_i\) from its source arc, a column
+outside \(H\) contributes \(t_j+k(z'_j)\) from its sink arc,
+and a category arc contributes its upper bound only when it
+enters \(H\). Rewriting \(-\sum_i a_i t_i\) as
+\(\sum_i(1-a_i)t_i-D\) gives the displayed expression.
+When both terminals are absent, transpose and use the incoming
+row upper bound and outgoing column lower bound instead;
+the common total \(D\) gives the identical expression.
+
+Normalize these binary indicators to labels
+\[
+ r_i=\begin{cases}0&a_i=0,\\1&a_i=1,\ a'_i=0,\\2&a_i=a'_i=1,\end{cases}
+ \quad
+ c_j=\begin{cases}0&b_j=1,\\1&b_j=0,\ b'_j=1,\\2&b_j=b'_j=0.\end{cases}
+\]
+The row and column costs remain unchanged. The normalized cell contribution
+\[
+ \chi(a,p,q)=\one_{\{a=1,\ p\ge1,\ q\ge1\}}
+             +\one_{\{a=2,\ p=q=2\}}
+\]
+is no larger than the original cell contribution: each event on the right defining \(\chi\) implies the corresponding crossing of the cell arc. Consequently the normalized integer deficit
+\[
+ L=\sum_i R_i(r_i)+\sum_j C_j(c_j)
+       +\sum_{i,j}\chi(A_{ij},r_i,c_j)-D
+\]
+is negative, where \(R_i(0)=t_i,\ R_i(1)=q_i,\ R_i(2)=0\), and \(C_j(0)=t_j+k(z'_j),\ C_j(1)=q_j,\ C_j(2)=0\).
+
+For completeness, write \(N_a(v)=\card{\{i:v_i=a\}}\). Direct expansion gives the following identities:
+\[
+ 3L=
+ \begin{cases}
+ S(A;r,c)+n-2(N_0(r)+N_0(c))+N_2(r)+N_2(c),
+       & n=3m+2,\ s=0,\\
+ S(A;r,c)-N_0(r)-N_0(c)+N_2(r)+N_2(c),
+       & n=3m,\ s=1.
+ \end{cases}
+\]
+Here the first case uses \(P=2m,\ Q=2m+3\), with no zero line; the second uses \(P=2m-1,\ Q=2m+1\).
+To verify the expansion, put \(\lambda(a)=2-\mu(a)\). On each cell the sum
+\[
+ \begin{aligned}
+ &\one_{\{p=0\}}\mu(a)+\one_{\{p=1\}}\lambda(a)
+ +\one_{\{q=0\}}\mu(a)+\one_{\{q=1\}}\lambda(a)\\
+ &\hspace{20mm}-\mu(a)+3\chi(a,p,q)
+ =\rho(a,p,q)+2\one_{\{a=0\}}
+       (\one_{\{p=1\}}+\one_{\{q=1\}})
+ \end{aligned}
+\]
+is checked for the three possible residues and the three values of each label. For the two budgets above, \(2P+Q=2n-1\). Hence on every line
+\[
+ 3t_\ell=\sum_\ell\mu(A_{ij})+P-Q,\qquad
+ 3q_\ell=\sum_\ell\lambda(A_{ij})-1-3k(z_\ell).
+\]
+In the column cost for label zero, add \(3k(z'_{j})\) to \(3t_j\). Summing the cell identity and these line contributions gives the displayed identities, including the zero-count charges in \(S\). Since \(L\) is a negative integer, the corresponding right-hand side is at most \(-3\).
+The small-status classification now gives
+\[
+ (N_0(r)\le1,\ N_1(c)=0)
+ \quad\text{or}\quad
+ (N_0(c)\le1,\ N_1(r)=0).
+\]
+Transpose if the second alternative is used. This makes the distinguished column labels binary and leaves at most one zero row label; the score may still be that of the transpose. The subsequent repeated-word argument is given below. The one-margin small-status theorem holds in every order \(n=3m\), including six and nine; the small-order constructions are given in Sections A and B. The normalized deficit is a consequence of a failed cut; the proof does not assume that every possible weak certificate arises from a failed cut.
+
+\subsection{Small-status classification}\label{sec:small-status}
+For clarity, the following is the numerical argument behind the preceding alternative. Temporarily write the label counts as \((a,b,c)=(N_0(r),N_1(r),N_2(r))\) and \((p,q,v)=(N_0(c),N_1(c),N_2(c))\); in these tuples \(c\) denotes a count, not the column-label vector. Both triples sum to \(n\). The score \(S\) satisfies
+\[
+ S\ge ap+bq-p,\qquad a=0\Longrightarrow S\ge bq .
+\]
+Indeed, each nonzero cell in the label-\((0,0)\) or label-\((1,1)\) rectangle costs at least one. The zeros in the first rectangle are bounded by the column-zero reserve plus \(p\), since \(z\le3k(z)+1\). The zeros in the second rectangle are bounded both by twice the row-one charge and by twice the column-one charge, since \(z\le2w(z)\). They are therefore bounded by the sum of those two charges. If \(a=0\), the first rectangle is empty and needs no allowance of \(p\).
+
+In the zero-margin case with no zero line there is one more bound when \(v=0\):
+\[
+ S\ge (3-2(n-p))a+b .
+\]
+To see this, every row has \(\mu\)-mass at least three, and at least one entry is not one (the all-one word has the wrong sum). The label-zero row cost is its mass minus at most two per column of nonzero label. For a label-one row, when all column labels are zero or one, the cost is at least the number of twos plus \(w(z_i)\), hence at least one.
+
+Write \(D_0=S+n-2(a+p)+c+v\) and \(D_1=S+c+v-a-p\), corresponding to the zero-margin and one-margin deficits. The applicable deficit is at most \(-3\).
+If \(a,p\ge2\) and \(a\le p\), then \(bq+c+v\ge n-p\), giving
+\[
+ D_0\ge(a-4)p+2n-2a,\qquad
+ D_1\ge(a-3)p+n-a .
+\]
+For \(D_1\) the right-hand side is at least \(-2\). For \(D_0\) it is nonnegative when \(a\ge3\) or when \(a=2,\ p\le n-2\). If \(a=2,p=n\), the extra row bound gives \(D_0\ge0\). If \(a=2,p=n-1,q=1\), it gives \(D_0\ge-2\); if \(q=0\), the rectangle bound gives \(D_0\ge c-2\ge-2\).
+If \(a>p\ge2\), use \(bq+c+v\ge n-a\) to obtain
+\[
+ D_0\ge(p-3)a+2n-3p,\qquad
+ D_1\ge(p-2)a+n-2p.
+\]
+Both are nonnegative in the respective order ranges. For example, when \(p\ge3\) the first is at least \((p-3)^2+2n-9\); the case \(p=2\) follows from \(a\le n\). Thus both \(a,p\) cannot be at least two.
+
+If \(a\ge2,p\le1\) but \(b\ge1\), use \(bq+c+v\ge n-p\) to obtain the first pair of bounds again: they are at least zero for \(p=0,1\) (using \(a\le n\)). Hence \(b=0\) in this case. If \(a\le1\) but \(q\ge1\), use \(bq+c+v\ge n-a\); when \(a=0\) the sharpened rectangle bound gives \(D_0\ge0,\ D_1\ge0\). When \(a=1\), direct substitution gives \(D_0\ge2n-2p-3\) and \(D_1\ge n-p-2\), each at least \(-1\) since \(p\le n-1\). These contradictions establish the claimed alternative. The zero-margin argument uses \(n\ge8\). For the one-margin deficit the size restriction is unnecessary: when \(a,p\ge2\), the rectangle bound gives
+\[
+ D_1\ge(a-2)(p-1)-2+bq+c+v\ge-2.
+\]
+If \(a\ge2,\ p\le1,\ b\ge1\), use \(bq+v\ge n-p\) to get \(D_1\ge ap+c+n-3p-a\), nonnegative for \(p=0\) or \(1\) and \(n\ge3\). If \(a=0,q\ge1\), use \(bq+c\ge n\) and \(S\ge bq\); then \(D_1\ge n+v-p\ge0\). If \(a=1,q\ge1\), use \(bq+c\ge n-1\); then \(D_1\ge n-p-2+v\ge-1\). Each contradicts \(D_1\le-3\). Thus the one-margin classification holds also at orders six and nine.
+
+\subsection{Weak certificates for both order classes}\label{sec:weak-certificates}
+Use the label counts \(N_a(v)\) defined above. Require \(c_j\in\{0,2\}\) and put
+\[
+ \begin{aligned}
+ C&=\{j:c_j=2\},& f&=\card C,& e&=N_0(r),\\
+ R&=\{i:r_i\ne0,\ A_{ij}=1+\one_{\{j\in C\}}\text{ for all }j\},
+     &h&=\card R,& d_0&=\card{\{i:z_i=0\}} .
+ \end{aligned}
+\]
+In both order classes \(r_i\in\{0,1,2\}\), \(e\le1\), \(f\ge1\), \(f\equiv1\pmod3\), and \(d_0<2h\).
+For \(n=3m+2\) with common sum zero, the remaining two weak-certificate inequalities are
+\[
+ G(A;r,c)\le n-3f-1,\qquad h\ge3f.
+\]
+The nested case requires two such certificates, one for \(A\) and one for \(-A^{\mathrm T}\), together with the containment, disjointness and the two quantitative bounds in Section~\ref{sec:nested-reduction}.
+
+For \(n=3m\) with common sum one, the corresponding conditions are
+\[
+ G(A;r,c)\le n-2f-2,\qquad h\ge2f+1.
+\]
+Set
+\[
+ B(r,c)=N_2(r)+N_2(c)-N_0(r)-N_0(c),
+ \qquad K_C=\sum_{j\notin C}3k(z'_j).
+\]
+In addition, at least one of the following directional alternatives holds:
+\[
+ \begin{array}{ll}
+ \text{forward:}& S(A;r,c)+B(r,c)\le-3,\quad
+                  K_C\le h-2f+2e-3;\\
+ \text{backward:}& S(A^{\mathrm T};c,r)+B(r,c)\le-3,\quad e=0.
+ \end{array}
+\]
+These inequalities retain the orientation of the certificate. For the one-column terminal construction in Section~\ref{sec:backward-single}, the backward inequality is required, together with \(f=1\), \(h\le n-4\), the nonzero marked-entry condition and the absence of a surplus marked row as defined there. The residue and common-margin hypotheses remain in force.
+
+\subsection{Repeated rows and resource bounds}\label{sec:repeated-resource}
+We now complete the arithmetic reduction from the small-status alternative. For the oriented labels let
+\[
+ E=\sum_{i:r_i=0}\sum_{j\notin C}\mu(A_{ij}),\qquad
+ \Pi=\sum_{i:r_i=0}3k(z_i).
+\]
+All these quantities and \(G\) are nonnegative. For label zero, the row contribution of \(\rho\) is exactly its outside mass. For label one, the corresponding term in the minimum defining \(g_i\) is its cell cost plus \(w(z_i)\); for label two it is its cell cost plus one. Summing these three row inequalities gives
+\[
+ \begin{aligned}
+ G+E+K_C&\le S(A;r,c)+N_2(r),\\
+ G+E+\Pi&\le S(A^{\mathrm T};c,r)+N_2(r).
+ \end{aligned}
+\]
+For the second inequality, transposition exchanges the two labels
+in the symmetric cell cost. The original zero-labelled rows
+supply the charge \(\Pi\), and the original label-one rows retain
+\(w(z_i)\) as a column-label-one charge. Original columns have
+labels zero or two, so no additional label-one row term is needed. Also \(E+\Pi\ge e(n-f-1)\): on any row of label zero, the outside mass is at least the number of its nonzero outside cells, and \(3k(z_i)\ge z_i-1\).
+
+A row of nonzero label has \(g_i=0\) exactly when it is the repeated word. Indeed \(w(z)>0\) for \(z>0\), and the second term defining \(g_i\) is at least one. On a zero-free row, the first term counts the mismatches with the word. Thus \(G\ge n-e-h\). If the repeated word has the required common sum and \(f\ge1\), every other zero-free row costs at least two: one mismatch changes the sum by \(1\) or \(-1\), and the second term of the minimum is at least \(f+1\). If \(d_*\) counts zero-free rows with nonzero label, we obtain the stronger inequality
+\[
+ G\ge n-e+d_*-2h,\qquad d_0\le d_*+e.
+\]
+
+For \(n=3m+2\), the negative integer deficit and the two charge inequalities imply, in the two orientations respectively,
+\[
+ G+E+K_C\le n-3f+2e-3,\qquad
+ G+E+\Pi\le n-3f+2e-3 .
+\]
+If \(f=0\), no row can be the word of all ones because its sum is \(n\not\equiv0\pmod3\). Every row is nonzero in this branch; its total \(\mu\)-mass is a positive multiple of three. Hence \(G\ge n-e\) and \(E\ge3e\), contradicting either bound. Thus \(f\ge1\). In the backward orientation \(e=1\) would give \(G\le-2f\), using \(E+\Pi\ge n-f-1\), which is impossible. In either orientation \(e\le1\) yields \(G\le n-3f-1\), and \(G\ge n-e-h\) gives \(h\ge3f\). There is therefore a repeated row, whose sum is \(n+f\equiv0\pmod3\), forcing \(f\equiv1\pmod3\). The stronger density bound gives \(d_0\le G-n+2e+2h<2h\).
+
+For \(n=3m\), common sum one, the two charge bounds instead have right-hand side \(n-2f+e-3\). If \(f=0\), again no repeated row is possible and \(G\ge n-e\). Each row has \(\mu\)-mass congruent to two, hence at least two, so \(E\ge2e\), a contradiction. For \(f\ge1\), \(G\le n-2f-2\), whence \(h\ge2f+1\); the repeated word forces \(f\equiv1\pmod3\). As above \(d_0\le G-n+2e+2h<2h\). In the forward orientation, retaining \(K_C\) and substituting \(G\ge n-e-h\) gives
+\[
+ K_C\le h-2f+2e-3 .
+\]
+In the backward orientation, \(e=1\) would instead imply \(G\le-f-1\), again impossible. This proves the claimed weak-certificate inequalities, including the orientation-sensitive information. The proof uses the common margin and the actual entry constraints rather than treating the numerical counts as freely selectable.
+\end{document}

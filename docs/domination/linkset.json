@@ -1,0 +1,236 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/",
+      "item": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.tex",
+          "type": "application/x-tex",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.tex",
+          "type": "application/x-tex",
+          "hreflang": [
+            "ru"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf",
+          "type": "application/pdf",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.pdf",
+          "type": "application/pdf",
+          "hreflang": [
+            "ru"
+          ]
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/metadata.jsonld",
+          "type": "application/ld+json"
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/statements.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/citation.bib",
+          "type": "application/x-bibtex"
+        }
+      ],
+      "author": [
+        {
+          "href": "https://orcid.org/0009-0009-0068-8582"
+        }
+      ],
+      "type": [
+        {
+          "href": "https://schema.org/ScholarlyArticle"
+        },
+        {
+          "href": "https://schema.org/AboutPage"
+        }
+      ],
+      "license": [
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "alternate": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/article.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/reader.ru.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "ru"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/reader.es.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "es"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/reader.ja.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "ja"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/reader.zh-Hans.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "zh-Hans"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/reader.zh-Hant.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "zh-Hant"
+          ]
+        }
+      ],
+      "linkset": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/linkset.json",
+          "type": "application/linkset+json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.tex",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.tex",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.pdf",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/article.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/reader.ru.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/reader.es.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/reader.ja.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/reader.zh-Hans.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/reader.zh-Hant.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/metadata.jsonld",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/statements.json",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/domination/citation.bib",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/domination/",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

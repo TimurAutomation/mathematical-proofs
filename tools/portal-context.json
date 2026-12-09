@@ -1,0 +1,164 @@
+{
+  "en": {
+    "related": "Related research",
+    "ai": [
+      "This work was carried out with substantial assistance from GPT-6.2.",
+      "This work was carried out with substantial assistance from GPT-6.2.",
+      "The named author directed the research; ChatGPT was used extensively to develop arguments, run computational experiments and verification, and revise the manuscript."
+    ],
+    "rightsText": [
+      "Original manuscript and translations: CC BY 4.0 to the extent rights are held; original software and Lean source: Apache-2.0. Third-party terms are retained.",
+      "Original manuscript and translations: CC BY 4.0 to the extent rights are held; original software and Lean source: Apache-2.0. Third-party terms are retained.",
+      "Original verification software: MIT; original manuscript and certificate data: CC BY 4.0. Third-party material retains its applicable terms."
+    ],
+    "relatedText": [
+      "Myerson's question and Leep–Myerson (1999) provide the starting point. Öztürk (6 December 2026) reports the general fixed-modulus asymptotic formula; this work establishes the exact attained value over F₃ for n ≥ 6.",
+      "The known Sierpinski carpet formula is a baseline. No priority claim is made for that formula or its carpet-specific proof method.",
+      "The cited literature supplies the upper bounds for the three unresolved intervals in the public v1.0.0 snapshot."
+    ],
+    "changes": [
+      "This revision retains the exact theorem and formal proof snapshot, adds the complete classical mathematical supplement, revised exposition, bibliographic references and translations.",
+      "This revision consolidates the earlier structural, enumeration and king-grid results in one article, retaining the eleven theorem statements and seventeen configured Lean targets.",
+      "Original public release; three density intervals are unresolved in this version."
+    ],
+    "current": "Current revision",
+    "previous": "Earlier release",
+    "archives": "Archives are direct downloads from the release storage.",
+    "back": "Back to paper"
+  },
+  "ru": {
+    "related": "Связанные исследования",
+    "ai": [
+      "Работа выполнена при существенной помощи GPT-6.2.",
+      "Работа выполнена при существенной помощи GPT-6.2.",
+      "Указанный автор руководил исследованием; ChatGPT широко использовался при разработке аргументов, вычислительных экспериментах, проверках и редактировании рукописи."
+    ],
+    "rightsText": [
+      "Оригинальная рукопись и переводы — CC BY 4.0 в пределах имеющихся прав; оригинальные программы и исходники Lean — Apache-2.0. Условия сторонних материалов сохранены.",
+      "Оригинальная рукопись и переводы — CC BY 4.0 в пределах имеющихся прав; оригинальные программы и исходники Lean — Apache-2.0. Условия сторонних материалов сохранены.",
+      "Оригинальные программы проверки — MIT; рукопись и данные сертификатов — CC BY 4.0. Условия сторонних материалов сохранены."
+    ],
+    "relatedText": [
+      "Исходной точкой служат вопрос Мейерсона и работа Липа и Мейерсона (1999). Озтюрк (6 декабря 2026) сообщает общую асимптотическую формулу для фиксированного модуля; здесь устанавливается точное достигаемое значение над F₃ при n ≥ 6.",
+      "Известная формула для ковра Серпинского служит базовым результатом. Приоритет этой формулы или специфического для ковра метода доказательства не заявляется.",
+      "Верхние оценки трёх незакрытых интервалов опубликованной версии 1.0.0 взяты из указанной литературы."
+    ],
+    "changes": [
+      "В редакции сохранены точная теорема и формальный снимок доказательства, добавлены полное классическое приложение, улучшенное изложение, библиография и переводы.",
+      "Редакция объединяет прежние структурные результаты, перечисление и результаты для ходов короля в одной статье, сохраняя одиннадцать теорем и семнадцать настроенных целей Lean.",
+      "Первоначальный публичный релиз; три интервала плотности не закрыты в этой версии."
+    ],
+    "current": "Текущая редакция",
+    "previous": "Предыдущий релиз",
+    "archives": "Архивы скачиваются напрямую из хранилища релизов.",
+    "back": "К статье"
+  },
+  "es": {
+    "related": "Investigación relacionada",
+    "ai": [
+      "Este trabajo se realizó con ayuda sustancial de GPT-6.2.",
+      "Este trabajo se realizó con ayuda sustancial de GPT-6.2.",
+      "El autor indicado dirigió la investigación; ChatGPT se utilizó ampliamente para desarrollar argumentos, ejecutar experimentos y verificaciones y revisar el manuscrito."
+    ],
+    "rightsText": [
+      "Manuscrito y traducciones originales: CC BY 4.0 en la medida en que se posean los derechos; software y fuentes Lean originales: Apache-2.0. Se conservan las condiciones de terceros.",
+      "Manuscrito y traducciones originales: CC BY 4.0 en la medida en que se posean los derechos; software y fuentes Lean originales: Apache-2.0. Se conservan las condiciones de terceros.",
+      "Software de verificación original: MIT; manuscrito y datos de certificados originales: CC BY 4.0. Se conservan las condiciones de terceros."
+    ],
+    "relatedText": [
+      "La pregunta de Myerson y Leep–Myerson (1999) son el punto de partida. Öztürk (6 de diciembre de 2026) presenta la fórmula asintótica para módulo fijo; este trabajo establece el valor exacto alcanzado sobre F₃ para n ≥ 6.",
+      "La fórmula conocida de la alfombra de Sierpinski es un resultado de referencia. No se reivindica prioridad para dicha fórmula ni para su método de prueba específico.",
+      "La literatura citada proporciona las cotas superiores de los tres intervalos no resueltos en la versión pública 1.0.0."
+    ],
+    "changes": [
+      "Conserva el teorema exacto y la prueba formal; añade el suplemento clásico completo, la exposición revisada, referencias y traducciones.",
+      "Consolida los resultados estructurales, de enumeración y de movimientos de rey; conserva los once teoremas y los diecisiete objetivos Lean configurados.",
+      "Versión pública original; tres intervalos siguen abiertos en esta versión."
+    ],
+    "current": "Revisión actual",
+    "previous": "Versión anterior",
+    "archives": "Los archivos se descargan directamente del almacenamiento de versiones.",
+    "back": "Volver al artículo"
+  },
+  "ja": {
+    "related": "関連研究",
+    "ai": [
+      "本研究は GPT-6.2 の大幅な支援を受けて行われました。",
+      "本研究は GPT-6.2 の大幅な支援を受けて行われました。",
+      "記載された著者が研究を指揮し、議論の構築、計算実験、検証、原稿改訂に ChatGPT を広く使用しました。"
+    ],
+    "rightsText": [
+      "原稿と翻訳は保有権利の範囲で CC BY 4.0、独自のソフトウェアと Lean ソースは Apache-2.0。第三者の条件は保持されます。",
+      "原稿と翻訳は保有権利の範囲で CC BY 4.0、独自のソフトウェアと Lean ソースは Apache-2.0。第三者の条件は保持されます。",
+      "独自の検証ソフトウェアは MIT、原稿と証明書データは CC BY 4.0。第三者の条件は保持されます。"
+    ],
+    "relatedText": [
+      "Myerson の問題と Leep–Myerson (1999) が出発点です。Öztürk (2026年12月6日) は固定法に対する一般的な漸近公式を報告し、本研究は n ≥ 6 における F₃ 上の達成される正確な値を示します。",
+      "既知のシェルピンスキー・カーペット公式を基準とし、その公式またはカーペット固有の証明法の優先性は主張しません。",
+      "公開版 1.0.0 の未解決の三つの区間の上界は引用文献に基づきます。"
+    ],
+    "changes": [
+      "正確な定理と形式証明を保持し、完全な古典的補遺、改訂された説明、文献と翻訳を追加しました。",
+      "構造、数え上げ、キング移動の結果を統合し、11 個の定理と設定済みの 17 個の Lean 対象を保持します。",
+      "最初の公開版。この版では三つの密度区間が未解決です。"
+    ],
+    "current": "現在の改訂版",
+    "previous": "以前の版",
+    "archives": "アーカイブはリリース保管先から直接ダウンロードされます。",
+    "back": "論文に戻る"
+  },
+  "zh-Hans": {
+    "related": "相关研究",
+    "ai": [
+      "本研究在 GPT-6.2 的大量协助下完成。",
+      "本研究在 GPT-6.2 的大量协助下完成。",
+      "署名作者指导研究；ChatGPT 广泛用于论证开发、计算实验、验证和手稿修订。"
+    ],
+    "rightsText": [
+      "原创手稿和译文在持有权利范围内采用 CC BY 4.0；原创软件和 Lean 源码采用 Apache-2.0。保留第三方条款。",
+      "原创手稿和译文在持有权利范围内采用 CC BY 4.0；原创软件和 Lean 源码采用 Apache-2.0。保留第三方条款。",
+      "原创验证软件采用 MIT；原创手稿和证书数据采用 CC BY 4.0。保留第三方条款。"
+    ],
+    "relatedText": [
+      "Myerson 的问题和 Leep–Myerson (1999) 是研究起点。Öztürk（2026年12月6日）给出固定模数的一般渐近公式；本文确定 n ≥ 6 时 F₃ 上可达到的精确值。",
+      "已知的谢尔宾斯基地毯公式是基准结果。不主张该公式或地毯专用证明方法的优先权。",
+      "公开版本 1.0.0 中三个未解决区间的上界来自所引文献。"
+    ],
+    "changes": [
+      "保留精确定理和形式证明快照，增加完整经典补充材料、修订论述、文献和译文。",
+      "合并结构、计数和王步网格结果，保留十一条定理及十七个配置的 Lean 目标。",
+      "首个公开版本；本版本中三个密度区间仍未解决。"
+    ],
+    "current": "当前修订版",
+    "previous": "旧版本",
+    "archives": "压缩包直接从发布存储下载。",
+    "back": "返回论文"
+  },
+  "zh-Hant": {
+    "related": "相關研究",
+    "ai": [
+      "本研究在 GPT-6.2 的大量協助下完成。",
+      "本研究在 GPT-6.2 的大量協助下完成。",
+      "署名作者指導研究；ChatGPT 廣泛用於論證開發、計算實驗、驗證和手稿修訂。"
+    ],
+    "rightsText": [
+      "原創手稿及譯文在持有權利範圍內採用 CC BY 4.0；原創軟體及 Lean 原始碼採用 Apache-2.0。保留第三方條款。",
+      "原創手稿及譯文在持有權利範圍內採用 CC BY 4.0；原創軟體及 Lean 原始碼採用 Apache-2.0。保留第三方條款。",
+      "原創驗證軟體採用 MIT；原創手稿及證書資料採用 CC BY 4.0。保留第三方條款。"
+    ],
+    "relatedText": [
+      "Myerson 的問題和 Leep–Myerson (1999) 是研究起點。Öztürk（2026年12月6日）提出固定模數的一般漸近公式；本文確定 n ≥ 6 時 F₃ 上可達到的精確值。",
+      "已知的謝爾賓斯基地毯公式是基準結果。不主張該公式或地毯專用證明方法的優先權。",
+      "公開版本 1.0.0 中三個未解決區間的上界來自所引文獻。"
+    ],
+    "changes": [
+      "保留精確定理和形式證明快照，增加完整經典補充資料、修訂論述、文獻及譯文。",
+      "合併結構、計數和王步網格結果，保留十一條定理及十七個配置的 Lean 目標。",
+      "首個公開版本；本版本中三個密度區間仍未解決。"
+    ],
+    "current": "目前修訂版",
+    "previous": "舊版本",
+    "archives": "壓縮檔直接從發行儲存下載。",
+    "back": "返回論文"
+  }
+}

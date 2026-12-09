@@ -1,0 +1,214 @@
+{
+  "@context": "https://schema.org",
+  "@id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+  "@type": "ScholarlyArticle",
+  "name": "Domination and Enumeration in Perforated Block Grids",
+  "headline": "Domination and Enumeration in Perforated Block Grids",
+  "author": {
+    "@id": "https://orcid.org/0009-0009-0068-8582",
+    "@type": "Person",
+    "name": "Timur Bakhodirkhodzhaev",
+    "sameAs": "https://orcid.org/0009-0009-0068-8582"
+  },
+  "url": "https://timurautomation.github.io/mathematical-proofs/domination/",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-08",
+  "version": "v3",
+  "abstract": "Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let $B$ be the number of blocks and let $\\gamma,i$ denote the ordinary and independent domination numbers. For full $w$-by-$h$ rectangles, $w,h\\ge3$, both numbers equal $2wh+1$ when $|w-h|\\le1$, and $2wh+2$ otherwise. A staircase criterion characterizes equality at $2B+1$ for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies $i-\\gamma\\ge\\lceil n/2\\rceil-2$ for every $n\\ge1$. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.\n\nFor full $m$-by-$m$ and $m$-by-$(m+1)$ rectangles, $m\\ge3$, the numbers of minimum independent dominating sets are $8m-12$ and $4m-4$, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least $2^{\\lfloor(h-8)/3\\rfloor}$ for $h\\ge8$. Separately, a three-column perforated king strip of height $3h$ has $\\gamma=i=h+1$ and exactly $\\max(2,h)$ minimum sets in each mode, $h\\ge1$. The proofs combine structural arguments with exact finite computations.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "usageInfo": "https://timurautomation.github.io/mathematical-proofs/domination/#rights",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, entry A291775 (including the conjecture and construction by A. Bickle).",
+      "url": "https://oeis.org/A291775"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "D. Gonçalves, A. Pinlou, M. Rao and S. Thomassé, The Domination Number of Grids, SIAM Journal on Discrete Mathematics 25 (2011), 1443–1453.",
+      "url": "https://doi.org/10.1137/11082574"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "S. Crevals and P. R. J. Östergård, Independent domination of grids, Discrete Mathematics 338 (2015), 1379–1384.",
+      "url": "https://doi.org/10.1016/j.disc.2015.02.015"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "S. Mertens, Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph, Journal of Integer Sequences 27 (2024), Article 24.7.6.",
+      "url": "https://cs.uwaterloo.ca/journals/JIS/VOL27/Mertens2/mertens12.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "S. Jahari and S. Alikhani, On the independent domination polynomial of a graph, Discrete Applied Mathematics 289 (2021), 416–426.",
+      "url": "https://doi.org/10.1016/j.dam.2020.10.019"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "L. Shan, H. Li and Z. Zhang, Domination number and minimum dominating sets in pseudofractal scale-free web and Sierpiński graph, Theoretical Computer Science 677 (2017), 12–30.",
+      "url": "https://doi.org/10.1016/j.tcs.2017.03.009"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "S. Wang and B. Wei, A note on the independent domination number versus the domination number in bipartite graphs, Czechoslovak Mathematical Journal 67 (2017), 533–536.",
+      "url": "https://doi.org/10.21136/CMJ.2017.0068-16"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "G. Brinkmann and S. Van Overberghe, Bounds for the ratio between the independent domination number and the domination number, preprint (2026).",
+      "url": "https://doi.org/10.48550/arXiv.2606.16698"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "J. A. Martínez, M. Mora, M. L. Puertas and J. Tejel, Domination in cylindrical graphs, Ars Mathematica Contemporanea 26 (2026), #P3.10.",
+      "url": "https://doi.org/10.26493/1855-3974.3608.fc9"
+    }
+  ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.24794960"
+  },
+  "sameAs": [
+    "https://doi.org/10.5281/zenodo.24794960",
+    "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208"
+  ],
+  "keywords": [
+    "domination number",
+    "independent domination",
+    "perforated block grids",
+    "minimum dominating sets",
+    "transfer matrices"
+  ],
+  "about": [
+    {
+      "@type": "DefinedTerm",
+      "name": "MSC 2020 05C69",
+      "termCode": "05C69",
+      "inDefinedTermSet": "https://msc2020.org/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "MSC 2020 05C30",
+      "termCode": "05C30",
+      "inDefinedTermSet": "https://msc2020.org/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "MSC 2020 05C85",
+      "termCode": "05C85",
+      "inDefinedTermSet": "https://msc2020.org/"
+    }
+  ],
+  "associatedMedia": [
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.tex",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.tex",
+      "encodingFormat": "application/x-tex",
+      "inLanguage": "en",
+      "name": "article_source",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/domination/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.tex",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.tex",
+      "encodingFormat": "application/x-tex",
+      "inLanguage": "ru",
+      "name": "article_source",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/domination/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf",
+      "encodingFormat": "application/pdf",
+      "inLanguage": "en",
+      "name": "article",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/domination/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.pdf",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.pdf",
+      "encodingFormat": "application/pdf",
+      "inLanguage": "ru",
+      "name": "article",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/domination/#rights"
+    }
+  ],
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/",
+      "inLanguage": "en",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/domination/article.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/ru/domination/",
+      "inLanguage": "ru",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/domination/reader.ru.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/es/domination/",
+      "inLanguage": "es",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/domination/reader.es.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/ja/domination/",
+      "inLanguage": "ja",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/domination/reader.ja.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/zh-Hans/domination/",
+      "inLanguage": "zh-Hans",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/domination/reader.zh-Hans.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/zh-Hant/domination/",
+      "inLanguage": "zh-Hant",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/domination/reader.zh-Hant.md",
+        "encodingFormat": "text/markdown"
+      }
+    }
+  ]
+}

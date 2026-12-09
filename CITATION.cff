@@ -4,3 +4,6 @@ message: Cite the individual paper and pinned source release rather than this in
 authors:
   - family-names: Bakhodirkhodzhaev
     given-names: Timur
+    orcid: https://orcid.org/0009-0009-0068-8582
+repository-code: https://github.com/TimurAutomation/mathematical-proofs
+url: https://timurautomation.github.io/mathematical-proofs/

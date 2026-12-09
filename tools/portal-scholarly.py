@@ -1,0 +1,127 @@
+"""Metadata adapter for the three exact manuscript sources. No publication side effects."""
+import re
+from html import escape
+from pathlib import Path
+from xml.etree import ElementTree as ET
+import json,importlib
+discovery=importlib.import_module('portal-discovery')
+SOURCE={
+ 'M10':{'en':'article.tex','ru':'translations/article.ru.tex'},
+ 'M11':{'en':'publication/unified/article.tex','ru':'publication/ru/article.ru.tex'},
+ 'M7':{'en':'paper.tex'}
+}
+MSC={'M10':['05B20','15B33','15B36'],'M11':['05C69','05C30','05C85'],'M7':[]}
+LABELS={
+ 'en':('Manuscript abstract','Statement guide','References','Original bibliography (English)','Research updates','Machine-readable research index','Overview'),
+ 'ru':('Аннотация рукописи','Навигатор по утверждениям','Литература','Оригинальная библиография (английский)','Обновления исследований','Машиночитаемый каталог','Обзор'),
+ 'es':('Resumen del manuscrito','Guía de enunciados','Referencias','Bibliografía original (inglés)','Actualizaciones','Índice de investigación legible por máquina','Resumen informativo'),
+ 'ja':('原稿の概要','命題ガイド','参考文献','原文の参考文献（英語）','研究の更新','機械可読の研究索引','研究の紹介'),
+ 'zh-Hans':('原稿摘要','命题指南','参考文献','原文参考文献（英语）','研究更新','机器可读研究索引','研究概述'),
+ 'zh-Hant':('原稿摘要','命題指南','參考文獻','原文參考文獻（英語）','研究更新','機器可讀研究索引','研究概述')
+}
+def abstract_md(raw,w,lang):
+ if w=='M7':
+  m=re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}',raw,re.S)
+ else:
+  marker='Abstract' if lang=='en' else 'Аннотация'
+  m=re.search(re.escape(r'\bfseries '+marker+r'}\par\smallskip\noindent')+r'(.*?)\\par(?:\\smallskip\\par)?\\endgroup\\smallskip',raw,re.S)
+ assert m,(w,lang,'abstract')
+ body=m[1].strip()
+ body=re.sub(r'\\par\s*', '\n\n',body)
+ body=re.sub(r'\\F(?![A-Za-z])',lambda _:r'\mathbb{F}_3',body)
+ body=body.replace(r'\ceil{3n/2}',r'\lceil 3n/2\rceil').replace(r'\ceil{\frac{4n}{3}}',r'\left\lceil\frac{4n}{3}\right\rceil')
+ body=re.sub(r'\\\[(.*?)\\\]',lambda m:'\n\n$$'+m[1].strip()+'$$\n\n',body,flags=re.S)
+ body=re.sub(r'\\\((.*?)\\\)',lambda m:'$'+m[1]+'$',body,flags=re.S)
+ assert not re.search(r'\\(?:F|ceil|par|begin|end)\b',body)
+ return body
+def refs(raw):
+ body=raw.split(r'\begin{thebibliography}',1)[1].split(r'\end{thebibliography}',1)[0]
+ items=re.split(r'\\bibitem\{([^}]+)\}\s*',body)[1:]
+ out=[]
+ for k,s in zip(items[::2],items[1::2]):
+  s=s.strip()
+  urls=re.findall(r'\\(?:href|url)\{(https?://[^}]+)\}',s)
+  # Retain exact original TeX and links. Readable rendering is a limited
+  # normalization of explicitly known bibliography syntax, not new citations.
+  t=re.sub(r'\\href\{[^}]+\}\{\\underline\{([^}]+)\}\}',lambda m:m[1] if m[1]=='A291775' or m[1].startswith('Article ') else '',s)
+  t=re.sub(r'\\url\{[^}]+\}', '',t)
+  t=re.sub(r'\\(?:emph|textbf)\{([^{}]+)\}',r'\1',t)
+  for a,b in [(r'\"O','Ö'),(r'\"o','ö'),(r'\"u','ü'),(r'\"a','ä'),(r'\c{c}','ç'),(r"\'e",'é'),(r"\'i",'í'),(r"\'n",'ń'),(r'{\aa}','å'),(r'\aa','å'),(r'\#','#'),(r'\(',' '),(r'\)',' ')]:
+   t=t.replace(a,b)
+  t=re.sub(r'\s+',' ',t).replace('--','–').strip()
+  t=re.sub(r'\s+([,.;])',r'\1',t)
+  t=re.sub(r'\.\s*;\s*\.','.',t)
+  t=re.sub(r'[;,\s.]+$','',t)+'.'
+  assert '\\' not in t,(k,t)
+  out.append({'key':k,'text':t,'urls':urls,'source_tex':s})
+ assert len(out) in (5,9)
+ return out
+def load(c,text):
+ w=c['w'];out={'abstracts':{},'sources':{},'keywords':{},'msc':MSC[w]}
+ for lang,n in SOURCE[w].items():
+  raw=text(c,c['ref'],n)
+  out['sources'][lang]={'path':n,'commit':c['ref']}
+  out['abstracts'][lang]=abstract_md(raw,w,lang)
+  k=re.search(r'\\textbf\{(?:Keywords[.:]|Ключевые слова[.:])\}\s*([^\n\\]+?)\.\s*\\par',raw)
+  if k:
+   words=[x.strip() for x in k[1].split(';')]
+   assert all(0<len(x)<110 and '\\' not in x for x in words)
+   out['keywords'][lang]=words
+  assert bool(k)==(w!='M7'),(w,lang,'keywords')
+  if lang=='en':out['references']=refs(raw)
+ return out
+def citation_markup(meta,lang,link,cur):
+ l=LABELS[lang]
+ return '<h3>'+escape(l[2])+'</h3><p class="source-note">'+escape(l[3])+'</p><ol class="resource-list scholarly-references" lang="en">'+''.join('<li>'+escape(x['text'])+(' · '+' · '.join(link(cur,u,'DOI' if 'doi.org/' in u else 'Source '+str(i+1)) for i,u in enumerate(x['urls'])) if x['urls'] else '')+'</li>' for x in meta['references'])+'</ol>'
+def bind_registration(c,d,row):
+ """Reject a wrong or unregistered DOI even if another edition has similar files."""
+ if (d.get('doi'),d.get('version'),d.get('release_url'),d.get('state'))!=(c.get('doi'),c['version'],c['release'],'findable'):
+  raise ValueError('Registration identity mismatch')
+ if row.get('doi_status')!='registered_findable' or row.get('doi_registered_utc')!=d.get('registered_utc') or not d.get('registered_utc'):
+  raise ValueError('Registration not confirmed')
+ if row.get('doi')!=d['doi'] or row.get('concept_doi')!=d.get('concept_doi') or d.get('concept_doi')==d['doi'] or d.get('doi_url')!='https://doi.org/'+d['doi']:
+  raise ValueError('Version/concept DOI mismatch')
+ def assets(xs):
+  if len({x['name'] for x in xs})!=len(xs) or not xs:raise ValueError('Ambiguous asset list')
+  return {x['name']:(x['size'],x['sha256']) for x in xs}
+ if assets(row['assets'])!=assets(d['assets']):raise ValueError('Registration asset identity mismatch')
+ return d
+
+def remaining_reader_context(overview,original):
+ """Remove only a verbatim manuscript abstract repeated at the start of the reader."""
+ if not original:return overview
+ tokens=original.split()
+ if not tokens:return overview
+ m=re.match(r'\s*'+r'\s+'.join(re.escape(t) for t in tokens)+r'(?=\s|$)',overview)
+ return overview[m.end():].lstrip() if m else overview
+
+def work_record(c,titles,site,author,orcid):
+ m=c['scholarly'];slug=c['slug'];url=site+slug+'/';pdf=site+slug+'/'+('paper.pdf' if c['w']=='M7' else 'Article.en.pdf')
+ # A reserved DOI is never emitted as a registered citation identifier.
+ a={'@id':url+'#work','@type':'ScholarlyArticle','name':titles[slug]['en'],'headline':titles[slug]['en'],'author':{'@id':'https://orcid.org/'+orcid,'@type':'Person','name':author,'sameAs':'https://orcid.org/'+orcid},'url':url,'datePublished':c['public'],'dateModified':c['rev'],'version':c['version'],'abstract':m['abstracts']['en'],'inLanguage':'en','isAccessibleForFree':True,'license':discovery.CC,'usageInfo':url+'#rights','encoding':{'@type':'MediaObject','contentUrl':pdf,'encodingFormat':'application/pdf'},'citation':[{'@type':'CreativeWork','name':x['text'],**({'url':x['urls'][0]} if x['urls'] else {})} for x in m['references']]}
+ if c.get('registration'):
+  d=c['registration'];a['identifier']={'@type':'PropertyValue','propertyID':'DOI','value':d['doi']};a['sameAs']=[d['doi_url'],d['release_url']]
+ if m['keywords'].get('en'):a['keywords']=m['keywords']['en']
+ if m['msc']:a['about']=[{'@type':'DefinedTerm','name':'MSC 2020 '+x,'termCode':x,'inDefinedTermSet':'https://msc2020.org/'} for x in m['msc']]
+ return a
+def artifacts(D,C,H,titles,site,author,orcid,langs,route,write,put):
+ def release_time(c,tag):return next(r['published_at'] for r in H[c['slug']] if r['tag']==tag)
+ records=[]
+ for slug,c in C.items():
+  m=c['scholarly'];record=work_record(c,titles,site,author,orcid)
+  records.append({'id':slug,'work':record,'status':'preprint','manuscript_date':c['first'],'release_published_at':release_time(c,c['tag']),'first_release_published_at':min(v['published_at'] for v in H[slug]),'first_work_published_at':min(v['published_at'] for v in H[slug] if v['published_at'][:10]==c['public'] and (slug!='domination' or v['tag']=='v3')),'version':c['version'],'doi':{'value':c['registration']['doi'],'status':'registered_findable','registered_utc':c['registration']['registered_utc'],'concept_doi':c['registration']['concept_doi'],'url':c['registration']['doi_url']} if c.get('registration') else None,'abstracts':m['abstracts'],'abstract_format':'markdown with TeX math','abstract_sources':m['sources'],'keywords':m['keywords'],'msc2020':m['msc'],'references':m['references'],'reader_pages':{l:site+route(l,slug).removesuffix('index.html') for l in langs},'repository':c['url'],'release':c['release'],'pdfs':[{'url':site+slug+'/'+a['name'],'sha256':a['sha256'],'bytes':a['size'],'language':'ru' if '.ru.' in a['name'] else 'en','role':'supplement' if a['name'].startswith('Supplement') else 'article'} for a in c['assets'] if a['name'].endswith('.pdf')]})
+ for r in records:
+  c=C[r['id']];r['discovery']=c['discovery'];discovery.metadata(c,r['work'],site,orcid,D,write)
+ index={'schema':'https://schema.org/ScholarlyArticle','site':site,'title':'Timur Automation','works':records,'note':'Three scholarly works, with localized readers and current exact PDF identities. Registered version DOIs identify the matching published manuscript. Earlier release-family dates are distinct from the current manuscript revision.'}
+ write(D/'research-index.json',json.dumps(index,ensure_ascii=False,indent=2)+'\n')
+ # Atom uses one entry per research work, stable ID across revisions.
+ ns='http://www.w3.org/2005/Atom';ET.register_namespace('',ns)
+ def el(parent,name,value=None,**attrs):
+  q=ET.SubElement(parent,'{'+ns+'}'+name,attrs);q.text=value;return q
+ root=ET.Element('{'+ns+'}feed');el(root,'id',site);el(root,'title','Timur Automation — research updates');el(root,'updated',max(max(r['release_published_at'],(r['doi'] or {}).get('registered_utc','')) for r in records))
+ el(root,'link',href=site);el(root,'link',href=site+'atom.xml',rel='self',type='application/atom+xml')
+ au=el(root,'author');el(au,'name',author);el(au,'uri','https://orcid.org/'+orcid)
+ for r in sorted(records,key=lambda r:r['work']['dateModified'],reverse=True):
+  w=r['work'];entry=el(root,'entry');el(entry,'id',w['@id']);el(entry,'title',w['name']);el(entry,'published',r['first_work_published_at']);el(entry,'updated',max(r['release_published_at'],(r['doi'] or {}).get('registered_utc','')));el(entry,'link',href=w['url']);el(entry,'summary',r['abstracts']['en']);el(entry,'category',term='preprint')
+ ET.indent(root,space='  ');put(D/'atom.xml',ET.tostring(root,encoding='utf-8',xml_declaration=True)+b'\n')
+ discovery.llms(D,records,site,write)

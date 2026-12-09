@@ -1,0 +1,100 @@
+{
+  "schema": "timur-automation/registered-publication-identities/v1",
+  "verified_utc": "2026-12-09T06:31:18.342651+00:00",
+  "works": {
+    "myerson": {
+      "doi": "10.5281/zenodo.24794302",
+      "concept_doi": "10.5281/zenodo.24794301",
+      "state": "findable",
+      "registered_utc": "2026-12-08T05:13:12.000Z",
+      "version": "1.0.3",
+      "title": "Sharp permutation-matrix support of semi-magic matrices over the field of three elements",
+      "release_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3",
+      "doi_url": "https://doi.org/10.5281/zenodo.24794302",
+      "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.24794302",
+      "archive_api": "https://zenodo.org/api/records/24794302",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 133911,
+          "sha256": "5c04a3e30e50c254ca2b250a3d07880e3dc570c9dd6fe38211b1e2f12b91dbfa",
+          "zenodo_checksum": "md5:d8290c48459c2a32fbb5b98455aa3494"
+        },
+        {
+          "name": "Article.ru.pdf",
+          "size": 212266,
+          "sha256": "4fb9dde6f4864f4a1ea7cfa8fdde05b8f62ab5f357da9949e97ae51691c47a83",
+          "zenodo_checksum": "md5:e4232fbf0ea7bebf2f2abd39b4210b61"
+        },
+        {
+          "name": "Myerson-Proof-Exports.zip",
+          "size": 44850033,
+          "sha256": "350615c95db02d3ecd819548bb890379e5774eafd670f38e0dd09f39a0c5a400",
+          "zenodo_checksum": "md5:6b3819ded3f22c7480cd45499f8c2fb7"
+        },
+        {
+          "name": "Myerson-Source-v1.0.3.zip",
+          "size": 1759865,
+          "sha256": "2024bcc17cf6daf4d015ab6e5c66c13456d5e3c10aba91ab64b36b3cdcc6c6f8",
+          "zenodo_checksum": "md5:bfe5e8a74482f56670e4f86ad876f875"
+        },
+        {
+          "name": "Supplement.en.pdf",
+          "size": 317807,
+          "sha256": "d474cf42fa9d659d4cf54363674339c82d423f55eb57be5de8d7511ec0fb23ac",
+          "zenodo_checksum": "md5:7bdbc27b102050d030562efc968edc04"
+        },
+        {
+          "name": "Supplement.ru.pdf",
+          "size": 406230,
+          "sha256": "ac696341db30da5bff56cfad6dd3d03f33e3f93814629adbeb67c4cc7158616a",
+          "zenodo_checksum": "md5:6f477a52e9904e061b0075d3f3ba93ea"
+        }
+      ]
+    },
+    "domination": {
+      "doi": "10.5281/zenodo.24794960",
+      "concept_doi": "10.5281/zenodo.24699662",
+      "state": "findable",
+      "registered_utc": "2026-12-08T05:13:33.000Z",
+      "version": "v3",
+      "title": "Domination and Enumeration in Perforated Block Grids",
+      "release_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208",
+      "doi_url": "https://doi.org/10.5281/zenodo.24794960",
+      "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.24794960",
+      "archive_api": "https://zenodo.org/api/records/24794960",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 158472,
+          "sha256": "5aa86cc01ee1fc5982c532dd1f5d34fec86c409b00e44b2f0991dad2a72f1b79",
+          "zenodo_checksum": "md5:734e7814ab317b8223b4d8b834e28873"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 81821,
+          "sha256": "2e7283f959b8129af75d00e3b518498b8567c0fc472cbcb59cb4a6afd412bf27",
+          "zenodo_checksum": "md5:43e4dbf849b8e1f7139ac39133be7c42"
+        },
+        {
+          "name": "Article.ru.pdf",
+          "size": 264258,
+          "sha256": "fffe5ffb190a89c24df260f16402f5fc073c6f2b5db29c6c56a4409cd28a33ac",
+          "zenodo_checksum": "md5:a0d87e4b345ce643c9bcbb35ec289749"
+        },
+        {
+          "name": "Domination-Proof-Exports-v1.1.0.zip",
+          "size": 58404174,
+          "sha256": "902e038d2ff024101d737153626f0274b144cde5fd7b154fba94d0e24306e019",
+          "zenodo_checksum": "md5:e0982e88c9468a2d16fe56a957ea704d"
+        },
+        {
+          "name": "Domination-Source-v3.zip",
+          "size": 4588124,
+          "sha256": "996bccf69c254d6bd1cb738e8b97cab7333a3362950220423bac94992fda0b1e",
+          "zenodo_checksum": "md5:c4ce06369c864fa3fe193f543ce85f00"
+        }
+      ]
+    }
+  }
+}

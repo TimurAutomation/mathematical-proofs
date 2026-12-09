@@ -1,0 +1,113 @@
+from pathlib import Path
+import argparse, concurrent.futures, functools, hashlib, http.server, json, re, threading, urllib.parse
+from html.parser import HTMLParser
+from playwright.sync_api import sync_playwright
+G=Path(__file__).resolve().parents[1];D=G/'docs'
+parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,required=True);args=parser.parse_args()
+out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
+m=json.loads((G/'portal-build-manifest.json').read_text(encoding='utf8'));H=json.loads((G/'tools/portal-release-history.json').read_text(encoding='utf8'))
+class Page(HTMLParser):
+ def __init__(self):super().__init__();self.ids=set();self.links=set();self.katex=0;self.h1=0;self.robots=None;self.lang=None;self.alts=set();self.duplicates=[]
+ def handle_starttag(self,t,a):
+  a=dict(a)
+  if 'id' in a:
+   if a['id'] in self.ids:self.duplicates.append(a['id'])
+   self.ids.add(a['id'])
+  if t in ('a','link','script'):
+   u=a.get('href',a.get('src'))
+   if u:self.links.add(u)
+  if 'katex' in a.get('class','').split():self.katex+=1
+  if t=='h1':self.h1+=1
+  if t=='html':self.lang=a.get('lang')
+  if t=='meta' and a.get('name')=='robots':self.robots=a.get('content')
+  if t=='link' and a.get('rel')=='alternate' and a.get('hreflang'):self.alts.add(a['hreflang'])
+integrity=__import__('importlib').import_module('portal-integrity')
+from xml.etree import ElementTree as ET
+base=json.loads((D/'research-index.json').read_bytes())['site']
+primary={integrity.site_file(D,base,e.text).relative_to(D).as_posix() for e in ET.parse(D/'sitemap.xml').findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+pages={}
+for p in m['generated_pages']:
+ q=Page();q.feed((D/p).read_text(encoding='utf8'));pages[p]=q
+ assert q.h1==1 and q.robots==integrity.robots_policy(m['discovery']['indexing'],p in primary),(p,q.h1,q.robots)
+bad=[];n=0
+for path,s in pages.items():
+ for u in s.links:
+  v=urllib.parse.urlsplit(u)
+  if v.scheme:continue
+  dest=((D/path).parent/urllib.parse.unquote(v.path)).resolve() if v.path else D/path
+  if not dest.is_file():bad.append((path,u,'missing'));continue
+  if v.fragment and dest.suffix=='.html':
+   k=dest.relative_to(D).as_posix();frag=urllib.parse.unquote(v.fragment)
+   match=re.fullmatch(r'L(\d+)(?:-L(\d+))?',frag);wanted=[frag] if not match else ['L'+x for x in match.groups() if x]
+   if k in pages and any(x not in pages[k].ids for x in wanted):bad.append((path,u,'anchor'))
+  n+=1
+assert not bad,bad[:10]
+assert sum(x.katex for x in pages.values())==m['math_count']
+assert not m['formula_render_errors'] and not m['unmapped_source_links']
+main=[p for p in pages if '/evidence/' not in p]
+assert len(main)==24
+for p in main:assert pages[p].alts=={'en','ru','es','ja','zh-Hans','zh-Hant','x-default'},p
+print('STATIC',len(pages),'pages',n,'internal links',m['math_count'],'math expressions',flush=True)
+class Handler(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(D)))
+threading.Thread(target=server.serve_forever,daemon=True).start();base='http://127.0.0.1:'+str(server.server_port)+'/'
+checks=[];journeys=[];pdfs=[]
+try:
+ with sync_playwright() as pw:
+  browser=pw.chromium.launch(headless=True)
+  for width,height in ((1440,1000),(390,844)):
+   ctx=browser.new_context(viewport={'width':width,'height':height},accept_downloads=True)
+   ctx.grant_permissions(['clipboard-read','clipboard-write'],origin=base.rstrip('/'))
+   ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(base) else route.abort())
+   page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+   for path in main:
+    page.goto(base+path,wait_until='load',timeout=20000)
+    page.evaluate('document.fonts.ready')
+    data=page.evaluate('''() => ({lang:document.documentElement.lang,overflow:document.documentElement.scrollWidth>innerWidth,math:document.querySelectorAll(".katex").length,missingFonts:[...document.fonts].filter(f=>f.status==="error").length,h1:document.querySelectorAll("h1").length})''')
+    assert not data['overflow'] and not data['missingFonts'] and data['h1']==1,(path,width,data)
+    assert data['math']==pages[path].katex,(path,width,data)
+    assert not errors,(path,errors)
+    checks.append({'page':path,'width':width,**data})
+    if path in ('index.html','ru/index.html','ru/myerson/index.html','es/domination/index.html','ja/identifying-codes/index.html','zh-Hant/myerson/index.html'):
+     page.screenshot(path=str(out/(path.replace('/','-')+'-'+str(width)+'.png')))
+   # A concrete end-to-end researcher journey.
+   page.goto(base+'myerson/index.html#result-2',wait_until='load')
+   page.locator('a[data-language="ru"]').click();page.wait_for_load_state('load');assert page.url.endswith('/ru/myerson/index.html#result-2'),page.url
+   page.locator('.other-langs summary').click();page.locator('a[data-language="es"]').click();page.wait_for_load_state('load');assert page.url.endswith('/es/myerson/index.html#result-2'),page.url
+   page.locator('a[data-language="ru"]').click();page.wait_for_load_state('load')
+   a=page.locator('#results a[href*="/evidence/"], #results a[href*="evidence/"]').first
+   a.click();page.wait_for_load_state('load');assert '/evidence/' in page.url and 'lang=ru' in page.url and 'from=result-1' in page.url,page.url
+   assert page.locator('.code-line.highlight').count()>0,page.url
+   assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),page.url
+   page.screenshot(path=str(out/f'proof-reader-{width}.png'))
+   page.locator('[data-portal-back]').click();page.wait_for_load_state('load');assert page.url.endswith('/ru/myerson/index.html#result-1'),page.url
+   page.locator('.article-nav a[href="#citation"]').click()
+   page.locator('.copy-bib').click()
+   page.wait_for_function('document.querySelector(".copy-status").textContent.length>0')
+   assert page.evaluate('navigator.clipboard.readText()').replace('\r\n','\n')==page.locator('#bibtex').text_content(), 'clipboard content mismatch beyond Windows line endings'
+   with page.expect_download() as info:page.locator('.citation-actions a[download]').click()
+   assert Path(info.value.path()).read_bytes()==(D/'myerson/citation.bib').read_bytes()
+   page.locator('.article-nav a[href="#history"]').click()
+   page.locator('#history details').nth(1).locator('summary').click()
+   assert page.locator('#history details').nth(1).locator('a[href$=".pdf"]').first.is_visible()
+   page.screenshot(path=str(out/f'history-{width}.png'))
+   assert not errors,errors
+   journeys.append({'width':width,'language_same_result':True,'proof_local_and_return':True,'bibtex_exact_clipboard':True,'bibtex_exact_download':True,'history_local_pdf':True})
+   print('BROWSER',width,'24 pages and researcher journey passed',flush=True)
+   ctx.close()
+  # Every original PDF is served from the same local origin and matches release SHA-256.
+  request=browser.new_context().request
+  for slug,versions in H.items():
+   for i,version in enumerate(versions):
+    for a in version['assets']:
+     if not a['name'].endswith('.pdf'):continue
+     path=slug+'/'+a['name'] if i==0 else slug+'/history/'+version['tag']+'/'+a['name']
+     response=request.get(base+path);raw=response.body()
+     assert response.ok and response.headers['content-type'].startswith('application/pdf') and raw.startswith(b'%PDF-') and len(raw)==a['size'] and 'sha256:'+hashlib.sha256(raw).hexdigest()==a['digest'],path
+     pdfs.append({'path':path,'sha256':a['digest'].split(':')[1]})
+  browser.close()
+finally:server.shutdown();server.server_close()
+receipt={'status':'PASS_LOCAL','pages':len(pages),'links_checked':n,'broken':bad,'math':m['math_count'],'duplicate_ids':[(p,q.duplicates) for p,q in pages.items() if q.duplicates],'viewport_checks':checks,'journeys':journeys,'pdfs':pdfs,'publication':'local_only'}
+(out/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+print('PASS',len(checks),'viewport checks;',len(journeys),'journeys;',len(pdfs),'exact PDF files',flush=True)

@@ -1,0 +1,28 @@
+# Timur Automation
+
+> Mathematical preprints, source manuscripts, exact statement readers and verification evidence. Localized readers are not separate publications.
+
+## Research papers
+- [Sharp permutation-matrix support of semi-magic matrices over the field of three elements](https://timurautomation.github.io/mathematical-proofs/myerson/article.md): 1.0.3; original abstract and statement reader. Full proof materials are linked within.
+  - [Canonical article](https://timurautomation.github.io/mathematical-proofs/myerson/) · [Version DOI](https://doi.org/10.5281/zenodo.24794302)
+  - [Metadata](https://timurautomation.github.io/mathematical-proofs/myerson/metadata.jsonld)
+  - [Statements](https://timurautomation.github.io/mathematical-proofs/myerson/statements.json)
+  - [Linkset](https://timurautomation.github.io/mathematical-proofs/myerson/linkset.json)
+- [Domination and Enumeration in Perforated Block Grids](https://timurautomation.github.io/mathematical-proofs/domination/article.md): v3; original abstract and statement reader. Full proof materials are linked within.
+  - [Canonical article](https://timurautomation.github.io/mathematical-proofs/domination/) · [Version DOI](https://doi.org/10.5281/zenodo.24794960)
+  - [Metadata](https://timurautomation.github.io/mathematical-proofs/domination/metadata.jsonld)
+  - [Statements](https://timurautomation.github.io/mathematical-proofs/domination/statements.json)
+  - [Linkset](https://timurautomation.github.io/mathematical-proofs/domination/linkset.json)
+- [Exact density and improved bounds for identifying codes in Archimedean grids](https://timurautomation.github.io/mathematical-proofs/identifying-codes/article.md): 1.0.0; original abstract and statement reader. Full proof materials are linked within.
+  - [Canonical article](https://timurautomation.github.io/mathematical-proofs/identifying-codes/)
+  - [Metadata](https://timurautomation.github.io/mathematical-proofs/identifying-codes/metadata.jsonld)
+  - [Statements](https://timurautomation.github.io/mathematical-proofs/identifying-codes/statements.json)
+  - [Linkset](https://timurautomation.github.io/mathematical-proofs/identifying-codes/linkset.json)
+
+## Machine-readable resources
+- [Research index](https://timurautomation.github.io/mathematical-proofs/research-index.json): three works, current asset hashes and exact version provenance.
+- [Combined English statement readers](https://timurautomation.github.io/mathematical-proofs/llms-full.txt): abstracts, statements, references and full proof links.
+- [Atom feed](https://timurautomation.github.io/mathematical-proofs/atom.xml): research updates.
+- [Sitemap](https://timurautomation.github.io/mathematical-proofs/sitemap.xml): localized reader URLs.
+
+Registered version DOIs in the index identify the corresponding public preprints; M07 has no registered DOI established. Inclusion here does not establish independent peer review.

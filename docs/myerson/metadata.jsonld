@@ -1,0 +1,255 @@
+{
+  "@context": "https://schema.org",
+  "@id": "https://timurautomation.github.io/mathematical-proofs/myerson/#work",
+  "@type": "ScholarlyArticle",
+  "name": "Sharp permutation-matrix support of semi-magic matrices over the field of three elements",
+  "headline": "Sharp permutation-matrix support of semi-magic matrices over the field of three elements",
+  "author": {
+    "@id": "https://orcid.org/0009-0009-0068-8582",
+    "@type": "Person",
+    "name": "Timur Bakhodirkhodzhaev",
+    "sameAs": "https://orcid.org/0009-0009-0068-8582"
+  },
+  "url": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-08",
+  "version": "1.0.3",
+  "abstract": "For a semi-magic matrix over the three-element field $\\mathbb{F}_3$, all row and column sums have a common value. Let $\\beta(A)$ denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is $A$. We determine the worst-case value $\\beta(n,3)$ exactly for every order $n\\ge6$:\n\n\n$$\\beta(n,3)=\\left\\lceil\\frac{4n}{3}\\right\\rceil.$$\n\n\nExplicit extremal matrices attain the bound. The upper bound follows from a reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement establishes the remaining cut inequalities, including the exceptional finite cases. This result improves the earlier general bound $2n$ and answers Myerson's question: $\\beta(A)\\le\\lceil 3n/2\\rceil$ in every positive order.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "usageInfo": "https://timurautomation.github.io/mathematical-proofs/myerson/#rights",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "G. Myerson, third question in Open problems which might benefit from computational experiments, MathOverflow, 11 August 2025.",
+      "url": "https://mathoverflow.net/a/499014"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "D. B. Leep and G. Myerson, Marriage, Magic, and Solitaire, American Mathematical Monthly 106 (1999), 419–429.",
+      "url": "https://doi.org/10.2307/2589146"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "A. A. Sagle, A Relationship between Semi-Magic Squares and Permutation Matrices, American Mathematical Monthly 64 (1957), 658–659.",
+      "url": "https://doi.org/10.2307/2309964"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "R. A. Brualdi and S. A. Meyer, A Gale–Berlekamp permutation-switching problem, European Journal of Combinatorics 44 (2015), 43–56.",
+      "url": "https://doi.org/10.1016/j.ejc.2014.09.005"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "R. A. Brualdi and S. A. Meyer, Combinatorial properties of integer matrices and integer matrices mod k, Linear and Multilinear Algebra 66 (2018), 1380–1402.",
+      "url": "https://doi.org/10.1080/03081087.2017.1356260"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "R. A. Brualdi and S. A. Meyer, Corrigendum: Combinatorial properties of integer matrices and integer matrices mod k, Linear and Multilinear Algebra 67 (2019), 647–648 (online 2 November 2018).",
+      "url": "https://doi.org/10.1080/03081087.2018.1538314"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "A. E. Guterman, O. V. Markova and S. D. Sochnev, Algebra of semimagic matrices and its length, J. Math. Sci. (N. Y.) 199 (2014), 400–413; Russian original, Zap. Nauchn. Sem. POMI 419 (2013), 52–76.",
+      "url": "https://doi.org/10.1007/s10958-014-1868-1"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "R. A. Brualdi and G. Dahl, Alternating sign matrices, extensions and related cones, Advances in Applied Mathematics 86 (2017), 19–49.",
+      "url": "https://doi.org/10.1016/j.aam.2016.12.001"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "M. Öztürk, Permutation length of semimagic matrices modulo m, preprint, 6 December 2026.",
+      "url": "https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf"
+    }
+  ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.24794302"
+  },
+  "sameAs": [
+    "https://doi.org/10.5281/zenodo.24794302",
+    "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3"
+  ],
+  "keywords": [
+    "semi-magic matrices",
+    "permutation matrix decomposition",
+    "finite fields",
+    "modulo 3",
+    "sparse linear combinations",
+    "Myerson's problem"
+  ],
+  "about": [
+    {
+      "@type": "DefinedTerm",
+      "name": "MSC 2020 05B20",
+      "termCode": "05B20",
+      "inDefinedTermSet": "https://msc2020.org/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "MSC 2020 15B33",
+      "termCode": "15B33",
+      "inDefinedTermSet": "https://msc2020.org/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "MSC 2020 15B36",
+      "termCode": "15B36",
+      "inDefinedTermSet": "https://msc2020.org/"
+    }
+  ],
+  "associatedMedia": [
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.tex",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.tex",
+      "encodingFormat": "application/x-tex",
+      "inLanguage": "en",
+      "name": "article_source",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/myerson/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.tex",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.tex",
+      "encodingFormat": "application/x-tex",
+      "inLanguage": "ru",
+      "name": "article_source",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/myerson/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.tex",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.tex",
+      "encodingFormat": "application/x-tex",
+      "inLanguage": "en",
+      "name": "supplement_source",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/myerson/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.tex",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.tex",
+      "encodingFormat": "application/x-tex",
+      "inLanguage": "ru",
+      "name": "supplement_source",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/myerson/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf",
+      "encodingFormat": "application/pdf",
+      "inLanguage": "en",
+      "name": "article",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/myerson/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.pdf",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.pdf",
+      "encodingFormat": "application/pdf",
+      "inLanguage": "ru",
+      "name": "article",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/myerson/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.pdf",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.pdf",
+      "encodingFormat": "application/pdf",
+      "inLanguage": "en",
+      "name": "supplement",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/myerson/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.pdf",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.pdf",
+      "encodingFormat": "application/pdf",
+      "inLanguage": "ru",
+      "name": "supplement",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/myerson/#rights"
+    }
+  ],
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+      "inLanguage": "en",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/article.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/ru/myerson/",
+      "inLanguage": "ru",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.ru.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/es/myerson/",
+      "inLanguage": "es",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.es.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/ja/myerson/",
+      "inLanguage": "ja",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.ja.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/zh-Hans/myerson/",
+      "inLanguage": "zh-Hans",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.zh-Hans.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/zh-Hant/myerson/",
+      "inLanguage": "zh-Hant",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.zh-Hant.md",
+        "encodingFormat": "text/markdown"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1096 @@
+{
+  "schema": "https://schema.org/ScholarlyArticle",
+  "site": "https://timurautomation.github.io/mathematical-proofs/",
+  "title": "Timur Automation",
+  "works": [
+    {
+      "id": "myerson",
+      "work": {
+        "@id": "https://timurautomation.github.io/mathematical-proofs/myerson/#work",
+        "@type": "ScholarlyArticle",
+        "name": "Sharp permutation-matrix support of semi-magic matrices over the field of three elements",
+        "headline": "Sharp permutation-matrix support of semi-magic matrices over the field of three elements",
+        "author": {
+          "@id": "https://orcid.org/0009-0009-0068-8582",
+          "@type": "Person",
+          "name": "Timur Bakhodirkhodzhaev",
+          "sameAs": "https://orcid.org/0009-0009-0068-8582"
+        },
+        "url": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-08",
+        "version": "1.0.3",
+        "abstract": "For a semi-magic matrix over the three-element field $\\mathbb{F}_3$, all row and column sums have a common value. Let $\\beta(A)$ denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is $A$. We determine the worst-case value $\\beta(n,3)$ exactly for every order $n\\ge6$:\n\n\n$$\\beta(n,3)=\\left\\lceil\\frac{4n}{3}\\right\\rceil.$$\n\n\nExplicit extremal matrices attain the bound. The upper bound follows from a reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement establishes the remaining cut inequalities, including the exceptional finite cases. This result improves the earlier general bound $2n$ and answers Myerson's question: $\\beta(A)\\le\\lceil 3n/2\\rceil$ in every positive order.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "usageInfo": "https://timurautomation.github.io/mathematical-proofs/myerson/#rights",
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf",
+          "encodingFormat": "application/pdf"
+        },
+        "citation": [
+          {
+            "@type": "CreativeWork",
+            "name": "G. Myerson, third question in Open problems which might benefit from computational experiments, MathOverflow, 11 August 2025.",
+            "url": "https://mathoverflow.net/a/499014"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "D. B. Leep and G. Myerson, Marriage, Magic, and Solitaire, American Mathematical Monthly 106 (1999), 419–429.",
+            "url": "https://doi.org/10.2307/2589146"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "A. A. Sagle, A Relationship between Semi-Magic Squares and Permutation Matrices, American Mathematical Monthly 64 (1957), 658–659.",
+            "url": "https://doi.org/10.2307/2309964"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "R. A. Brualdi and S. A. Meyer, A Gale–Berlekamp permutation-switching problem, European Journal of Combinatorics 44 (2015), 43–56.",
+            "url": "https://doi.org/10.1016/j.ejc.2014.09.005"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "R. A. Brualdi and S. A. Meyer, Combinatorial properties of integer matrices and integer matrices mod k, Linear and Multilinear Algebra 66 (2018), 1380–1402.",
+            "url": "https://doi.org/10.1080/03081087.2017.1356260"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "R. A. Brualdi and S. A. Meyer, Corrigendum: Combinatorial properties of integer matrices and integer matrices mod k, Linear and Multilinear Algebra 67 (2019), 647–648 (online 2 November 2018).",
+            "url": "https://doi.org/10.1080/03081087.2018.1538314"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "A. E. Guterman, O. V. Markova and S. D. Sochnev, Algebra of semimagic matrices and its length, J. Math. Sci. (N. Y.) 199 (2014), 400–413; Russian original, Zap. Nauchn. Sem. POMI 419 (2013), 52–76.",
+            "url": "https://doi.org/10.1007/s10958-014-1868-1"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "R. A. Brualdi and G. Dahl, Alternating sign matrices, extensions and related cones, Advances in Applied Mathematics 86 (2017), 19–49.",
+            "url": "https://doi.org/10.1016/j.aam.2016.12.001"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "M. Öztürk, Permutation length of semimagic matrices modulo m, preprint, 6 December 2026.",
+            "url": "https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf"
+          }
+        ],
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "DOI",
+          "value": "10.5281/zenodo.24794302"
+        },
+        "sameAs": [
+          "https://doi.org/10.5281/zenodo.24794302",
+          "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3"
+        ],
+        "keywords": [
+          "semi-magic matrices",
+          "permutation matrix decomposition",
+          "finite fields",
+          "modulo 3",
+          "sparse linear combinations",
+          "Myerson's problem"
+        ],
+        "about": [
+          {
+            "@type": "DefinedTerm",
+            "name": "MSC 2020 05B20",
+            "termCode": "05B20",
+            "inDefinedTermSet": "https://msc2020.org/"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "MSC 2020 15B33",
+            "termCode": "15B33",
+            "inDefinedTermSet": "https://msc2020.org/"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "MSC 2020 15B36",
+            "termCode": "15B36",
+            "inDefinedTermSet": "https://msc2020.org/"
+          }
+        ]
+      },
+      "status": "preprint",
+      "manuscript_date": "2026-12-03",
+      "release_published_at": "2026-12-08T01:40:08Z",
+      "first_release_published_at": "2026-12-03T14:16:29Z",
+      "first_work_published_at": "2026-12-03T14:16:29Z",
+      "version": "1.0.3",
+      "doi": {
+        "value": "10.5281/zenodo.24794302",
+        "status": "registered_findable",
+        "registered_utc": "2026-12-08T05:13:12.000Z",
+        "concept_doi": "10.5281/zenodo.24794301",
+        "url": "https://doi.org/10.5281/zenodo.24794302"
+      },
+      "abstracts": {
+        "en": "For a semi-magic matrix over the three-element field $\\mathbb{F}_3$, all row and column sums have a common value. Let $\\beta(A)$ denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is $A$. We determine the worst-case value $\\beta(n,3)$ exactly for every order $n\\ge6$:\n\n\n$$\\beta(n,3)=\\left\\lceil\\frac{4n}{3}\\right\\rceil.$$\n\n\nExplicit extremal matrices attain the bound. The upper bound follows from a reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement establishes the remaining cut inequalities, including the exceptional finite cases. This result improves the earlier general bound $2n$ and answers Myerson's question: $\\beta(A)\\le\\lceil 3n/2\\rceil$ in every positive order.",
+        "ru": "У полумагической матрицы над полем из трёх элементов $\\mathbb{F}_3$ суммы всех строк и столбцов равны одному и тому же элементу поля. Через $\\beta(A)$ обозначим наименьшее число различных перестановочных матриц с ненулевыми коэффициентами, линейная комбинация которых равна $A$. Находим точное максимальное значение $\\beta(n,3)$ по всем таким матрицам для каждого порядка $n\\ge6$:\n\n\n$$\\beta(n,3)=\\left\\lceil\\frac{4n}{3}\\right\\rceil.$$\n\n\nЯвно построенные экстремальные матрицы достигают этой границы. Верхняя оценка получается переходом к знаковым спискам перестановок и целочисленным подъёмам с последующим применением целочисленных потоков в двудольных сетях и округления по категориям. В исключительных случаях дефицитный разрез выделяет конфигурацию повторяющихся строк; изменение числа слагаемых каждого знака и распределение сбалансированных поправок позволяют построить допустимый фактор. В математическом приложении доказаны оставшиеся неравенства разрезов, включая исключительные конечные случаи. Результат улучшает прежнюю общую оценку $2n$ и отвечает на вопрос Мейерсона: $\\beta(A)\\le\\lceil 3n/2\\rceil$ для каждого положительного порядка."
+      },
+      "abstract_format": "markdown with TeX math",
+      "abstract_sources": {
+        "en": {
+          "path": "article.tex",
+          "commit": "d5090e95d5479057b20c24ab39fd340489c92ac3"
+        },
+        "ru": {
+          "path": "translations/article.ru.tex",
+          "commit": "d5090e95d5479057b20c24ab39fd340489c92ac3"
+        }
+      },
+      "keywords": {
+        "en": [
+          "semi-magic matrices",
+          "permutation matrix decomposition",
+          "finite fields",
+          "modulo 3",
+          "sparse linear combinations",
+          "Myerson's problem"
+        ],
+        "ru": [
+          "полумагические матрицы",
+          "разложение по перестановочным матрицам",
+          "конечные поля",
+          "арифметика по модулю 3",
+          "разреженные линейные комбинации",
+          "задача Мейерсона"
+        ]
+      },
+      "msc2020": [
+        "05B20",
+        "15B33",
+        "15B36"
+      ],
+      "references": [
+        {
+          "key": "myerson",
+          "text": "G. Myerson, third question in Open problems which might benefit from computational experiments, MathOverflow, 11 August 2025.",
+          "urls": [
+            "https://mathoverflow.net/a/499014"
+          ],
+          "source_tex": "G. Myerson, third question in Open problems which might benefit from computational experiments, MathOverflow, 11 August 2025. \\href{https://mathoverflow.net/a/499014}{\\underline{Original question}}."
+        },
+        {
+          "key": "leep",
+          "text": "D. B. Leep and G. Myerson, Marriage, Magic, and Solitaire, American Mathematical Monthly 106 (1999), 419–429.",
+          "urls": [
+            "https://doi.org/10.2307/2589146"
+          ],
+          "source_tex": "D. B. Leep and G. Myerson, Marriage, Magic, and Solitaire, \\emph{American Mathematical Monthly} \\textbf{106} (1999), 419--429. \\href{https://doi.org/10.2307/2589146}{\\underline{DOI}}."
+        },
+        {
+          "key": "sagle",
+          "text": "A. A. Sagle, A Relationship between Semi-Magic Squares and Permutation Matrices, American Mathematical Monthly 64 (1957), 658–659.",
+          "urls": [
+            "https://doi.org/10.2307/2309964"
+          ],
+          "source_tex": "A. A. Sagle, A Relationship between Semi-Magic Squares and Permutation Matrices, \\emph{American Mathematical Monthly} \\textbf{64} (1957), 658--659. \\href{https://doi.org/10.2307/2309964}{\\underline{DOI}}."
+        },
+        {
+          "key": "switching",
+          "text": "R. A. Brualdi and S. A. Meyer, A Gale–Berlekamp permutation-switching problem, European Journal of Combinatorics 44 (2015), 43–56.",
+          "urls": [
+            "https://doi.org/10.1016/j.ejc.2014.09.005"
+          ],
+          "source_tex": "R. A. Brualdi and S. A. Meyer, A Gale--Berlekamp permutation-switching problem, \\emph{European Journal of Combinatorics} \\textbf{44} (2015), 43--56. \\href{https://doi.org/10.1016/j.ejc.2014.09.005}{\\underline{DOI}}."
+        },
+        {
+          "key": "brualdi",
+          "text": "R. A. Brualdi and S. A. Meyer, Combinatorial properties of integer matrices and integer matrices mod k, Linear and Multilinear Algebra 66 (2018), 1380–1402.",
+          "urls": [
+            "https://doi.org/10.1080/03081087.2017.1356260"
+          ],
+          "source_tex": "R. A. Brualdi and S. A. Meyer, Combinatorial properties of integer matrices and integer matrices mod \\(k\\), \\emph{Linear and Multilinear Algebra} \\textbf{66} (2018), 1380--1402. \\href{https://doi.org/10.1080/03081087.2017.1356260}{\\underline{DOI}}."
+        },
+        {
+          "key": "correction",
+          "text": "R. A. Brualdi and S. A. Meyer, Corrigendum: Combinatorial properties of integer matrices and integer matrices mod k, Linear and Multilinear Algebra 67 (2019), 647–648 (online 2 November 2018).",
+          "urls": [
+            "https://doi.org/10.1080/03081087.2018.1538314"
+          ],
+          "source_tex": "R. A. Brualdi and S. A. Meyer, Corrigendum: Combinatorial properties of integer matrices and integer matrices mod \\(k\\), \\emph{Linear and Multilinear Algebra} \\textbf{67} (2019), 647--648 (online 2 November 2018). \\href{https://doi.org/10.1080/03081087.2018.1538314}{\\underline{DOI}}."
+        },
+        {
+          "key": "guterman",
+          "text": "A. E. Guterman, O. V. Markova and S. D. Sochnev, Algebra of semimagic matrices and its length, J. Math. Sci. (N. Y.) 199 (2014), 400–413; Russian original, Zap. Nauchn. Sem. POMI 419 (2013), 52–76.",
+          "urls": [
+            "https://doi.org/10.1007/s10958-014-1868-1"
+          ],
+          "source_tex": "A. E. Guterman, O. V. Markova and S. D. Sochnev, Algebra of semimagic matrices and its length, \\emph{J. Math. Sci. (N. Y.)} \\textbf{199} (2014), 400--413; Russian original, Zap. Nauchn. Sem. POMI 419 (2013), 52--76. \\href{https://doi.org/10.1007/s10958-014-1868-1}{\\underline{DOI}}."
+        },
+        {
+          "key": "dahl",
+          "text": "R. A. Brualdi and G. Dahl, Alternating sign matrices, extensions and related cones, Advances in Applied Mathematics 86 (2017), 19–49.",
+          "urls": [
+            "https://doi.org/10.1016/j.aam.2016.12.001"
+          ],
+          "source_tex": "R. A. Brualdi and G. Dahl, Alternating sign matrices, extensions and related cones, \\emph{Advances in Applied Mathematics} \\textbf{86} (2017), 19--49. \\href{https://doi.org/10.1016/j.aam.2016.12.001}{\\underline{DOI}}."
+        },
+        {
+          "key": "ozturk",
+          "text": "M. Öztürk, Permutation length of semimagic matrices modulo m, preprint, 6 December 2026.",
+          "urls": [
+            "https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf"
+          ],
+          "source_tex": "M. \\\"Ozt\\\"urk, Permutation length of semimagic matrices modulo \\(m\\), preprint, 6 December 2026. \\href{https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf}{\\underline{Full preprint (PDF)}}."
+        }
+      ],
+      "reader_pages": {
+        "en": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+        "ru": "https://timurautomation.github.io/mathematical-proofs/ru/myerson/",
+        "es": "https://timurautomation.github.io/mathematical-proofs/es/myerson/",
+        "ja": "https://timurautomation.github.io/mathematical-proofs/ja/myerson/",
+        "zh-Hans": "https://timurautomation.github.io/mathematical-proofs/zh-Hans/myerson/",
+        "zh-Hant": "https://timurautomation.github.io/mathematical-proofs/zh-Hant/myerson/"
+      },
+      "repository": "https://github.com/TimurAutomation/myerson-permutation-matrix-support",
+      "release": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3",
+      "pdfs": [
+        {
+          "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf",
+          "sha256": "5c04a3e30e50c254ca2b250a3d07880e3dc570c9dd6fe38211b1e2f12b91dbfa",
+          "bytes": 133911,
+          "language": "en",
+          "role": "article"
+        },
+        {
+          "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.pdf",
+          "sha256": "4fb9dde6f4864f4a1ea7cfa8fdde05b8f62ab5f357da9949e97ae51691c47a83",
+          "bytes": 212266,
+          "language": "ru",
+          "role": "article"
+        },
+        {
+          "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.pdf",
+          "sha256": "d474cf42fa9d659d4cf54363674339c82d423f55eb57be5de8d7511ec0fb23ac",
+          "bytes": 317807,
+          "language": "en",
+          "role": "supplement"
+        },
+        {
+          "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.pdf",
+          "sha256": "ac696341db30da5bff56cfad6dd3d03f33e3f93814629adbeb67c4cc7158616a",
+          "bytes": 406230,
+          "language": "ru",
+          "role": "supplement"
+        }
+      ],
+      "discovery": {
+        "assets": [
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.tex",
+            "role": "article_source",
+            "language": "en",
+            "media_type": "application/x-tex",
+            "sha256": "697b26259acc80bd1bb710f6d2ae7fb5ccf8e41b7189acc1d37f79715464b9c5",
+            "bytes": 47928,
+            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "source_path": "article.tex",
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.tex",
+            "role": "article_source",
+            "language": "ru",
+            "media_type": "application/x-tex",
+            "sha256": "71f1598fc73a73588354d42972e8c29720ca45dda31363ca58be4fdc4d9c36ab",
+            "bytes": 74934,
+            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "source_path": "translations/article.ru.tex",
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.tex",
+            "role": "supplement_source",
+            "language": "en",
+            "media_type": "application/x-tex",
+            "sha256": "b1dbc7022389827f2d479007e273f0e4561d60c421188fcb6d8c6bc470462ad5",
+            "bytes": 165934,
+            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "source_path": "supplement.tex",
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.tex",
+            "role": "supplement_source",
+            "language": "ru",
+            "media_type": "application/x-tex",
+            "sha256": "d6cec6034113f8b2b18ea8ec7679bd689b79017ca8984219becc216cd8fbca48",
+            "bytes": 290458,
+            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "source_path": "translations/supplement.ru.tex",
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf",
+            "role": "article",
+            "language": "en",
+            "media_type": "application/pdf",
+            "sha256": "5c04a3e30e50c254ca2b250a3d07880e3dc570c9dd6fe38211b1e2f12b91dbfa",
+            "bytes": 133911,
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.pdf",
+            "role": "article",
+            "language": "ru",
+            "media_type": "application/pdf",
+            "sha256": "4fb9dde6f4864f4a1ea7cfa8fdde05b8f62ab5f357da9949e97ae51691c47a83",
+            "bytes": 212266,
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.pdf",
+            "role": "supplement",
+            "language": "en",
+            "media_type": "application/pdf",
+            "sha256": "d474cf42fa9d659d4cf54363674339c82d423f55eb57be5de8d7511ec0fb23ac",
+            "bytes": 317807,
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.pdf",
+            "role": "supplement",
+            "language": "ru",
+            "media_type": "application/pdf",
+            "sha256": "ac696341db30da5bff56cfad6dd3d03f33e3f93814629adbeb67c4cc7158616a",
+            "bytes": 406230,
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "readers": [
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/article.md",
+            "role": "statement_reader",
+            "language": "en",
+            "media_type": "text/markdown",
+            "sha256": "b6ce70bf0e25f1813e75907f7d77d3e0a98d83ba119e12011db6b7638c1023f0",
+            "bytes": 15021,
+            "source_path": "translations/README.en.md",
+            "source_sha256": "35bc90302e3da91c30c28e3e5ff76cf126bcdb9465d603aa3688aae8f6807a53",
+            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "scope": "original_manuscript_abstract",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/myerson/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.ru.md",
+            "role": "statement_reader",
+            "language": "ru",
+            "media_type": "text/markdown",
+            "sha256": "c7bee4c8114b20d0b37f194ecbdcacf25c9da223bc76f6288211cd0167d8e9b2",
+            "bytes": 23837,
+            "source_path": "translations/README.ru.md",
+            "source_sha256": "1eb85fdac173b81a5ce5f19eab5de51207bd957e51b4c50090288500375a3748",
+            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "scope": "original_manuscript_abstract",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/ru/myerson/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.es.md",
+            "role": "statement_reader",
+            "language": "es",
+            "media_type": "text/markdown",
+            "sha256": "aafe3e8919f28d71b5df3e5bf1058acec9140e447938577672c4dec454ef0d45",
+            "bytes": 14877,
+            "source_path": "translations/README.es.md",
+            "source_sha256": "1ef5ee7dfb321f867e54fbbcdc1bd382fe3e4a8f96843a8821094027a92ab8c6",
+            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "scope": "localized_overview",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/es/myerson/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.ja.md",
+            "role": "statement_reader",
+            "language": "ja",
+            "media_type": "text/markdown",
+            "sha256": "9389d8114f347c2f6a51b767d6b683b99bafe8629cc20e1d7e141698c153e7c6",
+            "bytes": 14931,
+            "source_path": "translations/README.ja.md",
+            "source_sha256": "94747adc8c3f9f2a7908a33d0fc84c42059a2fbc5f6711783d26af08ece018d3",
+            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "scope": "localized_overview",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/ja/myerson/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.zh-Hans.md",
+            "role": "statement_reader",
+            "language": "zh-Hans",
+            "media_type": "text/markdown",
+            "sha256": "b1679e0813442ba2fb070c2346c018797dc3154c5e764ca930f5873bc97bdeab",
+            "bytes": 13494,
+            "source_path": "translations/README.zh-Hans.md",
+            "source_sha256": "7f60a0a3f6535067ed465835d1e54d64e5a2c85d345d95376e7701534f37e300",
+            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "scope": "localized_overview",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/zh-Hans/myerson/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/myerson/reader.zh-Hant.md",
+            "role": "statement_reader",
+            "language": "zh-Hant",
+            "media_type": "text/markdown",
+            "sha256": "bc81c2ceaa37d60810a4abe1c30e61c0b5c1e25b37390d892740963bedf236b3",
+            "bytes": 13596,
+            "source_path": "translations/README.zh-Hant.md",
+            "source_sha256": "e2573b0d640de751639b391213d76c44ad13e20ec209f2e6b4345ca9b3bff3e2",
+            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "scope": "localized_overview",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/zh-Hant/myerson/"
+          }
+        ],
+        "statements_url": "https://timurautomation.github.io/mathematical-proofs/myerson/statements.json",
+        "metadata_url": "https://timurautomation.github.io/mathematical-proofs/myerson/metadata.jsonld",
+        "linkset_url": "https://timurautomation.github.io/mathematical-proofs/myerson/linkset.json",
+        "work_id": "https://timurautomation.github.io/mathematical-proofs/myerson/#work",
+        "version_id": "https://timurautomation.github.io/mathematical-proofs/myerson/#version-v1.0.3-d5090e95d5479057b20c24ab39fd340489c92ac3",
+        "statement_count": 12
+      }
+    },
+    {
+      "id": "domination",
+      "work": {
+        "@id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+        "@type": "ScholarlyArticle",
+        "name": "Domination and Enumeration in Perforated Block Grids",
+        "headline": "Domination and Enumeration in Perforated Block Grids",
+        "author": {
+          "@id": "https://orcid.org/0009-0009-0068-8582",
+          "@type": "Person",
+          "name": "Timur Bakhodirkhodzhaev",
+          "sameAs": "https://orcid.org/0009-0009-0068-8582"
+        },
+        "url": "https://timurautomation.github.io/mathematical-proofs/domination/",
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-08",
+        "version": "v3",
+        "abstract": "Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let $B$ be the number of blocks and let $\\gamma,i$ denote the ordinary and independent domination numbers. For full $w$-by-$h$ rectangles, $w,h\\ge3$, both numbers equal $2wh+1$ when $|w-h|\\le1$, and $2wh+2$ otherwise. A staircase criterion characterizes equality at $2B+1$ for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies $i-\\gamma\\ge\\lceil n/2\\rceil-2$ for every $n\\ge1$. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.\n\nFor full $m$-by-$m$ and $m$-by-$(m+1)$ rectangles, $m\\ge3$, the numbers of minimum independent dominating sets are $8m-12$ and $4m-4$, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least $2^{\\lfloor(h-8)/3\\rfloor}$ for $h\\ge8$. Separately, a three-column perforated king strip of height $3h$ has $\\gamma=i=h+1$ and exactly $\\max(2,h)$ minimum sets in each mode, $h\\ge1$. The proofs combine structural arguments with exact finite computations.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "usageInfo": "https://timurautomation.github.io/mathematical-proofs/domination/#rights",
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf",
+          "encodingFormat": "application/pdf"
+        },
+        "citation": [
+          {
+            "@type": "CreativeWork",
+            "name": "OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, entry A291775 (including the conjecture and construction by A. Bickle).",
+            "url": "https://oeis.org/A291775"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "D. Gonçalves, A. Pinlou, M. Rao and S. Thomassé, The Domination Number of Grids, SIAM Journal on Discrete Mathematics 25 (2011), 1443–1453.",
+            "url": "https://doi.org/10.1137/11082574"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "S. Crevals and P. R. J. Östergård, Independent domination of grids, Discrete Mathematics 338 (2015), 1379–1384.",
+            "url": "https://doi.org/10.1016/j.disc.2015.02.015"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "S. Mertens, Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph, Journal of Integer Sequences 27 (2024), Article 24.7.6.",
+            "url": "https://cs.uwaterloo.ca/journals/JIS/VOL27/Mertens2/mertens12.html"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "S. Jahari and S. Alikhani, On the independent domination polynomial of a graph, Discrete Applied Mathematics 289 (2021), 416–426.",
+            "url": "https://doi.org/10.1016/j.dam.2020.10.019"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "L. Shan, H. Li and Z. Zhang, Domination number and minimum dominating sets in pseudofractal scale-free web and Sierpiński graph, Theoretical Computer Science 677 (2017), 12–30.",
+            "url": "https://doi.org/10.1016/j.tcs.2017.03.009"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "S. Wang and B. Wei, A note on the independent domination number versus the domination number in bipartite graphs, Czechoslovak Mathematical Journal 67 (2017), 533–536.",
+            "url": "https://doi.org/10.21136/CMJ.2017.0068-16"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "G. Brinkmann and S. Van Overberghe, Bounds for the ratio between the independent domination number and the domination number, preprint (2026).",
+            "url": "https://doi.org/10.48550/arXiv.2606.16698"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "J. A. Martínez, M. Mora, M. L. Puertas and J. Tejel, Domination in cylindrical graphs, Ars Mathematica Contemporanea 26 (2026), #P3.10.",
+            "url": "https://doi.org/10.26493/1855-3974.3608.fc9"
+          }
+        ],
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "DOI",
+          "value": "10.5281/zenodo.24794960"
+        },
+        "sameAs": [
+          "https://doi.org/10.5281/zenodo.24794960",
+          "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208"
+        ],
+        "keywords": [
+          "domination number",
+          "independent domination",
+          "perforated block grids",
+          "minimum dominating sets",
+          "transfer matrices"
+        ],
+        "about": [
+          {
+            "@type": "DefinedTerm",
+            "name": "MSC 2020 05C69",
+            "termCode": "05C69",
+            "inDefinedTermSet": "https://msc2020.org/"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "MSC 2020 05C30",
+            "termCode": "05C30",
+            "inDefinedTermSet": "https://msc2020.org/"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "MSC 2020 05C85",
+            "termCode": "05C85",
+            "inDefinedTermSet": "https://msc2020.org/"
+          }
+        ]
+      },
+      "status": "preprint",
+      "manuscript_date": "2026-11-30",
+      "release_published_at": "2026-12-08T01:40:27Z",
+      "first_release_published_at": "2026-12-01T03:02:28Z",
+      "first_work_published_at": "2026-12-03T22:37:58Z",
+      "version": "v3",
+      "doi": {
+        "value": "10.5281/zenodo.24794960",
+        "status": "registered_findable",
+        "registered_utc": "2026-12-08T05:13:33.000Z",
+        "concept_doi": "10.5281/zenodo.24699662",
+        "url": "https://doi.org/10.5281/zenodo.24794960"
+      },
+      "abstracts": {
+        "en": "Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let $B$ be the number of blocks and let $\\gamma,i$ denote the ordinary and independent domination numbers. For full $w$-by-$h$ rectangles, $w,h\\ge3$, both numbers equal $2wh+1$ when $|w-h|\\le1$, and $2wh+2$ otherwise. A staircase criterion characterizes equality at $2B+1$ for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies $i-\\gamma\\ge\\lceil n/2\\rceil-2$ for every $n\\ge1$. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.\n\nFor full $m$-by-$m$ and $m$-by-$(m+1)$ rectangles, $m\\ge3$, the numbers of minimum independent dominating sets are $8m-12$ and $4m-4$, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least $2^{\\lfloor(h-8)/3\\rfloor}$ for $h\\ge8$. Separately, a three-column perforated king strip of height $3h$ has $\\gamma=i=h+1$ and exactly $\\max(2,h)$ minimum sets in each mode, $h\\ge1$. The proofs combine structural arguments with exact finite computations.",
+        "ru": "Каждая занятая клетка конечной квадратной решётки заменяется восьмивершинным циклом; соседние блоки соединяются тремя рёбрами. Пусть $B$ — число блоков, а $\\gamma,i$ — числа обычного и независимого доминирования. Для полных прямоугольников $w$ на $h$, $w,h\\ge3$, оба числа равны $2wh+1$ при $|w-h|\\le1$ и $2wh+2$ в остальных случаях. Для полных рамок с ровно одним истоком и одним стоком в каждом диагональном направлении найден ступенчатый критерий равенства $2B+1$. Построено связное семейство полных рамок ширины 11 (без условия единственности), в котором $i-\\gamma\\ge\\lceil n/2\\rceil-2$ при каждом $n\\ge1$. Точная рекурсия по строкам вычисляет оба минимума и число достигающих их множеств для произвольных конечных масок.\n\nДля полных квадратов $m$ на $m$ и прямоугольников $m$ на $m+1$, $m\\ge3$, число наименьших независимых доминирующих множеств равно соответственно $8m-12$ и $4m-4$. В ряде узких полос числа оптимальных множеств стабилизируются; при ширине четыре число обычных наименьших множеств не меньше $2^{\\lfloor(h-8)/3\\rfloor}$ при $h\\ge8$. Отдельно рассмотрена перфорированная полоса графа ходов короля из трёх столбцов высотой $3h$: $\\gamma=i=h+1$, в каждом режиме имеется ровно $\\max(2,h)$ наименьших множеств, $h\\ge1$. В доказательствах структурные рассуждения сочетаются с точными конечными вычислениями."
+      },
+      "abstract_format": "markdown with TeX math",
+      "abstract_sources": {
+        "en": {
+          "path": "publication/unified/article.tex",
+          "commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e"
+        },
+        "ru": {
+          "path": "publication/ru/article.ru.tex",
+          "commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e"
+        }
+      },
+      "keywords": {
+        "en": [
+          "domination number",
+          "independent domination",
+          "perforated block grids",
+          "minimum dominating sets",
+          "transfer matrices"
+        ],
+        "ru": [
+          "число доминирования",
+          "независимое доминирование",
+          "перфорированные блочные решётки",
+          "наименьшие доминирующие множества",
+          "матрицы переноса"
+        ]
+      },
+      "msc2020": [
+        "05C69",
+        "05C30",
+        "05C85"
+      ],
+      "references": [
+        {
+          "key": "bickle",
+          "text": "OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, entry A291775 (including the conjecture and construction by A. Bickle).",
+          "urls": [
+            "https://oeis.org/A291775"
+          ],
+          "source_tex": "OEIS Foundation Inc., \\emph{The On-Line Encyclopedia of Integer Sequences}, entry \\href{https://oeis.org/A291775}{\\underline{A291775}} (including the conjecture and construction by A. Bickle)."
+        },
+        {
+          "key": "goncalves",
+          "text": "D. Gonçalves, A. Pinlou, M. Rao and S. Thomassé, The Domination Number of Grids, SIAM Journal on Discrete Mathematics 25 (2011), 1443–1453.",
+          "urls": [
+            "https://doi.org/10.1137/11082574"
+          ],
+          "source_tex": "D. Gon\\c{c}alves, A. Pinlou, M. Rao and S. Thomass\\'e, The Domination Number of Grids, \\emph{SIAM Journal on Discrete Mathematics} \\textbf{25} (2011), 1443--1453. \\href{https://doi.org/10.1137/11082574}{\\underline{DOI}}."
+        },
+        {
+          "key": "crevals",
+          "text": "S. Crevals and P. R. J. Östergård, Independent domination of grids, Discrete Mathematics 338 (2015), 1379–1384.",
+          "urls": [
+            "https://doi.org/10.1016/j.disc.2015.02.015"
+          ],
+          "source_tex": "S. Crevals and P. R. J. \\\"Osterg{\\aa}rd, Independent domination of grids, \\emph{Discrete Mathematics} \\textbf{338} (2015), 1379--1384. \\href{https://doi.org/10.1016/j.disc.2015.02.015}{\\underline{DOI}}."
+        },
+        {
+          "key": "mertens",
+          "text": "S. Mertens, Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph, Journal of Integer Sequences 27 (2024), Article 24.7.6.",
+          "urls": [
+            "https://cs.uwaterloo.ca/journals/JIS/VOL27/Mertens2/mertens12.html",
+            "https://doi.org/10.48550/arXiv.2408.08053"
+          ],
+          "source_tex": "S. Mertens, Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph, \\emph{Journal of Integer Sequences} \\textbf{27} (2024), \\href{https://cs.uwaterloo.ca/journals/JIS/VOL27/Mertens2/mertens12.html}{\\underline{Article 24.7.6}}; \\href{https://doi.org/10.48550/arXiv.2408.08053}{\\underline{DOI}}."
+        },
+        {
+          "key": "jaharialikhani",
+          "text": "S. Jahari and S. Alikhani, On the independent domination polynomial of a graph, Discrete Applied Mathematics 289 (2021), 416–426.",
+          "urls": [
+            "https://doi.org/10.1016/j.dam.2020.10.019"
+          ],
+          "source_tex": "S. Jahari and S. Alikhani, On the independent domination polynomial of a graph, \\emph{Discrete Applied Mathematics} \\textbf{289} (2021), 416--426. \\href{https://doi.org/10.1016/j.dam.2020.10.019}{\\underline{DOI}}."
+        },
+        {
+          "key": "shan",
+          "text": "L. Shan, H. Li and Z. Zhang, Domination number and minimum dominating sets in pseudofractal scale-free web and Sierpiński graph, Theoretical Computer Science 677 (2017), 12–30.",
+          "urls": [
+            "https://doi.org/10.1016/j.tcs.2017.03.009",
+            "https://arxiv.org/abs/1703.09023"
+          ],
+          "source_tex": "L. Shan, H. Li and Z. Zhang, Domination number and minimum dominating sets in pseudofractal scale-free web and Sierpi\\'nski graph, \\emph{Theoretical Computer Science} \\textbf{677} (2017), 12--30. \\href{https://doi.org/10.1016/j.tcs.2017.03.009}{\\underline{DOI}}; \\href{https://arxiv.org/abs/1703.09023}{\\underline{arXiv}}."
+        },
+        {
+          "key": "wangwei",
+          "text": "S. Wang and B. Wei, A note on the independent domination number versus the domination number in bipartite graphs, Czechoslovak Mathematical Journal 67 (2017), 533–536.",
+          "urls": [
+            "https://doi.org/10.21136/CMJ.2017.0068-16"
+          ],
+          "source_tex": "S. Wang and B. Wei, A note on the independent domination number versus the domination number in bipartite graphs, \\emph{Czechoslovak Mathematical Journal} \\textbf{67} (2017), 533--536. \\href{https://doi.org/10.21136/CMJ.2017.0068-16}{\\underline{DOI}}."
+        },
+        {
+          "key": "brinkmann",
+          "text": "G. Brinkmann and S. Van Overberghe, Bounds for the ratio between the independent domination number and the domination number, preprint (2026).",
+          "urls": [
+            "https://doi.org/10.48550/arXiv.2606.16698",
+            "https://arxiv.org/abs/2606.16698v2"
+          ],
+          "source_tex": "G. Brinkmann and S. Van Overberghe, Bounds for the ratio between the independent domination number and the domination number, preprint (2026). \\href{https://doi.org/10.48550/arXiv.2606.16698}{\\underline{DOI}}; \\href{https://arxiv.org/abs/2606.16698v2}{\\underline{v2}}."
+        },
+        {
+          "key": "martinez",
+          "text": "J. A. Martínez, M. Mora, M. L. Puertas and J. Tejel, Domination in cylindrical graphs, Ars Mathematica Contemporanea 26 (2026), #P3.10.",
+          "urls": [
+            "https://doi.org/10.26493/1855-3974.3608.fc9"
+          ],
+          "source_tex": "J. A. Mart\\'inez, M. Mora, M. L. Puertas and J. Tejel, Domination in cylindrical graphs, \\emph{Ars Mathematica Contemporanea} \\textbf{26} (2026), \\#P3.10. \\href{https://doi.org/10.26493/1855-3974.3608.fc9}{\\underline{DOI}}."
+        }
+      ],
+      "reader_pages": {
+        "en": "https://timurautomation.github.io/mathematical-proofs/domination/",
+        "ru": "https://timurautomation.github.io/mathematical-proofs/ru/domination/",
+        "es": "https://timurautomation.github.io/mathematical-proofs/es/domination/",
+        "ja": "https://timurautomation.github.io/mathematical-proofs/ja/domination/",
+        "zh-Hans": "https://timurautomation.github.io/mathematical-proofs/zh-Hans/domination/",
+        "zh-Hant": "https://timurautomation.github.io/mathematical-proofs/zh-Hant/domination/"
+      },
+      "repository": "https://github.com/TimurAutomation/domination-in-perforated-grids",
+      "release": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208",
+      "pdfs": [
+        {
+          "url": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf",
+          "sha256": "5aa86cc01ee1fc5982c532dd1f5d34fec86c409b00e44b2f0991dad2a72f1b79",
+          "bytes": 158472,
+          "language": "en",
+          "role": "article"
+        },
+        {
+          "url": "https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.pdf",
+          "sha256": "fffe5ffb190a89c24df260f16402f5fc073c6f2b5db29c6c56a4409cd28a33ac",
+          "bytes": 264258,
+          "language": "ru",
+          "role": "article"
+        }
+      ],
+      "discovery": {
+        "assets": [
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.tex",
+            "role": "article_source",
+            "language": "en",
+            "media_type": "application/x-tex",
+            "sha256": "2e7283f959b8129af75d00e3b518498b8567c0fc472cbcb59cb4a6afd412bf27",
+            "bytes": 81821,
+            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "source_path": "publication/unified/article.tex",
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.tex",
+            "role": "article_source",
+            "language": "ru",
+            "media_type": "application/x-tex",
+            "sha256": "21db5ab4a763024283df535dcd3e612ee26bf7069c79dc85246053984055b7f2",
+            "bytes": 137442,
+            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "source_path": "publication/ru/article.ru.tex",
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf",
+            "role": "article",
+            "language": "en",
+            "media_type": "application/pdf",
+            "sha256": "5aa86cc01ee1fc5982c532dd1f5d34fec86c409b00e44b2f0991dad2a72f1b79",
+            "bytes": 158472,
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.pdf",
+            "role": "article",
+            "language": "ru",
+            "media_type": "application/pdf",
+            "sha256": "fffe5ffb190a89c24df260f16402f5fc073c6f2b5db29c6c56a4409cd28a33ac",
+            "bytes": 264258,
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "readers": [
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/domination/article.md",
+            "role": "statement_reader",
+            "language": "en",
+            "media_type": "text/markdown",
+            "sha256": "837978544744b83cf799e133afb5e255b53e621ee2824ad367e3645dcf413014",
+            "bytes": 13112,
+            "source_path": "publication/readers/README.en.md",
+            "source_sha256": "00ba830795eaf9b22c015634488282216fdbedc401492917807c8b014c933e7b",
+            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "scope": "original_manuscript_abstract",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/domination/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/domination/reader.ru.md",
+            "role": "statement_reader",
+            "language": "ru",
+            "media_type": "text/markdown",
+            "sha256": "9b1080414a3581a19f6c13c67ab879c79d4e8f2ff0c82e536121400f05710738",
+            "bytes": 19616,
+            "source_path": "publication/readers/README.ru.md",
+            "source_sha256": "ac220024b102d049de82665b49130ea46bf70ddd34c7f7f088afce32ad58ede7",
+            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "scope": "original_manuscript_abstract",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/ru/domination/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/domination/reader.es.md",
+            "role": "statement_reader",
+            "language": "es",
+            "media_type": "text/markdown",
+            "sha256": "470d2fd6bedff1e4a6fcaa9a811876a5d325d29ff3c873dd023cf7f8d351a132",
+            "bytes": 13723,
+            "source_path": "publication/readers/README.es.md",
+            "source_sha256": "fb6e890177b4fe131354733aacef45a10cf44850ce9a235f416101e235f574d1",
+            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "scope": "localized_overview",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/es/domination/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/domination/reader.ja.md",
+            "role": "statement_reader",
+            "language": "ja",
+            "media_type": "text/markdown",
+            "sha256": "5db418bbd35e26dc0eebac0953c3f00b4a41a1a8cf0bc3ed37c56efa349d6530",
+            "bytes": 13557,
+            "source_path": "publication/readers/README.ja.md",
+            "source_sha256": "898063e24feb1b9a68cc452b8b1d94bc6007438464cadb931651dc79c521836c",
+            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "scope": "localized_overview",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/ja/domination/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/domination/reader.zh-Hans.md",
+            "role": "statement_reader",
+            "language": "zh-Hans",
+            "media_type": "text/markdown",
+            "sha256": "993dc160893d3d93759cb2ae8887b4338a1af4a8c1e00a1c2e0ec400a1a663d3",
+            "bytes": 12289,
+            "source_path": "publication/readers/README.zh-Hans.md",
+            "source_sha256": "46b95d02fe8d4ba8d8d6fb29316c813f892da8550e3262d65870eb7fa364f69e",
+            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "scope": "localized_overview",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/zh-Hans/domination/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/domination/reader.zh-Hant.md",
+            "role": "statement_reader",
+            "language": "zh-Hant",
+            "media_type": "text/markdown",
+            "sha256": "02f4e691163e75ea8852d2686869f21219e269835c2a22ade3c657767a0c61c3",
+            "bytes": 12313,
+            "source_path": "publication/readers/README.zh-Hant.md",
+            "source_sha256": "8fe719b78647565a1644cdf165e1c0726bc8a3358702c1ab8aa148b2b0a83df5",
+            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "scope": "localized_overview",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/zh-Hant/domination/"
+          }
+        ],
+        "statements_url": "https://timurautomation.github.io/mathematical-proofs/domination/statements.json",
+        "metadata_url": "https://timurautomation.github.io/mathematical-proofs/domination/metadata.jsonld",
+        "linkset_url": "https://timurautomation.github.io/mathematical-proofs/domination/linkset.json",
+        "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+        "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+        "statement_count": 11
+      }
+    },
+    {
+      "id": "identifying-codes",
+      "work": {
+        "@id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#work",
+        "@type": "ScholarlyArticle",
+        "name": "Exact density and improved bounds for identifying codes in Archimedean grids",
+        "headline": "Exact density and improved bounds for identifying codes in Archimedean grids",
+        "author": {
+          "@id": "https://orcid.org/0009-0009-0068-8582",
+          "@type": "Person",
+          "name": "Timur Bakhodirkhodzhaev",
+          "sameAs": "https://orcid.org/0009-0009-0068-8582"
+        },
+        "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "version": "1.0.0",
+        "abstract": "We give a computer-assisted proof that the minimum density of a radius-one identifying code in the rhombitrihexagonal grid is $11/30$. The lower bound follows from an integer discharging certificate on adjacent triangle stars and matches a known periodic construction. We also obtain lower bounds $3183418181817/10^{13}$, $3560438128069/8276688000000$, and $41094989009/98155651209$ for the snub-square, truncated trihexagonal, and hexagonal grids, respectively. The certificates use finite local constraints, cancellation of overlap potentials, and verified obstructions to configurations of small surplus. We explain the passage from finite certificates to arbitrary codes on the infinite graphs, and identify limitations of two fixed-window discharging models.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "usageInfo": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#rights",
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.pdf",
+          "encodingFormat": "application/pdf"
+        },
+        "citation": [
+          {
+            "@type": "CreativeWork",
+            "name": "R. Sampaio, Identifying codes of Archimedean grids, arXiv:2610.32192v4, 19 November 2026.",
+            "url": "https://arxiv.org/abs/2610.32192v4"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Y. Tsujimura, Density bounds for identifying codes in the hexagonal and truncated trihexagonal grids, preprint v2.0.0, 11 November 2026.",
+            "url": "https://doi.org/10.5281/zenodo.24136377"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "V. Salo and I. Törmä, Finding codes on infinite grids automatically, Fundamenta Informaticae 191 (2024), nos. 3–4.",
+            "url": "https://doi.org/10.3233/FI-242186"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "D. Stolee, Automated discharging arguments for density problems in grids, arXiv:1409.5922.",
+            "url": "https://arxiv.org/abs/1409.5922"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "T. Inoue and Y. Nakamura, Ehrhart theory on periodic graphs, Algebraic Combinatorics 7 (2024), 969–1010.",
+            "url": "https://doi.org/10.5802/alco.367"
+          }
+        ]
+      },
+      "status": "preprint",
+      "manuscript_date": "2026-11-29",
+      "release_published_at": "2026-11-29T12:26:28Z",
+      "first_release_published_at": "2026-11-29T12:26:28Z",
+      "first_work_published_at": "2026-11-29T12:26:28Z",
+      "version": "1.0.0",
+      "doi": null,
+      "abstracts": {
+        "en": "We give a computer-assisted proof that the minimum density of a radius-one identifying code in the rhombitrihexagonal grid is $11/30$. The lower bound follows from an integer discharging certificate on adjacent triangle stars and matches a known periodic construction. We also obtain lower bounds $3183418181817/10^{13}$, $3560438128069/8276688000000$, and $41094989009/98155651209$ for the snub-square, truncated trihexagonal, and hexagonal grids, respectively. The certificates use finite local constraints, cancellation of overlap potentials, and verified obstructions to configurations of small surplus. We explain the passage from finite certificates to arbitrary codes on the infinite graphs, and identify limitations of two fixed-window discharging models."
+      },
+      "abstract_format": "markdown with TeX math",
+      "abstract_sources": {
+        "en": {
+          "path": "paper.tex",
+          "commit": "2f358e09c24d79ef5107532e25eb300a4276f45a"
+        }
+      },
+      "keywords": {},
+      "msc2020": [],
+      "references": [
+        {
+          "key": "sampaio",
+          "text": "R. Sampaio, Identifying codes of Archimedean grids, arXiv:2610.32192v4, 19 November 2026.",
+          "urls": [
+            "https://arxiv.org/abs/2610.32192v4"
+          ],
+          "source_tex": "R. Sampaio, \\emph{Identifying codes of Archimedean grids}, arXiv:2610.32192v4, 19 November 2026. \\url{https://arxiv.org/abs/2610.32192v4}."
+        },
+        {
+          "key": "tsujimura",
+          "text": "Y. Tsujimura, Density bounds for identifying codes in the hexagonal and truncated trihexagonal grids, preprint v2.0.0, 11 November 2026.",
+          "urls": [
+            "https://doi.org/10.5281/zenodo.24136377"
+          ],
+          "source_tex": "Y. Tsujimura, \\emph{Density bounds for identifying codes in the hexagonal and truncated trihexagonal grids}, preprint v2.0.0, 11 November 2026. \\url{https://doi.org/10.5281/zenodo.24136377}."
+        },
+        {
+          "key": "salotorma",
+          "text": "V. Salo and I. Törmä, Finding codes on infinite grids automatically, Fundamenta Informaticae 191 (2024), nos. 3–4.",
+          "urls": [
+            "https://doi.org/10.3233/FI-242186"
+          ],
+          "source_tex": "V. Salo and I. T\\\"orm\\\"a, \\emph{Finding codes on infinite grids automatically}, Fundamenta Informaticae 191 (2024), nos. 3--4. \\url{https://doi.org/10.3233/FI-242186}."
+        },
+        {
+          "key": "stolee",
+          "text": "D. Stolee, Automated discharging arguments for density problems in grids, arXiv:1409.5922.",
+          "urls": [
+            "https://arxiv.org/abs/1409.5922"
+          ],
+          "source_tex": "D. Stolee, \\emph{Automated discharging arguments for density problems in grids}, arXiv:1409.5922. \\url{https://arxiv.org/abs/1409.5922}."
+        },
+        {
+          "key": "inoue",
+          "text": "T. Inoue and Y. Nakamura, Ehrhart theory on periodic graphs, Algebraic Combinatorics 7 (2024), 969–1010.",
+          "urls": [
+            "https://doi.org/10.5802/alco.367"
+          ],
+          "source_tex": "T. Inoue and Y. Nakamura, \\emph{Ehrhart theory on periodic graphs}, Algebraic Combinatorics 7 (2024), 969--1010. \\url{https://doi.org/10.5802/alco.367}."
+        }
+      ],
+      "reader_pages": {
+        "en": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+        "ru": "https://timurautomation.github.io/mathematical-proofs/ru/identifying-codes/",
+        "es": "https://timurautomation.github.io/mathematical-proofs/es/identifying-codes/",
+        "ja": "https://timurautomation.github.io/mathematical-proofs/ja/identifying-codes/",
+        "zh-Hans": "https://timurautomation.github.io/mathematical-proofs/zh-Hans/identifying-codes/",
+        "zh-Hant": "https://timurautomation.github.io/mathematical-proofs/zh-Hant/identifying-codes/"
+      },
+      "repository": "https://github.com/TimurAutomation/identifying-codes-archimedean",
+      "release": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0",
+      "pdfs": [
+        {
+          "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.pdf",
+          "sha256": "70ac21e8f2a8389c66c2803f34145f57105acdc937c354986e342bf5e3da5a03",
+          "bytes": 102037,
+          "language": "en",
+          "role": "article"
+        }
+      ],
+      "discovery": {
+        "assets": [
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.tex",
+            "role": "article_source",
+            "language": "en",
+            "media_type": "application/x-tex",
+            "sha256": "eccf3471fef6a2af1f588a6121c1adc6cd8b3dec49ea8e97262cf940722e2c8e",
+            "bytes": 31770,
+            "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+            "source_path": "paper.tex",
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.pdf",
+            "role": "article",
+            "language": "en",
+            "media_type": "application/pdf",
+            "sha256": "70ac21e8f2a8389c66c2803f34145f57105acdc937c354986e342bf5e3da5a03",
+            "bytes": 102037,
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "readers": [
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/article.md",
+            "role": "statement_reader",
+            "language": "en",
+            "media_type": "text/markdown",
+            "sha256": "9cde227abaa0b27202616405964306c76d8af02dc98ea9851de3f76ce39b366d",
+            "bytes": 3497,
+            "source_path": "README.md",
+            "source_sha256": "d56e3e6b1cf5450ba7fa0356f8538e39474e63000b70c4628e56fe36868df9b2",
+            "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+            "scope": "original_manuscript_abstract",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.ru.md",
+            "role": "statement_reader",
+            "language": "ru",
+            "media_type": "text/markdown",
+            "sha256": "2ae5afef6be2a234f9f6fd3f36980f28966074a6b0269629a546ce6efd33b305",
+            "bytes": 3344,
+            "source_path": "README.md",
+            "source_sha256": "d56e3e6b1cf5450ba7fa0356f8538e39474e63000b70c4628e56fe36868df9b2",
+            "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+            "scope": "localized_overview",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/ru/identifying-codes/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.es.md",
+            "role": "statement_reader",
+            "language": "es",
+            "media_type": "text/markdown",
+            "sha256": "06a4611b750465f0383e4a8dbafe8e5e46f4d49f12a02dce403fc190419418f6",
+            "bytes": 2729,
+            "source_path": "README.md",
+            "source_sha256": "d56e3e6b1cf5450ba7fa0356f8538e39474e63000b70c4628e56fe36868df9b2",
+            "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+            "scope": "localized_overview",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/es/identifying-codes/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.ja.md",
+            "role": "statement_reader",
+            "language": "ja",
+            "media_type": "text/markdown",
+            "sha256": "f6d8f07edc15597fe17d451d2edce1f08533a05d672d4bce5791edad9e251f1a",
+            "bytes": 2670,
+            "source_path": "README.md",
+            "source_sha256": "d56e3e6b1cf5450ba7fa0356f8538e39474e63000b70c4628e56fe36868df9b2",
+            "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+            "scope": "localized_overview",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/ja/identifying-codes/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.zh-Hans.md",
+            "role": "statement_reader",
+            "language": "zh-Hans",
+            "media_type": "text/markdown",
+            "sha256": "4c2578f877f6b1dbedce554481a1105040eec57bfa3c4daf9b677a15523b09ba",
+            "bytes": 2542,
+            "source_path": "README.md",
+            "source_sha256": "d56e3e6b1cf5450ba7fa0356f8538e39474e63000b70c4628e56fe36868df9b2",
+            "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+            "scope": "localized_overview",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/zh-Hans/identifying-codes/"
+          },
+          {
+            "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.zh-Hant.md",
+            "role": "statement_reader",
+            "language": "zh-Hant",
+            "media_type": "text/markdown",
+            "sha256": "ec81e523144612ecafc76fee22259b79dead9cff35eff14802348d2a50dc0262",
+            "bytes": 2542,
+            "source_path": "README.md",
+            "source_sha256": "d56e3e6b1cf5450ba7fa0356f8538e39474e63000b70c4628e56fe36868df9b2",
+            "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+            "scope": "localized_overview",
+            "reader_url": "https://timurautomation.github.io/mathematical-proofs/zh-Hant/identifying-codes/"
+          }
+        ],
+        "statements_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/statements.json",
+        "metadata_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/metadata.jsonld",
+        "linkset_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/linkset.json",
+        "work_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#work",
+        "version_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a",
+        "statement_count": 4
+      }
+    }
+  ],
+  "note": "Three scholarly works, with localized readers and current exact PDF identities. Registered version DOIs identify the matching published manuscript. Earlier release-family dates are distinct from the current manuscript revision."
+}

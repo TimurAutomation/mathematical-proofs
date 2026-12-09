@@ -75,4 +75,5 @@ a:focus-visible,summary:focus-visible,.copy-bib:focus-visible{outline-color:var(
 @media(min-width:431px) and (max-width:760px){.paper-list>li,.paper-list>li[data-work=identifying-codes]{min-height:340px}.paper-list>li[data-work=domination]{min-height:320px}}
 @media(min-width:361px) and (max-width:430px){.paper-list>li[data-work=myerson]{min-height:384px}}
 @media(min-width:761px) and (max-width:960px){.paper-list>li[data-work=myerson]{min-height:244px}}
+.reader-guide{margin:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}.reader-guide summary{cursor:pointer;color:var(--link);font:600 13px/1.5 var(--sans)}.reader-guide[open] summary{margin-bottom:14px}.scholarly-references li{line-height:1.55;margin-bottom:12px;overflow-wrap:anywhere}
 @media print{:root,:root[data-theme=dark]{color-scheme:light;--ink:#000;--muted:#333;--line:#aaa;--paper:#fff;--link:#000;--surface:#fff;--accent:#000}body{background:white;color:black}}

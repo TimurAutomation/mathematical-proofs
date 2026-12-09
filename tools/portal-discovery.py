@@ -1,0 +1,152 @@
+"""Static discovery projections; no tracking, network actions or publication."""
+import hashlib,json,posixpath,re,importlib
+from html import escape
+from pathlib import PurePosixPath
+from urllib.parse import urlsplit,unquote,quote
+CC='https://creativecommons.org/licenses/by/4.0/'
+M7_BOUNDS=[('11/30','11/30'),('3183418181817/10000000000000','9/28'),('3560438128069/8276688000000','45/104'),('41094989009/98155651209','53/126')]
+LABELS={
+ 'en':('Machine-readable materials','Research summaries and statements','Original manuscript source','Metadata'),
+ 'ru':('Машиночитаемые материалы','Аннотации и утверждения','Оригинальный исходник рукописи','Метаданные'),
+ 'es':('Materiales legibles por máquina','Resúmenes y enunciados','Fuente original del manuscrito','Metadatos'),
+ 'ja':('機械可読資料','概要と命題','原稿のソース','メタデータ'),
+ 'zh-Hans':('机器可读资料','摘要与命题','原稿源文件','元数据'),
+ 'zh-Hant':('機器可讀資料','摘要與命題','原稿源文件','元資料')}
+def sha(b):return hashlib.sha256(b).hexdigest()
+def js(v):return json.dumps(v,ensure_ascii=False,indent=2)+'\n'
+def reader_name(lang):return 'article.md' if lang=='en' else 'reader.'+lang+'.md'
+def full_source_names(c):
+ rows=[('en','article','paper.tex')] if c['w']=='M7' else [('en','article','article.tex'),('ru','article','translations/article.ru.tex'),('en','supplement','supplement.tex'),('ru','supplement','translations/supplement.ru.tex')] if c['w']=='M10' else [('en','article','publication/unified/article.tex'),('ru','article','publication/ru/article.ru.tex')]
+ return [(l,k,n,('paper.tex' if c['w']=='M7' else ('Supplement' if k=='supplement' else 'Article')+'.'+l+'.tex')) for l,k,n in rows]
+def safe_links(s,c,name,lang,site):
+ # Only link destinations change; preserve all mathematical prose and formulas.
+ def repl(m):
+  u=m[1];v=urlsplit(u)
+  if v.scheme:
+   if v.netloc=='doi.org' and c.get('doi')==v.path.strip('/'):return ']('+(c['registration']['doi_url'] if c.get('registration') else site+c['slug']+'/#citation')+')'
+   return m[0]
+  if u.startswith('#'):return ']('+site+(lang+'/' if lang!='en' else '')+c['slug']+'/'+u+')'
+  n=posixpath.normpath(posixpath.join(posixpath.dirname(name),unquote(v.path)))
+  assert not n.startswith('../') and not n.startswith('/'),(name,u)
+  fragment='#'+v.fragment if v.fragment else ''
+  if n in c['pdfs']:target=site+c['slug']+'/'+c['pdfs'][n]
+  elif re.search(r'README\.(en|ru|es|ja|zh-Hans|zh-Hant)\.md$',n):
+   l=re.search(r'README\.(en|ru|es|ja|zh-Hans|zh-Hant)\.md$',n)[1];target=site+c['slug']+'/'+reader_name(l)
+  else:target=c['url']+'/blob/'+c['ref']+'/'+quote(n,safe='/')
+  return ']('+target+fragment+')'
+ return re.sub(r'\]\(([^)\s]+)\)',repl,s)
+def source_url(c,n):return c['url']+'/blob/'+c['ref']+'/'+quote(n,safe='/')
+def entry(c,site,name,kind,language,typ,**extra):
+ return {'url':site+c['slug']+'/'+name,'role':kind,'language':language,'media_type':typ,**extra}
+def version_identity(c,landing):
+ return landing+'#version-'+quote(c['tag'],safe='')+'-'+c['ref']
+def prepare(c,site,author,orcid,langs,reader,titles,L,route,get,write,put,D,inputs):
+ slug=c['slug'];landing=site+slug+'/';work=landing+'#work';version=version_identity(c,landing)
+ scholarly=importlib.import_module('portal-scholarly')
+ assets=[]
+ for l,k,n,filename in full_source_names(c):
+  b=get(c,c['ref'],n)
+  assert not re.search(rb'(?i)C:[\\/](?:OptimaV2|Users)|Optima-LocalArchives|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',b),n
+  put(D/slug/filename,b)
+  assets.append(entry(c,site,filename,k+'_source',l,'application/x-tex',sha256=sha(b),bytes=len(b),source_commit=c['ref'],source_path=n,license=CC))
+ for a in c['assets']:
+  if not a['name'].endswith('.pdf'):continue
+  assets.append(entry(c,site,a['name'],'supplement' if a['name'].startswith('Supplement') else 'article','ru' if '.ru.' in a['name'] else 'en','application/pdf',sha256=a['sha256'],bytes=a['size'],license=CC))
+ statements=[];readers=[]
+ for lang in langs:
+  page=site+route(lang,slug).removesuffix('index.html');title=titles[slug][lang];filename=reader_name(lang)
+  original=c['scholarly']['abstracts'].get(lang);scope='original_manuscript_abstract' if original else 'localized_overview'
+  if c['w']=='M7':
+   name='README.md';raw=get(c,c['ref'],name).decode('utf-8-sig')
+   assert all('| '+a+' | '+b+' |' in raw for a,b in M7_BOUNDS)
+   overview=L[lang]['m7']+'\n\n'+L[lang]['m7note']
+   header='| '+L[lang]['grid']+' | '+L[lang]['lower']+' | '+L[lang]['upper']+' |\n|---|---:|---:|'
+   rows=[];body=[]
+   for i,(lo,hi) in enumerate(M7_BOUNDS,1):
+    label=L[lang]['grids'][i-1];row='| '+label+' | '+lo+' | '+hi+' |';rows.append(row)
+    original_row=next(line for line in raw.splitlines() if line.endswith('| '+lo+' | '+hi+' |'))
+    body.append({'number':i,'kind':'density_bound','title':label,'lower_bound':lo,'upper_bound':hi,'exact':lo==hi,'source_markdown':original_row,'localized_markdown':row,'localization_source':'portal-locales.json'})
+   results=header+'\n'+'\n'.join(rows)+'\n\n'+L[lang]['m7scope']
+  else:
+   name,overview,raw=reader[(slug,lang)]
+   matches=list(re.finditer(r'^### (\d+)\.\s+(.+)$',raw,re.M));assert len(matches)==(12 if c['w']=='M10' else 11)
+   assert [int(m[1]) for m in matches]==list(range(1,len(matches)+1))
+   body=[]
+   for i,m in enumerate(matches):
+    b=raw[m.end():matches[i+1].start() if i+1<len(matches) else len(raw)].strip()
+    body.append({'number':int(m[1]),'kind':'statement','title':m[2],'source_markdown':b})
+   results=safe_links(raw,c,name,lang,site)
+  source_hash=inputs['/'.join((c['w'],c['ref'],name))]['sha256']
+  for b in body:
+   n=b['number'];b.update(id=version+'-result-'+str(n),reader_url=page+'#result-'+str(n),language=lang,source_commit=c['ref'],source_path=name,source_sha256=source_hash)
+   b['markdown']=safe_links(b.get('localized_markdown',b['source_markdown']),c,name,lang,site)
+   statements.append(b)
+  # Machine reading is explicitly the statement reader, not converted full proofs.
+  lead=['# '+title,'','> '+LABELS[lang][1]+' · '+c['version']+' · '+lang,'> Canonical research work: '+landing,'> Source commit: '+c['ref'],'> This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.','','Author: '+author+' · https://orcid.org/'+orcid,'','[Original reader source]('+source_url(c,name)+')','']
+  if original:
+   lead+=['## '+scholarly.LABELS[lang][0],'',original,'']
+   overview=scholarly.remaining_reader_context(overview,original)
+  if overview.strip():lead+=['## '+(scholarly.LABELS[lang][1] if original else L[lang]['abstract']),'',safe_links(overview,c,name,lang,site),'']
+  lead+=['## '+L[lang]['results'],'',results,'','## Original manuscript / evidence','']
+  for a in assets:lead.append('- ['+a['role']+' · '+a['language']+']('+a['url']+')')
+  lead+=['- [Exact release]('+c['release']+')','- [Verification]('+page+'#verification)','','## References (original bibliography)','']
+  for r in c['scholarly']['references']:lead.append('- '+r['text']+' '+ ' '.join('<'+u+'>' for u in r['urls']))
+  md='\n'.join(lead)+'\n';write(D/slug/filename,md)
+  readers.append(entry(c,site,filename,'statement_reader',lang,'text/markdown',sha256=sha(md.encode('utf8')),bytes=len(md.encode('utf8')),source_path=name,source_sha256=source_hash,source_commit=c['ref'],scope=scope,reader_url=page))
+ # One version-scoped statement ID per result, repeated across locale expressions only.
+ st={'schema':'timur-automation/statement-reader/v1','work_id':work,'version_id':version,'version':c['version'],'release_tag':c['tag'],'source_commit':c['ref'],'scope':'Localized original reader statements and density bounds; no claim that every statement is a separate formal theorem. Original proof sources authoritative.','statements':statements}
+ write(D/slug/'statements.json',js(st))
+ return {'assets':assets,'readers':readers,'statements_url':landing+'statements.json','metadata_url':landing+'metadata.jsonld','linkset_url':landing+'linkset.json','work_id':work,'version_id':version,'statement_count':len(statements)//len(langs)}
+def relations(c,site,orcid):
+ m=c['discovery'];landing=site+c['slug']+'/'
+ # FAIR-style links, not a claim of full FAIR profile compliance before PID registration.
+ links={'item':[{'href':x['url'],'type':x['media_type'],'hreflang':x['language']} for x in m['assets']],
+        'describedby':[{'href':m['metadata_url'],'type':'application/ld+json'},{'href':m['statements_url'],'type':'application/json'},{'href':landing+'citation.bib','type':'application/x-bibtex'}],
+        'author':[{'href':'https://orcid.org/'+orcid}],
+        'type':[{'href':'https://schema.org/ScholarlyArticle'},{'href':'https://schema.org/AboutPage'}],
+        'license':[{'href':CC}],
+        'alternate':[{'href':x['url'],'type':'text/markdown','hreflang':x['language']} for x in m['readers']],
+        'linkset':[{'href':m['linkset_url'],'type':'application/linkset+json'}]}
+ return links
+def head(c,lang,site,orcid,current,relative):
+ m=c['discovery'];landing=site+c['slug']+'/'
+ rel=relations(c,site,orcid)
+ rel['alternate']=[x for x in rel['alternate'] if x['hreflang']==lang]
+ if lang!='en':
+  rel={k:rel[k] for k in ('describedby','alternate','linkset')}
+ def tag(k,x):
+  href=x['href']
+  if href.startswith(site):href=relative(current,href.removeprefix(site))
+  attrs={'rel':k,'href':href,**{a:b for a,b in x.items() if a!='href'}}
+  # hreflang on alternate would mix with the HTML locale alternate set; use
+  # lang-specific Markdown URL plus media type and no hreflang on alternate.
+  if k=='alternate':attrs.pop('hreflang',None)
+  return '<link '+' '.join(a+'="'+escape(b,quote=True)+'"' for a,b in attrs.items())+'>'
+ return ''.join(tag(k,x) for k,rows in rel.items() for x in rows)
+def metadata(c,record,site,orcid,D,write):
+ m=c['discovery'];landing=site+c['slug']+'/'
+ graph={'@context':'https://schema.org',**record}
+ graph['license']=CC
+ graph['usageInfo']=landing+'#rights'
+ graph['associatedMedia']=[{'@type':'MediaObject','@id':a['url'],'contentUrl':a['url'],'encodingFormat':a['media_type'],'inLanguage':a['language'],'name':a['role'],'license':a['license'],'usageInfo':landing+'#rights'} for a in m['assets']]
+ graph['subjectOf']=[{'@type':'WebPage','url':r['reader_url'],'inLanguage':r['language'],'encoding':{'@type':'MediaObject','contentUrl':r['url'],'encodingFormat':'text/markdown'}} for r in m['readers']]
+ write(D/c['slug']/'metadata.jsonld',js(graph))
+ links=relations(c,site,orcid)
+ # RFC 9264 section 4.2.4.1: repeatable hreflang is an array in JSON.
+ encoded={k:[{a:([b] if a=='hreflang' else b) for a,b in target.items()} for target in rows] for k,rows in links.items()}
+ linkset=[{'anchor':landing,**encoded}]
+ for a in m['assets']:
+  linkset.append({'anchor':a['url'],'collection':[{'href':landing,'type':'text/html'}]})
+ for r in m['readers']:linkset.append({'anchor':r['url'],'collection':[{'href':landing,'type':'text/html'}]})
+ for u in (m['metadata_url'],m['statements_url'],landing+'citation.bib'):linkset.append({'anchor':u,'describes':[{'href':landing,'type':'text/html'}]})
+ write(D/c['slug']/'linkset.json',js({'linkset':linkset}))
+def llms(D,records,site,write):
+ lines=['# Timur Automation','','> Mathematical preprints, source manuscripts, exact statement readers and verification evidence. Localized readers are not separate publications.','','## Research papers']
+ full=['# Timur Automation — English research statement readers','','> Source-backed abstracts and statements, not complete proof manuscripts. The exact full TeX and PDF links are included.']
+ for r in records:
+  d=r['discovery'];w=r['work'];reader=d['readers'][0]
+  assert reader['language']=='en'
+  lines+=['- ['+w['name']+']('+reader['url']+'): '+r['version']+'; original abstract and statement reader. Full proof materials are linked within.','  - [Canonical article]('+w['url']+')'+((' · [Version DOI]('+r['doi']['url']+')') if r.get('doi') else ''),'  - [Metadata]('+d['metadata_url']+')','  - [Statements]('+d['statements_url']+')','  - [Linkset]('+d['linkset_url']+')']
+  full+=['','---','',(D/reader['url'].removeprefix(site)).read_text(encoding='utf8').rstrip()]
+ lines+=['','## Machine-readable resources','- [Research index]('+site+'research-index.json): three works, current asset hashes and exact version provenance.','- [Combined English statement readers]('+site+'llms-full.txt): abstracts, statements, references and full proof links.','- [Atom feed]('+site+'atom.xml): research updates.','- [Sitemap]('+site+'sitemap.xml): localized reader URLs.','','Registered version DOIs in the index identify the corresponding public preprints; M07 has no registered DOI established. Inclusion here does not establish independent peer review.']
+ write(D/'llms.txt','\n'.join(lines)+'\n');write(D/'llms-full.txt','\n'.join(full)+'\n')

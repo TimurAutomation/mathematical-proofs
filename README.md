@@ -2,37 +2,62 @@
 
 Papers, mathematical results and reproducible proofs.
 
-[ORCID](https://orcid.org/0009-0009-0068-8582) · [Publication index](research-index.json) · [Scholarly pages](https://timurautomation.github.io/mathematical-proofs/)
+[ORCID](https://orcid.org/0009-0009-0068-8582) · [Current publication index](research-index.json) · [Scholarly pages](https://timurautomation.github.io/mathematical-proofs/)
 
 ![Research overview: identifying codes, permutation-matrix support, domination and enumeration](assets/research-overview.svg)
 
-Each project below links to its canonical research page, where the articles, proof evidence, citation information and release history are maintained.
+The source repositories and exact published releases are linked directly below. Each research page provides a reader, proof evidence, citation information and version history. The table identifies registered version DOIs where available. Registration and formal verification are not independent peer review.
 
-## [Identifying codes on Archimedean grids](https://github.com/TimurAutomation/identifying-codes-archimedean)
+<!-- current-publications:start -->
+| Work / source repository | Current release | Version DOI | English PDF | Research page |
+|---|---|---|---|---|
+| [Sharp permutation-matrix support of semi-magic matrices over the field of three elements](https://github.com/TimurAutomation/myerson-permutation-matrix-support) | [v1.0.3](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3) | [10.5281/zenodo.24794302](https://doi.org/10.5281/zenodo.24794302) | [PDF](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.3/Article.en.pdf) | [Read](https://timurautomation.github.io/mathematical-proofs/myerson/) |
+| [Domination and Enumeration in Perforated Block Grids](https://github.com/TimurAutomation/domination-in-perforated-grids) | [v3-manuscript-20261208](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208) | [10.5281/zenodo.24794960](https://doi.org/10.5281/zenodo.24794960) | [PDF](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3-manuscript-20261208/Article.en.pdf) | [Read](https://timurautomation.github.io/mathematical-proofs/domination/) |
+| [Exact density and improved bounds for identifying codes in Archimedean grids](https://github.com/TimurAutomation/identifying-codes-archimedean) | [v1.0.0](https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0) | Not established | [PDF](https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/paper.pdf) | [Read](https://timurautomation.github.io/mathematical-proofs/identifying-codes/) |
+<!-- current-publications:end -->
 
-A computer-assisted proof of the exact identifying-code density $11/30$ for the rhombitrihexagonal grid, with improved lower bounds for three other Archimedean grids.
+<!-- current-summaries:start -->
+## [Sharp permutation-matrix support of semi-magic matrices over the field of three elements](https://github.com/TimurAutomation/myerson-permutation-matrix-support)
+
+For a semi-magic matrix over the three-element field $\mathbb{F}_3$, all row and column sums have a common value. Let $\beta(A)$ denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is $A$. We determine the worst-case value $\beta(n,3)$ exactly for every order $n\ge6$:
+
+
+$$\beta(n,3)=\left\lceil\frac{4n}{3}\right\rceil.$$
+
+
+Explicit extremal matrices attain the bound. The upper bound follows from a reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement establishes the remaining cut inequalities, including the exceptional finite cases. This result improves the earlier general bound $2n$ and answers Myerson's question: $\beta(A)\le\lceil 3n/2\rceil$ in every positive order.
+
+[Article and proof materials](https://timurautomation.github.io/mathematical-proofs/myerson/) · [Current release](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3)
 
 ## [Domination and Enumeration in Perforated Block Grids](https://github.com/TimurAutomation/domination-in-perforated-grids)
 
-One consolidated article studies domination, independent domination and the number of minimum sets in perforated block grids, extending the finite Sierpinski carpet graph (OEIS A291775).
+Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let $B$ be the number of blocks and let $\gamma,i$ denote the ordinary and independent domination numbers. For full $w$-by-$h$ rectangles, $w,h\ge3$, both numbers equal $2wh+1$ when $|w-h|\le1$, and $2wh+2$ otherwise. A staircase criterion characterizes equality at $2B+1$ for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies $i-\gamma\ge\lceil n/2\rceil-2$ for every $n\ge1$. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.
 
-- **Structure:** exact minima for full coarse rectangles and a staircase criterion for framed masks; a connected family at fixed coarse width 11 has an unbounded additive gap.
-- **Enumeration:** exact independent optimum counts 8m−12 on m×m and 4m−4 on m×(m+1), m ≥ 3; strip stabilization and exponential lower bounds for ordinary counts at width four.
-- **King adjacency:** for the specified periodic three-column graph of height 3h, h ≥ 1, both minima are h+1 and both counts are max(2,h); every ordinary minimum is independent.
+For full $m$-by-$m$ and $m$-by-$(m+1)$ rectangles, $m\ge3$, the numbers of minimum independent dominating sets are $8m-12$ and $4m-4$, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least $2^{\lfloor(h-8)/3\rfloor}$ for $h\ge8$. Separately, a three-column perforated king strip of height $3h$ has $\gamma=i=h+1$ and exactly $\max(2,h)$ minimum sets in each mode, $h\ge1$. The proofs combine structural arguments with exact finite computations.
 
-[Article and materials](https://timurautomation.github.io/mathematical-proofs/domination/) · [PDF](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3-manuscript-20261208/Article.en.pdf) · [Release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208) · [Mathematical result index](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/PUBLIC-CITATION-INDEX.md)
+[Article and proof materials](https://timurautomation.github.io/mathematical-proofs/domination/) · [Current release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208)
 
-## [Myerson's permutation matrix problem](https://github.com/TimurAutomation/myerson-permutation-matrix-support)
+## [Exact density and improved bounds for identifying codes in Archimedean grids](https://github.com/TimurAutomation/identifying-codes-archimedean)
 
-Sharp permutation-matrix support of semi-magic matrices over $\mathbb F_3$: the exact worst-case number of distinct permutation matrices with nonzero coefficients is $\beta(n,3)=\lceil4n/3\rceil$ for every $n\ge6$. This answers and sharpens [Gerry Myerson's question](https://mathoverflow.net/a/499014). The preprint includes mathematical illustrations and the complete formal proof accompanies it.
+We give a computer-assisted proof that the minimum density of a radius-one identifying code in the rhombitrihexagonal grid is $11/30$. The lower bound follows from an integer discharging certificate on adjacent triangle stars and matches a known periodic construction. We also obtain lower bounds $3183418181817/10^{13}$, $3560438128069/8276688000000$, and $41094989009/98155651209$ for the snub-square, truncated trihexagonal, and hexagonal grids, respectively. The certificates use finite local constraints, cancellation of overlap potentials, and verified obstructions to configurations of small surplus. We explain the passage from finite certificates to arbitrary codes on the infinite graphs, and identify limitations of two fixed-window discharging models.
 
-[Current article and mathematical supplement](https://timurautomation.github.io/mathematical-proofs/myerson/) · [Current release v1.0.3](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3) · [Earlier Hexagon manuscript v1.0.3 (integrated PDF, 59 pages)](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.pdf) · [TeX source](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.tex) · [Earlier proof/code release v1.0.2](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.2) · [Lean proof](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean) · [Verification](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/VERIFICATION.md). The integrated manuscript includes all three mathematical appendices; the formal proof is unchanged.
+[Article and proof materials](https://timurautomation.github.io/mathematical-proofs/identifying-codes/) · [Current release](https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0)
+<!-- current-summaries:end -->
+
+<details>
+<summary>Earlier Myerson manuscript and proof versions</summary>
+
+[Historical integrated manuscript (59 pages; not a Hexagon publication)](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.pdf) · [Historical TeX](https://github.com/TimurAutomation/myerson-permutation-matrix-support-hexagon/blob/373d77502a6570043228590c2f01b87619e82f15/article.tex) · [Earlier proof/code release v1.0.2](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.2). See the current publication table for the superseding article and registered version DOI.
+
+</details>
 
 ## Citation
 
-Use the citation information of the relevant paper and version on its research page. The publication index preserves exact artifact identities and scholarly records.
+Use the registered version DOI where available, and otherwise cite the exact GitHub release. Use the concept DOI only to identify the work across versions, not to cite a specific manuscript. The publication index preserves exact artifact identities and scholarly records.
 
-## Open questions
+## Open questions in the published identifying-codes snapshot
+
+These are the questions remaining in the public v1.0.0 manuscript; this is not a claim about the latest unpublished research or an external priority verdict.
 
 - [Identifying-code density of the snub square grid](https://github.com/lefttosolve2/open-math-agents/pull/91013)
 - [Identifying-code density of the truncated trihexagonal grid](https://github.com/lefttosolve2/open-math-agents/pull/91033)

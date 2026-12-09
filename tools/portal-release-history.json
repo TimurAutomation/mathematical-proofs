@@ -1,0 +1,310 @@
+{
+  "myerson": [
+    {
+      "tag": "v1.0.3",
+      "published_at": "2026-12-08T01:40:08Z",
+      "prerelease": true,
+      "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 133911,
+          "digest": "sha256:5c04a3e30e50c254ca2b250a3d07880e3dc570c9dd6fe38211b1e2f12b91dbfa",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.3/Article.en.pdf"
+        },
+        {
+          "name": "Article.ru.pdf",
+          "size": 212266,
+          "digest": "sha256:4fb9dde6f4864f4a1ea7cfa8fdde05b8f62ab5f357da9949e97ae51691c47a83",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.3/Article.ru.pdf"
+        },
+        {
+          "name": "Myerson-Proof-Exports.zip",
+          "size": 44850033,
+          "digest": "sha256:350615c95db02d3ecd819548bb890379e5774eafd670f38e0dd09f39a0c5a400",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.3/Myerson-Proof-Exports.zip"
+        },
+        {
+          "name": "Myerson-Source-v1.0.3.zip",
+          "size": 1759865,
+          "digest": "sha256:2024bcc17cf6daf4d015ab6e5c66c13456d5e3c10aba91ab64b36b3cdcc6c6f8",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.3/Myerson-Source-v1.0.3.zip"
+        },
+        {
+          "name": "Supplement.en.pdf",
+          "size": 317807,
+          "digest": "sha256:d474cf42fa9d659d4cf54363674339c82d423f55eb57be5de8d7511ec0fb23ac",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.3/Supplement.en.pdf"
+        },
+        {
+          "name": "Supplement.ru.pdf",
+          "size": 406230,
+          "digest": "sha256:ac696341db30da5bff56cfad6dd3d03f33e3f93814629adbeb67c4cc7158616a",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.3/Supplement.ru.pdf"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.2",
+      "published_at": "2026-12-03T23:09:57Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.2",
+      "assets": [
+        {
+          "name": "article.pdf",
+          "size": 133363,
+          "digest": "sha256:a7696801d7df86a84b9bd7c4775b7c444aacdb8475bbdfadccb7183a5c5ba603",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.2/article.pdf"
+        },
+        {
+          "name": "CITATION.bib",
+          "size": 357,
+          "digest": "sha256:6ccc59d5ba1b8d6a240359f41f8ea2d7f6949143823cef291bbad9ab65c8649a",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.2/CITATION.bib"
+        },
+        {
+          "name": "myerson-permutation-matrix-support-v1.0.2-final.zip",
+          "size": 644969,
+          "digest": "sha256:e302ec600aad1cf1374cf52d7b9b66076b646deb7cdb94dc7b2039911eedbd91",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.2/myerson-permutation-matrix-support-v1.0.2-final.zip"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.1",
+      "published_at": "2026-12-03T18:41:11Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.1",
+      "assets": [
+        {
+          "name": "article.pdf",
+          "size": 120897,
+          "digest": "sha256:c99f25e206bb22ee65855bf626942802846d618f6b3174c24799ad628e53b334",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.1/article.pdf"
+        },
+        {
+          "name": "CITATION.bib",
+          "size": 274,
+          "digest": "sha256:9db8c255bfbf8609ce9bf1ec62708e6680d4a661a73f5c4fb8fbea750776380f",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.1/CITATION.bib"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-03T14:16:29Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.0",
+      "assets": [
+        {
+          "name": "article.pdf",
+          "size": 108820,
+          "digest": "sha256:117f50ffaa263cfb4354675b5857b0120acfea00d1596c83980365f31f7d568f",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.0/article.pdf"
+        },
+        {
+          "name": "CITATION.bib",
+          "size": 379,
+          "digest": "sha256:57e5d355049a0a9a26bef8cca6a569dcbec0f361aa76f297e365019de29e91a7",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v1.0.0/CITATION.bib"
+        }
+      ]
+    }
+  ],
+  "domination": [
+    {
+      "tag": "v3-manuscript-20261208",
+      "published_at": "2026-12-08T01:40:27Z",
+      "prerelease": true,
+      "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 158472,
+          "digest": "sha256:5aa86cc01ee1fc5982c532dd1f5d34fec86c409b00e44b2f0991dad2a72f1b79",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3-manuscript-20261208/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 81821,
+          "digest": "sha256:2e7283f959b8129af75d00e3b518498b8567c0fc472cbcb59cb4a6afd412bf27",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3-manuscript-20261208/Article.en.tex"
+        },
+        {
+          "name": "Article.ru.pdf",
+          "size": 264258,
+          "digest": "sha256:fffe5ffb190a89c24df260f16402f5fc073c6f2b5db29c6c56a4409cd28a33ac",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3-manuscript-20261208/Article.ru.pdf"
+        },
+        {
+          "name": "Domination-Proof-Exports-v1.1.0.zip",
+          "size": 58404174,
+          "digest": "sha256:902e038d2ff024101d737153626f0274b144cde5fd7b154fba94d0e24306e019",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3-manuscript-20261208/Domination-Proof-Exports-v1.1.0.zip"
+        },
+        {
+          "name": "Domination-Source-v3.zip",
+          "size": 4588124,
+          "digest": "sha256:996bccf69c254d6bd1cb738e8b97cab7333a3362950220423bac94992fda0b1e",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3-manuscript-20261208/Domination-Source-v3.zip"
+        }
+      ]
+    },
+    {
+      "tag": "v3",
+      "published_at": "2026-12-03T22:37:58Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3",
+      "assets": [
+        {
+          "name": "article.pdf",
+          "size": 142086,
+          "digest": "sha256:712c5d7ebc4c168fed79042bc653e7119dd152fb1cce8b9aaf31b16dffc84c9b",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3/article.pdf"
+        },
+        {
+          "name": "article.tex",
+          "size": 75041,
+          "digest": "sha256:c7eefb024bca7640eb4fcf362a56426db0284066d91b7f91609ef5c776f96451",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3/article.tex"
+        },
+        {
+          "name": "domination-source-v3.zip",
+          "size": 4633951,
+          "digest": "sha256:a3243951b3ea71b653bba3fcaffc65e82b22347dd3195c295d813eab4b53556c",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3/domination-source-v3.zip"
+        },
+        {
+          "name": "unified-proof-exports-v1.1.0-candidate.zip",
+          "size": 58404174,
+          "digest": "sha256:902e038d2ff024101d737153626f0274b144cde5fd7b154fba94d0e24306e019",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v3/unified-proof-exports-v1.1.0-candidate.zip"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.1",
+      "published_at": "2026-12-03T19:17:29Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v1.1.1",
+      "assets": [
+        {
+          "name": "domination-source-v1.1.1-illustrated.zip",
+          "size": 4455667,
+          "digest": "sha256:0d97641745b2b76b415d498e54ba644d1c597ffa3d05a0f551266d515bd9a440",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/domination-source-v1.1.1-illustrated.zip"
+        },
+        {
+          "name": "enumeration-paper.pdf",
+          "size": 79606,
+          "digest": "sha256:57fdf9c65586a42f10e1f90122f77c3f34f62bc56e2677b360d3033147ac519d",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/enumeration-paper.pdf"
+        },
+        {
+          "name": "king-paper.pdf",
+          "size": 42103,
+          "digest": "sha256:df3ae0d5363e554c9b15f014f289290bcba98817ba4134b2c7a0b3c58fba2b0d",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/king-paper.pdf"
+        },
+        {
+          "name": "structural-paper.pdf",
+          "size": 107075,
+          "digest": "sha256:29d61fcf6af49ca5b9ed78c30f49d06bcbe91cd4184344fee01421cffc8c494e",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.1/structural-paper.pdf"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.0",
+      "published_at": "2026-12-03T08:25:58Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v1.1.0",
+      "assets": [
+        {
+          "name": "enumeration-paper.pdf",
+          "size": 75462,
+          "digest": "sha256:f4deacb40428ca39a4b8b50757289863471d59d52925b407166a54efafd91eaa",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/enumeration-paper.pdf"
+        },
+        {
+          "name": "king-paper.pdf",
+          "size": 43548,
+          "digest": "sha256:2f4149feb7891255922f3e1c2056445aa549f51eb5484f60ae4a10ee10ba4f46",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/king-paper.pdf"
+        },
+        {
+          "name": "structural-paper.pdf",
+          "size": 104837,
+          "digest": "sha256:e699a03923d625937d80d3f5ca191585eaae956cfc015353a16f809204d88a0c",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/structural-paper.pdf"
+        },
+        {
+          "name": "unified-proof-exports-v1.1.0-candidate.zip",
+          "size": 58404174,
+          "digest": "sha256:902e038d2ff024101d737153626f0274b144cde5fd7b154fba94d0e24306e019",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.1.0/unified-proof-exports-v1.1.0-candidate.zip"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-01T03:02:28Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v1.0.0",
+      "assets": [
+        {
+          "name": "enumeration-paper.pdf",
+          "size": 54643,
+          "digest": "sha256:2c23b1b00b62be3bdbf15a4166faae8e91618c87aae9130a1c8476759821f706",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/enumeration-paper.pdf"
+        },
+        {
+          "name": "king-paper.pdf",
+          "size": 35436,
+          "digest": "sha256:50e2fe83cfaa730cc3620c7d9eb32a067df39f4cdfe24228c0f9597f5a8dbb99",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/king-paper.pdf"
+        },
+        {
+          "name": "proof-exports.zip",
+          "size": 233033302,
+          "digest": "sha256:fb9cba8165df683eb73a360887bcfa2ff3d5d15315d8d0aab62d071e612bb842",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/proof-exports.zip"
+        },
+        {
+          "name": "structural-paper.pdf",
+          "size": 64267,
+          "digest": "sha256:2891544f79297cdf1934506bd9697a9560ae1d69421ff0a90507125786f76ca0",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v1.0.0/structural-paper.pdf"
+        }
+      ]
+    }
+  ],
+  "identifying-codes": [
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-11-29T12:26:28Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0",
+      "assets": [
+        {
+          "name": "identifying-codes-supplement-public.zip",
+          "size": 12481680,
+          "digest": "sha256:a9b12d85a49f2c0c3e1a7caeb31b6b686e1d6fd16bf05d83fc7fc6e56a827d19",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-supplement-public.zip"
+        },
+        {
+          "name": "identifying-codes-tex-public.zip",
+          "size": 18823,
+          "digest": "sha256:9d78e5e611ed0395426f28889a0b9e0d45450ca59acdfc5c4d18cf056e765928",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-tex-public.zip"
+        },
+        {
+          "name": "paper.pdf",
+          "size": 102037,
+          "digest": "sha256:70ac21e8f2a8389c66c2803f34145f57105acdc937c354986e342bf5e3da5a03",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/paper.pdf"
+        }
+      ]
+    }
+  ]
+}

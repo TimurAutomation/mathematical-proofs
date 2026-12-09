@@ -1,0 +1,138 @@
+{
+  "@context": "https://schema.org",
+  "@id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#work",
+  "@type": "ScholarlyArticle",
+  "name": "Exact density and improved bounds for identifying codes in Archimedean grids",
+  "headline": "Exact density and improved bounds for identifying codes in Archimedean grids",
+  "author": {
+    "@id": "https://orcid.org/0009-0009-0068-8582",
+    "@type": "Person",
+    "name": "Timur Bakhodirkhodzhaev",
+    "sameAs": "https://orcid.org/0009-0009-0068-8582"
+  },
+  "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "version": "1.0.0",
+  "abstract": "We give a computer-assisted proof that the minimum density of a radius-one identifying code in the rhombitrihexagonal grid is $11/30$. The lower bound follows from an integer discharging certificate on adjacent triangle stars and matches a known periodic construction. We also obtain lower bounds $3183418181817/10^{13}$, $3560438128069/8276688000000$, and $41094989009/98155651209$ for the snub-square, truncated trihexagonal, and hexagonal grids, respectively. The certificates use finite local constraints, cancellation of overlap potentials, and verified obstructions to configurations of small surplus. We explain the passage from finite certificates to arbitrary codes on the infinite graphs, and identify limitations of two fixed-window discharging models.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "usageInfo": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#rights",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "R. Sampaio, Identifying codes of Archimedean grids, arXiv:2610.32192v4, 19 November 2026.",
+      "url": "https://arxiv.org/abs/2610.32192v4"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Y. Tsujimura, Density bounds for identifying codes in the hexagonal and truncated trihexagonal grids, preprint v2.0.0, 11 November 2026.",
+      "url": "https://doi.org/10.5281/zenodo.24136377"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "V. Salo and I. Törmä, Finding codes on infinite grids automatically, Fundamenta Informaticae 191 (2024), nos. 3–4.",
+      "url": "https://doi.org/10.3233/FI-242186"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "D. Stolee, Automated discharging arguments for density problems in grids, arXiv:1409.5922.",
+      "url": "https://arxiv.org/abs/1409.5922"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "T. Inoue and Y. Nakamura, Ehrhart theory on periodic graphs, Algebraic Combinatorics 7 (2024), 969–1010.",
+      "url": "https://doi.org/10.5802/alco.367"
+    }
+  ],
+  "associatedMedia": [
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.tex",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.tex",
+      "encodingFormat": "application/x-tex",
+      "inLanguage": "en",
+      "name": "article_source",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.pdf",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.pdf",
+      "encodingFormat": "application/pdf",
+      "inLanguage": "en",
+      "name": "article",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#rights"
+    }
+  ],
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+      "inLanguage": "en",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/article.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/ru/identifying-codes/",
+      "inLanguage": "ru",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.ru.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/es/identifying-codes/",
+      "inLanguage": "es",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.es.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/ja/identifying-codes/",
+      "inLanguage": "ja",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.ja.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/zh-Hans/identifying-codes/",
+      "inLanguage": "zh-Hans",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.zh-Hans.md",
+        "encodingFormat": "text/markdown"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/zh-Hant/identifying-codes/",
+      "inLanguage": "zh-Hant",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.zh-Hant.md",
+        "encodingFormat": "text/markdown"
+      }
+    }
+  ]
+}

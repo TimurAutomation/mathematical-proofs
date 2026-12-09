@@ -1,0 +1,439 @@
+# Timur Automation — English research statement readers
+
+> Source-backed abstracts and statements, not complete proof manuscripts. The exact full TeX and PDF links are included.
+
+---
+
+# Sharp permutation-matrix support of semi-magic matrices over the field of three elements
+
+> Research summaries and statements · 1.0.3 · en
+> Canonical research work: https://timurautomation.github.io/mathematical-proofs/myerson/
+> Source commit: d5090e95d5479057b20c24ab39fd340489c92ac3
+> This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.
+
+Author: Timur Bakhodirkhodzhaev · https://orcid.org/0009-0009-0068-8582
+
+[Original reader source](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/d5090e95d5479057b20c24ab39fd340489c92ac3/translations/README.en.md)
+
+## Manuscript abstract
+
+For a semi-magic matrix over the three-element field $\mathbb{F}_3$, all row and column sums have a common value. Let $\beta(A)$ denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is $A$. We determine the worst-case value $\beta(n,3)$ exactly for every order $n\ge6$:
+
+
+$$\beta(n,3)=\left\lceil\frac{4n}{3}\right\rceil.$$
+
+
+Explicit extremal matrices attain the bound. The upper bound follows from a reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement establishes the remaining cut inequalities, including the exceptional finite cases. This result improves the earlier general bound $2n$ and answers Myerson's question: $\beta(A)\le\lceil 3n/2\rceil$ in every positive order.
+
+## Statement guide
+
+Let $\beta(A)$ be the minimum number of distinct permutation matrices with nonzero coefficients needed to represent a semi-magic matrix A over the field of three elements $F_3$; all row and column sums of A have a common value.
+
+We prove that the maximum $\beta(n,3)$ of $\beta(A)$ over matrices of order n equals $\lceil4n/3\rceil$ for every $n\ge6$.
+
+Explicit extremal matrices give the lower bound.
+
+For the upper bound we turn signed permutation lists into integer lifts, then into bipartite factors with integral capacities.
+
+Category-preserving rounding treats the elementary cases; in the other cases a deficient cut constrains the repeated rows and guides an alternative signed construction.
+
+The accompanying mathematical supplement proves the remaining cut-admission cases, including bounded arithmetic certificates for the exceptional small subsets.
+
+We also obtain Myerson's bound $\beta(A)\le\lceil 3n/2\rceil$ in every positive order.
+
+**Keywords:** semi-magic matrices; permutation matrix decomposition; finite fields; modulo 3; sparse linear combinations; Myerson's problem.
+
+
+
+In these statements M(n)=β(n,3). A line is a row or column. Signed lists count signed permutation-matrix occurrences. In Lemmas 5–6 the budgets are nonnegative integers with P−Q ≡ s (mod 3), where s is the common sum. The selection is binary and zero on zero cells of A (fractional in the rounding argument); dℓ counts selections on line ℓ and yℓ counts those on residue-two cells. The repairs U,V each have matching total row/column mass. Define μ(0)=0, μ(1)=2, μ(2)=1, and tℓ=(sum of μ(Aᵢⱼ) on line ℓ + P−Q)/3. Lemma 6 requires the stated marked-row, residual-degree and column-cap premises. Unless stated otherwise, A is a semi-magic matrix over F₃. For a permutation σ, Pσ has a one at (i,σ(i)) and zero elsewhere. P and Q count positive and negative occurrences, respectively.
+
+## Results
+
+### 1. Theorem — Exact worst-case permutation support over $\mathbb{F}_3$
+
+[Article page 1](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf#page=1)
+
+For every integer $n\ge6$,
+
+
+$$
+M(n)=\beta(n,3)=\left\lceil \frac{4n}{3}\right\rceil.
+$$
+
+[`Myerson.exact_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean#L6) — Exact theorem configured for independent Comparator verification (accepted proof export).
+
+### 2. Lemma — Signed representation
+
+[Article page 2](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf#page=2)
+
+For nonnegative integers $P,Q$, a representation by exactly $P$ positive and $Q$ negative permutation occurrences exists if and only if there are nonnegative integer matrices $p,q$ with respective constant integer line sums $P,Q$ and $p-q\equiv A\pmod3$. The minimum length of a signed list equals $\beta(A)$.
+
+[`signed_lift_iff`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L548) · [`signed_to_field_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L1876) — Integer lift and conversion from signed lists to field support (the reverse conversion is in the article).
+
+### 3. Lemma — Category-preserving rounding
+
+[Article page 3](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf#page=3)
+
+Suppose $x_{ij}\in[0,1]$ are rational, their row and column sums are integers, and each cell has one of finitely many categories. There is a binary matrix $X$ with the same line sums such that each category subtotal on each line is either the floor or the ceiling of its fractional subtotal. A cell with $x_{ij}=0$ or $1$ retains that value.
+
+[`category_round`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L852) — Member of accepted solution export; not necessarily a separate verification target
+
+### 4. Lemma — Zero common sum
+
+[Article page 4](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf#page=4)
+
+If the common sum is zero, then $\beta(A)\le2\left\lceil 2n/3\right\rceil$.
+
+[`zero_lift`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L440) — Member of accepted solution export; not necessarily a separate verification target
+
+### 5. Lemma — Exact repair profile
+
+[Article page 4](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf#page=4)
+
+The signed lists of lengths $P,Q$ exist if and only if there are such a selection and nonnegative integer line profiles $U,V$, each separately balanced between rows and columns, satisfying
+
+
+$$
+d_\ell=t_\ell+V_\ell-U_\ell,\qquad
+ y_\ell\le P-t_\ell-2U_\ell-V_\ell .\tag{1}
+$$
+
+[`exact_profile_iff_signed`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L2106) — Related source only; not a declaration in the accepted solution export
+
+### 6. Lemma — Repeated-row completion
+
+[Article page 5](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf#page=5)
+
+Suppose $h>0$ rows share the same nonzero word, equal to two on a column set $C$ and one on its complement. Fix balanced integral repair profiles with zero repairs on these $h$ rows. Suppose the marked (other) rows have fractional selections meeting their line constraints, and let $D_j$ be the remaining column selection degree after subtracting their contributions from the required degree in (1). If $0\le D_j\le h$, the marked selections plus the remaining residue-two loads fit the column caps, and
+
+
+$$
+\sum_{j\in C}D_j\le h(P-t_R),
+$$
+
+
+where $t_R$ is the common repeated-row target, then a signed representation with the prescribed budgets exists.
+
+[`complete_scaled`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/UniformCompletionDev.lean#L112) — Scaled completion for common sum one; the article states the general rational version.
+
+### 7. Proposition — Sharp lower-bound witnesses
+
+[Article page 5](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf#page=5)
+
+For every $n\ge6$ there is a semi-magic matrix with $\beta(A)\ge\left\lceil 4n/3\right\rceil$.
+
+[`field_lower`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L7546) · [`lower_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L768) — Field lower bound and signed-list witnesses.
+
+### 8. Lemma — Two matchings
+
+[Article page 7](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf#page=7)
+
+Suppose $n\ge4$ and the common sum is one. There are permutations $\sigma,\tau$ such that $W=P_\sigma+P_\tau$, as an integer matrix, satisfies $W_{ij}\le1$ on residue-two cells. If $W_{ij}>0$ at a zero cell, both its row and its column have another zero.
+
+[`allowed_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L7116) · [`second_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L47) — First and second matchings, respectively.
+
+### 9. Proposition — Upper bound in residue class one
+
+[Article page 7](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf#page=7)
+
+If $n=3m+1$ with $m\ge2$, then every semi-magic $A$ satisfies $\beta(A)\le4m+2$.
+
+[`modOne_within`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L467) · [`sharp_modOne`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L502) — Complete signed upper bound and the field result.
+
+### 10. Lemma — Order $3m+2$
+
+[Article page 8](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf#page=8)
+
+For $m\ge2$, every semi-magic matrix of order $3m+2$ has a signed list of length at most $4m+3$.
+
+[`sharp_modTwo`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L511) · [`sharp_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/FinalDev.lean#L772) — Complete field bound; split nonzero coefficients into signed occurrences as in Lemma 2.
+
+### 11. Lemma — Order divisible by three, common sum one
+
+[Article page 9](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf#page=9)
+
+For $m\ge2$, every matrix of order $3m$ whose common sum is one has a signed representation of length at most $4m$.
+
+[`global_sharp`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean#L61) · [`backward_one_complete`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean#L56) · [`signed_or_directional_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/SmallDirectionalDev.lean#L94) — Full global result, terminal backward branch, and initial reduction; the field upper bound gives the signed list by Lemma 2.
+
+### 12. Corollary — Myerson's bound in all positive orders
+
+[Article page 11](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf#page=11)
+
+For every positive integer $n$ and every semi-magic matrix $A$ of order $n$ over $\mathbb{F}_3$, $\beta(A)\le\left\lceil 3n/2\right\rceil$.
+
+[`myerson_upper`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L1921) — Related source only; not a declaration in the accepted solution export
+
+This work was carried out with substantial assistance from GPT-6.2.
+
+## Original manuscript / evidence
+
+- [article_source · en](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.tex)
+- [article_source · ru](https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.tex)
+- [supplement_source · en](https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.tex)
+- [supplement_source · ru](https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.tex)
+- [article · en](https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf)
+- [article · ru](https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.pdf)
+- [supplement · en](https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.pdf)
+- [supplement · ru](https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.pdf)
+- [Exact release](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3)
+- [Verification](https://timurautomation.github.io/mathematical-proofs/myerson/#verification)
+
+## References (original bibliography)
+
+- G. Myerson, third question in Open problems which might benefit from computational experiments, MathOverflow, 11 August 2025. <https://mathoverflow.net/a/499014>
+- D. B. Leep and G. Myerson, Marriage, Magic, and Solitaire, American Mathematical Monthly 106 (1999), 419–429. <https://doi.org/10.2307/2589146>
+- A. A. Sagle, A Relationship between Semi-Magic Squares and Permutation Matrices, American Mathematical Monthly 64 (1957), 658–659. <https://doi.org/10.2307/2309964>
+- R. A. Brualdi and S. A. Meyer, A Gale–Berlekamp permutation-switching problem, European Journal of Combinatorics 44 (2015), 43–56. <https://doi.org/10.1016/j.ejc.2014.09.005>
+- R. A. Brualdi and S. A. Meyer, Combinatorial properties of integer matrices and integer matrices mod k, Linear and Multilinear Algebra 66 (2018), 1380–1402. <https://doi.org/10.1080/03081087.2017.1356260>
+- R. A. Brualdi and S. A. Meyer, Corrigendum: Combinatorial properties of integer matrices and integer matrices mod k, Linear and Multilinear Algebra 67 (2019), 647–648 (online 2 November 2018). <https://doi.org/10.1080/03081087.2018.1538314>
+- A. E. Guterman, O. V. Markova and S. D. Sochnev, Algebra of semimagic matrices and its length, J. Math. Sci. (N. Y.) 199 (2014), 400–413; Russian original, Zap. Nauchn. Sem. POMI 419 (2013), 52–76. <https://doi.org/10.1007/s10958-014-1868-1>
+- R. A. Brualdi and G. Dahl, Alternating sign matrices, extensions and related cones, Advances in Applied Mathematics 86 (2017), 19–49. <https://doi.org/10.1016/j.aam.2016.12.001>
+- M. Öztürk, Permutation length of semimagic matrices modulo m, preprint, 6 December 2026. <https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf>
+
+---
+
+# Domination and Enumeration in Perforated Block Grids
+
+> Research summaries and statements · v3 · en
+> Canonical research work: https://timurautomation.github.io/mathematical-proofs/domination/
+> Source commit: f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e
+> This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.
+
+Author: Timur Bakhodirkhodzhaev · https://orcid.org/0009-0009-0068-8582
+
+[Original reader source](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/readers/README.en.md)
+
+## Manuscript abstract
+
+Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let $B$ be the number of blocks and let $\gamma,i$ denote the ordinary and independent domination numbers. For full $w$-by-$h$ rectangles, $w,h\ge3$, both numbers equal $2wh+1$ when $|w-h|\le1$, and $2wh+2$ otherwise. A staircase criterion characterizes equality at $2B+1$ for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies $i-\gamma\ge\lceil n/2\rceil-2$ for every $n\ge1$. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.
+
+For full $m$-by-$m$ and $m$-by-$(m+1)$ rectangles, $m\ge3$, the numbers of minimum independent dominating sets are $8m-12$ and $4m-4$, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least $2^{\lfloor(h-8)/3\rfloor}$ for $h\ge8$. Separately, a three-column perforated king strip of height $3h$ has $\gamma=i=h+1$ and exactly $\max(2,h)$ minimum sets in each mode, $h\ge1$. The proofs combine structural arguments with exact finite computations.
+
+## Statement guide
+
+**Keywords:** domination number; independent domination number; perforated block grids; minimum dominating sets; transfer matrix.
+
+
+
+Definitions: $B=|H|$ counts coarse cells. A complete frame contains the entire boundary of a coarse rectangle with $w,h\ge3$; a full rectangle contains all its cells. A minimum set has least cardinality among all eligible sets, not merely inclusion-minimal. Ordinary domination uses the closed neighborhood and does not require independence; the independent mode also forbids adjacent selected vertices. Counts are distinct subsets, not symmetry classes. In one diagonal orientation a source lacks west and north neighbors; a sink lacks east and south neighbors. The other diagonal orientation is obtained by reflection. The king strip uses Chebyshev rather than Manhattan adjacency; it has three columns and deletes the middle-column vertex of each triple of rows. A tight cover here has cardinality $2B+1$. A lower bound is not an exact value. The full English article defines the staircase support conditions and the finite premises. The symbols $\gamma,i$ denote the two minima, and $c_o,c_i$ their respective numbers of minimizing subsets. The king strip has no wrap-around edges. Here $H$ is the finite set of occupied coarse cells, and a port is a side midpoint of the eight-vertex block. The numbers $s,t$ count sources and sinks; $s',t'$ count them after reflecting one coordinate.
+
+## Results
+
+Exact statements from v3. Definitions and notation are in the canonical article; linked formal targets do not imply that each whole theorem is a single compared declaration.
+
+### 1. Bounds for domination and independent domination
+
+[English article, p. 6](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf#page=6)
+
+
+For every finite $H$,
+
+
+$$
+2B\leq\gamma(G(H))\leq i(G(H))\leq 2B+\min(s+t,s'+t').
+$$
+
+
+
+### 2. Domination bounds for complete frames
+
+[English article, p. 6](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf#page=6)
+
+
+For a complete frame, $\gamma\ge2B+1$. If each pair of opposite extreme corners contains a blocked corner (the inward diagonal block is missing), then $\gamma\ge2B+2$. Under this blocked-corner condition, if $\min(s+t,s'+t')=2$, then $\gamma=i=2B+2$.
+
+
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionGeneral.lean#L21-L34), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionFrontier.lean#L17-L32), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionResidual.lean#L48-L66)
+
+### 3. Staircase criterion for framed masks with unique diagonal extrema
+
+[English article, p. 7](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf#page=7)
+
+
+Suppose a complete frame has exactly one source and one sink in each diagonal orientation. Then $\gamma=i\in\{2B+1,2B+2\}$, with $\gamma=i=2B+1$ if and only if at least one of the four normalized staircase orientations is admissible.
+
+
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMask.lean#L37-L52)
+
+### 4. Exact domination and independent domination of rectangles
+
+[English article, p. 9](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf#page=9)
+
+
+For all full coarse rectangles $w,h\ge3$,
+
+
+$$
+\gamma=i=\begin{cases}2wh+1,& |w-h|\leq 1,\\2wh+2,&\text{otherwise}.\end{cases}
+$$
+
+
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+
+### 5. Exact row-transfer algorithm for domination and minimum-set counting
+
+[English article, p. 10](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf#page=10)
+
+
+For every finite coarse mask in a nonnegative $w$-by-$h$ box with $w\ge0$, $h>0$, the executable row transfer returns a pair (k,c), where k is the exact minimum and c is the number of minimizing original-graph subsets, for ordinary or independent mode. No frame or connectivity assumption is required. The returned minimum is attained, no feasible set is smaller, and the returned count is exactly the number of minimum subsets. This is an exact algorithm, not a universal closed-form expression or a polynomial-time claim for varying width.
+
+
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskTransfer.lean#L27-L52)
+
+### 6. Unbounded additive domination gap at fixed width
+
+[English article, p. 12](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf#page=12)
+
+
+For each $n\ge1$ there is a connected complete-frame mask $H_n$ of coarse width $11$ with
+
+$$
+\gamma(G(H_n))\le116n+46,\qquad
+i(G(H_n))\ge117n+44-\lfloor n/2\rfloor.
+$$
+
+Consequently $i(G(H_n))-\gamma(G(H_n))\ge\lceil n/2\rceil-2$.
+
+
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionConnectedFrame.lean#L9-L16)
+
+### 7. Exact minimum independent dominating-set counts in near-square rectangles
+
+[English article, p. 14](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf#page=14)
+
+
+For a full $m$-by-$m$ rectangle, $m\ge3$, $c_i=8m-12$. For $m$-by-$(m+1)$, $m\ge3$, $c_i=4m-4$. Here $w,h$ are the two coarse dimensions, and the optimum size is $2wh+1$ by Theorem 4.
+
+
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionCount.lean#L14-L21), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+
+### 8. Stabilization of ordinary and independent minimum-set counts at coarse width three
+
+[English article, p. 16](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf#page=16)
+
+
+For a full $3$-by-$h$ rectangle,
+
+| Mode | Domain | Minimum | Number of minimum subsets |
+|---|---|---|---|
+| Ordinary | $h\geq9$ | $6h+2$ | 7098 |
+| Independent | $h\geq6$ | $6h+2$ | 1152 |
+
+
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripE.lean#L24-L28)
+
+### 9. Exact stabilized minimum-set counts in narrow strips
+
+[English article, p. 16](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf#page=16)
+
+
+For full coarse strips the following stabilized counts are exact:
+
+| Width | Mode | Domain | Minimum | Number of minimum subsets |
+|---|---|---|---|---|
+| 1 | Ordinary | $h\geq4$ | $2h+2$ | 98 |
+| 1 | Independent | $h\geq4$ | $2h+2$ | 18 |
+| 2 | Ordinary | $h\geq7$ | $4h+2$ | 992 |
+| 2 | Independent | $h\geq5$ | $4h+2$ | 128 |
+| 4 | Independent | $h\geq7$ | $8h+2$ | 4608 |
+
+
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG4.lean#L23-L26)
+
+### 10. Exponential growth of ordinary minimum dominating-set counts at coarse width four
+
+[English article, p. 16](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf#page=16)
+
+
+For a full coarse rectangle of width four and every $h\ge8$, in ordinary mode, the number of minimum dominating subsets is at least $2^{\lfloor(h-8)/3\rfloor}$.
+
+
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+
+### 11. Exact domination and minimum dominating-set counts in the periodic perforated king strip
+
+[English article, p. 17](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf#page=17)
+
+
+For every integer $h\ge1$,
+
+
+$$
+\gamma(K_h)=i(K_h)=h+1,\qquad c_o=c_i=\max(2,h),
+$$
+
+and every minimum dominating set is independent.
+
+
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionKing.lean#L18-L29)
+
+## Original manuscript / evidence
+
+- [article_source · en](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.tex)
+- [article_source · ru](https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.tex)
+- [article · en](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf)
+- [article · ru](https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.pdf)
+- [Exact release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208)
+- [Verification](https://timurautomation.github.io/mathematical-proofs/domination/#verification)
+
+## References (original bibliography)
+
+- OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, entry A291775 (including the conjecture and construction by A. Bickle). <https://oeis.org/A291775>
+- D. Gonçalves, A. Pinlou, M. Rao and S. Thomassé, The Domination Number of Grids, SIAM Journal on Discrete Mathematics 25 (2011), 1443–1453. <https://doi.org/10.1137/11082574>
+- S. Crevals and P. R. J. Östergård, Independent domination of grids, Discrete Mathematics 338 (2015), 1379–1384. <https://doi.org/10.1016/j.disc.2015.02.015>
+- S. Mertens, Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph, Journal of Integer Sequences 27 (2024), Article 24.7.6. <https://cs.uwaterloo.ca/journals/JIS/VOL27/Mertens2/mertens12.html> <https://doi.org/10.48550/arXiv.2408.08053>
+- S. Jahari and S. Alikhani, On the independent domination polynomial of a graph, Discrete Applied Mathematics 289 (2021), 416–426. <https://doi.org/10.1016/j.dam.2020.10.019>
+- L. Shan, H. Li and Z. Zhang, Domination number and minimum dominating sets in pseudofractal scale-free web and Sierpiński graph, Theoretical Computer Science 677 (2017), 12–30. <https://doi.org/10.1016/j.tcs.2017.03.009> <https://arxiv.org/abs/1703.09023>
+- S. Wang and B. Wei, A note on the independent domination number versus the domination number in bipartite graphs, Czechoslovak Mathematical Journal 67 (2017), 533–536. <https://doi.org/10.21136/CMJ.2017.0068-16>
+- G. Brinkmann and S. Van Overberghe, Bounds for the ratio between the independent domination number and the domination number, preprint (2026). <https://doi.org/10.48550/arXiv.2606.16698> <https://arxiv.org/abs/2606.16698v2>
+- J. A. Martínez, M. Mora, M. L. Puertas and J. Tejel, Domination in cylindrical graphs, Ars Mathematica Contemporanea 26 (2026), #P3.10. <https://doi.org/10.26493/1855-3974.3608.fc9>
+
+---
+
+# Exact density and improved bounds for identifying codes in Archimedean grids
+
+> Research summaries and statements · 1.0.0 · en
+> Canonical research work: https://timurautomation.github.io/mathematical-proofs/identifying-codes/
+> Source commit: 2f358e09c24d79ef5107532e25eb300a4276f45a
+> This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.
+
+Author: Timur Bakhodirkhodzhaev · https://orcid.org/0009-0009-0068-8582
+
+[Original reader source](https://github.com/TimurAutomation/identifying-codes-archimedean/blob/2f358e09c24d79ef5107532e25eb300a4276f45a/README.md)
+
+## Manuscript abstract
+
+We give a computer-assisted proof that the minimum density of a radius-one identifying code in the rhombitrihexagonal grid is $11/30$. The lower bound follows from an integer discharging certificate on adjacent triangle stars and matches a known periodic construction. We also obtain lower bounds $3183418181817/10^{13}$, $3560438128069/8276688000000$, and $41094989009/98155651209$ for the snub-square, truncated trihexagonal, and hexagonal grids, respectively. The certificates use finite local constraints, cancellation of overlap potentials, and verified obstructions to configurations of small surplus. We explain the passage from finite certificates to arbitrary codes on the infinite graphs, and identify limitations of two fixed-window discharging models.
+
+## Statement guide
+
+Exact identifying-code density 11/30 for the rhombitrihexagonal grid, with improved lower bounds for three other grids.
+
+Only the English full article is available. The translated overview is not a full translation.
+
+## Results
+
+| Grid | Lower bound | Upper bound |
+|---|---:|---:|
+| Rhombitrihexagonal (3.4.6.4) | 11/30 | 11/30 |
+| Snub-square | 3183418181817/10000000000000 | 9/28 |
+| Truncated trihexagonal (4.6.12) | 3560438128069/8276688000000 | 45/104 |
+| Hexagonal | 41094989009/98155651209 | 53/126 |
+
+In public version 1.0.0, the other three density intervals are unresolved. Their upper bounds come from the cited literature; the contributions concern lower bounds. The supplied finite certificates support the claimed bounds, not a fully Lean-formalized or independently peer-reviewed result.
+
+## Original manuscript / evidence
+
+- [article_source · en](https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.tex)
+- [article · en](https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.pdf)
+- [Exact release](https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0)
+- [Verification](https://timurautomation.github.io/mathematical-proofs/identifying-codes/#verification)
+
+## References (original bibliography)
+
+- R. Sampaio, Identifying codes of Archimedean grids, arXiv:2610.32192v4, 19 November 2026. <https://arxiv.org/abs/2610.32192v4>
+- Y. Tsujimura, Density bounds for identifying codes in the hexagonal and truncated trihexagonal grids, preprint v2.0.0, 11 November 2026. <https://doi.org/10.5281/zenodo.24136377>
+- V. Salo and I. Törmä, Finding codes on infinite grids automatically, Fundamenta Informaticae 191 (2024), nos. 3–4. <https://doi.org/10.3233/FI-242186>
+- D. Stolee, Automated discharging arguments for density problems in grids, arXiv:1409.5922. <https://arxiv.org/abs/1409.5922>
+- T. Inoue and Y. Nakamura, Ehrhart theory on periodic graphs, Algebraic Combinatorics 7 (2024), 969–1010. <https://doi.org/10.5802/alco.367>

@@ -1,0 +1,204 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+      "item": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.tex",
+          "type": "application/x-tex",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.pdf",
+          "type": "application/pdf",
+          "hreflang": [
+            "en"
+          ]
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/metadata.jsonld",
+          "type": "application/ld+json"
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/statements.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/citation.bib",
+          "type": "application/x-bibtex"
+        }
+      ],
+      "author": [
+        {
+          "href": "https://orcid.org/0009-0009-0068-8582"
+        }
+      ],
+      "type": [
+        {
+          "href": "https://schema.org/ScholarlyArticle"
+        },
+        {
+          "href": "https://schema.org/AboutPage"
+        }
+      ],
+      "license": [
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "alternate": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/article.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.ru.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "ru"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.es.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "es"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.ja.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "ja"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.zh-Hans.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "zh-Hans"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.zh-Hant.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "zh-Hant"
+          ]
+        }
+      ],
+      "linkset": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/linkset.json",
+          "type": "application/linkset+json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.tex",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/paper.pdf",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/article.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.ru.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.es.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.ja.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.zh-Hans.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/reader.zh-Hant.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/metadata.jsonld",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/statements.json",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/citation.bib",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}
