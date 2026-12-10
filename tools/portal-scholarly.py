@@ -45,6 +45,8 @@ def refs(raw,expected_count=None):
   # normalization of explicitly known bibliography syntax, not new citations.
   t=re.sub(r'\\href\{[^}]+\}\{\\underline\{([^}]+)\}\}',lambda m:m[1] if m[1]=='A291775' or m[1].startswith('Article ') else '',s)
   t=re.sub(r'\\url\{[^}]+\}', '',t)
+  t=re.sub(r'\\href\{[^}]+\}\{([^{}]+)\}',r'\1',t)
+  t=t.replace(r"\'c",'ć').replace(r'\times','×').replace(r'\{','{').replace(r'\}','}').replace(r'\&','&')
   t=re.sub(r'\\(?:emph|textbf)\{([^{}]+)\}',r'\1',t)
   for a,b in [(r'\"O','Ö'),(r'\"o','ö'),(r'\"u','ü'),(r'\"a','ä'),(r'\c{c}','ç'),(r"\'e",'é'),(r"\'i",'í'),(r"\'n",'ń'),(r'{\aa}','å'),(r'\aa','å'),(r'\#','#'),(r'\(',' '),(r'\)',' ')]:
    t=t.replace(a,b)

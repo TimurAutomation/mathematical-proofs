@@ -300,7 +300,7 @@ for slug,c in C.items():
   if c.get('english_only'):s=s.replace('\r\n','\n')
   assert s.startswith('# ');titles[slug][lang]=s.splitlines()[0][2:].strip()
   headings=list(re.finditer(r'^## (.+)$',s,re.M));assert (len(headings)>=2 if c.get('english_only') else len(headings)==2),(slug,lang)
-  if c.get('english_only'):assert [m[1].strip() for m in headings[:2]]==['Abstract','Main results']
+  if c.get('english_only'):assert [m[1].strip() for m in headings[:2]] in (['Abstract','Main results'],['Abstract','Statements and scope'])
   abstract=s[headings[0].end():headings[1].start()].strip()
   # Only duplicate navigation lines; scientific definitions and paragraphs retained.
   abstract='\n'.join(x for x in abstract.splitlines() if not (x.lstrip().startswith(('[','- [')) and (re.search(r'README\.[^.]+\.md',x) or '.pdf)' in x or 'FORMAL-STATEMENT-INDEX' in x or '/releases/tag/' in x or 'PUBLIC-CITATION-INDEX.md)' in x)))
@@ -375,6 +375,9 @@ def topic_background(row):
   if row['results'][0]<=4:
    extra=r" A source has neither a west nor a north neighbor in the mask; a sink has neither an east nor a south neighbor. Their counts are $s,t$, and $s',t'$ are obtained after reflection of one coordinate."
   return dom+"\n\n"+ring+extra+"\n\n"+counts
+ if row['work']=='grid-domination-parameters':
+  if row['results']==[14,15]:return r"On $G=P_m\times P_n$, integer weights are nonnegative and their sum on each closed neighborhood is at least the demand $q$. The objective is the minimum total weight, denoted $\Gamma_q(G)$."
+  return r"On the truncated square tiling, a tower at distance $d$ contributes $(t-d)_+$, and reception at each vertex must be at least $r$. Towers form a binary vertex set. The rectangular graph is the induced union of an $m$ by $n$ rectangle of octagonal faces. Infinite density refers to unrestricted broadcasts measured on face windows."
  if row['work']=='recursive-perforated-graphs':return dom+("\n\n"+ring if row['results']==[1] else "")
  return r"An identifying code $C\subset V$ has nonempty and pairwise distinct intersections $N[v]\cap C$ for all vertices of the grid. For the graph-distance ball $B_r(w)$, the published article defines the code density by $\rho(C)=\inf_w\limsup_{r\to\infty}|C\cap B_r(w)|/|B_r(w)|$, and the minimum density is the infimum over identifying codes. The lower estimates in the manuscript also hold for the lower limit at each center. The upper bounds are credited to earlier constructions; the contribution of the archived article concerns the lower estimates."
 def visible_notes():

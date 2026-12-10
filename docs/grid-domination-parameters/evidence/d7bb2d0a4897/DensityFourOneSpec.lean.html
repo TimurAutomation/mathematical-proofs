@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>DensityFourOneSpec.lean | Timur Automation</title><link rel="stylesheet" href="../../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="../../../portal.css"><link rel="stylesheet" href="../../../reading-design.css"><script src="../../../theme-init.js"></script><script defer src="../../../portal.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="../../../index.html">Timur Automation</a><nav aria-label="Research"><a href="../../../index.html">Research</a> <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false"><svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg><svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><main id="content" class="shell"><div class="breadcrumb"><a href="../../index.html#verification" data-portal-back="{&quot;en&quot;: {&quot;href&quot;: &quot;../../index.html&quot;, &quot;label&quot;: &quot;Back to paper&quot;}}">Back to paper · Verification</a></div><article class="evidence-page"><h1>DensityFourOneSpec.lean</h1><p class="source-note">DensityFourOneSpec.lean · Git blob snapshot d7bb2d0a4897</p><p class="source-note">Original English source · <code>d7bb2d0a4897</code> · <a href="../raw/d7bb2d0a4897/DensityFourOneSpec.lean" download>Download original</a></p><pre class="source-code"><code><span class="code-line" id="L1"><a href="#L1" class="line-no" aria-label="Line 1">1</a><span>import DensityFourOneWindow</span></span>
+<span class="code-line" id="L2"><a href="#L2" class="line-no" aria-label="Line 2">2</a><span>import Figure25Spec</span></span>
+<span class="code-line" id="L3"><a href="#L3" class="line-no" aria-label="Line 3">3</a><span>import RectanglePhase41</span></span>
+<span class="code-line" id="L4"><a href="#L4" class="line-no" aria-label="Line 4">4</a><span>namespace TruncatedSquare.Proof.DensityFourOneSpec</span></span>
+<span class="code-line" id="L5"><a href="#L5" class="line-no" aria-label="Line 5">5</a><span>open TruncatedSquare.Geometry TruncatedSquare.Proof.DensityFourOneBridge TruncatedSquare.Proof.DensityFourOneWindow</span></span>
+<span class="code-line" id="L6"><a href="#L6" class="line-no" aria-label="Line 6">6</a><span>open TruncatedSquare.Proof.DensityThreeTwo (window window_card vertices vertices_card towerCount octagonVertices face_card_upper face_card_lower towerCount_mono inner_vertices_in_faces)</span></span>
+<span class="code-line" id="L7"><a href="#L7" class="line-no" aria-label="Line 7">7</a><span>open TruncatedSquare.Proof.Fig25 TruncatedSquare.Proof.Tile</span></span>
+<span class="code-line" id="L8"><a href="#L8" class="line-no" aria-label="Line 8">8</a><span>open scoped BigOperators</span></span>
+<span class="code-line" id="L9"><a href="#L9" class="line-no" aria-label="Line 9">9</a><span></span></span>
+<span class="code-line" id="L10"><a href="#L10" class="line-no" aria-label="Line 10">10</a><span>theorem finite_face (T : V→Bool) (hc : covered T) (m : Nat) :</span></span>
+<span class="code-line" id="L11"><a href="#L11" class="line-no" aria-label="Line 11">11</a><span>    (octagonVertices (m+8)).card≤16*towerCount T (octagonVertices (m+8))+400*(m+5) := by</span></span>
+<span class="code-line" id="L12"><a href="#L12" class="line-no" aria-label="Line 12">12</a><span>  let B := (window (m+2)\window m).card</span></span>
+<span class="code-line" id="L13"><a href="#L13" class="line-no" aria-label="Line 13">13</a><span>  let D := (window (m+7)\window (m+2)).card</span></span>
+<span class="code-line" id="L14"><a href="#L14" class="line-no" aria-label="Line 14">14</a><span>  have hB : B+(window m).card=(window (m+2)).card := by</span></span>
+<span class="code-line" id="L15"><a href="#L15" class="line-no" aria-label="Line 15">15</a><span>    unfold B</span></span>
+<span class="code-line" id="L16"><a href="#L16" class="line-no" aria-label="Line 16">16</a><span>    rw [Finset.card_sdiff_of_subset (window_mono_le m (m+2) (by omega))]</span></span>
+<span class="code-line" id="L17"><a href="#L17" class="line-no" aria-label="Line 17">17</a><span>    exact Nat.sub_add_cancel (Finset.card_le_card (window_mono_le m (m+2) (by omega)))</span></span>
+<span class="code-line" id="L18"><a href="#L18" class="line-no" aria-label="Line 18">18</a><span>  have hD : D+(window (m+2)).card=(window (m+7)).card := by</span></span>
+<span class="code-line" id="L19"><a href="#L19" class="line-no" aria-label="Line 19">19</a><span>    unfold D</span></span>
+<span class="code-line" id="L20"><a href="#L20" class="line-no" aria-label="Line 20">20</a><span>    rw [Finset.card_sdiff_of_subset (window_mono_le (m+2) (m+7) (by omega))]</span></span>
+<span class="code-line" id="L21"><a href="#L21" class="line-no" aria-label="Line 21">21</a><span>    exact Nat.sub_add_cancel (Finset.card_le_card (window_mono_le (m+2) (m+7) (by omega)))</span></span>
+<span class="code-line" id="L22"><a href="#L22" class="line-no" aria-label="Line 22">22</a><span>  have hf := finite_window T hc (m+2) (by omega)</span></span>
+<span class="code-line" id="L23"><a href="#L23" class="line-no" aria-label="Line 23">23</a><span>  rw [show m+2-2=m by omega] at hf</span></span>
+<span class="code-line" id="L24"><a href="#L24" class="line-no" aria-label="Line 24">24</a><span>  change (window (m+4)).card≤4*towerCount T (vertices (m+7))+B+D at hf</span></span>
+<span class="code-line" id="L25"><a href="#L25" class="line-no" aria-label="Line 25">25</a><span>  rw [window_card,window_card] at hB</span></span>
+<span class="code-line" id="L26"><a href="#L26" class="line-no" aria-label="Line 26">26</a><span>  rw [window_card,window_card] at hD</span></span>
+<span class="code-line" id="L27"><a href="#L27" class="line-no" aria-label="Line 27">27</a><span>  rw [window_card] at hf</span></span>
+<span class="code-line" id="L28"><a href="#L28" class="line-no" aria-label="Line 28">28</a><span>  have hu := face_card_upper (m+8)</span></span>
+<span class="code-line" id="L29"><a href="#L29" class="line-no" aria-label="Line 29">29</a><span>  have ht := towerCount_mono T (inner_vertices_in_faces (m+7))</span></span>
+<span class="code-line" id="L30"><a href="#L30" class="line-no" aria-label="Line 30">30</a><span>  change towerCount T (vertices (m+7))≤towerCount T (octagonVertices (m+8)) at ht</span></span>
+<span class="code-line" id="L31"><a href="#L31" class="line-no" aria-label="Line 31">31</a><span>  nlinarith only [hf,hB,hD,hu,ht]</span></span>
+<span class="code-line" id="L32"><a href="#L32" class="line-no" aria-label="Line 32">32</a><span></span></span>
+<span class="code-line" id="L33"><a href="#L33" class="line-no" aria-label="Line 33">33</a><span>theorem eventual_lower (T : V→Bool) (hc : covered T) (q : Nat) :</span></span>
+<span class="code-line" id="L34"><a href="#L34" class="line-no" aria-label="Line 34">34</a><span>    ∃ N : Nat,∀ n≥N,q*(octagonVertices (n+1)).card≤</span></span>
+<span class="code-line" id="L35"><a href="#L35" class="line-no" aria-label="Line 35">35</a><span>      16*(q+1)*towerCount T (octagonVertices (n+1)) := by</span></span>
+<span class="code-line" id="L36"><a href="#L36" class="line-no" aria-label="Line 36">36</a><span>  refine ⟨400*(q+1)+7,?_⟩</span></span>
+<span class="code-line" id="L37"><a href="#L37" class="line-no" aria-label="Line 37">37</a><span>  intro n hn</span></span>
+<span class="code-line" id="L38"><a href="#L38" class="line-no" aria-label="Line 38">38</a><span>  let m := n-7</span></span>
+<span class="code-line" id="L39"><a href="#L39" class="line-no" aria-label="Line 39">39</a><span>  have hm : 400*(q+1)≤m := by dsimp [m]; omega</span></span>
+<span class="code-line" id="L40"><a href="#L40" class="line-no" aria-label="Line 40">40</a><span>  have hindex : m+8=n+1 := by dsimp [m]; omega</span></span>
+<span class="code-line" id="L41"><a href="#L41" class="line-no" aria-label="Line 41">41</a><span>  have hf := finite_face T hc m</span></span>
+<span class="code-line" id="L42"><a href="#L42" class="line-no" aria-label="Line 42">42</a><span>  have hcard := face_card_lower (m+7)</span></span>
+<span class="code-line" id="L43"><a href="#L43" class="line-no" aria-label="Line 43">43</a><span>  change 4*(2*(m+7)+1)^2≤(octagonVertices (m+8)).card at hcard</span></span>
+<span class="code-line" id="L44"><a href="#L44" class="line-no" aria-label="Line 44">44</a><span>  have hmul := Nat.mul_le_mul_right (m+5) hm</span></span>
+<span class="code-line" id="L45"><a href="#L45" class="line-no" aria-label="Line 45">45</a><span>  have hpoly : m*(m+5)≤4*(2*(m+7)+1)^2 := by nlinarith</span></span>
+<span class="code-line" id="L46"><a href="#L46" class="line-no" aria-label="Line 46">46</a><span>  have hE := hmul.trans (hpoly.trans hcard)</span></span>
+<span class="code-line" id="L47"><a href="#L47" class="line-no" aria-label="Line 47">47</a><span>  have hF := Nat.mul_le_mul_left (q+1) hf</span></span>
+<span class="code-line" id="L48"><a href="#L48" class="line-no" aria-label="Line 48">48</a><span>  rw [←hindex]</span></span>
+<span class="code-line" id="L49"><a href="#L49" class="line-no" aria-label="Line 49">49</a><span>  nlinarith only [hE,hF]</span></span>
+<span class="code-line" id="L50"><a href="#L50" class="line-no" aria-label="Line 50">50</a><span></span></span>
+<span class="code-line" id="L51"><a href="#L51" class="line-no" aria-label="Line 51">51</a><span>def mask : Finset V := {⟨0,0,.E⟩,⟨1,2,.W⟩}</span></span>
+<span class="code-line" id="L52"><a href="#L52" class="line-no" aria-label="Line 52">52</a><span>def witness : V→Bool := selected 2 4 0 mask</span></span>
+<span class="code-line" id="L53"><a href="#L53" class="line-no" aria-label="Line 53">53</a><span></span></span>
+<span class="code-line" id="L54"><a href="#L54" class="line-no" aria-label="Line 54">54</a><span>theorem witness_eq : witness=TruncatedSquare.Proof.Rect.c3 false 0 0 := by</span></span>
+<span class="code-line" id="L55"><a href="#L55" class="line-no" aria-label="Line 55">55</a><span>  funext v</span></span>
+<span class="code-line" id="L56"><a href="#L56" class="line-no" aria-label="Line 56">56</a><span>  rcases v with ⟨x,y,p⟩</span></span>
+<span class="code-line" id="L57"><a href="#L57" class="line-no" aria-label="Line 57">57</a><span>  have hx : x%2=0 ∨ x%2=1 := by omega</span></span>
+<span class="code-line" id="L58"><a href="#L58" class="line-no" aria-label="Line 58">58</a><span>  have hy : y%4=0 ∨ y%4=1 ∨ y%4=2 ∨ y%4=3 := by omega</span></span>
+<span class="code-line" id="L59"><a href="#L59" class="line-no" aria-label="Line 59">59</a><span>  have hy&#x27; : (-y)%4=(4-y%4)%4 := by omega</span></span>
+<span class="code-line" id="L60"><a href="#L60" class="line-no" aria-label="Line 60">60</a><span>  rcases hx with hx|hx &lt;;&gt; rcases hy with hy|hy|hy|hy &lt;;&gt;</span></span>
+<span class="code-line" id="L61"><a href="#L61" class="line-no" aria-label="Line 61">61</a><span>    cases p &lt;;&gt; simp [witness,selected,reduce,mask,TruncatedSquare.Proof.Rect.c3,TruncatedSquare.Proof.Rect.c3mask,hx,hy,hy&#x27;]</span></span>
+<span class="code-line" id="L62"><a href="#L62" class="line-no" aria-label="Line 62">62</a><span></span></span>
+<span class="code-line" id="L63"><a href="#L63" class="line-no" aria-label="Line 63">63</a><span>theorem witness_cover : covered witness := by</span></span>
+<span class="code-line" id="L64"><a href="#L64" class="line-no" aria-label="Line 64">64</a><span>  intro u</span></span>
+<span class="code-line" id="L65"><a href="#L65" class="line-no" aria-label="Line 65">65</a><span>  have h := TruncatedSquare.Proof.Rect.c3_cover false 0 0 u</span></span>
+<span class="code-line" id="L66"><a href="#L66" class="line-no" aria-label="Line 66">66</a><span>  rw [←witness_eq] at h</span></span>
+<span class="code-line" id="L67"><a href="#L67" class="line-no" aria-label="Line 67">67</a><span>  by_contra hn</span></span>
+<span class="code-line" id="L68"><a href="#L68" class="line-no" aria-label="Line 68">68</a><span>  push_neg at hn</span></span>
+<span class="code-line" id="L69"><a href="#L69" class="line-no" aria-label="Line 69">69</a><span>  have hz : TruncatedSquare.Proof.Rect.receive witness u 3=0 := by</span></span>
+<span class="code-line" id="L70"><a href="#L70" class="line-no" aria-label="Line 70">70</a><span>    unfold TruncatedSquare.Proof.Rect.receive</span></span>
+<span class="code-line" id="L71"><a href="#L71" class="line-no" aria-label="Line 71">71</a><span>    apply Finset.sum_eq_zero</span></span>
+<span class="code-line" id="L72"><a href="#L72" class="line-no" aria-label="Line 72">72</a><span>    intro v hv</span></span>
+<span class="code-line" id="L73"><a href="#L73" class="line-no" aria-label="Line 73">73</a><span>    have hh := hn v hv</span></span>
+<span class="code-line" id="L74"><a href="#L74" class="line-no" aria-label="Line 74">74</a><span>    cases he : witness v &lt;;&gt; simp_all</span></span>
+<span class="code-line" id="L75"><a href="#L75" class="line-no" aria-label="Line 75">75</a><span>  omega</span></span>
+<span class="code-line" id="L76"><a href="#L76" class="line-no" aria-label="Line 76">76</a><span></span></span>
+<span class="code-line" id="L77"><a href="#L77" class="line-no" aria-label="Line 77">77</a><span>theorem witness_mass : ∀ x y,rectSum witness x y 2 4=2 := by</span></span>
+<span class="code-line" id="L78"><a href="#L78" class="line-no" aria-label="Line 78">78</a><span>  apply tile_mass_from_finite _ _ _ _ _ (by decide) (by decide)</span></span>
+<span class="code-line" id="L79"><a href="#L79" class="line-no" aria-label="Line 79">79</a><span>  change ∀ i : Fin 2,∀ j : Fin 4,rectSum witness i.val (-(j.val:Int)) 2 4=2</span></span>
+<span class="code-line" id="L80"><a href="#L80" class="line-no" aria-label="Line 80">80</a><span>  decide +kernel</span></span>
+<span class="code-line" id="L81"><a href="#L81" class="line-no" aria-label="Line 81">81</a><span></span></span>
+<span class="code-line" id="L82"><a href="#L82" class="line-no" aria-label="Line 82">82</a><span>theorem witness_periods :</span></span>
+<span class="code-line" id="L83"><a href="#L83" class="line-no" aria-label="Line 83">83</a><span>    (∀ v,witness (shift 2 0 v)=witness v) ∧</span></span>
+<span class="code-line" id="L84"><a href="#L84" class="line-no" aria-label="Line 84">84</a><span>    (∀ v,witness (shift 0 (-4) v)=witness v) :=</span></span>
+<span class="code-line" id="L85"><a href="#L85" class="line-no" aria-label="Line 85">85</a><span>  ⟨horizontal_period 2 4 0 mask (by decide) (by decide),</span></span>
+<span class="code-line" id="L86"><a href="#L86" class="line-no" aria-label="Line 86">86</a><span>    skew_period 2 4 0 mask (by decide) (by decide)⟩</span></span>
+<span class="code-line" id="L87"><a href="#L87" class="line-no" aria-label="Line 87">87</a><span></span></span>
+<span class="code-line" id="L88"><a href="#L88" class="line-no" aria-label="Line 88">88</a><span>/-- Exact unrestricted (4,1) density on the original 4.8.8 graph,</span></span>
+<span class="code-line" id="L89"><a href="#L89" class="line-no" aria-label="Line 89">89</a><span>expressed by the cofinal rational lower bound and attained source-face</span></span>
+<span class="code-line" id="L90"><a href="#L90" class="line-no" aria-label="Line 90">90</a><span>density 2/(4*2*4)=1/16. No periodicity premise on the lower bound. -/</span></span>
+<span class="code-line" id="L91"><a href="#L91" class="line-no" aria-label="Line 91">91</a><span>theorem main :</span></span>
+<span class="code-line" id="L92"><a href="#L92" class="line-no" aria-label="Line 92">92</a><span>    (∀ T : V→Bool,covered T→∀ q : Nat,∃ N : Nat,∀ n≥N,</span></span>
+<span class="code-line" id="L93"><a href="#L93" class="line-no" aria-label="Line 93">93</a><span>      q*(octagonVertices (n+1)).card≤16*(q+1)*towerCount T (octagonVertices (n+1))) ∧</span></span>
+<span class="code-line" id="L94"><a href="#L94" class="line-no" aria-label="Line 94">94</a><span>    (∃ T : V→Bool,covered T ∧</span></span>
+<span class="code-line" id="L95"><a href="#L95" class="line-no" aria-label="Line 95">95</a><span>      (∀ v,T (shift 2 0 v)=T v) ∧</span></span>
+<span class="code-line" id="L96"><a href="#L96" class="line-no" aria-label="Line 96">96</a><span>      (∀ v,T (shift 0 (-4) v)=T v) ∧ faceApprox T 2 4 2) :=</span></span>
+<span class="code-line" id="L97"><a href="#L97" class="line-no" aria-label="Line 97">97</a><span>  ⟨eventual_lower,⟨witness,witness_cover,witness_periods.1,witness_periods.2,</span></span>
+<span class="code-line" id="L98"><a href="#L98" class="line-no" aria-label="Line 98">98</a><span>    face_approx _ _ _ _ (by decide) (by decide) witness_mass⟩⟩</span></span>
+<span class="code-line" id="L99"><a href="#L99" class="line-no" aria-label="Line 99">99</a><span></span></span>
+<span class="code-line" id="L100"><a href="#L100" class="line-no" aria-label="Line 100">100</a><span>end TruncatedSquare.Proof.DensityFourOneSpec</span></span>
+<span class="code-line" id="L101"><a href="#L101" class="line-no" aria-label="Line 101">101</a><span>#print axioms TruncatedSquare.Proof.DensityFourOneSpec.main</span></span>
+</code></pre><p class="source-note"><a href="https://github.com/TimurAutomation/grid-domination-parameters/blob/d7bb2d0a4897822bf5524d2a11b189bf678505b8/DensityFourOneSpec.lean">Original technical repository</a></p></article></main><footer class="shell site-footer"><span>Timur Automation</span><a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></footer></body></html>

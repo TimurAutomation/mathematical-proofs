@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>RectSpec.lean | Timur Automation</title><link rel="stylesheet" href="../../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="../../../portal.css"><link rel="stylesheet" href="../../../reading-design.css"><script src="../../../theme-init.js"></script><script defer src="../../../portal.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="../../../index.html">Timur Automation</a><nav aria-label="Research"><a href="../../../index.html">Research</a> <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false"><svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg><svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><main id="content" class="shell"><div class="breadcrumb"><a href="../../index.html#verification" data-portal-back="{&quot;en&quot;: {&quot;href&quot;: &quot;../../index.html&quot;, &quot;label&quot;: &quot;Back to paper&quot;}}">Back to paper · Verification</a></div><article class="evidence-page"><h1>RectSpec.lean</h1><p class="source-note">RectSpec.lean · Git blob snapshot d7bb2d0a4897</p><p class="source-note">Original English source · <code>d7bb2d0a4897</code> · <a href="../raw/d7bb2d0a4897/RectSpec.lean" download>Download original</a></p><pre class="source-code"><code><span class="code-line" id="L1"><a href="#L1" class="line-no" aria-label="Line 1">1</a><span>import RectStrict</span></span>
+<span class="code-line" id="L2"><a href="#L2" class="line-no" aria-label="Line 2">2</a><span>import Mathlib.Data.Rat.Floor</span></span>
+<span class="code-line" id="L3"><a href="#L3" class="line-no" aria-label="Line 3">3</a><span>import Mathlib.Algebra.Order.Floor.Ring</span></span>
+<span class="code-line" id="L4"><a href="#L4" class="line-no" aria-label="Line 4">4</a><span>namespace IntegerDemand.Spec</span></span>
+<span class="code-line" id="L5"><a href="#L5" class="line-no" aria-label="Line 5">5</a><span>open IntegerDemand.Rect IntegerDemand.Profile</span></span>
+<span class="code-line" id="L6"><a href="#L6" class="line-no" aria-label="Line 6">6</a><span>open scoped BigOperators</span></span>
+<span class="code-line" id="L7"><a href="#L7" class="line-no" aria-label="Line 7">7</a><span></span></span>
+<span class="code-line" id="L8"><a href="#L8" class="line-no" aria-label="Line 8">8</a><span>def reception (m n : Nat) (f : Cell → Nat) (u : Cell) : Nat :=</span></span>
+<span class="code-line" id="L9"><a href="#L9" class="line-no" aria-label="Line 9">9</a><span>  ∑ v ∈ grid m n, if v ∈ cross u then f v else 0</span></span>
+<span class="code-line" id="L10"><a href="#L10" class="line-no" aria-label="Line 10">10</a><span>def feasible (m n q : Nat) (f : Cell → Nat) : Prop :=</span></span>
+<span class="code-line" id="L11"><a href="#L11" class="line-no" aria-label="Line 11">11</a><span>  ∀ u ∈ grid m n, q ≤ reception m n f u</span></span>
+<span class="code-line" id="L12"><a href="#L12" class="line-no" aria-label="Line 12">12</a><span>def total (m n : Nat) (f : Cell → Nat) : Nat := ∑ v ∈ grid m n, f v</span></span>
+<span class="code-line" id="L13"><a href="#L13" class="line-no" aria-label="Line 13">13</a><span></span></span>
+<span class="code-line" id="L14"><a href="#L14" class="line-no" aria-label="Line 14">14</a><span>theorem cast_reception (m n : Nat) (f : Cell → Nat) (u : Cell) :</span></span>
+<span class="code-line" id="L15"><a href="#L15" class="line-no" aria-label="Line 15">15</a><span>    (reception m n f u : ℚ) = ∑ v ∈ grid m n, A u v * (f v:ℚ) := by</span></span>
+<span class="code-line" id="L16"><a href="#L16" class="line-no" aria-label="Line 16">16</a><span>  unfold reception</span></span>
+<span class="code-line" id="L17"><a href="#L17" class="line-no" aria-label="Line 17">17</a><span>  push_cast</span></span>
+<span class="code-line" id="L18"><a href="#L18" class="line-no" aria-label="Line 18">18</a><span>  apply Finset.sum_congr rfl</span></span>
+<span class="code-line" id="L19"><a href="#L19" class="line-no" aria-label="Line 19">19</a><span>  intro v hv</span></span>
+<span class="code-line" id="L20"><a href="#L20" class="line-no" aria-label="Line 20">20</a><span>  by_cases h : v ∈ cross u &lt;;&gt; simp [A,h]</span></span>
+<span class="code-line" id="L21"><a href="#L21" class="line-no" aria-label="Line 21">21</a><span></span></span>
+<span class="code-line" id="L22"><a href="#L22" class="line-no" aria-label="Line 22">22</a><span>theorem integer_bound (m n q : Nat) (hm : 3 ≤ m) (hn : 3 ≤ n)</span></span>
+<span class="code-line" id="L23"><a href="#L23" class="line-no" aria-label="Line 23">23</a><span>    (f : Cell → Nat) (h : feasible m n q f) :</span></span>
+<span class="code-line" id="L24"><a href="#L24" class="line-no" aria-label="Line 24">24</a><span>    ⌈(q:ℚ)*L m n⌉ ≤ (total m n f : ℤ) := by</span></span>
+<span class="code-line" id="L25"><a href="#L25" class="line-no" aria-label="Line 25">25</a><span>  apply Int.ceil_le.mpr</span></span>
+<span class="code-line" id="L26"><a href="#L26" class="line-no" aria-label="Line 26">26</a><span>  have hh := lower_all m n hm hn (fun v =&gt; (f v:ℚ)) (q:ℚ)</span></span>
+<span class="code-line" id="L27"><a href="#L27" class="line-no" aria-label="Line 27">27</a><span>    (fun v _ =&gt; Nat.cast_nonneg _) (fun u hu =&gt; by</span></span>
+<span class="code-line" id="L28"><a href="#L28" class="line-no" aria-label="Line 28">28</a><span>      rw [← cast_reception]</span></span>
+<span class="code-line" id="L29"><a href="#L29" class="line-no" aria-label="Line 29">29</a><span>      exact_mod_cast h u hu)</span></span>
+<span class="code-line" id="L30"><a href="#L30" class="line-no" aria-label="Line 30">30</a><span>  unfold total</span></span>
+<span class="code-line" id="L31"><a href="#L31" class="line-no" aria-label="Line 31">31</a><span>  push_cast</span></span>
+<span class="code-line" id="L32"><a href="#L32" class="line-no" aria-label="Line 32">32</a><span>  exact hh</span></span>
+<span class="code-line" id="L33"><a href="#L33" class="line-no" aria-label="Line 33">33</a><span></span></span>
+<span class="code-line" id="L34"><a href="#L34" class="line-no" aria-label="Line 34">34</a><span>theorem L_sym (m n : Nat) : L m n=L n m := by unfold L; ring</span></span>
+<span class="code-line" id="L35"><a href="#L35" class="line-no" aria-label="Line 35">35</a><span></span></span>
+<span class="code-line" id="L36"><a href="#L36" class="line-no" aria-label="Line 36">36</a><span>def baseline (m n : Nat) : ℚ := H (min m n) (max m n)</span></span>
+<span class="code-line" id="L37"><a href="#L37" class="line-no" aria-label="Line 37">37</a><span>theorem improvement (m n : Nat) (hm : 11 ≤ m) (hn : 11 ≤ n) :</span></span>
+<span class="code-line" id="L38"><a href="#L38" class="line-no" aria-label="Line 38">38</a><span>    42/275 &lt; L m n-baseline m n := by</span></span>
+<span class="code-line" id="L39"><a href="#L39" class="line-no" aria-label="Line 39">39</a><span>  rcases le_total m n with h|h</span></span>
+<span class="code-line" id="L40"><a href="#L40" class="line-no" aria-label="Line 40">40</a><span>  · simpa [baseline,min_eq_left h,max_eq_right h] using strict_original m n hm h</span></span>
+<span class="code-line" id="L41"><a href="#L41" class="line-no" aria-label="Line 41">41</a><span>  · rw [L_sym m n]</span></span>
+<span class="code-line" id="L42"><a href="#L42" class="line-no" aria-label="Line 42">42</a><span>    simpa [baseline,min_eq_right h,max_eq_left h] using strict_original n m hn h</span></span>
+<span class="code-line" id="L43"><a href="#L43" class="line-no" aria-label="Line 43">43</a><span></span></span>
+<span class="code-line" id="L44"><a href="#L44" class="line-no" aria-label="Line 44">44</a><span>theorem rounding_improvement (m n : Nat) (hm : 15 ≤ m) (hn : 15 ≤ n) :</span></span>
+<span class="code-line" id="L45"><a href="#L45" class="line-no" aria-label="Line 45">45</a><span>    ⌈2*baseline m n⌉ &lt; ⌈2*L m n⌉ := by</span></span>
+<span class="code-line" id="L46"><a href="#L46" class="line-no" aria-label="Line 46">46</a><span>  have hh : 1/2 &lt; L m n-baseline m n := by</span></span>
+<span class="code-line" id="L47"><a href="#L47" class="line-no" aria-label="Line 47">47</a><span>    rcases le_total m n with h|h</span></span>
+<span class="code-line" id="L48"><a href="#L48" class="line-no" aria-label="Line 48">48</a><span>    · simpa [baseline,min_eq_left h,max_eq_right h] using rounded_original m n hm h</span></span>
+<span class="code-line" id="L49"><a href="#L49" class="line-no" aria-label="Line 49">49</a><span>    · rw [L_sym m n]</span></span>
+<span class="code-line" id="L50"><a href="#L50" class="line-no" aria-label="Line 50">50</a><span>      simpa [baseline,min_eq_right h,max_eq_left h] using rounded_original n m hn h</span></span>
+<span class="code-line" id="L51"><a href="#L51" class="line-no" aria-label="Line 51">51</a><span>  have h1 := Int.ceil_lt_add_one (2*baseline m n)</span></span>
+<span class="code-line" id="L52"><a href="#L52" class="line-no" aria-label="Line 52">52</a><span>  have h2 := Int.le_ceil (2*L m n)</span></span>
+<span class="code-line" id="L53"><a href="#L53" class="line-no" aria-label="Line 53">53</a><span>  exact_mod_cast (show (⌈2*baseline m n⌉:ℚ) &lt; (⌈2*L m n⌉:ℚ) by linarith)</span></span>
+<span class="code-line" id="L54"><a href="#L54" class="line-no" aria-label="Line 54">54</a><span></span></span>
+<span class="code-line" id="L55"><a href="#L55" class="line-no" aria-label="Line 55">55</a><span>theorem RECT2 :</span></span>
+<span class="code-line" id="L56"><a href="#L56" class="line-no" aria-label="Line 56">56</a><span>    ∀ m n : Nat, 11 ≤ m → 11 ≤ n →</span></span>
+<span class="code-line" id="L57"><a href="#L57" class="line-no" aria-label="Line 57">57</a><span>      (∀ f : Cell → Nat, feasible m n 2 f → ⌈2*L m n⌉ ≤ (total m n f:ℤ)) ∧</span></span>
+<span class="code-line" id="L58"><a href="#L58" class="line-no" aria-label="Line 58">58</a><span>      42/275 &lt; L m n-baseline m n ∧</span></span>
+<span class="code-line" id="L59"><a href="#L59" class="line-no" aria-label="Line 59">59</a><span>      (15 ≤ m → 15 ≤ n → ⌈2*baseline m n⌉ &lt; ⌈2*L m n⌉) := by</span></span>
+<span class="code-line" id="L60"><a href="#L60" class="line-no" aria-label="Line 60">60</a><span>  intro m n hm hn</span></span>
+<span class="code-line" id="L61"><a href="#L61" class="line-no" aria-label="Line 61">61</a><span>  exact ⟨integer_bound m n 2 (by omega) (by omega),improvement m n hm hn,rounding_improvement m n⟩</span></span>
+<span class="code-line" id="L62"><a href="#L62" class="line-no" aria-label="Line 62">62</a><span></span></span>
+<span class="code-line" id="L63"><a href="#L63" class="line-no" aria-label="Line 63">63</a><span>theorem RECTQ_lower :</span></span>
+<span class="code-line" id="L64"><a href="#L64" class="line-no" aria-label="Line 64">64</a><span>    ∀ m n q : Nat, 3 ≤ m → 3 ≤ n → 3 ≤ q →</span></span>
+<span class="code-line" id="L65"><a href="#L65" class="line-no" aria-label="Line 65">65</a><span>      ∀ f : Cell → Nat, feasible m n q f → ⌈(q:ℚ)*L m n⌉ ≤ (total m n f:ℤ) := by</span></span>
+<span class="code-line" id="L66"><a href="#L66" class="line-no" aria-label="Line 66">66</a><span>  intro m n q hm hn hq</span></span>
+<span class="code-line" id="L67"><a href="#L67" class="line-no" aria-label="Line 67">67</a><span>  exact integer_bound m n q hm hn</span></span>
+<span class="code-line" id="L68"><a href="#L68" class="line-no" aria-label="Line 68">68</a><span></span></span>
+<span class="code-line" id="L69"><a href="#L69" class="line-no" aria-label="Line 69">69</a><span>end IntegerDemand.Spec</span></span>
+<span class="code-line" id="L70"><a href="#L70" class="line-no" aria-label="Line 70">70</a><span>#print axioms IntegerDemand.Spec.RECT2</span></span>
+<span class="code-line" id="L71"><a href="#L71" class="line-no" aria-label="Line 71">71</a><span>#print axioms IntegerDemand.Spec.RECTQ_lower</span></span>
+</code></pre><p class="source-note"><a href="https://github.com/TimurAutomation/grid-domination-parameters/blob/d7bb2d0a4897822bf5524d2a11b189bf678505b8/RectSpec.lean">Original technical repository</a></p></article></main><footer class="shell site-footer"><span>Timur Automation</span><a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></footer></body></html>

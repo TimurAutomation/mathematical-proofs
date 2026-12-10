@@ -66,6 +66,11 @@
       "sha256": "76b3597c117ba63ddbc3078f3c93c041d1ba7a5012e8d32bd2bb607e9e809cef",
       "bytes": 4584
     },
+    "grid-domination-parameters/d7bb2d0a4897822bf5524d2a11b189bf678505b8/README.md": {
+      "git_blob": "ae372066787494f20a8be76bf705a379c2af9ddc",
+      "sha256": "b6ebe4ed0661f8d9e82477512b6cb170b8bd5808dc9522b05fc0bf5ba21201a1",
+      "bytes": 12118
+    },
     "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/article.tex": {
       "git_blob": "1cf5f732b6cacc4b2e72b1e0940dccb1abb75cf6",
       "sha256": "697b26259acc80bd1bb710f6d2ae7fb5ccf8e41b7189acc1d37f79715464b9c5",
@@ -96,6 +101,11 @@
       "sha256": "87e3a9e713ac0ef53ec855481099406d1934e2710345e37d5a2737847f79af1c",
       "bytes": 20518
     },
+    "grid-domination-parameters/d7bb2d0a4897822bf5524d2a11b189bf678505b8/Article.en.tex": {
+      "git_blob": "0e2698173f96af09f604b18f9a359f72a5d895ee",
+      "sha256": "a6b8aaf557b4e0c6f9940a8e25bb51efb76addb1d0df56e2e29dd12b77971ac7",
+      "bytes": 52826
+    },
     "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/supplement.tex": {
       "git_blob": "66c7aaec20f4599075eb73ee9bf2111223338bd2",
       "sha256": "b1dbc7022389827f2d479007e273f0e4561d60c421188fcb6d8c6bc470462ad5",
@@ -110,6 +120,11 @@
       "git_blob": "77c09d9b5735e5b5b2d01124ca3e531d3500c43c",
       "sha256": "d56e3e6b1cf5450ba7fa0356f8538e39474e63000b70c4628e56fe36868df9b2",
       "bytes": 2785
+    },
+    "grid-domination-parameters/d7bb2d0a4897822bf5524d2a11b189bf678505b8/Technical-Supplement.en.tex": {
+      "git_blob": "1b26627a2a881b09a2c6509e6e920d194a6951ba",
+      "sha256": "b67bb88cc443a38b813b4ebbc7c72bf8f1ef49a35af29cd61d5b8147ffdc60bc",
+      "bytes": 30580
     },
     "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean": {
       "git_blob": "114ed25ca36df4590c3ca64f8db2e5958bb1719b",
@@ -360,6 +375,46 @@
       "git_blob": "a0bc9a8c774e23c4c716d28600fd3a69d267ae9c",
       "sha256": "59a1636790a0d9dd28ef9ff4de8e62fd87ae2317d12c9a7e8da9a901e57a803b",
       "bytes": 594
+    },
+    "grid-domination-parameters/d7bb2d0a4897822bf5524d2a11b189bf678505b8/proof-index.json": {
+      "git_blob": "d416161999486469a479d0b9219a00e4a27f3ce3",
+      "sha256": "2824da3cfd1e976a73d3fa459e92beff21680d831fec967d002c26a377a8bc64",
+      "bytes": 5219
+    },
+    "grid-domination-parameters/d7bb2d0a4897822bf5524d2a11b189bf678505b8/source-lock.json": {
+      "git_blob": "75113616e90880a7ea1c6ed4bf9ff2092c2e19ed",
+      "sha256": "d35d080387b920dacca5e9c1230b79acce657ccc5ceb87403dfacf7e07e50694",
+      "bytes": 10906
+    },
+    "grid-domination-parameters/d7bb2d0a4897822bf5524d2a11b189bf678505b8/DensityFourOneSpec.lean": {
+      "git_blob": "f965471736392363909e01771a03d89028b6e70d",
+      "sha256": "e3202ecdbabbb30c4d1325bea4b0e1baa34481b68c8812fc626c0cb1950b31fe",
+      "bytes": 4575
+    },
+    "grid-domination-parameters/d7bb2d0a4897822bf5524d2a11b189bf678505b8/RectSpec.lean": {
+      "git_blob": "66f030b01e98d3886ee9e1e04383cde4904bff26",
+      "sha256": "d12c48a56468cc9d160a43f8eca24b2ed66767c13a13300c9096ae7237d4b3fe",
+      "bytes": 2877
+    },
+    "grid-domination-parameters/d7bb2d0a4897822bf5524d2a11b189bf678505b8/CITATION.cff": {
+      "git_blob": "3d50c7a74688ee58c728e021179e665ef4c335db",
+      "sha256": "41141ee9d9a2948f74ef5322b746d2dbc2c1a01c2b9da14f0452beddb272a520",
+      "bytes": 702
+    },
+    "grid-domination-parameters/d7bb2d0a4897822bf5524d2a11b189bf678505b8/LICENSE": {
+      "git_blob": "813da297567374691eaae7a88739dbbefd2afdfd",
+      "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+      "bytes": 9160
+    },
+    "grid-domination-parameters/d7bb2d0a4897822bf5524d2a11b189bf678505b8/LICENSING.md": {
+      "git_blob": "fa2661ce803ac6ef8c0721c2f858e57c4a5479db",
+      "sha256": "027a50a9162406813112f2ac4db5d37c83ccc27fa228645a8360d21496abb79a",
+      "bytes": 462
+    },
+    "grid-domination-parameters/d7bb2d0a4897822bf5524d2a11b189bf678505b8/THIRD-PARTY-NOTICES.md": {
+      "git_blob": "8135edf5b19f6a59814483ceb4a512270117b085",
+      "sha256": "e866afc953ab4e0a5f8df258e62bd6b7b9a6a7c47b26158967288d49803a9c9b",
+      "bytes": 332
     },
     "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/ChallengeHall.lean": {
       "git_blob": "94bf728b9ec0392681aa838b091a6a1c4aa1afc4",
@@ -641,6 +696,11 @@
     {
       "page": "recursive-perforated-graphs/index.html",
       "statements": 2,
+      "source": "README.md"
+    },
+    {
+      "page": "grid-domination-parameters/index.html",
+      "statements": 15,
       "source": "README.md"
     },
     {
@@ -1236,6 +1296,166 @@
       "statement_hashes": [
         "66c76bd21a714eb0c20d8ebde2d658bc40f9ebdd10a6e5305da7cd5ab11c342c"
       ]
+    },
+    {
+      "path": "grid-domination-parameters/metric-and-radius/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/metric-and-radius/",
+      "work": "grid-domination-parameters",
+      "title": "Metric, radius and balls of the truncated square tiling",
+      "context": "Exact intrinsic distances, rectangular retractions, radius and ball cardinality in the port graph.",
+      "language": "en",
+      "source_version": "v2",
+      "release_tag": "v2",
+      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-1",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-2",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-3",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-4"
+      ],
+      "results": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "pdf_page": 3,
+      "labels": {
+        "en": "Metric, radius and balls of the truncated square tiling"
+      },
+      "statement_hashes": [
+        "a8d914cd0f3baca6573627b97201091a1b3eaa154b7a8b17f09ff80411f0b132",
+        "363be7caea712ea016e15b331345bb2a8d3d159af55972b1ab883f6c2f7df475",
+        "c552e00a491e5033e30c9590962ce9026f5d437892f4a3b7f7efacad617ca2a6",
+        "67933938bf9b116fdd3852aa386a51fbb706582135f50f7906464c201a4106dc"
+      ]
+    },
+    {
+      "path": "grid-domination-parameters/reception-and-feasibility/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/reception-and-feasibility/",
+      "work": "grid-domination-parameters",
+      "title": "Broadcast reception, capacity and feasibility",
+      "context": "Clipped received signal, finite feasibility and upper/lower bounds, and unrestricted infinite capacity.",
+      "language": "en",
+      "source_version": "v2",
+      "release_tag": "v2",
+      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-5",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-6",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-7"
+      ],
+      "results": [
+        5,
+        6,
+        7
+      ],
+      "pdf_page": 5,
+      "labels": {
+        "en": "Broadcast reception, capacity and feasibility"
+      },
+      "statement_hashes": [
+        "6c173c6f375f18c120a8706a75724218659085f5e75613a1d76a295005e435b2",
+        "a635708aad688fa18d73a72cc0676fea02c01f114882752ed19de71b74529cde",
+        "1f0598094fd55a445a93b57dae850d642829d8202929ed9063ea4d609d3b86f7"
+      ]
+    },
+    {
+      "path": "grid-domination-parameters/broadcast-densities/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/broadcast-densities/",
+      "work": "grid-domination-parameters",
+      "title": "Exact broadcast densities on the truncated square tiling",
+      "context": "Four unrestricted exact optimal densities; three attributed periodic upper witnesses are not optimality claims.",
+      "language": "en",
+      "source_version": "v2",
+      "release_tag": "v2",
+      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-8",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-9",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-10",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-11",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-12"
+      ],
+      "results": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "pdf_page": 6,
+      "labels": {
+        "en": "Exact broadcast densities on the truncated square tiling"
+      },
+      "statement_hashes": [
+        "2dce4a7eec8325bde1a9a3afe85ce6664d98a3f0be17aa2d9689792bbcab779c",
+        "3fd2b515ef5db60b14374fc122043dc49827561643f5ad7a32ce85b6c6c07655",
+        "1b2361a13dae606a31960bd0fd44e60cb6cf9dc1d0105275c3888dc6668bdb31",
+        "0674f23f854318fed59ccfc59e1bce12c46b157ea32309884ccb2e156220d604",
+        "400b4d8a44ea69572fc770d502e06fb078f0b6951441d1e5fea5a9a398c10a09"
+      ]
+    },
+    {
+      "path": "grid-domination-parameters/finite-rectangular-broadcasts/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/finite-rectangular-broadcasts/",
+      "work": "grid-domination-parameters",
+      "title": "Finite rectangular broadcast domination bounds",
+      "context": "Boundary-sensitive upper bounds on the induced rectangular octagonal-face graphs; not an exact classification of finite minima.",
+      "language": "en",
+      "source_version": "v2",
+      "release_tag": "v2",
+      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-13"
+      ],
+      "results": [
+        13
+      ],
+      "pdf_page": 11,
+      "labels": {
+        "en": "Finite rectangular broadcast domination bounds"
+      },
+      "statement_hashes": [
+        "fc27678321ef1358d121dad0019105410daa81f298dd80fd4c9351c1729edcb1"
+      ]
+    },
+    {
+      "path": "grid-domination-parameters/integer-demand-domination/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/integer-demand-domination/",
+      "work": "grid-domination-parameters",
+      "title": "Integer-demand domination on Cartesian rectangles",
+      "context": "A two-axis rational lower packing and an eventual affine scaling law for every fixed rectangle. The exact all-rectangle optimum is not asserted.",
+      "language": "en",
+      "source_version": "v2",
+      "release_tag": "v2",
+      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-14",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-15"
+      ],
+      "results": [
+        14,
+        15
+      ],
+      "pdf_page": 12,
+      "labels": {
+        "en": "Integer-demand domination on Cartesian rectangles"
+      },
+      "statement_hashes": [
+        "56d9eca93711c94cd95a52a4c3be5277c9501d075a3d1f9443238a02d2ed4979",
+        "b14375848ba52bd5b320a0bf6b1b8e03904e1da274b8819f8a62e47c58e0a2da"
+      ]
     }
   ],
   "generated_pages": [
@@ -1305,6 +1525,20 @@
     "es/identifying-codes/index.html",
     "es/index.html",
     "es/myerson/index.html",
+    "grid-domination-parameters/broadcast-densities/index.html",
+    "grid-domination-parameters/evidence/d7bb2d0a4897/CITATION.cff.html",
+    "grid-domination-parameters/evidence/d7bb2d0a4897/DensityFourOneSpec.lean.html",
+    "grid-domination-parameters/evidence/d7bb2d0a4897/LICENSE.html",
+    "grid-domination-parameters/evidence/d7bb2d0a4897/LICENSING.md.html",
+    "grid-domination-parameters/evidence/d7bb2d0a4897/RectSpec.lean.html",
+    "grid-domination-parameters/evidence/d7bb2d0a4897/THIRD-PARTY-NOTICES.md.html",
+    "grid-domination-parameters/evidence/d7bb2d0a4897/proof-index.json.html",
+    "grid-domination-parameters/evidence/d7bb2d0a4897/source-lock.json.html",
+    "grid-domination-parameters/finite-rectangular-broadcasts/index.html",
+    "grid-domination-parameters/index.html",
+    "grid-domination-parameters/integer-demand-domination/index.html",
+    "grid-domination-parameters/metric-and-radius/index.html",
+    "grid-domination-parameters/reception-and-feasibility/index.html",
     "identifying-codes/evidence/2f358e09c24d/CITATION.cff.html",
     "identifying-codes/evidence/2f358e09c24d/LICENSE-CC-BY-4.0.txt.html",
     "identifying-codes/evidence/2f358e09c24d/LICENSE.html",
@@ -1388,11 +1622,13 @@
     "zh-Hant/index.html",
     "zh-Hant/myerson/index.html"
   ],
-  "math_count": 1098,
+  "math_count": 1130,
   "formula_render_errors": 0,
   "pdf_pages": {
     "domination/Article.en.pdf": 20,
     "domination/Article.ru.pdf": 23,
+    "grid-domination-parameters/Article.en.pdf": 16,
+    "grid-domination-parameters/Technical-Supplement.en.pdf": 11,
     "identifying-codes/paper.pdf": 9,
     "myerson/Article.en.pdf": 11,
     "myerson/Article.ru.pdf": 13,
@@ -1403,6 +1639,10 @@
     "myerson/history/v1.0.0/article.pdf": 9,
     "myerson/history/v1.0.1/article.pdf": 10,
     "myerson/history/v1.0.2/article.pdf": 12,
+    "grid-domination-parameters/history/v1/Article.en.pdf": 16,
+    "grid-domination-parameters/history/v1/Technical-Supplement.en.pdf": 11,
+    "grid-domination-parameters/history/v1.1/Article.en.pdf": 16,
+    "grid-domination-parameters/history/v1.1/Technical-Supplement.en.pdf": 11,
     "domination/history/v1.0.0/enumeration-paper.pdf": 4,
     "domination/history/v1.0.0/king-paper.pdf": 2,
     "domination/history/v1.0.0/structural-paper.pdf": 7,
@@ -1414,15 +1654,15 @@
     "domination/history/v1.1.1/structural-paper.pdf": 11,
     "domination/history/v3/article.pdf": 16
   },
-  "pdf_references": 598,
-  "pdf_page_anchors": 226,
+  "pdf_references": 659,
+  "pdf_page_anchors": 261,
   "unmapped_source_links": [],
   "renderer": {
     "markdown_it": "4.0.0",
     "katex": "0.16.22"
   },
   "discovery": {
-    "sitemap_urls": 42,
+    "sitemap_urls": 48,
     "error_page": "404.html",
     "indexing": "release_primary_indexable"
   },

@@ -1,0 +1,156 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+      "item": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Article.en.tex",
+          "type": "application/x-tex",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Technical-Supplement.en.tex",
+          "type": "application/x-tex",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Article.en.pdf",
+          "type": "application/pdf",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Technical-Supplement.en.pdf",
+          "type": "application/pdf",
+          "hreflang": [
+            "en"
+          ]
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/metadata.jsonld",
+          "type": "application/ld+json"
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/statements.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/citation.bib",
+          "type": "application/x-bibtex"
+        }
+      ],
+      "author": [
+        {
+          "href": "https://orcid.org/0009-0009-0068-8582"
+        }
+      ],
+      "type": [
+        {
+          "href": "https://schema.org/ScholarlyArticle"
+        },
+        {
+          "href": "https://schema.org/AboutPage"
+        }
+      ],
+      "license": [
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "alternate": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/article.md",
+          "type": "text/markdown",
+          "hreflang": [
+            "en"
+          ]
+        }
+      ],
+      "linkset": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/linkset.json",
+          "type": "application/linkset+json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Article.en.tex",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Technical-Supplement.en.tex",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Article.en.pdf",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Technical-Supplement.en.pdf",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/article.md",
+      "collection": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/metadata.jsonld",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/statements.json",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/citation.bib",
+      "describes": [
+        {
+          "href": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

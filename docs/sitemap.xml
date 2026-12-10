@@ -51,6 +51,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/" />
   </url>
   <url>
+    <loc>https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/" />
+  </url>
+  <url>
     <loc>https://timurautomation.github.io/mathematical-proofs/ru/</loc>
     <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://timurautomation.github.io/mathematical-proofs/" />
@@ -371,5 +377,35 @@
     <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://timurautomation.github.io/mathematical-proofs/identifying-codes/hexagonal-grid/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timurautomation.github.io/mathematical-proofs/identifying-codes/hexagonal-grid/" />
+  </url>
+  <url>
+    <loc>https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/metric-and-radius/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/metric-and-radius/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/metric-and-radius/" />
+  </url>
+  <url>
+    <loc>https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/reception-and-feasibility/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/reception-and-feasibility/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/reception-and-feasibility/" />
+  </url>
+  <url>
+    <loc>https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/broadcast-densities/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/broadcast-densities/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/broadcast-densities/" />
+  </url>
+  <url>
+    <loc>https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/finite-rectangular-broadcasts/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/finite-rectangular-broadcasts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/finite-rectangular-broadcasts/" />
+  </url>
+  <url>
+    <loc>https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/integer-demand-domination/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/integer-demand-domination/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/integer-demand-domination/" />
   </url>
 </urlset>

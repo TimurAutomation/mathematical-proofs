@@ -30,5 +30,13 @@
     "development": "in_progress",
     "basis": "23 accepted Windows certificate replay checks in this historical release; no full Lean formalization claimed. Owner identifies remaining formalization and extensions as ongoing.",
     "publication_profile": "LEGACY"
+  },
+  "grid-domination-parameters": {
+    "tag": "v2",
+    "version": "v2",
+    "verification": "lean",
+    "development": "verified_scope",
+    "basis": "Exact first distribution Linux reproduction PASS; all mathematical and replay inputs are byte-identical in this editorial revision.",
+    "publication_profile": "SHORT"
   }
 }

@@ -3,6 +3,11 @@
 > Mathematical preprints, source manuscripts, exact statement readers and verification evidence. Localized readers are not separate publications.
 
 ## Research papers
+- [Exact Broadcast Densities and Integer-Demand Domination Bounds on Grid Graphs](https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/article.md): v2; original abstract and statement reader. Full proof materials are linked within.
+  - [Canonical article](https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/)
+  - [Metadata](https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/metadata.jsonld)
+  - [Statements](https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/statements.json)
+  - [Linkset](https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/linkset.json)
 - [Domination in Perforated and Recursive Graphs](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/article.md): v1.1; original abstract and statement reader. Full proof materials are linked within.
   - [Canonical article](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/) · [Version DOI](https://doi.org/10.5281/zenodo.25027697)
   - [Metadata](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/metadata.jsonld)

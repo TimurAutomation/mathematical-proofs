@@ -89,5 +89,100 @@
       ]
     },
     "doi": "10.5281/zenodo.25027697"
+  },
+  "grid-domination-parameters": {
+    "w": "grid-domination-parameters",
+    "repo": "grid-domination-parameters",
+    "first": "2026-12-10",
+    "public": "2026-12-10",
+    "rev": "2026-12-10",
+    "version": "v2",
+    "tag": "v2",
+    "ref": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+    "reader": "README.md",
+    "pdfs": {
+      "Article.en.pdf": "Article.en.pdf",
+      "Technical-Supplement.en.pdf": "Technical-Supplement.en.pdf"
+    },
+    "english_only": true,
+    "languages": [
+      "en"
+    ],
+    "statement_count": 15,
+    "reference_count": 10,
+    "msc": [
+      "05C69",
+      "05C12",
+      "05C63",
+      "05C72"
+    ],
+    "manuscript_source": "Article.en.tex",
+    "supplement_source": "Technical-Supplement.en.tex",
+    "discipline": "Graph theory · Domination",
+    "summary": "Exact unrestricted broadcast densities on the truncated square tiling and integer-demand domination bounds on Cartesian rectangles.",
+    "evidence_text": "The first distribution archive was independently reproduced on Linux: 114 locked mathematical modules built and the six packaged proof comparisons and negative controls passed. All mathematical and replay inputs are unchanged in the current editorial revision. Formal verification does not establish independent human peer review.",
+    "evidence_docs": [
+      [
+        "proof-index.json",
+        "Formal statement index"
+      ],
+      [
+        "source-lock.json",
+        "Locked mathematical source files"
+      ],
+      [
+        "DensityFourOneSpec.lean",
+        "Exact strength-four density specification"
+      ],
+      [
+        "RectSpec.lean",
+        "Integer-demand lower bound specification"
+      ]
+    ],
+    "related": [
+      [
+        "https://doi.org/10.1007/s40687-026-00623-0",
+        "Cervantes and Harris (2026)"
+      ],
+      [
+        "https://doi.org/10.46298/dmtcs.5732",
+        "Shlomi (2023)"
+      ],
+      [
+        "https://doi.org/10.1080/00150517.1994.12429258",
+        "Hare (1994)"
+      ],
+      [
+        "https://doi.org/10.1112/jlms/s1-10.37.26",
+        "Hall (1935)"
+      ],
+      [
+        "https://doi.org/10.1137/16M1102458",
+        "Shen (2018)"
+      ]
+    ],
+    "related_text": "The truncated-square broadcast problem and earlier constructions are credited to the cited work. The clipped-capacity technique and fractional packing comparison are attributed to their precise sources. Known witnesses are not presented as new optimality results.",
+    "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
+    "rights_text": "Original manuscript and supplement: CC BY 4.0; original software and Lean source: Apache-2.0, to the extent rights are held. Third-party terms are retained.",
+    "change_text": "Added citations to Hall and Shen and clarified the general parametric-integer-programming predecessor. Mathematical statements, proofs and formal verification inputs are unchanged.",
+    "pdf_note": "The English article and its technical supplement together contain the full mathematical proof materials. The statement reader is not a separate publication. Both LaTeX sources are in the complete source archive.",
+    "history": [
+      [
+        "v1",
+        "2026-12-10",
+        "v1"
+      ],
+      [
+        "v1.1",
+        "2026-12-10",
+        "v1.1"
+      ],
+      [
+        "v2",
+        "2026-12-10",
+        "v2"
+      ]
+    ],
+    "reserved_doi": "10.5281/zenodo.25020020"
   }
 }

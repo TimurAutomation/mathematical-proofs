@@ -392,5 +392,97 @@
         ]
       }
     }
+  ],
+  "grid-domination-parameters": [
+    {
+      "tag": "v2",
+      "published_at": "2026-12-10T08:33:51Z",
+      "prerelease": true,
+      "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v2",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 133974,
+          "digest": "sha256:dc7ca6d4d0eb7b6963d9e53868c61d85f1df036cad1be1d4460c255fdd71fb76",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v2/Article.en.pdf"
+        },
+        {
+          "name": "Grid-Domination-Parameters-Source-v2.zip",
+          "size": 84501933,
+          "digest": "sha256:90b6ba37cdd2096b1dec4a612788da19152fbfb571837941de9013633ca2d99d",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v2/Grid-Domination-Parameters-Source-v2.zip"
+        },
+        {
+          "name": "Technical-Supplement.en.pdf",
+          "size": 92479,
+          "digest": "sha256:75a84040932047d19d4c3a53ffbda70d0a7d6459ed0488973fa3a41ef08f5f82",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v2/Technical-Supplement.en.pdf"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1",
+      "published_at": "2026-12-10T01:26:48Z",
+      "prerelease": true,
+      "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v1.1",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 132858,
+          "digest": "sha256:c9f5b29b766879825145c1205f3f6d69ba1bec894758196aac20a69fc943693f",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v1.1/Article.en.pdf"
+        },
+        {
+          "name": "Grid-Domination-Parameters-Source-v1.1.zip",
+          "size": 84499965,
+          "digest": "sha256:0636834dbb86f49169ef3daf2c4b825177c1ed62fe1fa1e42b1f8a0d24fe8391",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v1.1/Grid-Domination-Parameters-Source-v1.1.zip"
+        },
+        {
+          "name": "Technical-Supplement.en.pdf",
+          "size": 92120,
+          "digest": "sha256:2dab476ace2bb650ac28d6bef72a0a2320abcd03a6e75b7394a83f121be79228",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v1.1/Technical-Supplement.en.pdf"
+        }
+      ]
+    },
+    {
+      "tag": "v1",
+      "published_at": "2026-12-10T00:37:44Z",
+      "prerelease": true,
+      "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v1",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 133585,
+          "digest": "sha256:3d6bb9fbf7ae1e9640f3855136b555adafd2ae2d97dbeb5f89ac0b5bb40759b5",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v1/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 52580,
+          "digest": "sha256:3e8587dc0acc2798b6309eeb1bca8c8b99a1497dfd2224f2448a8e9080612bf8",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v1/Article.en.tex"
+        },
+        {
+          "name": "Grid-Domination-Parameters-Source-v1.zip",
+          "size": 84500793,
+          "digest": "sha256:76f1b3e6a6ffc294bae476149c3b26edd5ee556c26cefbdf5382f3d0ee4aceda",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v1/Grid-Domination-Parameters-Source-v1.zip"
+        },
+        {
+          "name": "Technical-Supplement.en.pdf",
+          "size": 92037,
+          "digest": "sha256:1cd3fdb8393b8d9497d83e535f8dd6af6a5c312d0dcacb099231dead5fec2a5f",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v1/Technical-Supplement.en.pdf"
+        },
+        {
+          "name": "Technical-Supplement.en.tex",
+          "size": 30282,
+          "digest": "sha256:c7a1be66bc677c585c2f564710e0edbb0f572479d0e6f4fe4f5cae55deefbcb0",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v1/Technical-Supplement.en.tex"
+        }
+      ]
+    }
   ]
 }

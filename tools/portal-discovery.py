@@ -17,7 +17,8 @@ def js(v):return json.dumps(v,ensure_ascii=False,indent=2)+'\n'
 def reader_name(lang):return 'article.md' if lang=='en' else 'reader.'+lang+'.md'
 def full_source_names(c):
  rows=[('en','article',c['manuscript_source'])] if c.get('english_only') else [('en','article','paper.tex')] if c['w']=='M7' else [('en','article','article.tex'),('ru','article','translations/article.ru.tex'),('en','supplement','supplement.tex'),('ru','supplement','translations/supplement.ru.tex')] if c['w']=='M10' else [('en','article','publication/unified/article.tex'),('ru','article','publication/ru/article.ru.tex')]
- return [(l,k,n,('paper.tex' if c['w']=='M7' else ('Supplement' if k=='supplement' else 'Article')+'.'+l+'.tex')) for l,k,n in rows]
+ if c.get('supplement_source'):rows.append(('en','supplement',c['supplement_source']))
+ return [(l,k,n,(c['supplement_source'] if k=='supplement' and c.get('supplement_source') else 'paper.tex' if c['w']=='M7' else ('Supplement' if k=='supplement' else 'Article')+'.'+l+'.tex')) for l,k,n in rows]
 def safe_links(s,c,name,lang,site):
  # Only link destinations change; preserve all mathematical prose and formulas.
  def repl(m):
@@ -51,7 +52,7 @@ def prepare(c,site,author,orcid,langs,reader,titles,L,route,get,write,put,D,inpu
   assets.append(entry(c,site,filename,k+'_source',l,'application/x-tex',sha256=sha(b),bytes=len(b),source_commit=c['ref'],source_path=n,license=CC))
  for a in c['assets']:
   if not a['name'].endswith('.pdf'):continue
-  assets.append(entry(c,site,a['name'],'supplement' if a['name'].startswith('Supplement') else 'article','ru' if '.ru.' in a['name'] else 'en','application/pdf',sha256=a['sha256'],bytes=a['size'],license=CC))
+  assets.append(entry(c,site,a['name'],'supplement' if a['name'].startswith(('Supplement','Technical-Supplement')) else 'article','ru' if '.ru.' in a['name'] else 'en','application/pdf',sha256=a['sha256'],bytes=a['size'],license=CC))
  statements=[];readers=[]
  for lang in langs:
   page=site+route(lang,slug).removesuffix('index.html');title=titles[slug][lang];filename=reader_name(lang)

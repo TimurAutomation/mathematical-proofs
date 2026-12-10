@@ -1,0 +1,168 @@
+{
+  "@context": "https://schema.org",
+  "@id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#work",
+  "@type": "ScholarlyArticle",
+  "name": "Exact Broadcast Densities and Integer-Demand Domination Bounds on Grid Graphs",
+  "headline": "Exact Broadcast Densities and Integer-Demand Domination Bounds on Grid Graphs",
+  "author": {
+    "@id": "https://orcid.org/0009-0009-0068-8582",
+    "@type": "Person",
+    "name": "Timur Bakhodirkhodzhaev",
+    "sameAs": "https://orcid.org/0009-0009-0068-8582"
+  },
+  "url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "version": "v2",
+  "abstract": "We study two local covering problems on grid graphs. For binary $(t,r)$ broadcasts on the truncated square tiling, we establish the unrestricted optimal densities $1/2$, $1/8$, $1/6$, and $1/16$ for parameter pairs $(2,2)$, $(3,1)$, $(3,2)$, and $(4,1)$, respectively. The lower bounds use square-cell obstructions, spatially cancelling corner inequalities, directed credits, and a capacitated Hall argument with four finite contradiction certificates. We also obtain an exact rectangular radius formula, clipped reception bounds, finite boundary transfers, and feasibility criteria for arbitrary positive strength and demand. Three previously proposed periodic constructions are verified explicitly. \n\nFor integer-weight domination on Cartesian products of paths, a boundary-corrected rational packing strengthens a published fractional lower bound and yields strict improvement after rounding on sufficiently large rectangles. For each fixed rectangle we prove an eventually affine law in the integer demand along every optimal fractional denominator. The two graph models are distinct; their common theme is the use of local reception constraints and boundary geometry to control covering mass. The results are accompanied by formal proofs and exact finite certificates.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "usageInfo": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#rights",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Article.en.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "J. Cervantes and P. E. Harris, $(t,r)$ broadcast domination numbers and densities of the truncated square tiling graph, Research in the Mathematical Sciences 13, 36 (2026).",
+      "url": "https://doi.org/10.1007/s40687-026-00623-0"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "T. Shlomi, Bounds on $(t,r)$ broadcast domination of $n$-dimensional grids, Discrete Mathematics & Theoretical Computer Science 24:1, no. 14 (published 2023).",
+      "url": "https://doi.org/10.46298/dmtcs.5732"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "M. M. Carević, Domination Numbers on an Octagonal Chain and an Octagonal Grid, Ukrainian Mathematical Journal (2025), English translation.",
+      "url": "https://doi.org/10.1007/s11253-025-02432-0"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "M. Naeem, M. K. Siddiqui, J. L. G. Guirao and W. Gao, New and Modified Eccentric Indices of Octagonal Grid $O^m_n$, Applied Mathematics and Nonlinear Sciences 3 (2018), 209–228.",
+      "url": "https://doi.org/10.21042/AMNS.2018.1.00016"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "C. Goodman-Strauss and N. J. A. Sloane, A coloring-book approach to finding coordination sequences, Acta Crystallographica A 75 (2019), 121–134.",
+      "url": "https://doi.org/10.1107/S2053273318014481"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "E. O. Hare, Fibonacci Numbers and Fractional Domination of $P_m× P_n$, The Fibonacci Quarterly 32 (1994), 69–73.; Journal copy.",
+      "url": "https://doi.org/10.1080/00150517.1994.12429258"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "J.-Y. Lee and C.-A. Liu, The integer ${2}$-domination number of grids (2025). arXiv:2502.00134v1.",
+      "url": "https://arxiv.org/abs/2502.00134v1"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "F. Bonomo et al., Domination parameters with number 2: Interrelations and algorithmic consequences, Discrete Applied Mathematics 235 (2018), 23–50.",
+      "url": "https://doi.org/10.1016/j.dam.2017.08.017"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "P. Hall, On Representatives of Subsets, Journal of the London Mathematical Society s1-10 (1935), 26–30.",
+      "url": "https://doi.org/10.1112/jlms/s1-10.37.26"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "B. Shen, Parametrizing an Integer Linear Program by an Integer, SIAM Journal on Discrete Mathematics 32(1) (2018), 173–190.",
+      "url": "https://doi.org/10.1137/16M1102458"
+    }
+  ],
+  "keywords": [
+    "broadcast domination",
+    "truncated square tiling",
+    "integer domination",
+    "density",
+    "grid graphs",
+    "rational packing",
+    "formal verification"
+  ],
+  "about": [
+    {
+      "@type": "DefinedTerm",
+      "name": "MSC 2020 05C69",
+      "termCode": "05C69",
+      "inDefinedTermSet": "https://msc2020.org/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "MSC 2020 05C12",
+      "termCode": "05C12",
+      "inDefinedTermSet": "https://msc2020.org/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "MSC 2020 05C63",
+      "termCode": "05C63",
+      "inDefinedTermSet": "https://msc2020.org/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "MSC 2020 05C72",
+      "termCode": "05C72",
+      "inDefinedTermSet": "https://msc2020.org/"
+    }
+  ],
+  "associatedMedia": [
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Article.en.tex",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Article.en.tex",
+      "encodingFormat": "application/x-tex",
+      "inLanguage": "en",
+      "name": "article_source",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Technical-Supplement.en.tex",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Technical-Supplement.en.tex",
+      "encodingFormat": "application/x-tex",
+      "inLanguage": "en",
+      "name": "supplement_source",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Article.en.pdf",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Article.en.pdf",
+      "encodingFormat": "application/pdf",
+      "inLanguage": "en",
+      "name": "article",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#rights"
+    },
+    {
+      "@type": "MediaObject",
+      "@id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Technical-Supplement.en.pdf",
+      "contentUrl": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/Technical-Supplement.en.pdf",
+      "encodingFormat": "application/pdf",
+      "inLanguage": "en",
+      "name": "supplement",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "usageInfo": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#rights"
+    }
+  ],
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+      "inLanguage": "en",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/article.md",
+        "encodingFormat": "text/markdown"
+      }
+    }
+  ]
+}

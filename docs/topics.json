@@ -517,6 +517,166 @@
       "statement_hashes": [
         "66c76bd21a714eb0c20d8ebde2d658bc40f9ebdd10a6e5305da7cd5ab11c342c"
       ]
+    },
+    {
+      "path": "grid-domination-parameters/metric-and-radius/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/metric-and-radius/",
+      "work": "grid-domination-parameters",
+      "title": "Metric, radius and balls of the truncated square tiling",
+      "context": "Exact intrinsic distances, rectangular retractions, radius and ball cardinality in the port graph.",
+      "language": "en",
+      "source_version": "v2",
+      "release_tag": "v2",
+      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-1",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-2",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-3",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-4"
+      ],
+      "results": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "pdf_page": 3,
+      "labels": {
+        "en": "Metric, radius and balls of the truncated square tiling"
+      },
+      "statement_hashes": [
+        "a8d914cd0f3baca6573627b97201091a1b3eaa154b7a8b17f09ff80411f0b132",
+        "363be7caea712ea016e15b331345bb2a8d3d159af55972b1ab883f6c2f7df475",
+        "c552e00a491e5033e30c9590962ce9026f5d437892f4a3b7f7efacad617ca2a6",
+        "67933938bf9b116fdd3852aa386a51fbb706582135f50f7906464c201a4106dc"
+      ]
+    },
+    {
+      "path": "grid-domination-parameters/reception-and-feasibility/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/reception-and-feasibility/",
+      "work": "grid-domination-parameters",
+      "title": "Broadcast reception, capacity and feasibility",
+      "context": "Clipped received signal, finite feasibility and upper/lower bounds, and unrestricted infinite capacity.",
+      "language": "en",
+      "source_version": "v2",
+      "release_tag": "v2",
+      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-5",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-6",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-7"
+      ],
+      "results": [
+        5,
+        6,
+        7
+      ],
+      "pdf_page": 5,
+      "labels": {
+        "en": "Broadcast reception, capacity and feasibility"
+      },
+      "statement_hashes": [
+        "6c173c6f375f18c120a8706a75724218659085f5e75613a1d76a295005e435b2",
+        "a635708aad688fa18d73a72cc0676fea02c01f114882752ed19de71b74529cde",
+        "1f0598094fd55a445a93b57dae850d642829d8202929ed9063ea4d609d3b86f7"
+      ]
+    },
+    {
+      "path": "grid-domination-parameters/broadcast-densities/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/broadcast-densities/",
+      "work": "grid-domination-parameters",
+      "title": "Exact broadcast densities on the truncated square tiling",
+      "context": "Four unrestricted exact optimal densities; three attributed periodic upper witnesses are not optimality claims.",
+      "language": "en",
+      "source_version": "v2",
+      "release_tag": "v2",
+      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-8",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-9",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-10",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-11",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-12"
+      ],
+      "results": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "pdf_page": 6,
+      "labels": {
+        "en": "Exact broadcast densities on the truncated square tiling"
+      },
+      "statement_hashes": [
+        "2dce4a7eec8325bde1a9a3afe85ce6664d98a3f0be17aa2d9689792bbcab779c",
+        "3fd2b515ef5db60b14374fc122043dc49827561643f5ad7a32ce85b6c6c07655",
+        "1b2361a13dae606a31960bd0fd44e60cb6cf9dc1d0105275c3888dc6668bdb31",
+        "0674f23f854318fed59ccfc59e1bce12c46b157ea32309884ccb2e156220d604",
+        "400b4d8a44ea69572fc770d502e06fb078f0b6951441d1e5fea5a9a398c10a09"
+      ]
+    },
+    {
+      "path": "grid-domination-parameters/finite-rectangular-broadcasts/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/finite-rectangular-broadcasts/",
+      "work": "grid-domination-parameters",
+      "title": "Finite rectangular broadcast domination bounds",
+      "context": "Boundary-sensitive upper bounds on the induced rectangular octagonal-face graphs; not an exact classification of finite minima.",
+      "language": "en",
+      "source_version": "v2",
+      "release_tag": "v2",
+      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-13"
+      ],
+      "results": [
+        13
+      ],
+      "pdf_page": 11,
+      "labels": {
+        "en": "Finite rectangular broadcast domination bounds"
+      },
+      "statement_hashes": [
+        "fc27678321ef1358d121dad0019105410daa81f298dd80fd4c9351c1729edcb1"
+      ]
+    },
+    {
+      "path": "grid-domination-parameters/integer-demand-domination/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/integer-demand-domination/",
+      "work": "grid-domination-parameters",
+      "title": "Integer-demand domination on Cartesian rectangles",
+      "context": "A two-axis rational lower packing and an eventual affine scaling law for every fixed rectangle. The exact all-rectangle optimum is not asserted.",
+      "language": "en",
+      "source_version": "v2",
+      "release_tag": "v2",
+      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-14",
+        "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#version-v2-d7bb2d0a4897822bf5524d2a11b189bf678505b8-result-15"
+      ],
+      "results": [
+        14,
+        15
+      ],
+      "pdf_page": 12,
+      "labels": {
+        "en": "Integer-demand domination on Cartesian rectangles"
+      },
+      "statement_hashes": [
+        "56d9eca93711c94cd95a52a4c3be5277c9501d075a3d1f9443238a02d2ed4979",
+        "b14375848ba52bd5b320a0bf6b1b8e03904e1da274b8819f8a62e47c58e0a2da"
+      ]
     }
   ]
 }
