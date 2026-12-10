@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Reproducibility | Timur Automation</title><link rel="stylesheet" href="../../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="../../../portal.css"><link rel="stylesheet" href="../../../reading-design.css"><script src="../../../theme-init.js"></script><script defer src="../../../portal.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="../../../index.html">Timur Automation</a><nav aria-label="Research"><a href="../../../index.html">Research</a> <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false"><svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg><svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><main id="content" class="shell"><div class="breadcrumb"><a href="../../index.html#verification" data-portal-back="{&quot;en&quot;: {&quot;href&quot;: &quot;../../index.html&quot;, &quot;label&quot;: &quot;Back to paper&quot;}}">Back to paper · Verification</a></div><article class="evidence-page"><h1>Reproducibility</h1><p class="source-note">REPRODUCIBILITY.md · Git blob snapshot 06e0ea1477f7</p><p class="source-note">Original English source · <code>06e0ea1477f7</code> · <a href="../raw/06e0ea1477f7/REPRODUCIBILITY.md" download>Download original</a></p><p>Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Install the pinned Lean toolchain and obtain the exact dependency lock before running lake build. The default library roots exclude the two intentionally admitted statement oracles using shared definitions; neither challenge module is imported by the solution roots. The corrected source bytes are listed in source-lock.json. The proof library excludes statement and rejection fixtures.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Solution root</th>
+<th>Independent statement</th>
+<th>Comparison configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed-corner matching and gap</td>
+<td>FinalHall.lean</td>
+<td>ChallengeHall.lean</td>
+<td>proofs/hall/comparator-hall.json</td>
+</tr>
+<tr>
+<td>All-level Menger domination</td>
+<td>SolutionMenger.lean</td>
+<td>ChallengeMenger.lean</td>
+<td>proofs/menger/comparator-menger.json</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exact theorem names are in the comparison configurations. The two pairs of exported proofs are included. In an installed compatible Lean Comparator environment (with NanoDa enabled by the configurations), run the comparator from its own Lake project and pass absolute paths to the files below, replacing ROOT with the extracted source package directory. The source package does not claim to implement the comparator executable itself.</p>
+<pre><code>lake comparator --config ROOT/proofs/hall/comparator-hall.json --challenge-from-export ROOT/proofs/hall/challenge.ndjson --solution-from-export ROOT/proofs/hall/solution.ndjson
+lake comparator --config ROOT/proofs/menger/comparator-menger.json --challenge-from-export ROOT/proofs/menger/challenge.ndjson --solution-from-export ROOT/proofs/menger/solution.ndjson
+</code></pre>
+<p>The accepted independent comparisons used the default LeanChecker and NanoDa with standard permitted axioms. The mismatched statement and admitted proof negative controls were rejected. The scientific declarations retain their statements; corrected formal identifiers have been recompiled and exported. The comparison manifest binds the fresh exports and both negative controls. A new consumer build is a separate reproducibility operation.</p>
+<p>From scratch copies of certificates/menger/ and certificates/hall/, respectively, run:</p>
+<pre><code>python menger-exact-independent.py menger-exact-all-level.json
+python junction-hall-independent.py junction-hall-defect.json junction-hall-defect.py
+</code></pre>
+<p>The second requires NumPy, NetworkX and SciPy. Both write local result JSON; keep the supplied accepted outputs intact. The finite Hall tests corroborate the universal proof, and the Menger local finite checks are used with the all-level reduction. A finite sample alone does not prove either theorem.</p>
+<p>All mathematical proof text and the explicit weight table appear in the full article.</p>
+<p>For all delivered controls, run python verify-comparator.py --check-only or python verify-comparator.py --all in a compatible Linux environment. The two statement oracles use shared definitions, not the corresponding solution.</p>
+<p class="source-note"><a href="https://github.com/TimurAutomation/recursive-perforated-graphs/blob/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/REPRODUCIBILITY.md">Original technical repository</a></p></article></main><footer class="shell site-footer"><span>Timur Automation</span><a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></footer></body></html>

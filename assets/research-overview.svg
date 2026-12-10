@@ -8,7 +8,7 @@
 <g data-work="recursive-perforated-graphs"><rect x="28" y="87" width="844" height="70" rx="8" fill="#f3f6f9"/><rect x="28" y="87" width="6" height="70" rx="3" fill="#325f8b"/>
 <text x="47" y="112" font-size="17" font-weight="700">Domination in Perforated and Recursive Graphs</text>
 <text x="851" y="112" font-size="15" font-weight="600" text-anchor="end">2026-12-09</text>
-<text x="851" y="136" font-size="14" text-anchor="end" fill="#475569">Version v1</text></g>
+<text x="851" y="136" font-size="14" text-anchor="end" fill="#475569">Version v1.1</text></g>
 <g data-work="myerson"><rect x="28" y="168" width="844" height="82" rx="8" fill="#f3f6f9"/><rect x="28" y="168" width="6" height="82" rx="3" fill="#325f8b"/>
 <text x="47" y="193" font-size="17" font-weight="700">Sharp permutation-matrix support of semi-magic matrices over</text>
 <text x="47" y="216" font-size="17" font-weight="700">the field of three elements</text>

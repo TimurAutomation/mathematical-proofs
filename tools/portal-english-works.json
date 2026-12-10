@@ -4,10 +4,10 @@
     "repo": "recursive-perforated-graphs",
     "first": "2026-12-09",
     "public": "2026-12-09",
-    "rev": "2026-12-09",
-    "version": "v1",
-    "tag": "v1",
-    "ref": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
+    "rev": "2026-12-10",
+    "version": "v1.1",
+    "tag": "v1.1",
+    "ref": "06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
     "reader": "README.md",
     "pdfs": {
       "Article.en.pdf": "Article.en.pdf"
@@ -58,15 +58,35 @@
     "related_text": "Hall's matching theorem and the preceding perforated-grid study provide context for the first result. The finite sequence prefix in OEIS A306244 is prior evidence for the Menger result, not an all-level proof. No priority claim is made.",
     "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
     "rights_text": "Original manuscript: CC BY 4.0; original software and Lean source: Apache-2.0, to the extent rights are held. Third-party terms are retained.",
-    "change_text": "Initial release: fixed-corner matching and gap characterization for arbitrary masks; exact ordinary and independent domination for all positive Menger levels.",
+    "change_text": "Corrected public formal identifiers, regenerated proof exports and added portable positive and negative verification controls. The mathematical statements and proofs are unchanged.",
     "pdf_note": "The English PDF contains the full mathematical proofs. This English statement reader is not a separate publication.",
     "history": [
       [
         "v1",
         "2026-12-09",
         "v1"
+      ],
+      [
+        "v1.1",
+        "2026-12-10",
+        "v1.1"
       ]
     ],
-    "doi": "10.5281/zenodo.25009801"
+    "historical_sources": {
+      "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371": [
+        "ChallengeHall.lean",
+        "ChallengeMenger.lean",
+        "CITATION.cff",
+        "FinalHall.lean",
+        "LICENSE",
+        "LICENSING.md",
+        "REPRODUCIBILITY.md",
+        "SolutionMenger.lean",
+        "THIRD-PARTY-NOTICES.md",
+        "licenses/CC-BY-4.0.txt",
+        "certificates/hall/junction-hall-independent.json",
+        "certificates/menger/menger-exact-all-level.json"
+      ]
+    }
   }
 }

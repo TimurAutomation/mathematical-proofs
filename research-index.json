@@ -6,56 +6,98 @@
     {
       "id": "recursive-perforated-graphs",
       "repository": "https://github.com/TimurAutomation/recursive-perforated-graphs",
-      "release": "v1",
-      "doi": "10.5281/zenodo.25009801",
+      "release": "v1.1",
+      "doi": null,
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
       "current_publication": {
-        "version": "v1",
-        "release_tag": "v1",
-        "release_url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1",
-        "source_commit": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
-        "doi": "10.5281/zenodo.25009801",
-        "doi_status": "registered_findable",
+        "version": "v1.1",
+        "release_tag": "v1.1",
+        "release_url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1.1",
+        "source_commit": "06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+        "doi": null,
+        "doi_status": "not_established",
         "release_status": "prerelease",
         "first_manuscript_date": "2026-12-09",
         "first_public_article_date": "2026-12-09",
-        "revision_date": "2026-12-09",
-        "publication_status": "github_and_zenodo_public",
+        "revision_date": "2026-12-10",
+        "publication_status": "github_public",
         "landing_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
         "peer_review_status": "independent_peer_review_not_established",
         "assets": [
           {
             "name": "Article.en.pdf",
-            "size": 77668,
-            "sha256": "6ac1fc0523ffc8211299b2f96aaa55fd1ae9bb609821df32227432ff3251f817",
-            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.pdf"
+            "size": 77750,
+            "sha256": "705ebb9a1c9803b1516a8e8e5a9cc7dddebcd674816eed04f6febcd64586ee76",
+            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1.1/Article.en.pdf"
           },
           {
             "name": "Article.en.tex",
-            "size": 20516,
-            "sha256": "f402be2eb1043c4de9b84beaa51eaa408df15ea8d006634e80b7abf6d71e0d7c",
-            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.tex"
+            "size": 20518,
+            "sha256": "87e3a9e713ac0ef53ec855481099406d1934e2710345e37d5a2737847f79af1c",
+            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1.1/Article.en.tex"
           },
           {
-            "name": "Recursive-Perforated-Graphs-Source-v1.zip",
-            "size": 13068201,
-            "sha256": "35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
-            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Recursive-Perforated-Graphs-Source-v1.zip"
+            "name": "Recursive-Perforated-Graphs-Source-v1.1.zip",
+            "size": 32242820,
+            "sha256": "45a7df72fe5d89c229fcaa60a247c065de5069eadf5074a0c984a0f60addef66",
+            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1.1/Recursive-Perforated-Graphs-Source-v1.1.zip"
           }
         ],
         "landing_status": "local_candidate_not_deployed",
-        "release_published_at": "2026-12-09T19:59:49Z",
-        "doi_registered_utc": "2026-12-09T20:59:57.000Z",
-        "concept_doi": "10.5281/zenodo.25009800",
-        "doi_url": "https://doi.org/10.5281/zenodo.25009801",
-        "archive_status": "public",
-        "source_archive_sha256": "35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
-        "source_archive_name": "Recursive-Perforated-Graphs-Source-v1.zip"
+        "release_published_at": "2026-12-10T01:31:07Z",
+        "archive_status": "github_public",
+        "source_archive_sha256": "45a7df72fe5d89c229fcaa60a247c065de5069eadf5074a0c984a0f60addef66",
+        "source_archive_name": "Recursive-Perforated-Graphs-Source-v1.1.zip"
       },
       "historical_catalogue_record": {
         "initial_release": true,
         "release_scope": "Initial GitHub release and registered Zenodo version; exact article and proof archive."
-      }
+      },
+      "previous_publications": [
+        {
+          "version": "v1",
+          "release_tag": "v1",
+          "release_url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1",
+          "source_commit": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
+          "doi": "10.5281/zenodo.25009801",
+          "doi_status": "registered_findable",
+          "release_status": "prerelease",
+          "first_manuscript_date": "2026-12-09",
+          "first_public_article_date": "2026-12-09",
+          "revision_date": "2026-12-09",
+          "publication_status": "github_and_zenodo_public",
+          "landing_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+          "peer_review_status": "independent_peer_review_not_established",
+          "assets": [
+            {
+              "name": "Article.en.pdf",
+              "size": 77668,
+              "sha256": "6ac1fc0523ffc8211299b2f96aaa55fd1ae9bb609821df32227432ff3251f817",
+              "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.pdf"
+            },
+            {
+              "name": "Article.en.tex",
+              "size": 20516,
+              "sha256": "f402be2eb1043c4de9b84beaa51eaa408df15ea8d006634e80b7abf6d71e0d7c",
+              "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.tex"
+            },
+            {
+              "name": "Recursive-Perforated-Graphs-Source-v1.zip",
+              "size": 13068201,
+              "sha256": "35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
+              "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Recursive-Perforated-Graphs-Source-v1.zip"
+            }
+          ],
+          "landing_status": "local_candidate_not_deployed",
+          "release_published_at": "2026-12-09T19:59:49Z",
+          "doi_registered_utc": "2026-12-09T20:59:57.000Z",
+          "concept_doi": "10.5281/zenodo.25009800",
+          "doi_url": "https://doi.org/10.5281/zenodo.25009801",
+          "archive_status": "public",
+          "source_archive_sha256": "35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
+          "source_archive_name": "Recursive-Perforated-Graphs-Source-v1.zip"
+        }
+      ]
     },
     {
       "id": "domination-in-perforated-grids",

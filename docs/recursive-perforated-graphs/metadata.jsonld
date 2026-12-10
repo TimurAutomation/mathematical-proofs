@@ -12,8 +12,8 @@
   },
   "url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
   "datePublished": "2026-12-09",
-  "dateModified": "2026-12-09",
-  "version": "v1",
+  "dateModified": "2026-12-10",
+  "version": "v1.1",
   "abstract": "We investigate the minimum cardinalities of dominating sets and independent dominating sets in two families of finite grid graphs. In the first family, each occupied cell of an arbitrary finite square-grid mask is replaced by an eight-vertex cycle, with adjacency inherited from the integer lattice. Fixing the selected corners reduces the remaining port choices to Boolean implications. If the forced closures are consistent and, in independent mode, the chosen corners are independent, the minimum extension has size $|C|+f+\\nu(J)$, where $C$ is the corner set, $f$ counts forced selected ports and $\\nu(J)$ is a maximum matching in a bipartite reachability graph. Minimizing over corner labels gives both domination numbers, with an exact criterion for their equality. This reduction does not require connectedness or bounded width.\n\nFor the finite Menger voxel graphs $G_n$, defined by ternary digit restrictions and face adjacency, we prove $\\gamma(G_n)=i(G_n)=6$ for $n=1$ and $\\gamma(G_n)=i(G_n)=4\\cdot20^{n-1}+4$ for every $n\\ge2$. The upper bound is attained by an independent parity construction; the unrestricted lower bound follows from a weighted neighborhood packing and a finite local verification valid at every level.",
   "inLanguage": "en",
   "isAccessibleForFree": true,
@@ -55,15 +55,6 @@
       "name": "The On-Line Encyclopedia of Integer Sequences, A306244.",
       "url": "https://oeis.org/A306244"
     }
-  ],
-  "identifier": {
-    "@type": "PropertyValue",
-    "propertyID": "DOI",
-    "value": "10.5281/zenodo.25009801"
-  },
-  "sameAs": [
-    "https://doi.org/10.5281/zenodo.25009801",
-    "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1"
   ],
   "keywords": [
     "domination number",

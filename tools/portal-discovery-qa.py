@@ -155,10 +155,11 @@ for p in protected:
   assert 'doi = {'+r['doi']['value']+'}' in bib and 'url = {'+r['doi']['url']+'}' in bib
  else:assert (G/p).read_bytes()==subprocess.check_output(['git','-C',str(G),'show',BASELINE+':'+p]),p
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'};sm=ET.parse(D/'sitemap.xml').getroot()
-expected_primary=len(LANGS)+sum(len(short[s]['languages']) if s in short else len(LANGS) for s in WORKS)
+topic_urls={t['url'] for t in json.loads((D/'topics.json').read_bytes())['topics']}
+expected_primary=len(LANGS)+sum(len(short[s]['languages']) if s in short else len(LANGS) for s in WORKS)+len(topic_urls)
 assert len(sm)==expected_primary and len({x.find('s:loc',ns).text for x in sm})==expected_primary
 for x in sm:
- u=x.find('s:loc',ns).text;assert local(u).is_file() and x.find('s:lastmod',ns).text=='2026-12-09'
+ u=x.find('s:loc',ns).text;assert local(u).is_file() and x.find('s:lastmod',ns).text=='2026-12-10'
  paths.add(u)
 # Anonymous HTTP crawler uses the same published URL paths locally, without executing JS.
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -181,7 +182,7 @@ try:
  for u in sorted(paths|{BASE+'llms.txt',BASE+'llms-full.txt',BASE+'atom.xml',BASE+'sitemap.xml'}):fetch(u)
 finally:server.shutdown();server.server_close()
 # Fail-closed controls, not just successful generated output.
-r=I['works'][0];meta=read(local(r['discovery']['metadata_url']))
+r=next(w for w in I['works'] if w['doi']);meta=read(local(r['discovery']['metadata_url']))
 for field,value in (('@id','https://invalid.example/work'),('identifier',r['doi']['value'])):
  bad=copy.deepcopy(meta);bad[field]=value
  try:check_identity(r,bad)

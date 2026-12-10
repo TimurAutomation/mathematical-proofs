@@ -76,12 +76,16 @@ try:
 finally:server.shutdown();server.server_close()
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','h':'http://www.w3.org/1999/xhtml'}
 urls=ET.parse(D/'sitemap.xml').getroot().findall('s:url',ns)
-site_index=json.loads((D/'research-index.json').read_bytes());root_languages=json.loads((G/'tools/portal-locales.json').read_bytes());assert len(urls)==len(root_languages)+sum(len(w['reader_pages']) for w in site_index['works'])
+site_index=json.loads((D/'research-index.json').read_bytes());root_languages=json.loads((G/'tools/portal-locales.json').read_bytes())
+topics=json.loads((D/'topics.json').read_bytes())['topics']
+assert len(urls)==len(root_languages)+sum(len(w['reader_pages']) for w in site_index['works'])+len(topics)
 basepub='https://timurautomation.github.io/mathematical-proofs/'
 roots={l:basepub+('' if l=='en' else l+'/') for l in root_languages}
 expected={url:{**roots,'x-default':roots['en']} for url in roots.values()}
 for work in site_index['works']:
  pages=work['reader_pages'];expected.update({url:{**pages,'x-default':pages['en']} for url in pages.values()})
+for topic in topics:
+ expected[topic['url']]={'en':topic['url'],'x-default':topic['url']}
 assert {u.find('s:loc',ns).text for u in urls}==set(expected)
 for u in urls:
  links=u.findall('h:link',ns);loc=u.find('s:loc',ns).text;assert len(links)==len(expected[loc]) and {v.get('hreflang'):v.get('href') for v in links}==expected[loc]

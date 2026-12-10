@@ -1,13 +1,13 @@
 # Domination in Perforated and Recursive Graphs
 
-> Research summaries and statements · v1 · en
+> Research summaries and statements · v1.1 · en
 > Canonical research work: https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/
-> Source commit: 67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371
+> Source commit: 06e0ea1477f7eef1bb0d47ef8469d54154e9faee
 > This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.
 
 Author: Timur Bakhodirkhodzhaev · https://orcid.org/0009-0009-0068-8582
 
-[Original reader source](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/README.md)
+[Original reader source](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/README.md)
 
 ## Manuscript abstract
 
@@ -19,13 +19,13 @@ For the finite Menger voxel graphs $G_n$, defined by ternary digit restrictions 
 
 ### 1. Fixed-corner matching in perforated grids
 
-[Theorem 1 and proof](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.pdf#page=2) · [Formal proof](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/FinalHall.lean) · [Statement](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/ChallengeHall.lean) · [Finite controls](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/certificates/hall/junction-hall-independent.json).
+[Theorem 1 and proof](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.pdf#page=2) · [Formal proof](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/FinalHall.lean) · [Statement](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/ChallengeHall.lean) · [Finite controls](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/certificates/hall/junction-hall-independent.json).
 
 For every finite coarse mask H of eight-point rings with Manhattan adjacency, and a feasible fixed corner label C, the exact cost of the best extension is |C| + f + ν(J), where f counts forced selected ports and ν(J) is a maximum matching in the bipartite free implication-reachability graph. Independent mode additionally requires independent junction choices and consistent forced closures. Minimizing over all labels yields both global domination numbers. The minimum gap is the minimum, over labels, of the ordinary excess above its optimum plus the independent penalty; equality holds exactly at an ordinary-optimal label with zero independent penalty. The remaining outer label optimization need not be polynomial. See the continuation of Section 2 for the exact all-integer budget equivalence and gap formula.
 
 ### 2. All-level Menger domination
 
-[Theorem 2 and proof](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.pdf#page=3) · [Formal proof](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/SolutionMenger.lean) · [Statement](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/ChallengeMenger.lean) · [Weight certificate](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/certificates/menger/menger-exact-all-level.json).
+[Theorem 2 and proof](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.pdf#page=3) · [Formal proof](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/SolutionMenger.lean) · [Statement](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/ChallengeMenger.lean) · [Weight certificate](https://github.com/TimurAutomation/recursive-perforated-graphs/blob/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/certificates/menger/menger-exact-all-level.json).
 
 For the discrete graph of retained ternary voxels with face adjacency, γ(G_n) = i(G_n) = 6 for n = 1, and γ(G_n) = i(G_n) = 4 × 20^(n−1) + 4 for every integer n ≥ 2. An explicit independent construction attains the unrestricted lower bound from a weighted packing certificate and the all-level local reduction. The formula is not inferred by extrapolation.
 
@@ -33,7 +33,7 @@ For the discrete graph of retained ternary voxels with face adjacency, γ(G_n) =
 
 - [article_source · en](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.tex)
 - [article · en](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/Article.en.pdf)
-- [Exact release](https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1)
+- [Exact release](https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1.1)
 - [Verification](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#verification)
 
 ## References (original bibliography)

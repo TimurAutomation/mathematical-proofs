@@ -1,0 +1,522 @@
+{
+  "schema": "timur-automation/topic-index/v1",
+  "topics": [
+    {
+      "path": "domination/general-domination-bounds/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/general-domination-bounds/",
+      "work": "domination",
+      "title": "General domination bounds for perforated block grids",
+      "context": "A coarse mask selects eight-vertex rings. The question is how the geometry of the mask constrains ordinary and independent domination. The incidence argument bounds both parameters in terms of block count and the two diagonal orientations.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-1"
+      ],
+      "results": [
+        1
+      ],
+      "pdf_page": 6,
+      "labels": {
+        "en": "General domination bounds for perforated block grids",
+        "ru": "Границы доминирования",
+        "es": "Cotas de dominación",
+        "ja": "支配数の上下界",
+        "zh-Hans": "支配与独立支配的界",
+        "zh-Hant": "支配與獨立支配的界"
+      },
+      "statement_hashes": [
+        "b1851dd4f82db2a606c97882cd6557ce9aa28193b41b2a0df71d32502cf8f355"
+      ]
+    },
+    {
+      "path": "domination/complete-frame-bounds/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/complete-frame-bounds/",
+      "work": "domination",
+      "title": "Domination bounds for complete frames",
+      "context": "A complete outer frame imposes extra boundary constraints beyond the general block-count estimate. The result isolates these constraints and the effect of blocked extreme corners.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-2"
+      ],
+      "results": [
+        2
+      ],
+      "pdf_page": 6,
+      "labels": {
+        "en": "Domination bounds for complete frames",
+        "ru": "Границы для полных рамок",
+        "es": "Cotas para marcos completos",
+        "ja": "完全枠の支配数の境界",
+        "zh-Hans": "完整框架的支配数界",
+        "zh-Hant": "完整框架的支配數界"
+      },
+      "statement_hashes": [
+        "175a26d74473bf7a416ea73159434ea55c6f1305ec21a2881ce55f2cfb1e279c"
+      ]
+    },
+    {
+      "path": "domination/staircase-recognition/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/staircase-recognition/",
+      "work": "domination",
+      "title": "Exact staircase criterion for framed masks",
+      "context": "For a complete frame with unique source and sink in each diagonal orientation, the result gives a structural recognition criterion distinguishing the two possible optimum values. It addresses when the lower alternative can actually be attained.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-3"
+      ],
+      "results": [
+        3
+      ],
+      "pdf_page": 7,
+      "labels": {
+        "en": "Exact staircase criterion for framed masks",
+        "ru": "Ступенчатый критерий при единственных диагональных экстремумах",
+        "es": "Criterio de escalera con extremos diagonales únicos",
+        "ja": "対角極値が一意な枠の階段状判定条件",
+        "zh-Hans": "对角极值唯一时的阶梯判据",
+        "zh-Hant": "對角極值唯一時的階梯判準"
+      },
+      "statement_hashes": [
+        "0c42d7abd450da139f8d8417a14dbe35e8c734269390850f8c2419c7243bc642"
+      ]
+    },
+    {
+      "path": "domination/rectangle-domination/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/rectangle-domination/",
+      "work": "domination",
+      "title": "Exact domination of full perforated rectangles",
+      "context": "The theorem classifies every full coarse rectangle of width and height at least three. In particular, near-square and elongated rectangles have different exact costs, while ordinary and independent domination agree.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-4"
+      ],
+      "results": [
+        4
+      ],
+      "pdf_page": 9,
+      "labels": {
+        "en": "Exact domination of full perforated rectangles",
+        "ru": "Точные числа доминирования прямоугольников",
+        "es": "Dominación exacta de rectángulos",
+        "ja": "長方形の厳密な支配数",
+        "zh-Hans": "矩形的精确支配数",
+        "zh-Hant": "矩形的精確支配數"
+      },
+      "statement_hashes": [
+        "821d684fee7118d5807658afdc8b768adf43fd8f4715b554e3c76ec99e465cdf"
+      ]
+    },
+    {
+      "path": "domination/row-transfer/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/row-transfer/",
+      "work": "domination",
+      "title": "Exact row-transfer algorithm for finite masks",
+      "context": "A finite row-transfer construction computes the optimum and counts the minimum subsets. This is an algorithmic result for arbitrary finite coarse masks, not a polynomial-time claim for unbounded width.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-5"
+      ],
+      "results": [
+        5
+      ],
+      "pdf_page": 10,
+      "labels": {
+        "en": "Exact row-transfer algorithm for finite masks",
+        "ru": "Точный перенос по строкам и подсчёт",
+        "es": "Transferencia exacta por filas y recuento",
+        "ja": "厳密な行転送法と数え上げ",
+        "zh-Hans": "精确逐行转移与计数",
+        "zh-Hant": "精確逐行轉移與計數"
+      },
+      "statement_hashes": [
+        "1c9f18ec3b2cda3bf8438c984f4a43079d0ea4316a3a6cbadf612967f63ab6c3"
+      ]
+    },
+    {
+      "path": "domination/unbounded-domination-gap/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/unbounded-domination-gap/",
+      "work": "domination",
+      "title": "Unbounded separation of ordinary and independent domination",
+      "context": "The construction answers a distinct question: whether the additive difference between the two domination parameters is bounded at fixed coarse width. A connected complete-frame family witnesses unbounded separation.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-6"
+      ],
+      "results": [
+        6
+      ],
+      "pdf_page": 12,
+      "labels": {
+        "en": "Unbounded separation of ordinary and independent domination",
+        "ru": "Неограниченный аддитивный разрыв при фиксированной ширине",
+        "es": "Brecha aditiva no acotada a anchura fija",
+        "ja": "固定幅で非有界な加法差",
+        "zh-Hans": "固定宽度下无界的加性差距",
+        "zh-Hant": "固定寬度下無界的加性差距"
+      },
+      "statement_hashes": [
+        "df3d546fd0e59afaa86524e8955ee2e9282bf8179e288666b355c406bbe39aa7"
+      ]
+    },
+    {
+      "path": "domination/near-square-minimum-set-counts/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/near-square-minimum-set-counts/",
+      "work": "domination",
+      "title": "Counting minimum independent dominating sets in near-square rectangles",
+      "context": "The minimum cardinality does not determine the number of minimum sets. This result gives exact independent optimum counts for square and near-square full rectangles.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-7"
+      ],
+      "results": [
+        7
+      ],
+      "pdf_page": 14,
+      "labels": {
+        "en": "Counting minimum independent dominating sets in near-square rectangles",
+        "ru": "Подсчёт наименьших независимых доминирующих множеств в почти квадратных прямоугольниках",
+        "es": "Recuento independiente en rectángulos casi cuadrados",
+        "ja": "正方形に近い長方形の最小独立支配集合の個数",
+        "zh-Hans": "近正方形矩形的最小独立支配集计数",
+        "zh-Hant": "近正方形矩形的最小獨立支配集計數"
+      },
+      "statement_hashes": [
+        "e8312ffa1ba44568552f329aca256d6f4124db0c1ba8d396b3a27707d6f9a8b9"
+      ]
+    },
+    {
+      "path": "domination/width-three-stabilization/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/width-three-stabilization/",
+      "work": "domination",
+      "title": "Stabilization of minimum-set counts at width three",
+      "context": "For the width-three full strip, exact ordinary and independent minimum-set counts become constant beyond their respective length thresholds. Both the minimum sizes and the multiplicities are specified.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-8"
+      ],
+      "results": [
+        8
+      ],
+      "pdf_page": 16,
+      "labels": {
+        "en": "Stabilization of minimum-set counts at width three",
+        "ru": "Стабилизация при ширине три",
+        "es": "Estabilización a anchura tres",
+        "ja": "幅3での個数の安定化",
+        "zh-Hans": "宽度三时的计数稳定性",
+        "zh-Hant": "寬度三時的計數穩定性"
+      },
+      "statement_hashes": [
+        "e916addcb9a5c4ada98dfcc103ed617d56cf114804a51036103ab0428f8180af"
+      ]
+    },
+    {
+      "path": "domination/narrow-strip-stabilization/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/narrow-strip-stabilization/",
+      "work": "domination",
+      "title": "Exact stabilized counts at widths one, two and four",
+      "context": "The theorem determines the stabilized multiplicities for ordinary and independent domination at widths one and two, and independent domination at width four. It complements the separate width-three result.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-9"
+      ],
+      "results": [
+        9
+      ],
+      "pdf_page": 16,
+      "labels": {
+        "en": "Exact stabilized counts at widths one, two and four",
+        "ru": "Точные стабилизированные количества в узких полосах",
+        "es": "Recuentos exactos estabilizados en franjas estrechas",
+        "ja": "狭い帯の厳密な安定個数",
+        "zh-Hans": "窄条带的精确稳定计数",
+        "zh-Hant": "窄帶區域的精確穩定計數"
+      },
+      "statement_hashes": [
+        "70085277267ee31388f2cddbf034c818cdf9ed0decb6bd1b72bf0757876ad548"
+      ]
+    },
+    {
+      "path": "domination/width-four-exponential-growth/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/width-four-exponential-growth/",
+      "work": "domination",
+      "title": "Exponential growth of ordinary minimum-set counts at width four",
+      "context": "In contrast to stabilization of independent optimum counts, ordinary minimum dominating subsets can grow exponentially with strip length. The theorem supplies an explicit all-length lower bound.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-10"
+      ],
+      "results": [
+        10
+      ],
+      "pdf_page": 16,
+      "labels": {
+        "en": "Exponential growth of ordinary minimum-set counts at width four",
+        "ru": "Экспоненциальный рост при ширине четыре",
+        "es": "Crecimiento exponencial a anchura cuatro",
+        "ja": "幅4での指数的増加",
+        "zh-Hans": "宽度四时的指数增长",
+        "zh-Hant": "寬度四時的指數成長"
+      },
+      "statement_hashes": [
+        "361c99c03954d33798b71c9e7c42ea801bd220b4828fe0fee3625e92ea119d39"
+      ]
+    },
+    {
+      "path": "domination/periodic-king-strip/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/periodic-king-strip/",
+      "work": "domination",
+      "title": "Domination and minimum-set counts in the periodic perforated king strip",
+      "context": "This result concerns a different adjacency model: a periodic perforated king strip. It determines both domination parameters, both optimum counts, and independence of every minimum set. It is not a statement about the ordinary lattice strip.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-11"
+      ],
+      "results": [
+        11
+      ],
+      "pdf_page": 17,
+      "labels": {
+        "en": "Domination and minimum-set counts in the periodic perforated king strip",
+        "ru": "Точные минимумы и количества в периодической полосе графа ходов короля",
+        "es": "Mínimos y recuentos exactos en la franja periódica del rey",
+        "ja": "周期的穴あきキンググラフの最小値と個数",
+        "zh-Hans": "周期穿孔国王图条带的精确最小值和计数",
+        "zh-Hant": "週期性穿孔國王圖帶狀區域的精確最小值與計數"
+      },
+      "statement_hashes": [
+        "f04a57a8290a64c518b24982973b3dbbe7bb43a1286eb4be7e97d4098eaee442"
+      ]
+    },
+    {
+      "path": "recursive-perforated-graphs/fixed-corner-matching/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/fixed-corner-matching/",
+      "work": "recursive-perforated-graphs",
+      "title": "Fixed-corner matching in perforated grids",
+      "context": "The problem is to characterize optimal domination extensions once the selected corners are fixed. The proof uses directed implications, forced closures and a bipartite reachability graph; Hall matching accounts for the remaining optimal cost. Global minimization still ranges over corner labels.",
+      "language": "en",
+      "source_version": "v1.1",
+      "release_tag": "v1.1",
+      "source_commit": "06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#version-v1.1-06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#version-v1.1-06e0ea1477f7eef1bb0d47ef8469d54154e9faee-result-1"
+      ],
+      "results": [
+        1
+      ],
+      "pdf_page": 2,
+      "labels": {
+        "en": "Fixed-corner matching in perforated grids"
+      },
+      "statement_hashes": [
+        "1765e6444f9ac8410a6e8740a931ddde95dd9ed2f0de6c936c79f4da2afc3c86"
+      ]
+    },
+    {
+      "path": "recursive-perforated-graphs/menger-domination/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/menger-domination/",
+      "work": "recursive-perforated-graphs",
+      "title": "Exact domination of finite Menger graphs",
+      "context": "The graph retains ternary voxels with at most one middle digit at each position and uses face adjacency. A parity-based independent construction and a weighted local packing argument give matching bounds at every level, including the separate first-level case.",
+      "language": "en",
+      "source_version": "v1.1",
+      "release_tag": "v1.1",
+      "source_commit": "06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#version-v1.1-06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#version-v1.1-06e0ea1477f7eef1bb0d47ef8469d54154e9faee-result-2"
+      ],
+      "results": [
+        2
+      ],
+      "pdf_page": 3,
+      "labels": {
+        "en": "Exact domination of finite Menger graphs"
+      },
+      "statement_hashes": [
+        "49cf90a8dc3066a058a8af381e94a00378112a446f838086eec2f8377e6c2f7d"
+      ]
+    },
+    {
+      "path": "identifying-codes/rhombitrihexagonal-grid/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/rhombitrihexagonal-grid/",
+      "work": "identifying-codes",
+      "title": "Identifying codes in the rhombitrihexagonal grid",
+      "context": "The published construction represents vertices as triangle/corner incidences in a triangular lattice. The exact density is obtained by matching lower and upper bounds. The shared local constraints and averaging section is part of the proof.",
+      "language": "en",
+      "source_version": "1.0.0",
+      "release_tag": "v1.0.0",
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a-result-1"
+      ],
+      "results": [
+        1
+      ],
+      "pdf_page": 3,
+      "labels": {
+        "en": "Identifying codes in the rhombitrihexagonal grid",
+        "ru": "Ромботригексагональная (3.4.6.4)",
+        "es": "Rombitrihexagonal (3.4.6.4)",
+        "ja": "菱形三六角形 (3.4.6.4)",
+        "zh-Hans": "菱形三六边形 (3.4.6.4)",
+        "zh-Hant": "菱形三六邊形 (3.4.6.4)"
+      },
+      "statement_hashes": [
+        "e74b72aec3f6a58f67e3da6a3cac531322a8e743b85452e2b1e6018621773589"
+      ]
+    },
+    {
+      "path": "identifying-codes/snub-square-grid/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/snub-square-grid/",
+      "work": "identifying-codes",
+      "title": "Identifying codes in the snub-square grid",
+      "context": "The published grid uses axial edges and alternating diagonals in selected unit squares, with a periodic regular embedding. The archived article proves a density interval. Its lower and upper endpoints are not equal in this published version.",
+      "language": "en",
+      "source_version": "1.0.0",
+      "release_tag": "v1.0.0",
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a-result-2"
+      ],
+      "results": [
+        2
+      ],
+      "pdf_page": 4,
+      "labels": {
+        "en": "Identifying codes in the snub-square grid",
+        "ru": "Курносая квадратная",
+        "es": "Cuadrada snub",
+        "ja": "変形正方形",
+        "zh-Hans": "扭棱正方形",
+        "zh-Hant": "扭稜正方形"
+      },
+      "statement_hashes": [
+        "d278ceb8f0427fb7e0b90cd898c39fde017c3f8fa4e3ed4c36d5147d4738605c"
+      ]
+    },
+    {
+      "path": "identifying-codes/truncated-trihexagonal-grid/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/truncated-trihexagonal-grid/",
+      "work": "identifying-codes",
+      "title": "Identifying codes in the truncated trihexagonal grid",
+      "context": "The published combinatorial model represents edge/triangle/endpoint incidences with square and bridge edges. The archived article gives certified density bounds, not an exact optimal density.",
+      "language": "en",
+      "source_version": "1.0.0",
+      "release_tag": "v1.0.0",
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a-result-3"
+      ],
+      "results": [
+        3
+      ],
+      "pdf_page": 5,
+      "labels": {
+        "en": "Identifying codes in the truncated trihexagonal grid",
+        "ru": "Усечённая тригексагональная (4.6.12)",
+        "es": "Trihexagonal truncada (4.6.12)",
+        "ja": "切頂三六角形 (4.6.12)",
+        "zh-Hans": "截角三六边形 (4.6.12)",
+        "zh-Hant": "截角三六邊形 (4.6.12)"
+      },
+      "statement_hashes": [
+        "2fb101bd35f85b6a56ee83928ccf4c142b1f105bdecfe0742cea2a8fc3339f07"
+      ]
+    },
+    {
+      "path": "identifying-codes/hexagonal-grid/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/hexagonal-grid/",
+      "work": "identifying-codes",
+      "title": "Identifying codes in the hexagonal grid",
+      "context": "The brick-coordinate model uses two horizontal neighbors and one parity-dependent vertical neighbor. The lower-bound argument reconstructs local discharging and overlap payments, and the published upper construction gives the other endpoint of the interval.",
+      "language": "en",
+      "source_version": "1.0.0",
+      "release_tag": "v1.0.0",
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a-result-4"
+      ],
+      "results": [
+        4
+      ],
+      "pdf_page": 6,
+      "labels": {
+        "en": "Identifying codes in the hexagonal grid",
+        "ru": "Гексагональная",
+        "es": "Hexagonal",
+        "ja": "六角形",
+        "zh-Hans": "六边形",
+        "zh-Hant": "六邊形"
+      },
+      "statement_hashes": [
+        "66c76bd21a714eb0c20d8ebde2d658bc40f9ebdd10a6e5305da7cd5ab11c342c"
+      ]
+    }
+  ]
+}

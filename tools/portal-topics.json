@@ -1,0 +1,233 @@
+{
+  "domination": [
+    {
+      "slug": "general-domination-bounds",
+      "results": [
+        1
+      ],
+      "title": "General domination bounds for perforated block grids",
+      "context": "A coarse mask selects eight-vertex rings. The question is how the geometry of the mask constrains ordinary and independent domination. The incidence argument bounds both parameters in terms of block count and the two diagonal orientations.",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_tag": "v3-manuscript-20261208",
+      "statement_hashes": [
+        "b1851dd4f82db2a606c97882cd6557ce9aa28193b41b2a0df71d32502cf8f355"
+      ]
+    },
+    {
+      "slug": "complete-frame-bounds",
+      "results": [
+        2
+      ],
+      "title": "Domination bounds for complete frames",
+      "context": "A complete outer frame imposes extra boundary constraints beyond the general block-count estimate. The result isolates these constraints and the effect of blocked extreme corners.",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_tag": "v3-manuscript-20261208",
+      "statement_hashes": [
+        "175a26d74473bf7a416ea73159434ea55c6f1305ec21a2881ce55f2cfb1e279c"
+      ]
+    },
+    {
+      "slug": "staircase-recognition",
+      "results": [
+        3
+      ],
+      "title": "Exact staircase criterion for framed masks",
+      "context": "For a complete frame with unique source and sink in each diagonal orientation, the result gives a structural recognition criterion distinguishing the two possible optimum values. It addresses when the lower alternative can actually be attained.",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_tag": "v3-manuscript-20261208",
+      "statement_hashes": [
+        "0c42d7abd450da139f8d8417a14dbe35e8c734269390850f8c2419c7243bc642"
+      ]
+    },
+    {
+      "slug": "rectangle-domination",
+      "results": [
+        4
+      ],
+      "title": "Exact domination of full perforated rectangles",
+      "context": "The theorem classifies every full coarse rectangle of width and height at least three. In particular, near-square and elongated rectangles have different exact costs, while ordinary and independent domination agree.",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_tag": "v3-manuscript-20261208",
+      "statement_hashes": [
+        "821d684fee7118d5807658afdc8b768adf43fd8f4715b554e3c76ec99e465cdf"
+      ]
+    },
+    {
+      "slug": "row-transfer",
+      "results": [
+        5
+      ],
+      "title": "Exact row-transfer algorithm for finite masks",
+      "context": "A finite row-transfer construction computes the optimum and counts the minimum subsets. This is an algorithmic result for arbitrary finite coarse masks, not a polynomial-time claim for unbounded width.",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_tag": "v3-manuscript-20261208",
+      "statement_hashes": [
+        "1c9f18ec3b2cda3bf8438c984f4a43079d0ea4316a3a6cbadf612967f63ab6c3"
+      ]
+    },
+    {
+      "slug": "unbounded-domination-gap",
+      "results": [
+        6
+      ],
+      "title": "Unbounded separation of ordinary and independent domination",
+      "context": "The construction answers a distinct question: whether the additive difference between the two domination parameters is bounded at fixed coarse width. A connected complete-frame family witnesses unbounded separation.",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_tag": "v3-manuscript-20261208",
+      "statement_hashes": [
+        "df3d546fd0e59afaa86524e8955ee2e9282bf8179e288666b355c406bbe39aa7"
+      ]
+    },
+    {
+      "slug": "near-square-minimum-set-counts",
+      "results": [
+        7
+      ],
+      "title": "Counting minimum independent dominating sets in near-square rectangles",
+      "context": "The minimum cardinality does not determine the number of minimum sets. This result gives exact independent optimum counts for square and near-square full rectangles.",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_tag": "v3-manuscript-20261208",
+      "statement_hashes": [
+        "e8312ffa1ba44568552f329aca256d6f4124db0c1ba8d396b3a27707d6f9a8b9"
+      ]
+    },
+    {
+      "slug": "width-three-stabilization",
+      "results": [
+        8
+      ],
+      "title": "Stabilization of minimum-set counts at width three",
+      "context": "For the width-three full strip, exact ordinary and independent minimum-set counts become constant beyond their respective length thresholds. Both the minimum sizes and the multiplicities are specified.",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_tag": "v3-manuscript-20261208",
+      "statement_hashes": [
+        "e916addcb9a5c4ada98dfcc103ed617d56cf114804a51036103ab0428f8180af"
+      ]
+    },
+    {
+      "slug": "narrow-strip-stabilization",
+      "results": [
+        9
+      ],
+      "title": "Exact stabilized counts at widths one, two and four",
+      "context": "The theorem determines the stabilized multiplicities for ordinary and independent domination at widths one and two, and independent domination at width four. It complements the separate width-three result.",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_tag": "v3-manuscript-20261208",
+      "statement_hashes": [
+        "70085277267ee31388f2cddbf034c818cdf9ed0decb6bd1b72bf0757876ad548"
+      ]
+    },
+    {
+      "slug": "width-four-exponential-growth",
+      "results": [
+        10
+      ],
+      "title": "Exponential growth of ordinary minimum-set counts at width four",
+      "context": "In contrast to stabilization of independent optimum counts, ordinary minimum dominating subsets can grow exponentially with strip length. The theorem supplies an explicit all-length lower bound.",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_tag": "v3-manuscript-20261208",
+      "statement_hashes": [
+        "361c99c03954d33798b71c9e7c42ea801bd220b4828fe0fee3625e92ea119d39"
+      ]
+    },
+    {
+      "slug": "periodic-king-strip",
+      "results": [
+        11
+      ],
+      "title": "Domination and minimum-set counts in the periodic perforated king strip",
+      "context": "This result concerns a different adjacency model: a periodic perforated king strip. It determines both domination parameters, both optimum counts, and independence of every minimum set. It is not a statement about the ordinary lattice strip.",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_tag": "v3-manuscript-20261208",
+      "statement_hashes": [
+        "f04a57a8290a64c518b24982973b3dbbe7bb43a1286eb4be7e97d4098eaee442"
+      ]
+    }
+  ],
+  "recursive-perforated-graphs": [
+    {
+      "slug": "fixed-corner-matching",
+      "results": [
+        1
+      ],
+      "title": "Fixed-corner matching in perforated grids",
+      "context": "The problem is to characterize optimal domination extensions once the selected corners are fixed. The proof uses directed implications, forced closures and a bipartite reachability graph; Hall matching accounts for the remaining optimal cost. Global minimization still ranges over corner labels.",
+      "source_commit": "06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+      "source_tag": "v1.1",
+      "statement_hashes": [
+        "1765e6444f9ac8410a6e8740a931ddde95dd9ed2f0de6c936c79f4da2afc3c86"
+      ]
+    },
+    {
+      "slug": "menger-domination",
+      "results": [
+        2
+      ],
+      "title": "Exact domination of finite Menger graphs",
+      "context": "The graph retains ternary voxels with at most one middle digit at each position and uses face adjacency. A parity-based independent construction and a weighted local packing argument give matching bounds at every level, including the separate first-level case.",
+      "source_commit": "06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+      "source_tag": "v1.1",
+      "statement_hashes": [
+        "49cf90a8dc3066a058a8af381e94a00378112a446f838086eec2f8377e6c2f7d"
+      ]
+    }
+  ],
+  "identifying-codes": [
+    {
+      "slug": "rhombitrihexagonal-grid",
+      "results": [
+        1
+      ],
+      "title": "Identifying codes in the rhombitrihexagonal grid",
+      "context": "The published construction represents vertices as triangle/corner incidences in a triangular lattice. The exact density is obtained by matching lower and upper bounds. The shared local constraints and averaging section is part of the proof.",
+      "pdf_page": 3,
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "e74b72aec3f6a58f67e3da6a3cac531322a8e743b85452e2b1e6018621773589"
+      ]
+    },
+    {
+      "slug": "snub-square-grid",
+      "results": [
+        2
+      ],
+      "title": "Identifying codes in the snub-square grid",
+      "context": "The published grid uses axial edges and alternating diagonals in selected unit squares, with a periodic regular embedding. The archived article proves a density interval. Its lower and upper endpoints are not equal in this published version.",
+      "pdf_page": 4,
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "d278ceb8f0427fb7e0b90cd898c39fde017c3f8fa4e3ed4c36d5147d4738605c"
+      ]
+    },
+    {
+      "slug": "truncated-trihexagonal-grid",
+      "results": [
+        3
+      ],
+      "title": "Identifying codes in the truncated trihexagonal grid",
+      "context": "The published combinatorial model represents edge/triangle/endpoint incidences with square and bridge edges. The archived article gives certified density bounds, not an exact optimal density.",
+      "pdf_page": 5,
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "2fb101bd35f85b6a56ee83928ccf4c142b1f105bdecfe0742cea2a8fc3339f07"
+      ]
+    },
+    {
+      "slug": "hexagonal-grid",
+      "results": [
+        4
+      ],
+      "title": "Identifying codes in the hexagonal grid",
+      "context": "The brick-coordinate model uses two horizontal neighbors and one parity-dependent vertical neighbor. The lower-bound argument reconstructs local discharging and overlap payments, and the published upper construction gives the other endpoint of the interval.",
+      "pdf_page": 6,
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "66c76bd21a714eb0c20d8ebde2d658bc40f9ebdd10a6e5305da7cd5ab11c342c"
+      ]
+    }
+  ]
+}

@@ -46,6 +46,7 @@ assert not m['formula_render_errors'] and not m['unmapped_source_links']
 main=[p for p in pages if '/evidence/' not in p]
 assert set(main)==primary
 work_pages={integrity.site_file(D,base,u).relative_to(D).as_posix():set(w['reader_pages']) for w in json.loads((D/'research-index.json').read_bytes())['works'] for u in w['reader_pages'].values()}
+work_pages.update({t['path']:{'en'} for t in m['topic_pages']})
 for p in main:assert pages[p].alts==(work_pages.get(p,{'en','ru','es','ja','zh-Hans','zh-Hant'})|{'x-default'}),p
 # All localized homepages must show newest first by first public article date.
 works=json.loads((D/'research-index.json').read_bytes())['works']

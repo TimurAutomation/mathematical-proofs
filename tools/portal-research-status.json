@@ -1,0 +1,34 @@
+{
+  "recursive-perforated-graphs": {
+    "tag": "v1.1",
+    "version": "v1.1",
+    "verification": "lean",
+    "development": "verified_scope",
+    "basis": "Exact current GitHub release with accepted independent clean build and portable Comparator controls.",
+    "publication_profile": "SHORT"
+  },
+  "myerson": {
+    "tag": "v1.0.3",
+    "version": "1.0.3",
+    "verification": "lean",
+    "development": "verified_scope",
+    "basis": "Accepted exact theorem and formal proof for the published scope; independent computational evidence distinct.",
+    "publication_profile": "LEGACY"
+  },
+  "domination": {
+    "tag": "v3-manuscript-20261208",
+    "version": "v3",
+    "verification": "lean",
+    "development": "verified_scope",
+    "basis": "17 pinned formal targets corresponding to the published theorem scope, accepted reproducibility evidence. Not a claim that every paragraph of the manuscript is formalized.",
+    "publication_profile": "LEGACY"
+  },
+  "identifying-codes": {
+    "tag": "v1.0.0",
+    "version": "1.0.0",
+    "verification": "computational",
+    "development": "in_progress",
+    "basis": "23 accepted Windows certificate replay checks in this historical release; no full Lean formalization claimed. Owner identifies remaining formalization and extensions as ongoing.",
+    "publication_profile": "LEGACY"
+  }
+}

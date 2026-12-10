@@ -61,10 +61,10 @@
       "sha256": "8fe719b78647565a1644cdf165e1c0726bc8a3358702c1ab8aa148b2b0a83df5",
       "bytes": 9299
     },
-    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/README.md": {
-      "git_blob": "5c19e31eec95207812a68fb599a33440968f604b",
-      "sha256": "d330f413a5b2543960600928a92edddf857555b1f7d77102e8522d343164af8a",
-      "bytes": 4499
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/README.md": {
+      "git_blob": "ffe6e8b30fd18644751a8431d17d507012db815e",
+      "sha256": "76b3597c117ba63ddbc3078f3c93c041d1ba7a5012e8d32bd2bb607e9e809cef",
+      "bytes": 4584
     },
     "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/article.tex": {
       "git_blob": "1cf5f732b6cacc4b2e72b1e0940dccb1abb75cf6",
@@ -91,10 +91,10 @@
       "sha256": "eccf3471fef6a2af1f588a6121c1adc6cd8b3dec49ea8e97262cf940722e2c8e",
       "bytes": 31770
     },
-    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/Article.en.tex": {
-      "git_blob": "44b8d02a98686843934412bfb4f4b98bd3b403e4",
-      "sha256": "f402be2eb1043c4de9b84beaa51eaa408df15ea8d006634e80b7abf6d71e0d7c",
-      "bytes": 20516
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/Article.en.tex": {
+      "git_blob": "90522b6f4eed85e3dafe64b99d2d40f7d6e9dfc8",
+      "sha256": "87e3a9e713ac0ef53ec855481099406d1934e2710345e37d5a2737847f79af1c",
+      "bytes": 20518
     },
     "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/supplement.tex": {
       "git_blob": "66c7aaec20f4599075eb73ee9bf2111223338bd2",
@@ -306,45 +306,80 @@
       "sha256": "c95cec5a3926becf49426c25bf736136f529aa193341021517443d06003db5d5",
       "bytes": 767
     },
-    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/FinalHall.lean": {
-      "git_blob": "0563c1349e501fc270166a19344b1e2aed6a38a5",
-      "sha256": "7f35dc8114ff69d7cf59b3ac7152bfca9bf591202e47f13545c3687b8a6d7b26",
-      "bytes": 1112
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/FinalHall.lean": {
+      "git_blob": "58cc7634fd75e4207a1dd37b8ff4d69c2626d52e",
+      "sha256": "4a83e1137f87567ab345882c4182415aec80b94f2df8c8cce08a5f2ce01011b0",
+      "bytes": 1281
+    },
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/ChallengeHall.lean": {
+      "git_blob": "70017e4e3cd71af3e9134ab7ff19e73feade6734",
+      "sha256": "15535307a106e6aad05cacfab79b0e923d735dfde417cf8bb103dd831e38db46",
+      "bytes": 1196
+    },
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/certificates/hall/junction-hall-independent.json": {
+      "git_blob": "61aa88fd6989ed72fdc72a2f8b75e250cf3c376b",
+      "sha256": "edad1a538037a3731837207418032b835f444d3faa56aeb2378692d66cd6d6db",
+      "bytes": 1762
+    },
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/SolutionMenger.lean": {
+      "git_blob": "f792fac969c64f970ef99396360702157078b92d",
+      "sha256": "34fc27efa0c2a5e4ac00b009a287a561dacbd9098afa2a8e15035cadb95471b9",
+      "bytes": 3314
+    },
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/ChallengeMenger.lean": {
+      "git_blob": "aa770e54e47d3a40c264d7e0981528a64fe16e40",
+      "sha256": "3d0d7c1b15b3b3a5afeaf015ce8494eb918952abe9831e17acc4d9516924209f",
+      "bytes": 401
+    },
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/certificates/menger/menger-exact-all-level.json": {
+      "git_blob": "37d283aa00638b3089790d5d258647ddfff8d360",
+      "sha256": "fb6233b7cda4022c0c453b854d04dfafc9e4b43d9b2d3c4efdda24140c782c85",
+      "bytes": 1153
+    },
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/REPRODUCIBILITY.md": {
+      "git_blob": "1c33f8c994adffea6949a305fb2be990e2fc07a4",
+      "sha256": "29f35bcce2e6b95581908d9a2c134337bafffe3e80404f8aa7eb16cfa668eb0c",
+      "bytes": 2906
+    },
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/CITATION.cff": {
+      "git_blob": "daa22577e68aabb82b9dad449108b798ceb66831",
+      "sha256": "6e96f06be3bbdd79188126305d184890ab889f3751ddb34ab9d77237c566e0e7",
+      "bytes": 704
+    },
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/LICENSE": {
+      "git_blob": "813da297567374691eaae7a88739dbbefd2afdfd",
+      "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+      "bytes": 9160
+    },
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/LICENSING.md": {
+      "git_blob": "0bd1852cefd01f089178628281fee67b859e2bb1",
+      "sha256": "8482d62f32343c635977f287bfee9f613a155a8b5cf3b619dc796fa96e91fa83",
+      "bytes": 409
+    },
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/THIRD-PARTY-NOTICES.md": {
+      "git_blob": "a0bc9a8c774e23c4c716d28600fd3a69d267ae9c",
+      "sha256": "59a1636790a0d9dd28ef9ff4de8e62fd87ae2317d12c9a7e8da9a901e57a803b",
+      "bytes": 594
     },
     "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/ChallengeHall.lean": {
       "git_blob": "94bf728b9ec0392681aa838b091a6a1c4aa1afc4",
       "sha256": "2c75d2715ffe1d0ba0ca48b6b8bd2095804818eef0fdc8286acc3b9262244900",
       "bytes": 1064
     },
-    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/certificates/hall/junction-hall-independent.json": {
-      "git_blob": "61aa88fd6989ed72fdc72a2f8b75e250cf3c376b",
-      "sha256": "edad1a538037a3731837207418032b835f444d3faa56aeb2378692d66cd6d6db",
-      "bytes": 1762
-    },
-    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/SolutionMenger.lean": {
-      "git_blob": "69bc5c87bd9e1914fb5cee33dd320a821b590d8b",
-      "sha256": "2aa277e026bbb568b1bc5f5bbe1fec7a2837a88d9f251fdaf190bc895472427b",
-      "bytes": 3239
-    },
     "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/ChallengeMenger.lean": {
       "git_blob": "b270911928e3188d891711541aa9115ee3fe1be2",
       "sha256": "1416b5325d7b90913f2fde7ba79f6f7444fa0ca7919f86a260bb523f4aa957bc",
       "bytes": 357
     },
-    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/certificates/menger/menger-exact-all-level.json": {
-      "git_blob": "37d283aa00638b3089790d5d258647ddfff8d360",
-      "sha256": "fb6233b7cda4022c0c453b854d04dfafc9e4b43d9b2d3c4efdda24140c782c85",
-      "bytes": 1153
-    },
-    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/REPRODUCIBILITY.md": {
-      "git_blob": "2e3d78a6d0ec2e05c164a006c6b0f4b8d3b1ed78",
-      "sha256": "b4cef27da69cf6655849ca71c260652fc15199b1d2a5ea805e3704d6b53a3fcd",
-      "bytes": 2540
-    },
     "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/CITATION.cff": {
       "git_blob": "4123e517663dde9453024a92c6237fa42adc6180",
       "sha256": "b68f8bc90a4b78d95b1fb163e646667807e396477617ced765de15de2ce6012c",
       "bytes": 700
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/FinalHall.lean": {
+      "git_blob": "0563c1349e501fc270166a19344b1e2aed6a38a5",
+      "sha256": "7f35dc8114ff69d7cf59b3ac7152bfca9bf591202e47f13545c3687b8a6d7b26",
+      "bytes": 1112
     },
     "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/LICENSE": {
       "git_blob": "813da297567374691eaae7a88739dbbefd2afdfd",
@@ -356,10 +391,35 @@
       "sha256": "8482d62f32343c635977f287bfee9f613a155a8b5cf3b619dc796fa96e91fa83",
       "bytes": 409
     },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/REPRODUCIBILITY.md": {
+      "git_blob": "2e3d78a6d0ec2e05c164a006c6b0f4b8d3b1ed78",
+      "sha256": "b4cef27da69cf6655849ca71c260652fc15199b1d2a5ea805e3704d6b53a3fcd",
+      "bytes": 2540
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/SolutionMenger.lean": {
+      "git_blob": "69bc5c87bd9e1914fb5cee33dd320a821b590d8b",
+      "sha256": "2aa277e026bbb568b1bc5f5bbe1fec7a2837a88d9f251fdaf190bc895472427b",
+      "bytes": 3239
+    },
     "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/THIRD-PARTY-NOTICES.md": {
       "git_blob": "a0bc9a8c774e23c4c716d28600fd3a69d267ae9c",
       "sha256": "59a1636790a0d9dd28ef9ff4de8e62fd87ae2317d12c9a7e8da9a901e57a803b",
       "bytes": 594
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/licenses/CC-BY-4.0.txt": {
+      "git_blob": "13ca539f377dc705af32b8d2ce89262298ea2f06",
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "bytes": 17023
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/certificates/hall/junction-hall-independent.json": {
+      "git_blob": "61aa88fd6989ed72fdc72a2f8b75e250cf3c376b",
+      "sha256": "edad1a538037a3731837207418032b835f444d3faa56aeb2378692d66cd6d6db",
+      "bytes": 1762
+    },
+    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/certificates/menger/menger-exact-all-level.json": {
+      "git_blob": "37d283aa00638b3089790d5d258647ddfff8d360",
+      "sha256": "fb6233b7cda4022c0c453b854d04dfafc9e4b43d9b2d3c4efdda24140c782c85",
+      "bytes": 1153
     },
     "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/ExactSupportSolutionDev.lean": {
       "git_blob": "114ed25ca36df4590c3ca64f8db2e5958bb1719b",
@@ -546,7 +606,7 @@
       "sha256": "7c72cd6827af7c8e4c194083741549472368b0d5257eeaba2b7cf569fece0865",
       "bytes": 16150
     },
-    "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/licenses/CC-BY-4.0.txt": {
+    "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/licenses/CC-BY-4.0.txt": {
       "git_blob": "13ca539f377dc705af32b8d2ce89262298ea2f06",
       "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
       "bytes": 17023
@@ -659,7 +719,527 @@
       "source": "README.md"
     }
   ],
+  "topic_pages": [
+    {
+      "path": "domination/general-domination-bounds/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/general-domination-bounds/",
+      "work": "domination",
+      "title": "General domination bounds for perforated block grids",
+      "context": "A coarse mask selects eight-vertex rings. The question is how the geometry of the mask constrains ordinary and independent domination. The incidence argument bounds both parameters in terms of block count and the two diagonal orientations.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-1"
+      ],
+      "results": [
+        1
+      ],
+      "pdf_page": 6,
+      "labels": {
+        "en": "General domination bounds for perforated block grids",
+        "ru": "Границы доминирования",
+        "es": "Cotas de dominación",
+        "ja": "支配数の上下界",
+        "zh-Hans": "支配与独立支配的界",
+        "zh-Hant": "支配與獨立支配的界"
+      },
+      "statement_hashes": [
+        "b1851dd4f82db2a606c97882cd6557ce9aa28193b41b2a0df71d32502cf8f355"
+      ]
+    },
+    {
+      "path": "domination/complete-frame-bounds/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/complete-frame-bounds/",
+      "work": "domination",
+      "title": "Domination bounds for complete frames",
+      "context": "A complete outer frame imposes extra boundary constraints beyond the general block-count estimate. The result isolates these constraints and the effect of blocked extreme corners.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-2"
+      ],
+      "results": [
+        2
+      ],
+      "pdf_page": 6,
+      "labels": {
+        "en": "Domination bounds for complete frames",
+        "ru": "Границы для полных рамок",
+        "es": "Cotas para marcos completos",
+        "ja": "完全枠の支配数の境界",
+        "zh-Hans": "完整框架的支配数界",
+        "zh-Hant": "完整框架的支配數界"
+      },
+      "statement_hashes": [
+        "175a26d74473bf7a416ea73159434ea55c6f1305ec21a2881ce55f2cfb1e279c"
+      ]
+    },
+    {
+      "path": "domination/staircase-recognition/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/staircase-recognition/",
+      "work": "domination",
+      "title": "Exact staircase criterion for framed masks",
+      "context": "For a complete frame with unique source and sink in each diagonal orientation, the result gives a structural recognition criterion distinguishing the two possible optimum values. It addresses when the lower alternative can actually be attained.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-3"
+      ],
+      "results": [
+        3
+      ],
+      "pdf_page": 7,
+      "labels": {
+        "en": "Exact staircase criterion for framed masks",
+        "ru": "Ступенчатый критерий при единственных диагональных экстремумах",
+        "es": "Criterio de escalera con extremos diagonales únicos",
+        "ja": "対角極値が一意な枠の階段状判定条件",
+        "zh-Hans": "对角极值唯一时的阶梯判据",
+        "zh-Hant": "對角極值唯一時的階梯判準"
+      },
+      "statement_hashes": [
+        "0c42d7abd450da139f8d8417a14dbe35e8c734269390850f8c2419c7243bc642"
+      ]
+    },
+    {
+      "path": "domination/rectangle-domination/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/rectangle-domination/",
+      "work": "domination",
+      "title": "Exact domination of full perforated rectangles",
+      "context": "The theorem classifies every full coarse rectangle of width and height at least three. In particular, near-square and elongated rectangles have different exact costs, while ordinary and independent domination agree.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-4"
+      ],
+      "results": [
+        4
+      ],
+      "pdf_page": 9,
+      "labels": {
+        "en": "Exact domination of full perforated rectangles",
+        "ru": "Точные числа доминирования прямоугольников",
+        "es": "Dominación exacta de rectángulos",
+        "ja": "長方形の厳密な支配数",
+        "zh-Hans": "矩形的精确支配数",
+        "zh-Hant": "矩形的精確支配數"
+      },
+      "statement_hashes": [
+        "821d684fee7118d5807658afdc8b768adf43fd8f4715b554e3c76ec99e465cdf"
+      ]
+    },
+    {
+      "path": "domination/row-transfer/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/row-transfer/",
+      "work": "domination",
+      "title": "Exact row-transfer algorithm for finite masks",
+      "context": "A finite row-transfer construction computes the optimum and counts the minimum subsets. This is an algorithmic result for arbitrary finite coarse masks, not a polynomial-time claim for unbounded width.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-5"
+      ],
+      "results": [
+        5
+      ],
+      "pdf_page": 10,
+      "labels": {
+        "en": "Exact row-transfer algorithm for finite masks",
+        "ru": "Точный перенос по строкам и подсчёт",
+        "es": "Transferencia exacta por filas y recuento",
+        "ja": "厳密な行転送法と数え上げ",
+        "zh-Hans": "精确逐行转移与计数",
+        "zh-Hant": "精確逐行轉移與計數"
+      },
+      "statement_hashes": [
+        "1c9f18ec3b2cda3bf8438c984f4a43079d0ea4316a3a6cbadf612967f63ab6c3"
+      ]
+    },
+    {
+      "path": "domination/unbounded-domination-gap/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/unbounded-domination-gap/",
+      "work": "domination",
+      "title": "Unbounded separation of ordinary and independent domination",
+      "context": "The construction answers a distinct question: whether the additive difference between the two domination parameters is bounded at fixed coarse width. A connected complete-frame family witnesses unbounded separation.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-6"
+      ],
+      "results": [
+        6
+      ],
+      "pdf_page": 12,
+      "labels": {
+        "en": "Unbounded separation of ordinary and independent domination",
+        "ru": "Неограниченный аддитивный разрыв при фиксированной ширине",
+        "es": "Brecha aditiva no acotada a anchura fija",
+        "ja": "固定幅で非有界な加法差",
+        "zh-Hans": "固定宽度下无界的加性差距",
+        "zh-Hant": "固定寬度下無界的加性差距"
+      },
+      "statement_hashes": [
+        "df3d546fd0e59afaa86524e8955ee2e9282bf8179e288666b355c406bbe39aa7"
+      ]
+    },
+    {
+      "path": "domination/near-square-minimum-set-counts/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/near-square-minimum-set-counts/",
+      "work": "domination",
+      "title": "Counting minimum independent dominating sets in near-square rectangles",
+      "context": "The minimum cardinality does not determine the number of minimum sets. This result gives exact independent optimum counts for square and near-square full rectangles.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-7"
+      ],
+      "results": [
+        7
+      ],
+      "pdf_page": 14,
+      "labels": {
+        "en": "Counting minimum independent dominating sets in near-square rectangles",
+        "ru": "Подсчёт наименьших независимых доминирующих множеств в почти квадратных прямоугольниках",
+        "es": "Recuento independiente en rectángulos casi cuadrados",
+        "ja": "正方形に近い長方形の最小独立支配集合の個数",
+        "zh-Hans": "近正方形矩形的最小独立支配集计数",
+        "zh-Hant": "近正方形矩形的最小獨立支配集計數"
+      },
+      "statement_hashes": [
+        "e8312ffa1ba44568552f329aca256d6f4124db0c1ba8d396b3a27707d6f9a8b9"
+      ]
+    },
+    {
+      "path": "domination/width-three-stabilization/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/width-three-stabilization/",
+      "work": "domination",
+      "title": "Stabilization of minimum-set counts at width three",
+      "context": "For the width-three full strip, exact ordinary and independent minimum-set counts become constant beyond their respective length thresholds. Both the minimum sizes and the multiplicities are specified.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-8"
+      ],
+      "results": [
+        8
+      ],
+      "pdf_page": 16,
+      "labels": {
+        "en": "Stabilization of minimum-set counts at width three",
+        "ru": "Стабилизация при ширине три",
+        "es": "Estabilización a anchura tres",
+        "ja": "幅3での個数の安定化",
+        "zh-Hans": "宽度三时的计数稳定性",
+        "zh-Hant": "寬度三時的計數穩定性"
+      },
+      "statement_hashes": [
+        "e916addcb9a5c4ada98dfcc103ed617d56cf114804a51036103ab0428f8180af"
+      ]
+    },
+    {
+      "path": "domination/narrow-strip-stabilization/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/narrow-strip-stabilization/",
+      "work": "domination",
+      "title": "Exact stabilized counts at widths one, two and four",
+      "context": "The theorem determines the stabilized multiplicities for ordinary and independent domination at widths one and two, and independent domination at width four. It complements the separate width-three result.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-9"
+      ],
+      "results": [
+        9
+      ],
+      "pdf_page": 16,
+      "labels": {
+        "en": "Exact stabilized counts at widths one, two and four",
+        "ru": "Точные стабилизированные количества в узких полосах",
+        "es": "Recuentos exactos estabilizados en franjas estrechas",
+        "ja": "狭い帯の厳密な安定個数",
+        "zh-Hans": "窄条带的精确稳定计数",
+        "zh-Hant": "窄帶區域的精確穩定計數"
+      },
+      "statement_hashes": [
+        "70085277267ee31388f2cddbf034c818cdf9ed0decb6bd1b72bf0757876ad548"
+      ]
+    },
+    {
+      "path": "domination/width-four-exponential-growth/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/width-four-exponential-growth/",
+      "work": "domination",
+      "title": "Exponential growth of ordinary minimum-set counts at width four",
+      "context": "In contrast to stabilization of independent optimum counts, ordinary minimum dominating subsets can grow exponentially with strip length. The theorem supplies an explicit all-length lower bound.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-10"
+      ],
+      "results": [
+        10
+      ],
+      "pdf_page": 16,
+      "labels": {
+        "en": "Exponential growth of ordinary minimum-set counts at width four",
+        "ru": "Экспоненциальный рост при ширине четыре",
+        "es": "Crecimiento exponencial a anchura cuatro",
+        "ja": "幅4での指数的増加",
+        "zh-Hans": "宽度四时的指数增长",
+        "zh-Hant": "寬度四時的指數成長"
+      },
+      "statement_hashes": [
+        "361c99c03954d33798b71c9e7c42ea801bd220b4828fe0fee3625e92ea119d39"
+      ]
+    },
+    {
+      "path": "domination/periodic-king-strip/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/domination/periodic-king-strip/",
+      "work": "domination",
+      "title": "Domination and minimum-set counts in the periodic perforated king strip",
+      "context": "This result concerns a different adjacency model: a periodic perforated king strip. It determines both domination parameters, both optimum counts, and independence of every minimum set. It is not a statement about the ordinary lattice strip.",
+      "language": "en",
+      "source_version": "v3",
+      "release_tag": "v3-manuscript-20261208",
+      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-11"
+      ],
+      "results": [
+        11
+      ],
+      "pdf_page": 17,
+      "labels": {
+        "en": "Domination and minimum-set counts in the periodic perforated king strip",
+        "ru": "Точные минимумы и количества в периодической полосе графа ходов короля",
+        "es": "Mínimos y recuentos exactos en la franja periódica del rey",
+        "ja": "周期的穴あきキンググラフの最小値と個数",
+        "zh-Hans": "周期穿孔国王图条带的精确最小值和计数",
+        "zh-Hant": "週期性穿孔國王圖帶狀區域的精確最小值與計數"
+      },
+      "statement_hashes": [
+        "f04a57a8290a64c518b24982973b3dbbe7bb43a1286eb4be7e97d4098eaee442"
+      ]
+    },
+    {
+      "path": "recursive-perforated-graphs/fixed-corner-matching/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/fixed-corner-matching/",
+      "work": "recursive-perforated-graphs",
+      "title": "Fixed-corner matching in perforated grids",
+      "context": "The problem is to characterize optimal domination extensions once the selected corners are fixed. The proof uses directed implications, forced closures and a bipartite reachability graph; Hall matching accounts for the remaining optimal cost. Global minimization still ranges over corner labels.",
+      "language": "en",
+      "source_version": "v1.1",
+      "release_tag": "v1.1",
+      "source_commit": "06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#version-v1.1-06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#version-v1.1-06e0ea1477f7eef1bb0d47ef8469d54154e9faee-result-1"
+      ],
+      "results": [
+        1
+      ],
+      "pdf_page": 2,
+      "labels": {
+        "en": "Fixed-corner matching in perforated grids"
+      },
+      "statement_hashes": [
+        "1765e6444f9ac8410a6e8740a931ddde95dd9ed2f0de6c936c79f4da2afc3c86"
+      ]
+    },
+    {
+      "path": "recursive-perforated-graphs/menger-domination/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/menger-domination/",
+      "work": "recursive-perforated-graphs",
+      "title": "Exact domination of finite Menger graphs",
+      "context": "The graph retains ternary voxels with at most one middle digit at each position and uses face adjacency. A parity-based independent construction and a weighted local packing argument give matching bounds at every level, including the separate first-level case.",
+      "language": "en",
+      "source_version": "v1.1",
+      "release_tag": "v1.1",
+      "source_commit": "06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#version-v1.1-06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/#version-v1.1-06e0ea1477f7eef1bb0d47ef8469d54154e9faee-result-2"
+      ],
+      "results": [
+        2
+      ],
+      "pdf_page": 3,
+      "labels": {
+        "en": "Exact domination of finite Menger graphs"
+      },
+      "statement_hashes": [
+        "49cf90a8dc3066a058a8af381e94a00378112a446f838086eec2f8377e6c2f7d"
+      ]
+    },
+    {
+      "path": "identifying-codes/rhombitrihexagonal-grid/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/rhombitrihexagonal-grid/",
+      "work": "identifying-codes",
+      "title": "Identifying codes in the rhombitrihexagonal grid",
+      "context": "The published construction represents vertices as triangle/corner incidences in a triangular lattice. The exact density is obtained by matching lower and upper bounds. The shared local constraints and averaging section is part of the proof.",
+      "language": "en",
+      "source_version": "1.0.0",
+      "release_tag": "v1.0.0",
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a-result-1"
+      ],
+      "results": [
+        1
+      ],
+      "pdf_page": 3,
+      "labels": {
+        "en": "Identifying codes in the rhombitrihexagonal grid",
+        "ru": "Ромботригексагональная (3.4.6.4)",
+        "es": "Rombitrihexagonal (3.4.6.4)",
+        "ja": "菱形三六角形 (3.4.6.4)",
+        "zh-Hans": "菱形三六边形 (3.4.6.4)",
+        "zh-Hant": "菱形三六邊形 (3.4.6.4)"
+      },
+      "statement_hashes": [
+        "e74b72aec3f6a58f67e3da6a3cac531322a8e743b85452e2b1e6018621773589"
+      ]
+    },
+    {
+      "path": "identifying-codes/snub-square-grid/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/snub-square-grid/",
+      "work": "identifying-codes",
+      "title": "Identifying codes in the snub-square grid",
+      "context": "The published grid uses axial edges and alternating diagonals in selected unit squares, with a periodic regular embedding. The archived article proves a density interval. Its lower and upper endpoints are not equal in this published version.",
+      "language": "en",
+      "source_version": "1.0.0",
+      "release_tag": "v1.0.0",
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a-result-2"
+      ],
+      "results": [
+        2
+      ],
+      "pdf_page": 4,
+      "labels": {
+        "en": "Identifying codes in the snub-square grid",
+        "ru": "Курносая квадратная",
+        "es": "Cuadrada snub",
+        "ja": "変形正方形",
+        "zh-Hans": "扭棱正方形",
+        "zh-Hant": "扭稜正方形"
+      },
+      "statement_hashes": [
+        "d278ceb8f0427fb7e0b90cd898c39fde017c3f8fa4e3ed4c36d5147d4738605c"
+      ]
+    },
+    {
+      "path": "identifying-codes/truncated-trihexagonal-grid/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/truncated-trihexagonal-grid/",
+      "work": "identifying-codes",
+      "title": "Identifying codes in the truncated trihexagonal grid",
+      "context": "The published combinatorial model represents edge/triangle/endpoint incidences with square and bridge edges. The archived article gives certified density bounds, not an exact optimal density.",
+      "language": "en",
+      "source_version": "1.0.0",
+      "release_tag": "v1.0.0",
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a-result-3"
+      ],
+      "results": [
+        3
+      ],
+      "pdf_page": 5,
+      "labels": {
+        "en": "Identifying codes in the truncated trihexagonal grid",
+        "ru": "Усечённая тригексагональная (4.6.12)",
+        "es": "Trihexagonal truncada (4.6.12)",
+        "ja": "切頂三六角形 (4.6.12)",
+        "zh-Hans": "截角三六边形 (4.6.12)",
+        "zh-Hant": "截角三六邊形 (4.6.12)"
+      },
+      "statement_hashes": [
+        "2fb101bd35f85b6a56ee83928ccf4c142b1f105bdecfe0742cea2a8fc3339f07"
+      ]
+    },
+    {
+      "path": "identifying-codes/hexagonal-grid/index.html",
+      "url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/hexagonal-grid/",
+      "work": "identifying-codes",
+      "title": "Identifying codes in the hexagonal grid",
+      "context": "The brick-coordinate model uses two horizontal neighbors and one parity-dependent vertical neighbor. The lower-bound argument reconstructs local discharging and overlap payments, and the published upper construction gives the other endpoint of the interval.",
+      "language": "en",
+      "source_version": "1.0.0",
+      "release_tag": "v1.0.0",
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "work_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#work",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "statement_ids": [
+        "https://timurautomation.github.io/mathematical-proofs/identifying-codes/#version-v1.0.0-2f358e09c24d79ef5107532e25eb300a4276f45a-result-4"
+      ],
+      "results": [
+        4
+      ],
+      "pdf_page": 6,
+      "labels": {
+        "en": "Identifying codes in the hexagonal grid",
+        "ru": "Гексагональная",
+        "es": "Hexagonal",
+        "ja": "六角形",
+        "zh-Hans": "六边形",
+        "zh-Hant": "六邊形"
+      },
+      "statement_hashes": [
+        "66c76bd21a714eb0c20d8ebde2d658bc40f9ebdd10a6e5305da7cd5ab11c342c"
+      ]
+    }
+  ],
   "generated_pages": [
+    "domination/complete-frame-bounds/index.html",
     "domination/evidence/d16d6d9aad2a/Solution.lean.html",
     "domination/evidence/d16d6d9aad2a/SolutionConnectedFrame.lean.html",
     "domination/evidence/d16d6d9aad2a/SolutionCount.lean.html",
@@ -710,7 +1290,17 @@
     "domination/evidence/f2fd4612909b/publication/reader-rup.py.html",
     "domination/evidence/f2fd4612909b/publication/unified/article.tex.html",
     "domination/evidence/f2fd4612909b/publication/verification-summary.json.html",
+    "domination/general-domination-bounds/index.html",
     "domination/index.html",
+    "domination/narrow-strip-stabilization/index.html",
+    "domination/near-square-minimum-set-counts/index.html",
+    "domination/periodic-king-strip/index.html",
+    "domination/rectangle-domination/index.html",
+    "domination/row-transfer/index.html",
+    "domination/staircase-recognition/index.html",
+    "domination/unbounded-domination-gap/index.html",
+    "domination/width-four-exponential-growth/index.html",
+    "domination/width-three-stabilization/index.html",
     "es/domination/index.html",
     "es/identifying-codes/index.html",
     "es/index.html",
@@ -722,7 +1312,11 @@
     "identifying-codes/evidence/2f358e09c24d/README.md.html",
     "identifying-codes/evidence/2f358e09c24d/paper.tex.html",
     "identifying-codes/evidence/2f358e09c24d/supplement/README.md.html",
+    "identifying-codes/hexagonal-grid/index.html",
     "identifying-codes/index.html",
+    "identifying-codes/rhombitrihexagonal-grid/index.html",
+    "identifying-codes/snub-square-grid/index.html",
+    "identifying-codes/truncated-trihexagonal-grid/index.html",
     "index.html",
     "ja/domination/index.html",
     "ja/identifying-codes/index.html",
@@ -754,6 +1348,18 @@
     "myerson/evidence/d5090e95d547/verification/comparator-exact-support.json.html",
     "myerson/evidence/d5090e95d547/verification/index.html",
     "myerson/index.html",
+    "recursive-perforated-graphs/evidence/06e0ea1477f7/CITATION.cff.html",
+    "recursive-perforated-graphs/evidence/06e0ea1477f7/ChallengeHall.lean.html",
+    "recursive-perforated-graphs/evidence/06e0ea1477f7/ChallengeMenger.lean.html",
+    "recursive-perforated-graphs/evidence/06e0ea1477f7/FinalHall.lean.html",
+    "recursive-perforated-graphs/evidence/06e0ea1477f7/LICENSE.html",
+    "recursive-perforated-graphs/evidence/06e0ea1477f7/LICENSING.md.html",
+    "recursive-perforated-graphs/evidence/06e0ea1477f7/REPRODUCIBILITY.md.html",
+    "recursive-perforated-graphs/evidence/06e0ea1477f7/SolutionMenger.lean.html",
+    "recursive-perforated-graphs/evidence/06e0ea1477f7/THIRD-PARTY-NOTICES.md.html",
+    "recursive-perforated-graphs/evidence/06e0ea1477f7/certificates/hall/junction-hall-independent.json.html",
+    "recursive-perforated-graphs/evidence/06e0ea1477f7/certificates/menger/menger-exact-all-level.json.html",
+    "recursive-perforated-graphs/evidence/06e0ea1477f7/licenses/CC-BY-4.0.txt.html",
     "recursive-perforated-graphs/evidence/67a1c3b8cd66/CITATION.cff.html",
     "recursive-perforated-graphs/evidence/67a1c3b8cd66/ChallengeHall.lean.html",
     "recursive-perforated-graphs/evidence/67a1c3b8cd66/ChallengeMenger.lean.html",
@@ -766,7 +1372,9 @@
     "recursive-perforated-graphs/evidence/67a1c3b8cd66/certificates/hall/junction-hall-independent.json.html",
     "recursive-perforated-graphs/evidence/67a1c3b8cd66/certificates/menger/menger-exact-all-level.json.html",
     "recursive-perforated-graphs/evidence/67a1c3b8cd66/licenses/CC-BY-4.0.txt.html",
+    "recursive-perforated-graphs/fixed-corner-matching/index.html",
     "recursive-perforated-graphs/index.html",
+    "recursive-perforated-graphs/menger-domination/index.html",
     "ru/domination/index.html",
     "ru/identifying-codes/index.html",
     "ru/index.html",
@@ -780,7 +1388,7 @@
     "zh-Hant/index.html",
     "zh-Hant/myerson/index.html"
   ],
-  "math_count": 835,
+  "math_count": 1098,
   "formula_render_errors": 0,
   "pdf_pages": {
     "domination/Article.en.pdf": 20,
@@ -791,6 +1399,7 @@
     "myerson/Supplement.en.pdf": 48,
     "myerson/Supplement.ru.pdf": 55,
     "recursive-perforated-graphs/Article.en.pdf": 6,
+    "recursive-perforated-graphs/history/v1/Article.en.pdf": 6,
     "myerson/history/v1.0.0/article.pdf": 9,
     "myerson/history/v1.0.1/article.pdf": 10,
     "myerson/history/v1.0.2/article.pdf": 12,
@@ -805,15 +1414,15 @@
     "domination/history/v1.1.1/structural-paper.pdf": 11,
     "domination/history/v3/article.pdf": 16
   },
-  "pdf_references": 519,
-  "pdf_page_anchors": 196,
+  "pdf_references": 598,
+  "pdf_page_anchors": 226,
   "unmapped_source_links": [],
   "renderer": {
     "markdown_it": "4.0.0",
     "katex": "0.16.22"
   },
   "discovery": {
-    "sitemap_urls": 25,
+    "sitemap_urls": 42,
     "error_page": "404.html",
     "indexing": "release_primary_indexable"
   },

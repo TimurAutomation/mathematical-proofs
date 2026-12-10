@@ -210,7 +210,23 @@ def validate_site(root,index,history,registered,site,manifest,readme):
     locales=set(read(Path(root)/"tools/portal-locales.json"))
     require(locales and "en" in locales and all(set(w["reader_pages"])<=locales for w in works.values()),"site catalogue language population")
     roots={(l+"/" if l!="en" else "")+"index.html" for l in locales}
-    require(sitemap==primary|roots,"sitemap primary population")
+    topic_paths=set()
+    topic_index=read(D/"topics.json")
+    require(topic_index["schema"]=="timur-automation/topic-index/v1" and topic_index["topics"]==manifest.get("topic_pages"),"topic projection mismatch")
+    for topic in topic_index["topics"]:
+        w=next((x for x in site["works"] if x["id"]==topic["work"]),None)
+        require(w is not None,"unknown topic parent")
+        records=read(site_file(D,base,w["discovery"]["statements_url"]))
+        require(topic["source_commit"]==records["source_commit"] and topic["source_version"]==records["version"] and topic["release_tag"]==records["release_tag"] and topic["version_id"]==records["version_id"] and topic["work_id"]==records["work_id"],"topic version identity")
+        expected={r["id"] for r in records["statements"] if r["language"]=="en" and r["number"] in topic["results"]}
+        require(expected and expected==set(topic["statement_ids"]),"topic exact result binding")
+        f=site_file(D,base,topic["url"]);path=f.relative_to(D).as_posix()
+        require(path==topic["path"] and path not in topic_paths,"topic path collision")
+        topic_paths.add(path)
+        h=Meta(f.read_text(encoding="utf8"))
+        require([a.get("href") for a in h.links if a.get("rel")=="canonical"]==[topic["url"]],"topic canonical")
+        require(not any(k.startswith("citation_") for k in h.meta),"topic creates duplicate article citation")
+    require(sitemap==primary|roots|topic_paths,"sitemap primary population")
     generated=set(manifest["generated_pages"])
     require(len(generated)==len(manifest["generated_pages"]) and sitemap<=generated,"invalid generated routes")
     actual_html={p.relative_to(D).as_posix() for p in D.rglob("*.html")}
