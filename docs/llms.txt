@@ -4,7 +4,7 @@
 
 ## Research papers
 - [Domination in Perforated and Recursive Graphs](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/article.md): v1.1; original abstract and statement reader. Full proof materials are linked within.
-  - [Canonical article](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/)
+  - [Canonical article](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/) · [Version DOI](https://doi.org/10.5281/zenodo.25027697)
   - [Metadata](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/metadata.jsonld)
   - [Statements](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/statements.json)
   - [Linkset](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/linkset.json)

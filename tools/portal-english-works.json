@@ -87,6 +87,7 @@
         "certificates/hall/junction-hall-independent.json",
         "certificates/menger/menger-exact-all-level.json"
       ]
-    }
+    },
+    "doi": "10.5281/zenodo.25027697"
   }
 }
