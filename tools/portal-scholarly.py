@@ -24,7 +24,7 @@ def abstract_md(raw,w,lang):
   m=re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}',raw,re.S)
  else:
   marker='Abstract' if lang=='en' else 'Аннотация'
-  m=re.search(re.escape(r'\bfseries '+marker+r'}\par\smallskip\noindent')+r'(.*?)\\par(?:\\smallskip\\par)?\\endgroup\\smallskip',raw,re.S)
+  m=re.search(re.escape(r'\bfseries '+marker+r'}\par\smallskip\noindent')+r'(.*?)\\par(?:\\smallskip(?:\\par)?)?\\endgroup\\smallskip',raw,re.S)
  assert m,(w,lang,'abstract')
  body=m[1].strip()
  body=re.sub(r'\\par\s*', '\n\n',body)
@@ -45,19 +45,50 @@ def refs(raw,expected_count=None):
   # normalization of explicitly known bibliography syntax, not new citations.
   t=re.sub(r'\\href\{[^}]+\}\{\\underline\{([^}]+)\}\}',lambda m:m[1] if m[1]=='A291775' or m[1].startswith('Article ') else '',s)
   t=re.sub(r'\\url\{[^}]+\}', '',t)
-  t=re.sub(r'\\href\{[^}]+\}\{([^{}]+)\}',r'\1',t)
+  # Strip only standalone navigation captions, not substantive citation text.
+  t=re.sub(r'\\href\{[^}]+\}\{([^{}]+)\}',lambda m:'' if re.fullmatch(r'(?:DOI|Source(?: \d+)?|Versioned source|Original source|Answer \d+|arXiv:\S+)',m[1],re.I) else m[1],t)
   t=t.replace(r"\'c",'ć').replace(r'\times','×').replace(r'\{','{').replace(r'\}','}').replace(r'\&','&')
   t=re.sub(r'\\(?:emph|textbf)\{([^{}]+)\}',r'\1',t)
   for a,b in [(r'\"O','Ö'),(r'\"o','ö'),(r'\"u','ü'),(r'\"a','ä'),(r'\c{c}','ç'),(r"\'e",'é'),(r"\'i",'í'),(r"\'n",'ń'),(r'{\aa}','å'),(r'\aa','å'),(r'\#','#'),(r'\(',' '),(r'\)',' ')]:
    t=t.replace(a,b)
+  t=t.replace(r'\H{o}','ő').replace(r'\H{O}','Ő')
   t=re.sub(r'\s+',' ',t).replace('--','–').strip()
   t=re.sub(r'\s+([,.;])',r'\1',t)
+  t=re.sub(r'\.{2,}$','.',t)
   t=re.sub(r'\.\s*;\s*\.','.',t)
   t=re.sub(r'[;,\s.]+$','',t)+'.'
   assert '\\' not in t,(k,t)
   out.append({'key':k,'text':t,'urls':urls,'source_tex':s})
  assert len(out)==expected_count if expected_count is not None else len(out) in (5,9)
  return out
+def reference_entries(raw,c,expected_count=None):
+ """Bind supplemental public source links by exact bibliography key.
+ A print-only entry is valid only with an explicit reason; never invent URLs."""
+ from urllib.parse import urlsplit
+ rows=refs(raw,expected_count)
+ extra=c.get('reference_sources',{}); print_only=c.get('reference_print_only',{})
+ keys={x['key'] for x in rows}
+ assert set(extra)<=keys and set(print_only)<=keys and not set(extra)&set(print_only),'unknown or conflicting reference key'
+ for x in rows:
+  k=x['key']
+  if k in extra:
+   links=extra[k]
+   assert isinstance(links,list) and links and all(isinstance(u,str) and urlsplit(u).scheme=='https' and urlsplit(u).netloc for u in links),(k,'invalid reference URL')
+   x['urls']=list(dict.fromkeys(x['urls']+links))
+  if k in print_only:
+   assert not x['urls'] and isinstance(print_only[k],str) and print_only[k].strip(),(k,'print-only reason required')
+   x['print_only_reason']=print_only[k]
+  assert x['urls'] or x.get('print_only_reason'),(k,'missing source; provide verified URL or explicit print-only reason')
+ return rows
+def reference_label(url,i,total):
+ from urllib.parse import urlsplit
+ host=urlsplit(url).hostname or ''
+ if host=='doi.org' or host.endswith('.doi.org'):return 'DOI'
+ if host=='arxiv.org':return 'arXiv'
+ if host=='mathoverflow.net':return 'MathOverflow'
+ if host=='github.com':return 'GitHub'
+ if urlsplit(url).path.lower().endswith('.pdf'):return 'PDF'
+ return 'Source' if total==1 else 'Source '+str(i+1)
 def keywords(raw):
  """Accept the published semicolon list and the canonical comma-separated SHORT list."""
  k=re.search(r'\\textbf\{(?:Keywords[.:]|Ключевые слова[.:])\}\s*([^\n\\]+?)\.\s*\\par',raw)
@@ -74,11 +105,11 @@ def load(c,text):
   words=keywords(raw)
   if words:out['keywords'][lang]=words
   assert bool(words)==(w!='M7'),(w,lang,'keywords')
-  if lang=='en':out['references']=refs(raw,c.get('reference_count'))
+  if lang=='en':out['references']=reference_entries(raw,c,c.get('reference_count'))
  return out
 def citation_markup(meta,lang,link,cur):
  l=LABELS[lang]
- return '<h3>'+escape(l[2])+'</h3><p class="source-note">'+escape(l[3])+'</p><ol class="resource-list scholarly-references" lang="en">'+''.join('<li>'+escape(x['text'])+(' · '+' · '.join(link(cur,u,'DOI' if 'doi.org/' in u else 'Source '+str(i+1)) for i,u in enumerate(x['urls'])) if x['urls'] else '')+'</li>' for x in meta['references'])+'</ol>'
+ return '<h3>'+escape(l[2])+'</h3><p class="source-note">'+escape(l[3])+'</p><ol class="resource-list scholarly-references" lang="en">'+''.join('<li>'+escape(x['text'])+(' · '+' · '.join(link(cur,u,reference_label(u,i,len(x['urls']))) for i,u in enumerate(x['urls'])) if x['urls'] else ' · <span class="print-reference">'+escape(x['print_only_reason'])+'</span>')+'</li>' for x in meta['references'])+'</ol>'
 def bind_registration(c,d,row):
  """Reject a wrong or unregistered DOI even if another edition has similar files."""
  if (d.get('doi'),d.get('version'),d.get('release_url'),d.get('state'))!=(c.get('doi'),c['version'],c['release'],'findable'):

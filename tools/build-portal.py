@@ -8,6 +8,7 @@ discovery=importlib.import_module('portal-discovery')
 integrity=importlib.import_module('portal-integrity')
 live=importlib.import_module('portal-live')
 source=importlib.import_module('portal-source')
+catalogue_ui=importlib.import_module('portal-catalogue')
 ORCID='0009-0009-0068-8582'
 
 G=Path(__file__).resolve().parents[1]
@@ -402,9 +403,10 @@ def topic_list(c,lang,cur,*,parent=False):
  if not rows:return ''
  label=READ_UI[lang]['topics']+' · '+str(len(rows))
  body='<div class="topic-links">'+''.join(link(cur,r['path'],r['labels'].get(lang,r['title'])+(' · EN' if lang!='en' else ''),' class="topic-link" lang="'+(lang if lang in r['labels'] else 'en')+'"') for r in rows)+'</div>'
- if parent:return '<div class="paper-topics"><h2>'+E(label)+'</h2>'+body+'</div>'
- return '<details class="catalogue-topics"><summary>'+E(label)+'</summary>'+body+'</details>'
+ return catalogue_ui.topic_details(label,body,parent=parent)
 def topic_background(row):
+ if C[row['work']].get('topic_definitions'):
+  return C[row['work']]['topic_definitions']
  # Mathematical definitions transcribed from the exact published source.
  # Shared context is generated once and reused; no independent proof source.
  dom=r"For a finite graph $G$, $N[v]$ denotes the closed neighborhood of $v$. A dominating set intersects every $N[v]$. It is independent when no edge joins two selected vertices. The minimum sizes are $\gamma(G)$ and $i(G)$, respectively, and $\gamma(G)\le i(G)$."
@@ -420,6 +422,7 @@ def topic_background(row):
   if row['results']==[14,15]:return r"On $G=P_m\times P_n$, integer weights are nonnegative and their sum on each closed neighborhood is at least the demand $q$. The objective is the minimum total weight, denoted $\Gamma_q(G)$."
   return r"On the truncated square tiling, a tower at distance $d$ contributes $(t-d)_+$, and reception at each vertex must be at least $r$. Towers form a binary vertex set. The rectangular graph is the induced union of an $m$ by $n$ rectangle of octagonal faces. Infinite density refers to unrestricted broadcasts measured on face windows."
  if row['work']=='recursive-perforated-graphs':return dom+("\n\n"+ring if row['results']==[1] else "")
+ assert row['work']=='identifying-codes',(row['work'],'topic definitions required; never inherit unrelated mathematical context')
  return r"An identifying code $C\subset V$ has nonempty and pairwise distinct intersections $N[v]\cap C$ for all vertices of the grid. For the graph-distance ball $B_r(w)$, the published article defines the code density by $\rho(C)=\inf_w\limsup_{r\to\infty}|C\cap B_r(w)|/|B_r(w)|$, and the minimum density is the infimum over identifying codes. The lower estimates in the manuscript also hold for the lower limit at each center. The upper bounds are credited to earlier constructions; the contribution of the archived article concerns the lower estimates."
 def visible_notes():
  from datetime import date as iso_date
@@ -468,11 +471,11 @@ def topic_catalogue(lang,cur):
   rows=[r for r in TOPIC_PAGES if r['work']==slug]
   if not rows:
    rows=[{'path':route(target,slug),'title':titles[slug][target],'labels':{target:titles[slug][target]},'context':'','language':target}]
-  out+='<div class="topic-catalogue-group"><p class="topic-parent">'+link(cur,route(target,slug),titles[slug][target])+'</p>'
+  group=[]
   for r in rows:
    title=r['labels'].get(lang,r['title']);label=title+(' · EN' if lang!='en' and r['language']=='en' else '')
-   out+='<div class="topic-catalogue-row" data-topic-work="'+slug+'" data-search-parent="'+E(titles[slug][target]+' '+titles[slug]['en'])+'" data-search-title="'+E(r['title'])+'"><h3>'+link(cur,r['path'],label)+'</h3></div>'
-  out+='</div>'
+   group.append((r['title'],link(cur,r['path'],label)))
+  out+=catalogue_ui.topic_group(slug,link(cur,route(target,slug),titles[slug][target]),titles[slug][target]+' '+titles[slug]['en'],group)
  return out+'</section>'
 def progress_block(lang,cur,topic=None):
  # Same source-backed card on catalogue and existing topic page; not an article.
@@ -561,13 +564,13 @@ def paper(lang,slug,c):
  reader_stats.append({'page':cur,'statements':n,'source':name})
  docs=[(evidence(c,c['ref'],name),label) for name,label in c['evidence_docs']] if c.get('english_only') else [(evidence(c,c['ref'],name),t['proofs'][k]) for name,k in c['docs']]
  related=c['related'] if c.get('english_only') else [ [('https://mathoverflow.net/a/499014','Myerson'),('https://doi.org/10.2307/2589146','Leep–Myerson (1999)'),('https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf','Öztürk (2026)')], [('https://oeis.org/A291775','OEIS A291775'),('https://github.com/lefttosolve2/open-math-agents/pull/77207','Left to Solve'),('https://isitsolved.com/journal/2611.00403/the-domination-number-of-the-finite-sierpinski-carpet-graph','IIS:2611.00403')], [('https://arxiv.org/abs/2610.32192v4','Sampaio'),('https://doi.org/10.5281/zenodo.24136377','Tsujimura'),('https://doi.org/10.3233/FI-242186','Salo–Törmä')] ][i]
- out+=section('verification',t['verification'],'<p>'+E(c['evidence_text'] if c.get('english_only') else t['evidence'][i])+'</p>'+listlinks(cur,docs)+'<h3>'+E(extra['related'])+'</h3><p>'+E(c['related_text'] if c.get('english_only') else extra['relatedText'][i])+'</p><p class="resource-links">'+' · '.join(link(cur,u,l) for u,l in related)+'</p><p>'+E(c['ai_text'] if c.get('english_only') else extra['ai'][i])+'</p><p class="source-note">'+E(t['scope'])+'</p>')
+ out+=section('verification',t['verification'],'<p>'+E(c['evidence_text'] if c.get('english_only') else t['evidence'][i])+'</p>'+listlinks(cur,docs)+('<h3>'+E(extra['related'])+'</h3><p>'+E(c['related_text'] if c.get('english_only') else extra['relatedText'][i])+'</p><p class="resource-links">'+' · '.join(link(cur,u,l) for u,l in related)+'</p>' if related or (c['related_text'] if c.get('english_only') else extra['relatedText'][i]) else '')+'<p>'+E(c['ai_text'] if c.get('english_only') else extra['ai'][i])+'</p><p class="source-note">'+E(t['scope'])+'</p>')
  files=file_items(c,lang,cur);downloads=[]
  for a in c['assets']:
   if a['name'].endswith('.pdf'):continue
   label=(t['proof'] if 'Proof-Exports' in a['name'] or 'supplement-public' in a['name'] else t['source'] if a['name'].endswith('.zip') else a['name'])
   u=c['url']+'/releases/download/'+c['tag']+'/'+a['name']
-  downloads.append('<li>'+link(cur,u,label+' · '+a['name'])+'<small>'+str(round(a['size']/1024))+' KB · SHA-256 <code>'+a['sha256']+'</code></small></li>')
+  downloads.append('<li>'+link(cur,u,label if label==a['name'] else label+' · '+a['name'])+'<small>'+str(round(a['size']/1024))+' KB · SHA-256 <code>'+a['sha256']+'</code></small></li>')
  out+=section('materials',t['materials'],'<p>'+E(c['pdf_note'] if c.get('english_only') else t['m7note'] if c['w']=='M7' else t['pdfnote'])+'</p>'+files+'<h3>'+E(READ_UI[lang]['files'])+'</h3><ul class="material-list">'+''.join(downloads)+'</ul><p class="resource-links">'+link(cur,c['url'],t['repository'])+' · '+link(cur,c['release'],t['release'])+' · '+link(cur,'#rights',t['rights'])+'</p><details class="machine-files"><summary>'+E(READ_UI[lang]['sources'])+' · JSON / TeX</summary>'+listlinks(cur,[(slug+'/'+discovery.reader_name(lang),discovery.LABELS[lang][1]+' · Markdown'),(slug+'/metadata.jsonld',discovery.LABELS[lang][3]+' · JSON-LD'),(slug+'/statements.json',t['results']+' · JSON'),(slug+'/linkset.json','Linkset · JSON')]+[(a['url'].removeprefix(site),discovery.LABELS[lang][2]+' · '+a['language']+' · '+a['url'].split('/')[-1]) for a in c['discovery']['assets'] if a['role'].endswith('_source')])+'</details>')
  orig=[(evidence(c,c['ref'],'CITATION.cff'),t['proofs'][6])]
  if c['w']=='M10':orig.append((evidence(c,c['ref'],'CITATION.bib'),t['proofs'][7]))
@@ -586,7 +589,10 @@ def paper(lang,slug,c):
  hist+='</div>'
  out+=section('history',t['history'],hist)
  license_names=['LICENSE','LICENSING.md','THIRD-PARTY-NOTICES.md'] if c.get('english_only') else ['LICENSE','LICENSE-CC-BY-4.0.txt','NOTICE.md'] if c['w']=='M7' else ['LICENSE','LICENSE-ARTICLE.txt','THIRD-PARTY-NOTICES.md']
- lic=[(evidence(c,c['ref'],name),t['proofs'][8+j]) for j,name in enumerate(license_names) if name in trees[(c['w'],c['ref'])]]
+ tree=trees[(c['w'],c['ref'])]
+ if 'LICENSE' not in tree and 'LICENSE.md' in tree:license_names[0]='LICENSE.md'
+ lic=[(evidence(c,c['ref'],name),t['proofs'][8+j]) for j,name in enumerate(license_names) if name in tree]
+ assert lic,(slug,'license or attribution link required')
  out+=section('rights',t['rights'],'<p>'+E(c['rights_text'] if c.get('english_only') else extra['rightsText'][i])+'</p>'+listlinks(cur,lic)+'<p class="resource-links">'+link(cur,'#materials',t['materials'])+'</p>')+ '</div><aside class="paper-aside" aria-label="'+E(t['materials'])+'"><div class="aside-block">'+files+'</div><div class="aside-block"><h2>'+E(t['history'])+'</h2><ul class="resource-list">'+''.join('<li>'+link(cur,'#history',v['tag'])+' <small>'+date(v['published_at'][:10],lang)+'</small></li>' for v in H[slug])+'</ul><p class="resource-links">'+link(cur,'#citation',t['cite'])+' · '+link(cur,'#materials',t['materials'])+'</p></div></aside></div></article>'+footer(lang)
  return out
 for lang,t in L.items():
@@ -595,7 +601,7 @@ for lang,t in L.items():
  for i,(slug,c) in sorted(enumerate(C.items()),key=lambda row:row[1][1]['public'],reverse=True):
   target_lang=lang if lang in work_langs(slug) else 'en'
   pdf='paper.pdf' if c['w']=='M7' else 'Article.ru.pdf' if target_lang=='ru' else 'Article.en.pdf'
-  out+='<li data-work="'+slug+'"><div class="paper-date">'+date(c['public'],lang,True)+('<small>'+E(t['revised'])+' '+date(c['rev'],lang,True)+'</small>' if c['rev']!=c['first'] else '')+'</div><div><p class="discipline">'+E(c['discipline'] if c.get('english_only') else t['discipline'][i])+'</p><h3>'+link(cur,route(target_lang,slug),titles[slug][target_lang]+(' · EN' if target_lang!=lang else ''))+'</h3><p class="summary">'+E(READ_UI[lang]['recursive_summary'] if c.get('english_only') and slug=='recursive-perforated-graphs' else c['summary'] if c.get('english_only') else t[c['w'].lower()])+'</p><div class="paper-links">'+link(cur,route(target_lang,slug),t['abstract'])+' '+link(cur,route(target_lang,slug)+'#results',t['results'])+' '+link(cur,pdf_link(c,pdf),'PDF · '+('RU' if '.ru.' in pdf else 'EN'))+' '+link(cur,route(target_lang,slug)+'#verification',t['verification'])+'</div>'+topic_list(c,lang,cur)+'</div></li>'
+  out+=catalogue_ui.card(slug,date(c['public'],lang,True)+('<small>'+E(t['revised'])+' '+date(c['rev'],lang,True)+'</small>' if c['rev']!=c['first'] else ''),c['discipline'] if c.get('english_only') else t['discipline'][i],link(cur,route(target_lang,slug),titles[slug][target_lang]+(' · EN' if target_lang!=lang else '')),READ_UI[lang]['recursive_summary'] if c.get('english_only') and slug=='recursive-perforated-graphs' else c['summary'] if c.get('english_only') else t[c['w'].lower()],link(cur,route(target_lang,slug),t['abstract'])+' '+link(cur,route(target_lang,slug)+'#results',t['results'])+' '+link(cur,pdf_link(c,pdf),'PDF · '+('RU' if '.ru.' in pdf else 'EN'))+' '+link(cur,route(target_lang,slug)+'#verification',t['verification']),topic_list(c,lang,cur))
  out+='</ol></section>'+topic_catalogue(lang,cur)+notes_catalogue(lang,cur)+footer(lang)
  generated[cur]=out
  for slug,c in C.items():

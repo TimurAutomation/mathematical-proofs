@@ -41,6 +41,32 @@ def check_history(old,new):
     for e in old:old_rows.setdefault(e['id'],[]).append(e)
     for e in new:new_rows.setdefault(e['id'],[]).append(e)
     for k,rows in old_rows.items():require(new_rows.get(k,[])[:len(rows)]==rows,'published history rewritten: '+k)
+def check_article_topics(work,*,released=True):
+    """Check the actual article contribution, not a local HTML screenshot.
+    Scientific grouping and PDF correspondence remain a substantive review.
+    The build independently compares exact statement bodies and page anchors."""
+    c=work['config'];k=work['slug'];topics=work.get('topics')
+    require(isinstance(topics,list) and bool(topics),k+': actual topic records required')
+    count=c.get('statement_count')
+    require(type(count) is int and count>0,k+': positive exact reader statement count required')
+    require(isinstance(c.get('topic_definitions'),str) and c['topic_definitions'].strip(),k+': manuscript-derived topic definitions required')
+    require(isinstance(c.get('reader'),str) and c['reader'].strip(),k+': exact reader path required')
+    require(re.fullmatch(r'[a-f0-9]{40}',c.get('ref') or ''),k+': exact reader source commit required')
+    if released:require(isinstance(c.get('tag'),str) and bool(c['tag']),k+': real release tag required before public PR')
+    ids=set();names=set();seen=[]
+    for t in topics:
+        s=t.get('slug');name=t.get('title');context=t.get('context')
+        require(isinstance(s,str) and re.fullmatch(SLUG,s) and s not in ids,k+': duplicate or invalid topic slug')
+        require(isinstance(name,str) and name.strip() and ' '.join(name.split()).casefold() not in names,k+': duplicate or empty topic title')
+        require(isinstance(context,str) and context.strip(),k+'/'+s+': empty mathematical context')
+        ids.add(s);names.add(' '.join(name.split()).casefold())
+        require((t.get('source_commit'),t.get('source_tag'))==(c['ref'],c.get('tag')),k+'/'+s+': changed source pin')
+        nums=t.get('results');hashes=t.get('statement_hashes')
+        require(isinstance(nums,list) and nums and all(type(n) is int and 1<=n<=count for n in nums),k+'/'+s+': invalid statement numbers')
+        require(isinstance(hashes,list) and len(hashes)==len(nums) and all(isinstance(h,str) and re.fullmatch(r'[a-f0-9]{64}',h) for h in hashes),k+'/'+s+': statement hashes required')
+        seen.extend(nums)
+    require(sorted(seen)==list(range(1,count+1)),k+': every primary statement must occur in exactly one topic')
+    return len(topics),count
 def check(base,head,branch):
     before=source.Revision(G,base);after=source.Revision(G,head)
     bootstrap='portal-source/catalogue.json' not in before.files('portal-source')
@@ -62,7 +88,14 @@ def check(base,head,branch):
             require(works[k]['config']['repo']==w['config']['repo'] and works[k]['config']['w']==w['config']['w'],'publication identity changed '+k)
             hist={r['tag']:r for r in works[k]['history']}
             require(all(hist.get(r['tag'])==r for r in w['history']),'historical release rewritten '+k)
-        for k in set(works)-set(ow):require(works[k]['order']>=100 and works[k]['catalogue_order']>=100,'new work order must be >=100')
+        for k in set(works)-set(ow):
+            require(works[k]['order']>=100 and works[k]['catalogue_order']>=100,'new work order must be >=100')
+            check_article_topics(works[k])
+        # Do not impose new scientific edits on unrelated legacy metadata-only changes.
+        for k,w in ow.items():
+            c=works[k]['config'];previous=w['config']
+            if (c.get('ref'),c.get('tag'),works[k].get('topics'))!=(previous.get('ref'),previous.get('tag'),w.get('topics')):
+                check_article_topics(works[k])
         for k in set(records)-set(orec):require(records[k]['seed_order'] is None,'new note must not claim migration order')
         if kind!='portal':require(meta==om,'global catalogue metadata changed')
     for status,path in changes:
