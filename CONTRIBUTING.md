@@ -27,7 +27,34 @@ Local preview is optional and isolated:
 
     python tools/portal-contribute.py preview --output ../preview-myerson-v5 --inputs ../public-cache
 
-Use a distinct preview destination and cache per worker. Serve the resulting docs locally. Never stage this preview.
+Use a distinct native build destination and cache per worker. These are inputs to the ONE shared local review server, not competing localhost sites. Never stage these generated directories.
+
+## Shared local review (one fixed address)
+
+Choose one writable shared registry outside the portal checkout and its generated public output. Initialize it once from a native full build of the latest accepted main, using the current source tools. Keep the port and registry fixed for every worker:
+
+    python tools/portal-contribute.py shared-preview --registry SHARED_STATE base --native-root ACCEPTED_NATIVE_BUILD
+    python tools/portal-contribute.py shared-preview --registry SHARED_STATE serve --port 8780
+
+Open http://127.0.0.1:8780/ (Topics: ?catalogue=topics). Do not start a server per article. The same local address displays the accepted base plus every reviewed independent contribution. The home catalogue refreshes when a new generation commits; article readers remain stable until reloaded. /__preview/README.md lists the cumulative local source records; /__preview/publications/SLUG.json returns the exact effective record; /__preview/status.json reports pending/accepted/stale entries and tokens. These private review endpoints are not public scholarly metadata.
+
+From each article's own synced work/SLUG/TASK checkout, after native preview and Critic/Logic:
+
+    python tools/portal-contribute.py shared-preview --registry SHARED_STATE register --worktree OWN_WORKTREE --native-root OWN_NATIVE_BUILD
+
+For a first-version draft with no actual release, register the reviewed native reader and the exact accepted build used for its preparation:
+
+    python tools/portal-contribute.py shared-preview --registry SHARED_STATE register --worktree OWN_WORKTREE --reader OWN_REVIEWED_READER --base-root ACCEPTED_NATIVE_BUILD
+
+Inspect status before replacing a pending version of the same slug; add --expected CURRENT_ENTRY_TOKEN. Different slugs register independently. A repeated identical generation is idempotent. Same-slug stale edits, different shared renderer, missing or broken fragments, changed source, or stale base are rejected, without replacing the last good registry state. The registry snapshots small files by content hash and pins large reviewed assets by path/hash/length/mtime without copying them; keep the latter unchanged. Never expose the registry over a non-loopback interface or stage it in Git. Cooperative locking is not a security boundary between agents sharing the same account.
+
+When main advances, build its native accepted output in a fresh directory, then run base with --expected CURRENT_BASE_TOKEN. Pending contributions whose own accepted record and renderer are unchanged survive; exact accepted contributions become accepted and are not duplicated; conflicting stale contributions remain visible in status but cannot override accepted content. Do not have workers rebuild or overwrite the shared base in place. The normal Git sync/check/submit path remains the only public contribution path. Never export the combined private registry as a public PR.
+
+The old one-record preview command remains a compatibility/debugging route, not the normal owner-review handoff. Full native preview and actual article quality checks remain mandatory before registration; the shared registry is a presentation and local-source overlay, not a proof or release gate.
+
+## Repository-wide README and indices
+
+The root GitHub README and RESEARCH-INDEX are stable navigation templates, not per-worker aggregates. Their generated blocks link to the current Pages repository-index.md, repository-references.md and research-overview.svg. These views are generated from the same complete accepted records and checked in CI. The native local build fills the traditional root tables for review; do not commit generated tables or old repository snapshots. The actual canonical files under publications/ and research-notes/records/ accumulate in main through scoped contributions. This avoids stale README tables without any competing bot or worker writing the main branch.
 
 A local presentation screenshot is not the publication contribution. First prepare the actual publications/<slug>.json with all scoped topics, source commit, statement hashes and actual release evidence. Draft candidates may stay local with unestablished fields; never fabricate published tags, dates or DOI registration, and never submit those incomplete records. For new topic-bearing works supply explicit config.topic_definitions taken from the manuscript. Provide source links in the manuscript or config.reference_sources keyed by bibliography item; print-only citations need explicit config.reference_print_only reasons. Before declaring local acceptance, inspect actual article and topic text, Citation, Materials, Rights, History and proof links. The existing static QA checks duplicate captions, source coverage and license links; browser review remains required for visual/interactive acceptance. Common renderer fixes must be integrated in their own portal/TASK scope, not as article HTML overrides. For a first-version draft, the ordinary released-site builder must still reject missing release identities. Use the same preview CLI with --local-record OWN_WORKTREE/publications/SLUG.json --base-site NATIVE_BUILT_DOCS --local-reader REVIEWED_NATIVE_ARTICLE_DIRECTORY --listen-port FREE_PORT. It verifies the actual scoped record, manuscript/reader and statement pins, native reader sections, source and license links, local materials and shared assets, then serves the normal Publications and Topics catalogue with one clearly marked draft on loopback only. No public metadata, release, generated source or proof archive changes. Check both catalogue views and follow the article/topic/PDF links; a screenshot or separately opened article is not sufficient. For an actual released contribution, use the normal native preview and public scope gate.
 
