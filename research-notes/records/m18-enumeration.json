@@ -1,0 +1,120 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m18-enumeration",
+  "seed_order": 113,
+  "revisions": [
+    {
+      "id": "m18-enumeration",
+      "revision": 1,
+      "date": "2026-12-05",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Counting optimal configurations in perforated strips",
+          "problem": "In a 3w×3h grid remove the central cell of every 3×3 block. At fixed width, count all distinct minimum dominating sets, including the independent variant, and determine their growth with length h.",
+          "result": "For fixed width and boundary conditions, a regular-language description gives an exact counting recurrence and an effective growth classification.",
+          "remaining": "An explicit classification by width alone remains a separate question; the constructive theorem is ready for review.",
+          "verification": "Owner-adopted theorem; local frozen checks, expert/Lean acceptance not claimed.",
+          "scope": "Fixed width and boundary; not an explicit width-only class."
+        },
+        "ru": {
+          "title": "Подсчёт оптимальных конфигураций в перфорированных полосах",
+          "problem": "В сетке 3w×3h удалена центральная клетка каждого блока 3×3. При фиксированной ширине нужно посчитать все различные минимальные доминирующие множества (в том числе независимые) и определить, как их число растёт с длиной h.",
+          "result": "Для фиксированной ширины и граничных условий получено рабочее описание с помощью регулярного языка. Оно даёт точное рекуррентное соотношение и способ классифицировать рост.",
+          "remaining": "Явная классификация только по ширине, без запуска алгоритма, остаётся отдельной задачей; общий конструктивный результат подготовлен к проверке.",
+          "verification": "Теорема принята автором; локальные проверки, экспертная и Lean-приёмка не заявлены.",
+          "scope": "Фиксированные ширина и граница; не явная классификация только по ширине."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "Exact recurrence",
+          "ru": "Точная рекурсия"
+        },
+        "summary": {
+          "en": "For fixed width and boundary conditions, regular-language counting and effective growth classification.",
+          "ru": "Для фиксированных ширины и границ получены точная рекурсия подсчёта и классификация роста."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "author_proof",
+        "children": [
+          "m18-width4-recurrence"
+        ],
+        "formal": {
+          "en": "Mathematical result established; independent full formal acceptance not established here.",
+          "ru": "Математический результат получен; полная независимая формальная приёмка отдельно."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "The perforated-grid series starts from Allan Bickle’s finite carpet domination problem. Our papers extend it to rectangles, arbitrary masks, structural criteria and counting optimal sets.",
+          "ru": "Исследование перфорированных решёток начинается с задачи Allan Bickle о доминировании конечных ковров. Наши работы развивают её в сторону прямоугольников, произвольных масок, структурных критериев и подсчёта оптимальных множеств."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Allan Bickle — OEIS A291775",
+            "url": "https://oeis.org/A291775"
+          }
+        ]
+      },
+      "article": "domination",
+      "release_delta": {
+        "baseline_version": "4",
+        "baseline_commit": "207234081d7e02f849fc1653654dab78e98ed588",
+        "baseline_ref": 1,
+        "result_ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "В сетке 3w×3h удалена центральная клетка каждого блока 3×3. При фиксированной ширине нужно посчитать все различные минимальные доминирующие множества (в том числе независимые) и определить, как их число растёт с длиной h.",
+          "meaning": "Статья Domination давала точные подсчёты и рост для отдельных ширин. Теперь для любой фиксированной ширины и фиксированных краёв получен алгоритм точного подсчёта и определения типа роста.",
+          "method": "Каждое минимальное множество соответствует одному оптимальному пути конечного автомата. Счётчик веса выделяет оптимальные пути, матрица переходов даёт точную рекурсию и классификацию роста.",
+          "next": "Явная классификация только по ширине, без запуска алгоритма, остаётся отдельной задачей; общий конструктивный результат подготовлен к проверке."
+        },
+        "en": {
+          "question": "In a 3w×3h grid remove the central cell of every 3×3 block. At fixed width, count all distinct minimum dominating sets, including the independent variant, and determine their growth with length h.",
+          "meaning": "Domination gave counts and growth for specific widths. The new theorem supplies an exact counting and growth-classification algorithm for every fixed width and fixed boundary.",
+          "method": "A minimum set is one optimal path in a finite automaton. A weight counter selects optimal paths; the transition matrix gives an exact recurrence and growth classification.",
+          "next": "An explicit classification by width alone remains a separate question; the constructive theorem is ready for review."
+        },
+        "ref": 0,
+        "result_date": "2026-12-05"
+      },
+      "proof_outline": {
+        "ru": [
+          "Для полосы фиксированной ширины каждый выбранный набор соответствует ровно одному слову из масок рядов. Состояние запоминает предыдущий выбор и ещё не покрытые вершины.",
+          "Три ряда одного повторяющегося блока образуют помеченное ребро конечного мультиграфа. Разные физические выборы не сливаются в одно ребро, поэтому сохраняется точный подсчёт.",
+          "По конечному графу выделяется регулярный язык оптимальных путей: вес пути совпадает с мощностью множества. Матрица переходов даёт рекурсию количества и определяет тип роста.",
+          "Алгоритм применим для любой фиксированной ширины и фиксированных граничных условий. Явная классификация только по ширине без выполнения алгоритма не получена."
+        ],
+        "en": [
+          "For a fixed-width strip, each selected set corresponds to exactly one row-mask word. States record the previous selection and pending uncovered vertices.",
+          "Three rows of one repeated block form a labeled edge of a finite multigraph. Distinct physical choices remain distinct edges, preserving counts.",
+          "The finite graph yields a regular language of optimal paths, whose weights equal cardinalities. Its transition matrix gives an exact counting recurrence and growth classification.",
+          "The algorithm works for any fixed width and fixed boundaries. An explicit width-only classification without running it is not established."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "301bff4d7e97f78ea3bd9a128a213e5b3cc97ddffc7473ddb2995d4466a2d1be",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m18-enumeration.md"
+        },
+        {
+          "label": "Published paper statements / Утверждения опубликованной статьи",
+          "sha256": "fdf7abd3ee2450fe82e3d4155718d00227bafb02b25d2597293db3991de2ddf4",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/a2ad83d234f328880885bc190789633c2f255726/docs/domination/statements.json"
+        }
+      ]
+    }
+  ]
+}

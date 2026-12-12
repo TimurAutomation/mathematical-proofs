@@ -1,0 +1,54 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m20-saturation170",
+  "seed_order": 100,
+  "revisions": [
+    {
+      "id": "m20-saturation170",
+      "revision": 1,
+      "date": "2026-12-07",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Exact saturation threshold at order four",
+          "problem": "Consider 4×4 matrices over a finite abelian group with a common row and column sum. Decompose them into permutation matrices with group coefficients. For which groups are ten distinct permutations necessary in the worst case, and for which are fewer sufficient?",
+          "result": "M(C₁₁×C₁₁,4)=M(C₁₃×C₁₃,4)=9; together with the prior upper-size theorem, the minimum universal saturation threshold is 170.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "M(C₁₁×C₁₁,4)=M(C₁₃×C₁₃,4)=9; together with the prior upper-size theorem, the minimum universal saturation threshold is 170."
+        },
+        "ru": {
+          "title": "Точный универсальный порог насыщения порядка 4",
+          "problem": "Рассмотрим матрицы 4×4 с элементами конечной абелевой группы и одинаковой суммой всех строк и столбцов. Разрешено складывать матрицы перестановок с групповыми коэффициентами. Для каких групп в худшем случае необходимы десять различных перестановок, а для каких достаточно меньшего числа?",
+          "result": "M(C₁₁×C₁₁,4)=M(C₁₃×C₁₃,4)=9; вместе с доказанной верхней границей минимальный универсальный порог насыщения равен 170.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "M(C₁₁×C₁₁,4)=M(C₁₃×C₁₃,4)=9; вместе с доказанной верхней границей минимальный универсальный порог насыщения равен 170."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "170",
+          "ru": "170"
+        },
+        "summary": {
+          "en": "M(C₁₁×C₁₁,4)=M(C₁₃×C₁₃,4)=9; together with the prior upper-size theorem, the minimum universal saturation threshold is 170.",
+          "ru": "M(C₁₁×C₁₁,4)=M(C₁₃×C₁₃,4)=9; вместе с доказанной верхней границей минимальный универсальный порог насыщения равен 170."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m20-groups",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "9705129e9bd9b62dc1d2a2ea097e8600f23117561b0a8bcff238e3f45f824aa5",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-groups.md"
+        }
+      ]
+    }
+  ]
+}

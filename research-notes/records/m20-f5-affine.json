@@ -1,0 +1,54 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m20-f5-affine",
+  "seed_order": 23,
+  "revisions": [
+    {
+      "id": "m20-f5-affine",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Exact F₅ affine-line class at all orders 5k",
+          "problem": "For square matrices of order 5k over the five-element field whose row and column sums are all zero, what is the worst-case minimum number of distinct permutation matrices in a linear decomposition?",
+          "result": "For every k≥1, the worst-case support of zero-line-sum 5k×5k matrices with row vectors on one affine line equals 8k; the upper extends to partitions into zero-sum affine-line blocks.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "For every k≥1, the worst-case support of zero-line-sum 5k×5k matrices with row vectors on one affine line equals 8k; the upper extends to partitions into zero-sum affine-line blocks."
+        },
+        "ru": {
+          "title": "Точный максимум над F₅ в классе аффинной прямой",
+          "problem": "Рассмотрим квадратные матрицы порядка 5k над полем из пяти элементов, у которых сумма каждой строки и каждого столбца равна нулю. Какое наибольшее число различных матриц перестановок необходимо для линейного разложения таких матриц?",
+          "result": "Для каждого k≥1 точный максимум опоры матриц 5k×5k с нулевыми суммами линий и строками на одной аффинной прямой равен 8k. Верхняя граница распространяется на разбиения на нулевые аффинные блоки.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "Для каждого k≥1 точный максимум опоры матриц 5k×5k с нулевыми суммами линий и строками на одной аффинной прямой равен 8k. Верхняя граница распространяется на разбиения на нулевые аффинные блоки."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "8k",
+          "ru": "8k"
+        },
+        "summary": {
+          "en": "For every k≥1, the worst-case support of zero-line-sum 5k×5k matrices with row vectors on one affine line equals 8k; the upper extends to partitions into zero-sum affine-line blocks.",
+          "ru": "Для каждого k≥1 точный максимум опоры матриц 5k×5k с нулевыми суммами линий и строками на одной аффинной прямой равен 8k. Верхняя граница распространяется на разбиения на нулевые аффинные блоки."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m20-f5",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "0b2c8c2a0099c9da1bcb1a949217c51fc7ebc260795cbb4e4547584986c7bdaa",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-f5.md"
+        }
+      ]
+    }
+  ]
+}

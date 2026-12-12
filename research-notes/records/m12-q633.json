@@ -1,0 +1,134 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m12-q633",
+  "seed_order": 79,
+  "revisions": [
+    {
+      "id": "m12-q633",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "bounds",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Broadcast domination with parameters (3,3)",
+          "problem": "In the infinite truncated square tiling, a strength-three transmitter gives a vertex at distance d the signal max(3−d,0). Every vertex must receive total signal at least three. What is the minimum transmitter density?",
+          "result": "A stronger exact working lower bound was obtained; the upper bound remains 11/45. The method uses protected joint charge redistribution.",
+          "remaining": "Independent review of the full new lower-bound chain and a matching lower bound or better construction are still needed.",
+          "verification": "The exact integer certificate check passed; no formal acceptance.",
+          "scope": "Broadcast domination with parameters (3,3)."
+        },
+        "ru": {
+          "title": "Широковещательное доминирование с параметрами (3,3)",
+          "problem": "На бесконечной усечённой квадратной решётке передатчик силы 3 даёт вершине на расстоянии d сигнал max(3−d,0). В каждой вершине сумма сигналов должна быть не меньше 3. Какова минимальная плотность передатчиков?",
+          "result": "Получена новая точная рабочая нижняя граница; верхняя 11/45 сохраняется. Использовано защищённое совместное перераспределение зарядов.",
+          "remaining": "Нужны независимая проверка полной цепочки новой нижней оценки и совпадающая нижняя оценка либо более эффективная схема передатчиков.",
+          "verification": "Точная целочисленная проверка сертификата прошла; формальная приёмка отсутствует.",
+          "scope": "Вещательное доминирование с параметрами (3,3)."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "47/200",
+          "1/4"
+        ],
+        "before": [
+          "12244650111712093/50688000000000000",
+          "11/45"
+        ],
+        "current": [
+          "48979482227275427/202752000000000000",
+          "11/45"
+        ]
+      },
+      "article": "grid-domination-parameters",
+      "topic": "broadcast-densities",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "en": "24.16–24.44%",
+          "ru": "24,16–24,44%"
+        },
+        "summary": {
+          "en": "A stronger lower bound, with an upper construction of density 11/45.",
+          "ru": "Усилена нижняя граница; верхняя конструкция имеет плотность 11/45."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "en": "The general original question remains open.",
+          "ru": "Общая исходная задача остаётся открытой."
+        }
+      },
+      "gap_baseline": {
+        "value": [
+          "3/14",
+          "1/4"
+        ],
+        "ref": 0
+      },
+      "editorial": {
+        "background": {
+          "en": "Cervantes and Harris posed broadcast-domination questions on the truncated square tiling. Our work establishes exact densities and general bounds.",
+          "ru": "В работе Cervantes и Harris поставлены задачи о вещательном доминировании на усечённой квадратной решётке. Наше исследование даёт точные плотности и общие оценки."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Cervantes–Harris",
+            "url": "https://doi.org/10.1007/s40687-026-00623-0"
+          }
+        ],
+        "baseline": {
+          "en": "Cervantes and Harris",
+          "ru": "Cervantes и Harris"
+        }
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной усечённой квадратной решётке передатчик силы 3 даёт вершине на расстоянии d сигнал max(3−d,0). В каждой вершине сумма сигналов должна быть не меньше 3. Какова минимальная плотность передатчиков?",
+          "meaning": "Нижняя оценка улучшена, но до верхней 11/45 ещё есть зазор. Это отдельная задача (3,3), не уже опубликованные точные (3,1), (3,2) и (4,1).",
+          "method": "Точная проверка совместных локальных ограничений на сигнал и перераспределения зарядов.",
+          "next": "Нужны независимая проверка полной цепочки новой нижней оценки и совпадающая нижняя оценка либо более эффективная схема передатчиков."
+        },
+        "en": {
+          "question": "In the infinite truncated square tiling, a strength-three transmitter gives a vertex at distance d the signal max(3−d,0). Every vertex must receive total signal at least three. What is the minimum transmitter density?",
+          "meaning": "The lower bound improved, but a gap to 11/45 remains. This is (3,3), distinct from published exact (3,1), (3,2) and (4,1).",
+          "method": "Exact checking of joint local signal and charge constraints.",
+          "next": "Independent review of the full new lower-bound chain and a matching lower bound or better construction are still needed."
+        },
+        "ref": 0,
+        "result_date": "2026-12-10"
+      },
+      "proof_outline": {
+        "ru": [
+          "Для вещательного доминирования (3,3) исходные физические условия выражены точными зарядами на полном необходимом банке из 613 167 строк.",
+          "Новые знаковые поправки к зарядам и 110 физических разрезов имеют контролируемую потерю для каждой строки. 611 305 строк защищены явной оценкой запаса; оптимизируются остальные 1862.",
+          "Вся таблица повторно проверяется точной целочисленной арифметикой. Новый минимум 48979482227275427 в принятой нормировке; результат авторский, а полная независимая приёмка отдельно.",
+          "Получена более сильная нижняя оценка 48979482227275427/202752000000000000. До верхней 11/45 сохраняется разрыв."
+        ],
+        "en": [
+          "The original (3,3) broadcast constraints are encoded by exact charges on a complete necessary bank of 613,167 rows.",
+          "Signed corrections and 110 physical cuts have explicit loss bounds per row. Slack protects 611,305 rows; 1,862 remaining rows are optimized.",
+          "Recheck the entire bank in exact integer arithmetic. The new floor is 48979482227275427 in the stated scale; independent acceptance is separate.",
+          "The stronger lower bound is 48979482227275427/202752000000000000. A gap to 11/45 remains."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "305ce12ad81f16d8de102e156ceabb6ab4e8873671aadc5d984106c5f19f4d79",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m12-q633.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "catalogue": {
+    "schema": "research-portfolio/2",
+    "author": "Timur Bakhodirkhodzhaev",
+    "updated": "2026-12-12",
+    "version_scope_note": "Current publication is current_publication. The top-level release and DOI mirror that exact version. historical_catalogue_record preserves the earlier v1 record and is not the current publication. Landing status describes the local candidate, not a new public deployment."
+  },
+  "registration": {
+    "schema": "timur-automation/registered-publication-identities/v1",
+    "verified_utc": "2026-12-10T08:02:44.504951+00:00"
+  },
+  "projection_order": {
+    "history": ["myerson", "domination", "identifying-codes", "recursive-perforated-graphs", "grid-domination-parameters"],
+    "registration": ["recursive-perforated-graphs"],
+    "status": ["recursive-perforated-graphs", "myerson", "domination", "identifying-codes", "grid-domination-parameters"],
+    "topics": ["domination", "recursive-perforated-graphs", "identifying-codes", "grid-domination-parameters"]
+  },
+  "notes": {
+    "schema": "research-notes/v1",
+    "notes": []
+  }
+}

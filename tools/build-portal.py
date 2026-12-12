@@ -1,5 +1,5 @@
 from pathlib import Path, PurePosixPath
-import argparse, base64, hashlib, html, json, posixpath, re, shutil, subprocess, urllib.parse
+import argparse, base64, hashlib, html, json, posixpath, re, shutil, subprocess, urllib.parse, urllib.request, time
 from markdown_it import MarkdownIt
 from pypdf import PdfReader
 import importlib
@@ -7,19 +7,24 @@ scholarly=importlib.import_module('portal-scholarly')
 discovery=importlib.import_module('portal-discovery')
 integrity=importlib.import_module('portal-integrity')
 live=importlib.import_module('portal-live')
+source=importlib.import_module('portal-source')
 ORCID='0009-0009-0068-8582'
 
 G=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('--inputs',type=Path,default=G.parent.parent/'portal-build-vendor')
 parser.add_argument('--source-root',type=Path,default=G.parent)
-parser.add_argument('--offline',action='store_true',help='fail on missing immutable local source; never fetch own paper bytes during rebuild')
+network=parser.add_mutually_exclusive_group()
+network.add_argument('--offline',action='store_true',help='fail on missing immutable local source')
+network.add_argument('--hydrate',action='store_true',help='hydrate immutable public Git sources by exact SHA; no deployment')
 parser.add_argument('--indexing-profile',choices=('preview','release'),default='preview',help='local build only; release permits indexing of primary pages, never deploys')
 parser.add_argument('--notes-drafts',type=Path,help='private local note file outside this site repository, preview only')
 parser.add_argument('--research-progress',type=Path,help='private research status snapshot; preview only, outside site repository')
 parser.add_argument('--research-source-root',type=Path,help='private mathematical source root for exact evidence pin validation')
 args=parser.parse_args(); V=args.inputs.resolve(); SRC=args.source_root.resolve(); D=G/'docs'
-if args.indexing_profile=='release' and not args.offline:parser.error('release profile requires --offline')
+if args.indexing_profile=='release' and not (args.offline or args.hydrate):parser.error('release requires --offline or --hydrate')
+if args.indexing_profile=='release' and (args.research_progress or args.notes_drafts or args.research_source_root):parser.error('private inputs forbidden in release')
+C=source.materialize(G)
 indexing='release_primary_indexable' if args.indexing_profile=='release' else 'preview_noindex'
 def rd(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 def write(p,s):
@@ -30,20 +35,18 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def blobsha(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 def gh(endpoint):
  if args.offline:raise RuntimeError('Missing local source in offline portal build: '+endpoint)
- return json.loads(subprocess.check_output(['gh','api',endpoint],timeout=30))
+ for attempt in range(3):
+  try:return json.loads(subprocess.check_output(['gh','api',endpoint],timeout=60))
+  except (subprocess.TimeoutExpired,subprocess.CalledProcessError):
+   if attempt==2:raise
+   time.sleep(2**attempt)
 L=rd(G/'tools/portal-locales.json'); langs=list(L); native={'en':'English','ru':'Русский','es':'Español','ja':'日本語','zh-Hans':'简体中文','zh-Hant':'繁體中文'}
 author='Timur Bakhodirkhodzhaev'; brand='Timur Automation'; author_ru='Тимур Баходирходжаев'; site='https://timurautomation.github.io/mathematical-proofs/'
 H=rd(G/'tools/portal-release-history.json'); EXTRA=rd(G/'tools/portal-context.json'); catalogue=rd(G/'research-index.json')
-C={
-'myerson':{'w':'M10','repo':'myerson-permutation-matrix-support','first':'2026-12-03','public':'2026-12-03','rev':'2026-12-12','version':'4','reserved_doi':'10.5281/zenodo.25085193','tag':'v4','oldref':'b1d1a4f1acd0dc540c913b27926575a30f75965c','ref':'a38caf897ebb48dd578560800a629def27c999d4','reader':'translations/README.{}.md','pdfs':{'Article.en.pdf':'Article.en.pdf','translations/Article.ru.pdf':'Article.ru.pdf','Supplement.en.pdf':'Supplement.en.pdf','translations/Supplement.ru.pdf':'Supplement.ru.pdf'},'docs':[('VERIFICATION.md',0)],'history':[('1.0.0','2026-12-03','v1.0.0'),('1.0.1','2026-12-03','v1.0.1'),('1.0.2','2026-12-03','v1.0.2'),('1.0.3','2026-12-08','v1.0.3')],'historical_sources':{'b1d1a4f1acd0dc540c913b27926575a30f75965c': ['ExactGlobalDev.lean', 'ExactSupportSolutionDev.lean', 'FinalDev.lean', 'LowerBase22.lean', 'ModOneDev.lean', 'SmallDirectionalDev.lean', 'UniformCompletionDev.lean', 'VERIFICATION.md'], 'd5090e95d5479057b20c24ab39fd340489c92ac3': ['CITATION.bib', 'CITATION.cff', 'ExactSupportChallengeDev.lean', 'ExactSupportNegativeDev.lean', 'ExactSupportSolutionDev.lean', 'LICENSE-ARTICLE.txt', 'LICENSE', 'THIRD-PARTY-NOTICES.md', 'VERIFICATION.md', 'licenses/Cli-LICENSE.txt', 'licenses/Lean-LICENSE.txt', 'licenses/mathlib-LICENSE.txt', 'licenses/plausible-LICENSE.txt', 'verification-summary.json', 'verification/comparator-exact-support-negative.json', 'verification/comparator-exact-support.json', 'verification/']}},
-'domination':{'w':'M11','repo':'domination-in-perforated-grids','first':'2026-11-30','public':'2026-12-03','rev':'2026-12-12','version':'4','reserved_doi':'10.5281/zenodo.25085095','tag':'v4','oldref':'d16d6d9aad2aff3b7ff8428931f9342cad479f81','ref':'207234081d7e02f849fc1653654dab78e98ed588','reader':'publication/readers/README.{}.md','pdfs':{'publication/unified/article.pdf':'Article.en.pdf','publication/ru/article.ru.pdf':'Article.ru.pdf'},'docs':[('publication/PUBLIC-CITATION-INDEX.md',1),('publication/FORMAL-STATEMENT-INDEX.md',2),('publication/FORMAL-DEPENDENCY-INDEX.md',3),('publication/VERIFICATION-SUPPLEMENT.md',4),('publication/census/README.md',5)],'history':[('1.0.0','2026-12-01','v1.0.0'),('1.1.0','2026-12-03','v1.1.0'),('1.1.1','2026-12-03','v1.1.1'),('3','2026-12-03','v3'),('3 · 2026-12-08','2026-12-08','v3-manuscript-20261208')],'historical_sources':{'d16d6d9aad2aff3b7ff8428931f9342cad479f81': ['Solution.lean', 'SolutionConnectedFrame.lean', 'SolutionCount.lean', 'SolutionFrameGap.lean', 'SolutionFrontier.lean', 'SolutionGeneral.lean', 'SolutionKing.lean', 'SolutionMask.lean', 'SolutionMaskFamily.lean', 'SolutionMaskGap.lean', 'SolutionMaskGapCount.lean', 'SolutionMaskTransfer.lean', 'SolutionRect.lean', 'SolutionResidual.lean', 'SolutionStripE.lean', 'SolutionStripG.lean', 'SolutionStripG4.lean'], 'f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e': ['CITATION.cff', 'LICENSE-ARTICLE.txt', 'LICENSE', 'Solution.lean', 'SolutionConnectedFrame.lean', 'SolutionCount.lean', 'SolutionFrameGap.lean', 'SolutionFrontier.lean', 'SolutionGeneral.lean', 'SolutionKing.lean', 'SolutionMask.lean', 'SolutionMaskFamily.lean', 'SolutionMaskGap.lean', 'SolutionMaskGapCount.lean', 'SolutionMaskTransfer.lean', 'SolutionRect.lean', 'SolutionResidual.lean', 'SolutionStripE.lean', 'SolutionStripG.lean', 'SolutionStripG4.lean', 'THIRD-PARTY-NOTICES.md', 'publication/FORMAL-DEPENDENCY-INDEX.md', 'publication/FORMAL-STATEMENT-INDEX.md', 'publication/PUBLIC-CITATION-INDEX.md', 'publication/VERIFICATION-SUPPLEMENT.md', 'publication/census/README.md', 'publication/census/accepted-output.log', 'publication/formal-dependency-index.json', 'publication/reader-replay.py', 'publication/reader-rup-certificates.json', 'publication/reader-rup.py', 'publication/unified/article.tex', 'publication/verification-summary.json']}},
-'identifying-codes':{'w':'M7','repo':'identifying-codes-archimedean','first':'2026-11-29','public':'2026-11-29','rev':'2026-11-29','version':'1.0.0','tag':'v1.0.0','ref':'2f358e09c24d79ef5107532e25eb300a4276f45a','pdfs':{'paper.pdf':'paper.pdf'},'docs':[('supplement/README.md',0),('README.md',1)],'history':[('1.0.0','2026-11-29','v1.0.0')]}
-}
-short_works=rd(G/'tools/portal-english-works.json')
-for slug,c in short_works.items():
- assert slug not in C and c['english_only'] and c['languages']==['en']
- C[slug]=c
- scholarly.SOURCE[c['w']]={'en':c['manuscript_source']};scholarly.MSC[c['w']]=c['msc']
+for slug,c in C.items():
+ if c.get('english_only'):
+  assert c['languages']==['en']
+  scholarly.SOURCE[c['w']]={'en':c['manuscript_source']};scholarly.MSC[c['w']]=c['msc']
 def work_langs(slug):return C[slug].get('languages',langs) if slug else langs
 for slug,c in C.items():c['slug']=slug;c['url']='https://github.com/TimurAutomation/'+c['repo'];c['release']=c['url']+'/releases/tag/'+c['tag']
 assert catalogue['schema']=='research-portfolio/2'
@@ -62,28 +65,28 @@ for slug,c in C.items():
   c['registration']=scholarly.bind_registration(c,d,row)
  elif c.get('doi'):raise ValueError('Unverified DOI identity for '+slug)
 trees={}; sources={}; inputs={}
+def tree_for(c,ref,legacy):
+ assert re.fullmatch(r'[0-9a-f]{40}',ref),('not immutable',ref)
+ w=c['w'];p=V/'trees'/(w+'-'+ref+'.json')
+ candidates=[p,*[V/name for name in legacy]]
+ for q in candidates:
+  if q.is_file():
+   j=rd(q)
+   if j['ref']==ref:
+    if q!=p:write(p,json.dumps(j))
+    return j['blobs']
+ x=gh('repos/TimurAutomation/'+c['repo']+'/git/trees/'+ref+'?recursive=1')
+ assert not x['truncated']
+ j={'ref':ref,'blobs':{e['path']:e['sha'] for e in x['tree'] if e['type']=='blob'}}
+ write(p,json.dumps(j));return j['blobs']
 for c in C.values():
  w=c['w'];ref=c['ref']
- if c.get('english_only'):
-  p=V/(w+'-tree.json')
-  if not p.exists():
-   x=gh('repos/TimurAutomation/'+c['repo']+'/git/trees/'+ref+'?recursive=1');assert not x['truncated'];write(p,json.dumps({'ref':ref,'blobs':{e['path']:e['sha'] for e in x['tree'] if e['type']=='blob'}}))
-  j=rd(p);assert j['ref']==ref;trees[(w,ref)]=j['blobs']
-  for historic_ref,names in c.get('historical_sources',{}).items():
-   j=rd(V/(w+'-'+historic_ref[:12]+'-tree.json'));assert j['ref']==historic_ref and set(names)<=set(j['blobs']);trees[(w,historic_ref)]=j['blobs']
- elif w=='M7':
-  p=V/'M7-tree.json'
-  if not p.exists():
-   x=gh('repos/TimurAutomation/'+c['repo']+'/git/trees/'+ref+'?recursive=1');assert not x['truncated'];write(p,json.dumps({'ref':ref,'blobs':{e['path']:e['sha'] for e in x['tree'] if e['type']=='blob'}}))
-  j=rd(p);assert j['ref']==ref;trees[(w,ref)]=j['blobs']
- else:
-  for suffix,ref in [('-current',ref),('',c['oldref'])]:
-   p=V/(w+suffix+'-tree.json')
-   if not p.exists():
-    x=gh('repos/TimurAutomation/'+c['repo']+'/git/trees/'+ref+'?recursive=1');assert not x['truncated'];write(p,json.dumps({'ref':ref,'blobs':{e['path']:e['sha'] for e in x['tree'] if e['type']=='blob'}}))
-   j=rd(p);assert j['ref']==ref;trees[(w,ref)]=j['blobs']
-  for historic_ref,names in c.get('historical_sources',{}).items():
-   j=rd(V/(w+'-'+historic_ref[:12]+'-tree.json'));assert j['ref']==historic_ref and all(n in j['blobs'] or (n.endswith('/') and any(k.startswith(n) for k in j['blobs'])) for n in names);trees[(w,historic_ref)]=j['blobs']
+ refs={ref:[w+'-tree.json'] if c.get('english_only') or w=='M7' else [w+'-current-tree.json']}
+ if c.get('oldref'):refs.setdefault(c['oldref'],[]).append(w+'-tree.json')
+ for historic_ref,names in c.get('historical_sources',{}).items():refs.setdefault(historic_ref,[]).append(w+'-'+historic_ref[:12]+'-tree.json')
+ for ref,legacy in refs.items():trees[(w,ref)]=tree_for(c,ref,legacy)
+ for ref,names in c.get('historical_sources',{}).items():
+  j=trees[(w,ref)];assert all(n in j or (n.endswith('/') and any(k.startswith(n) for k in j)) for n in names)
 def get(c,ref,name):
  k=(c['w'],ref,name)
  if k in sources:return sources[k]
@@ -99,10 +102,21 @@ def get(c,ref,name):
    r=subprocess.run(['git','-C',str(SRC/c['w']),'show','HEAD:'+name],capture_output=True,timeout=10)
    if r.returncode==0 and blobsha(r.stdout)==expected:raw=r.stdout
  if raw is None or blobsha(raw)!=expected:
-  j=gh('repos/TimurAutomation/'+c['repo']+'/git/blobs/'+expected)
-  raw=base64.b64decode(j['content']);assert j['sha']==expected
+  if args.offline:raise RuntimeError('Missing exact cached source: '+c['repo']+'/'+ref+'/'+name)
+  url='https://raw.githubusercontent.com/TimurAutomation/'+c['repo']+'/'+ref+'/'+urllib.parse.quote(name,safe='/')
+  for attempt in range(3):
+   try:
+    with urllib.request.urlopen(url,timeout=45) as response:
+     assert urllib.parse.urlsplit(response.geturl()).hostname=='raw.githubusercontent.com'
+     raw=response.read()
+    if blobsha(raw)==expected:break
+   except OSError:
+    if attempt<2:time.sleep(2**attempt)
+  if raw is None or blobsha(raw)!=expected:
+   j=gh('repos/TimurAutomation/'+c['repo']+'/git/blobs/'+expected)
+   raw=base64.b64decode(j['content']);assert j['sha']==expected
  assert blobsha(raw)==expected,(c['w'],ref,name)
- if not p.exists():put(p,raw)
+ if not p.exists() or blobsha(p.read_bytes())!=expected:put(p,raw)
  sources[k]=raw;inputs['/'.join(k)]={'git_blob':expected,'sha256':sha(raw),'bytes':len(raw)}
  return raw
 def text(c,ref,name):return get(c,ref,name).decode('utf-8-sig')

@@ -1,0 +1,54 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m20-f4-zero-odd",
+  "seed_order": 111,
+  "revisions": [
+    {
+      "id": "m20-f4-zero-odd",
+      "revision": 1,
+      "date": "2026-12-05",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Exact odd-order zero-sum F₄ support",
+          "problem": "A permutation matrix has one 1 in every row and column. For odd-order square matrices over the four-element field with a common row and column sum, what is the worst-case minimum number of distinct permutation matrices in a linear decomposition?",
+          "result": "For every odd n≥21 the zero-common-sum class has this exact worst-case support; general nonzero common sum is separate.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "For every odd n≥21 the zero-common-sum class has this exact worst-case support; general nonzero common sum is separate."
+        },
+        "ru": {
+          "title": "Точное число перестановок над F₄ при нулевой сумме",
+          "problem": "Матрица перестановки имеет по одной единице в каждой строке и столбце. Рассмотрим квадратные матрицы нечётного порядка над полем из четырёх элементов, у которых суммы всех строк и столбцов одинаковы. Какое наибольшее число различных матриц перестановок может понадобиться для их линейного разложения?",
+          "result": "Для любого нечётного n≥21 точный максимум в классе с нулевой общей суммой; произвольная ненулевая сумма — отдельная задача.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "Для любого нечётного n≥21 точный максимум в классе с нулевой общей суммой; произвольная ненулевая сумма — отдельная задача."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "3(n+1)/2",
+          "ru": "3(n+1)/2"
+        },
+        "summary": {
+          "en": "For every odd n≥21 the zero-common-sum class has this exact worst-case support; general nonzero common sum is separate.",
+          "ru": "Для любого нечётного n≥21 точный максимум в классе с нулевой общей суммой; произвольная ненулевая сумма — отдельная задача."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m20-f4",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "0d38d391e70c0f4927e65b9f121f91ef38059ee40069c05397760c2845d38bcb",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-f4.md"
+        }
+      ]
+    }
+  ]
+}

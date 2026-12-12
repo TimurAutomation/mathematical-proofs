@@ -1,0 +1,140 @@
+{
+  "schema": "portal-research/v1",
+  "id": "c14-b8-king-red-old",
+  "seed_order": 107,
+  "revisions": [
+    {
+      "id": "c14-b8-king-red-old",
+      "revision": 1,
+      "date": "2026-12-06",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Redundant open-locating domination on the king grid",
+          "problem": "Select detectors on the infinite king grid. Each observes its eight neighbors, not itself. After any one detector is removed, each cell must still have a nonempty unique set of observing detectors. Minimize density.",
+          "result": "The exact unrestricted minimum is 1/3.",
+          "remaining": "Formal verification is paused.",
+          "verification": "Computer-assisted proof: the lower bound was independently reproductioned and the attaining construction was checked against the original condition.",
+          "scope": "Distinct nonempty signatures survive deletion of any one detector.",
+          "method_steps": [
+            "Separation after detector deletion",
+            "Local bounds with cancelling transfers",
+            "Attainment: x−y divisible by three"
+          ]
+        },
+        "ru": {
+          "title": "Избыточное открытое локализующее доминирование на королевской решётке",
+          "problem": "Выбираем детекторы на бесконечной шахматной доске. Каждый наблюдает восемь соседей, но не собственную клетку. После удаления любого одного детектора набор наблюдающих каждую клетку детекторов должен оставаться непустым и уникальным. Какова минимальная плотность?",
+          "result": "Точный минимум без ограничений на периодичность — 1/3.",
+          "remaining": "Формальная проверка приостановлена.",
+          "verification": "Точное вычислительное доказательство: нижняя оценка проверена независимо, достигающая конструкция проверена на исходном условии.",
+          "scope": "Непустые и различные сигнатуры сохраняются при удалении любого одного детектора.",
+          "method_steps": [
+            "Сохранение различимости после удаления детектора",
+            "Локальные оценки с взаимно сокращающимися переносами",
+            "Достижение: x−y кратно трём"
+          ]
+        }
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "1/3 · 33.33%",
+          "ru": "1/3 · 33,33%"
+        },
+        "summary": {
+          "en": "Distinct nonempty signatures survive deletion of any one detector.",
+          "ru": "Непустые и различные сигнатуры сохраняются при удалении любого одного детектора."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "queued",
+        "children": [],
+        "formal": {
+          "en": "Protected Lean / Comparator verification queued.",
+          "ru": "Защищённая проверка Lean / Comparator: в очереди."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "3/10",
+          "1/3"
+        ],
+        "current": [
+          "1/3",
+          "1/3"
+        ],
+        "before": [
+          "18985235575369/56966976000000",
+          "1/3"
+        ]
+      },
+      "editorial": {
+        "background": {
+          "en": "The one-detector deletion problem had bounds 3/10 and 1/3. We proved optimality of the density-1/3 construction.",
+          "ru": "В исходной задаче об удалении одного детектора были известны границы 3/10 и 1/3. Мы доказали оптимальность конструкции плотности 1/3."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Жан и Со (2026) / Jean–Seo (2026)",
+            "url": "https://doi.org/10.61091/jcmcc128-24"
+          }
+        ],
+        "baseline": {
+          "ru": "Жан и Со (2026)",
+          "en": "Jean–Seo (2026)"
+        }
+      },
+      "preparation": {
+        "stage": "lean",
+        "state": "paused",
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Выбираем детекторы на бесконечной шахматной доске. Каждый наблюдает восемь соседей, но не собственную клетку. После удаления любого одного детектора набор наблюдающих каждую клетку детекторов должен оставаться непустым и уникальным. Какова минимальная плотность?",
+          "meaning": "Точная доля 1/3 вместо интервала [3/10,1/3].",
+          "method": "Совместные локальные оценки и сокращающиеся переносы; достигающая схема отмечает клетки с x−y кратным трём.",
+          "next": "Формальная проверка приостановлена."
+        },
+        "en": {
+          "question": "Select detectors on the infinite king grid. Each observes its eight neighbors, not itself. After any one detector is removed, each cell must still have a nonempty unique set of observing detectors. Minimize density.",
+          "meaning": "The exact fraction is 1/3 instead of [3/10,1/3].",
+          "method": "Joint local estimates and canceling transfers; the attaining pattern uses x−y divisible by three.",
+          "next": "Formal verification is paused."
+        },
+        "ref": 0,
+        "result_date": "2026-12-06"
+      },
+      "proof_outline": {
+        "ru": [
+          "После удаления любого одного детектора сигнатуры должны оставаться непустыми и различными. Это эквивалентно двум попаданиям в каждую открытую окрестность и каждую симметрическую разность.",
+          "Объединяем девять прежних зарядов 5×5 в 7×7; добавляем знаковые разности общих полос. Они сокращаются при глобальном суммировании.",
+          "Полный низкий домен содержит 6038 масок. Все 39 506 активных ключей проверены во всех четырёх позициях и 128 дополнениях: 20 227 072 случаев. Точный минимум даёт нижнюю оценку 1/3.",
+          "Выбираем клетки x−y кратные трём. Три типа целей имеют 2,3,3 открытых детектора; 72 близких пары проходят проверку. Плотность 1/3 достижима."
+        ],
+        "en": [
+          "After deleting any one detector, signatures must remain distinct and nonempty. This requires two hits in each open neighborhood and symmetric difference.",
+          "Join nine old 5×5 charges into 7×7 and add signed overlapping-strip terms that telescope globally.",
+          "The full low domain has 6,038 masks. All 39,506 active keys are checked in four positions and 128 completions: 20,227,072 cases. The exact minimum gives 1/3.",
+          "Select x−y divisible by three. Three target types have 2,3,3 open detectors; 72 close-pair checks pass. Density 1/3 is attained."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "8db6b3d3477b28bbee97e3c905fac34977de5665999e779c076264fd16472a9f",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/c14-b8-king-red-old.md"
+        }
+      ]
+    }
+  ]
+}

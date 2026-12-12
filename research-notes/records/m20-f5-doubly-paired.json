@@ -1,0 +1,54 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m20-f5-doubly-paired",
+  "seed_order": 82,
+  "revisions": [
+    {
+      "id": "m20-f5-doubly-paired",
+      "revision": 1,
+      "date": "2026-12-08",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Doubly paired F₅ matrices",
+          "problem": "For square matrices of order 5k over the five-element field whose row and column sums are all zero, what is the worst-case minimum number of distinct permutation matrices in a linear decomposition?",
+          "result": "For every square of order 5k whose zero-sum rows and columns each split into opposite pairs and zero lines, support is at most 8k. No unrestricted equality claim.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "For every square of order 5k whose zero-sum rows and columns each split into opposite pairs and zero lines, support is at most 8k. No unrestricted equality claim."
+        },
+        "ru": {
+          "title": "Матрицы над F₅ с противоположными парами строк и столбцов",
+          "problem": "Рассмотрим квадратные матрицы порядка 5k над полем из пяти элементов, у которых сумма каждой строки и каждого столбца равна нулю. Какое наибольшее число различных матриц перестановок необходимо для линейного разложения таких матриц?",
+          "result": "Для любого квадрата порядка 5k с нулевыми суммами, где строки и столбцы независимо разбиваются на противоположные пары и нулевые линии, опора не превышает 8k. Общий точный максимум не утверждается.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "Для любого квадрата порядка 5k с нулевыми суммами, где строки и столбцы независимо разбиваются на противоположные пары и нулевые линии, опора не превышает 8k. Общий точный максимум не утверждается."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "β≤8k",
+          "ru": "β≤8k"
+        },
+        "summary": {
+          "en": "For every square of order 5k whose zero-sum rows and columns each split into opposite pairs and zero lines, support is at most 8k. No unrestricted equality claim.",
+          "ru": "Для любого квадрата порядка 5k с нулевыми суммами, где строки и столбцы независимо разбиваются на противоположные пары и нулевые линии, опора не превышает 8k. Общий точный максимум не утверждается."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m20-f5",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "0b2c8c2a0099c9da1bcb1a949217c51fc7ebc260795cbb4e4547584986c7bdaa",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-f5.md"
+        }
+      ]
+    }
+  ]
+}

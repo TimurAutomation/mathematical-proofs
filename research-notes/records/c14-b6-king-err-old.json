@@ -1,0 +1,140 @@
+{
+  "schema": "portal-research/v1",
+  "id": "c14-b6-king-err-old",
+  "seed_order": 119,
+  "revisions": [
+    {
+      "id": "c14-b6-king-err-old",
+      "revision": 1,
+      "date": "2026-12-05",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Error-correcting open-locating domination on the king grid",
+          "problem": "On the infinite king grid each detector sees eight neighboring cells, not itself. Detect and uniquely locate a target despite one false or missing report. Minimize detector density.",
+          "result": "The exact unrestricted minimum is 4/9.",
+          "remaining": "Formal verification is paused.",
+          "verification": "Computer-assisted proof: the lower bound was independently reproductioned and the attaining construction was checked against the original condition.",
+          "scope": "At least three detections and three symmetric-difference witnesses.",
+          "method_steps": [
+            "Triple coverage and open-neighborhood separation",
+            "Exact compensation on 5×5 and 7×7 windows",
+            "Attaining pattern: 16 of 36 sites"
+          ]
+        },
+        "ru": {
+          "title": "Исправление ошибок в открытых локализующих множествах королевской решётки",
+          "problem": "На бесконечной шахматной доске каждый детектор видит восемь соседних клеток, но не собственную. Даже при одном ложном или пропущенном сигнале нужно обнаруживать цель и различать её положение. Какова минимальная плотность?",
+          "result": "Точный минимум без ограничений на периодичность — 4/9.",
+          "remaining": "Формальная проверка приостановлена.",
+          "verification": "Точное вычислительное доказательство: нижняя оценка проверена независимо, достигающая конструкция проверена на исходном условии.",
+          "scope": "Не менее трёх детекторов и трёх различающих элементов.",
+          "method_steps": [
+            "Тройное покрытие и различение открытых окрестностей",
+            "Точная компенсация на окнах 5×5 и 7×7",
+            "Достигающая конструкция: 16 из 36 вершин"
+          ]
+        }
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "4/9 · 44.44%",
+          "ru": "4/9 · 44,44%"
+        },
+        "summary": {
+          "en": "At least three detections and three symmetric-difference witnesses.",
+          "ru": "Не менее трёх детекторов и трёх различающих элементов."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "queued",
+        "children": [],
+        "formal": {
+          "en": "Protected Lean / Comparator verification queued.",
+          "ru": "Защищённая проверка Lean / Comparator: в очереди."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "5/12",
+          "4/9"
+        ],
+        "current": [
+          "4/9",
+          "4/9"
+        ],
+        "before": [
+          "64550000/146978793",
+          "4/9"
+        ]
+      },
+      "editorial": {
+        "background": {
+          "en": "Jean and Seo gave [5/12, 4/9]. We established a matching lower bound.",
+          "ru": "Jean и Seo получили интервал [5/12, 4/9]. Мы построили точную нижнюю оценку, совпадающую с известной верхней."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Jean & Seo",
+            "url": "https://doi.org/10.61091/cn235-03"
+          }
+        ],
+        "baseline": {
+          "en": "Jean & Seo",
+          "ru": "Jean и Seo"
+        }
+      },
+      "preparation": {
+        "stage": "lean",
+        "state": "paused",
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной шахматной доске каждый детектор видит восемь соседних клеток, но не собственную. Даже при одном ложном или пропущенном сигнале нужно обнаруживать цель и различать её положение. Какова минимальная плотность?",
+          "meaning": "Минимум 4/9, то есть 44,44%. Нижняя оценка Jean и Seo 5/12 усилена до известной верхней.",
+          "method": "Тройное покрытие и различение, совместные оценки окон 5×5 и 7×7, достигающая конструкция 16 из 36 клеток.",
+          "next": "Формальная проверка приостановлена."
+        },
+        "en": {
+          "question": "On the infinite king grid each detector sees eight neighboring cells, not itself. Detect and uniquely locate a target despite one false or missing report. Minimize detector density.",
+          "meaning": "The minimum is 4/9, raising Jean and Seo’s 5/12 lower bound to the known upper bound.",
+          "method": "Triple coverage and separation, joint 5×5 and 7×7 estimates and a 16-of-36 construction.",
+          "next": "Formal verification is paused."
+        },
+        "ref": 0,
+        "result_date": "2026-12-05"
+      },
+      "proof_outline": {
+        "ru": [
+          "Необходимы тройное открытое покрытие и тройное различение всех целей. Старый заряд на выбранных клетках переносится на все центры окна 5×5.",
+          "Независимый перебор всех 2²⁵ масок даёт минимум 691 140 на 8 768 639 допустимых масках. Девять окон объединяются в 7×7, а общие полосы получают противоположные переносы.",
+          "Проверяются все 315 исходных недостаточных состояний и 281 600 дополнений активных полос. Точный минимум 2 179 764 достигает нужного глобального заряда; суммирование даёт 4/9.",
+          "В периоде 6×6 выбраны 16 клеток. 36 целей и 864 близкие пары проходят буквальные проверки; более далёкие пары имеют непересекающиеся сигнатуры."
+        ],
+        "en": [
+          "Triple open coverage and triple separation are required. The old selected-root charge is transferred to all 5×5 centers.",
+          "Independent enumeration of all 2²⁵ masks gives minimum 691,140 on 8,768,639 admitted masks. Nine windows join into 7×7, with opposite transfers on overlaps.",
+          "All 315 initially deficient states and 281,600 active-strip completions are checked. Exact minimum 2,179,764 yields global density 4/9 by summation.",
+          "A 6×6 period selects 16 cells; literal checks cover 36 targets and 864 close pairs. Distant pairs have disjoint signatures."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "dc9245853b06f8806f5c7c644f370f807edd9e431657d1fac1b5330e27163aad",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/c14-b6-king-err-old.md"
+        }
+      ]
+    }
+  ]
+}

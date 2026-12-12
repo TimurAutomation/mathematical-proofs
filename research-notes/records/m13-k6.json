@@ -1,0 +1,181 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m13-k6",
+  "seed_order": 76,
+  "revisions": [
+    {
+      "id": "m13-k6",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Shell+self domination on the square grid: k=6",
+          "problem": "On the infinite square grid a selected point covers itself and points at exactly six Manhattan steps, not points at distances one through five. What is the minimum density covering the entire grid?",
+          "result": "For the infinite square grid with coverage of the selected point itself and points at Manhattan distance exactly 6, the minimum limiting density is 5/101 in the author proof.",
+          "remaining": "The proof and separate computational reproduction are available; the complete argument still needs independent review and formalization.",
+          "verification": "Owner proof and independent local reproduction; not a published result.",
+          "scope": "k=6 only."
+        },
+        "ru": {
+          "title": "Доминирование по оболочкам на квадратной решётке: k=6",
+          "problem": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно в шести шагах по горизонтали и вертикали вместе. Точки на расстояниях от одного до пяти она не покрывает. Какова минимальная плотность выбора, при которой покрыта вся решётка?",
+          "result": "Для бесконечной квадратной решётки с покрытием самой точки и точек ровно на манхэттенском расстоянии 6 минимальная предельная плотность равна 5/101 (по авторскому доказательству).",
+          "remaining": "Авторское доказательство и отдельное вычислительное воспроизведение готовы. Нужно независимо проверить всю математическую цепочку и формализовать её в Lean. Численный поиск оптимума не является оставшейся задачей.",
+          "verification": "Доказательство автора и независимое локальное воспроизведение; не публикация.",
+          "scope": "Только k=6."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "110/2243",
+          "5/101"
+        ],
+        "before": [
+          "21275/431993",
+          "5/101"
+        ],
+        "current": [
+          "5/101",
+          "5/101"
+        ]
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "5/101 · 4.95%",
+          "ru": "5/101 · 4,95%"
+        },
+        "summary": {
+          "en": "Matching bounds hold for arbitrary shell-and-self dominating sets.",
+          "ru": "Совпадающие границы получены для произвольных доминирующих множеств."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "native_replay",
+        "children": [],
+        "formal": {
+          "en": "Mathematical result established; independent full formal acceptance not established here.",
+          "ru": "Математический результат получен; полная независимая формальная приёмка отдельно."
+        }
+      },
+      "editorial": {
+        "background": {
+          "ru": "Задачу поставили Das, Das и Sadhukhan. В Sniper предложен интервал [160/3263, 5/101]. 5 декабря мы усилили нижнюю оценку; 10 декабря доказали точный минимум.",
+          "en": "Das, Das and Sadhukhan posed the problem. Sniper proposed [160/3263, 5/101]. We strengthened the lower bound on 5 December and obtained the exact minimum on 10 December."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Das–Das–Sadhukhan",
+            "url": "https://arxiv.org/abs/2607.29648v2"
+          },
+          {
+            "label": "Sniper",
+            "url": "https://github.com/FlareZ123/sniper/blob/d588f5ae0b0c259c724c996a0280262d09459484/problems/exact-distance-grid-domination/im-results/delta6-cluster-packing-agent48.md"
+          }
+        ],
+        "baseline": {
+          "en": "Our 5 December result",
+          "ru": "Наш результат от 5 декабря"
+        }
+      },
+      "gap_baseline": {
+        "value": [
+          "110/2243",
+          "5/101"
+        ],
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно в шести шагах по горизонтали и вертикали вместе. Точки на расстояниях от одного до пяти она не покрывает. Какова минимальная плотность выбора, при которой покрыта вся решётка?",
+          "meaning": "Минимальная предельная доля выбранных точек равна 5/101 (около 4,95%): периодическая конструкция достигает этой плотности, а авторское доказательство исключает меньшую даже без условия периодичности.",
+          "method": "Построена периодическая схема из пяти классов по модулю 101. Для нижней оценки перекрывающиеся области сгруппированы без двойного учёта. Неравенства для больших групп доказаны аналитически, оставшиеся 481 588 конечных конфигураций проверены точно и повторно отдельным алгоритмом. Граничная поправка исчезает при увеличении квадрата.",
+          "next": "Авторское доказательство и отдельное вычислительное воспроизведение готовы. Нужно независимо проверить всю математическую цепочку и формализовать её в Lean. Численный поиск оптимума не является оставшейся задачей."
+        },
+        "en": {
+          "question": "On the infinite square grid a selected point covers itself and points at exactly six Manhattan steps, not points at distances one through five. What is the minimum density covering the entire grid?",
+          "meaning": "Five selected points per 101 suffice, and the author proof excludes smaller limiting density, even for aperiodic covers. The original research interval is closed.",
+          "method": "Five residue classes modulo 101 give the construction. For the lower bound, overlap groups are partitioned without double counting; large groups are handled analytically, and all 481,588 remaining finite configurations are checked exactly with a separate reproduction. The boundary correction vanishes in the limit.",
+          "next": "The proof and separate computational reproduction are available; the complete argument still needs independent review and formalization."
+        },
+        "ref": 0,
+        "result_date": "2026-12-10"
+      },
+      "comparison_rows": [
+        {
+          "label": {
+            "en": "Sniper — proposed bounds",
+            "ru": "Sniper — предложенные оценки"
+          },
+          "kind": "external",
+          "value": [
+            "160/3263",
+            "5/101"
+          ],
+          "ref": 0,
+          "links": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "en": "Our starting bound",
+            "ru": "Наша исходная оценка"
+          },
+          "kind": "own",
+          "date": "2026-12-05",
+          "value": [
+            "110/2243",
+            "5/101"
+          ],
+          "ref": 0
+        },
+        {
+          "label": {
+            "en": "Our exact result",
+            "ru": "Наш точный результат"
+          },
+          "kind": "latest",
+          "date": "2026-12-10",
+          "value": [
+            "5/101",
+            "5/101"
+          ],
+          "ref": 0
+        }
+      ],
+      "proof_outline": {
+        "ru": [
+          "Разделение по чётности превращает расстояние шесть в оболочку радиуса три в преобразованных координатах.",
+          "Пять выбранных классов по модулю 101 покрывают все 101 класса. Это доказывает верхнюю оценку 5/101.",
+          "Для нижней оценки каждую область перекрытия учитываем ровно один раз. Компоненты, которым не хватает локального бюджета, присоединяются к соседним группам; доли покрытия аддитивны.",
+          "Большие группы оплачиваются общими аналитическими неравенствами. Конечный остаток — 481 588 неблагоприятных групп — исчерпан без остатка и повторно проверен отдельным алгоритмом.",
+          "Суммирование даёт A≤(101/5)D, где A — площадь, D — число выбранных точек. Добавление граничной полосы требует лишь O(L) точек на квадрате стороны L, поэтому ограничение переносится на произвольные бесконечные покрытия."
+        ],
+        "en": [
+          "Parity separates the grid and transforms distance six into a radius-three shell.",
+          "Five selected classes modulo 101 cover all 101 classes, proving the upper bound.",
+          "Overlaps are counted once. Underpaid components are merged with neighboring groups; fractional coverage accounting is additive.",
+          "Large groups satisfy analytic inequalities. All 481,588 finite adverse groups are exhausted and checked by a separate reproduction.",
+          "Summation gives A≤(101/5)D. A boundary collar costs O(L) points on an L-square, transferring the bound to arbitrary infinite covers."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "2e634f8046475c0f29a38240a1e2bf24dd098e258e98d215b1eadbf121f2716e",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m13-k6.md"
+        }
+      ]
+    }
+  ]
+}

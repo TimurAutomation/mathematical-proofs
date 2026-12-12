@@ -1,0 +1,191 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m14-torus",
+  "seed_order": 69,
+  "revisions": [
+    {
+      "id": "m14-torus",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "bounds",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Disjunctive domination on tori",
+          "problem": "An m×n grid wraps horizontally and vertically. Minimize the selected vertices so every unselected vertex has a selected neighbor or two distinct selected vertices at exactly distance two. Determine the minimum for arbitrary dimensions.",
+          "result": "A general defect lower bound was obtained for odd width a≥7 and n≥14: Δ≥n min(1/(4(a+6)),5/(18(a+14))). For long even sides the asymptotic coefficient is 1/4.",
+          "remaining": "The general explicit two-dimensional law remains open.",
+          "verification": "Direct local reproduction passed; the new complete Lean check is unfinished.",
+          "scope": "Specified finite cases are not a general bivariate formula."
+        },
+        "ru": {
+          "title": "Дизъюнктивное доминирование на торах",
+          "problem": "Сетка m×n замкнута по горизонтали и вертикали. Нужно выбрать минимум вершин так, чтобы любая невыбранная вершина имела выбранного соседа либо две разные выбранные вершины на расстоянии ровно два. Найти минимум для произвольных размеров.",
+          "result": "Получена общая нижняя оценка дефекта для нечётной ширины a≥7 и n≥14: Δ≥n min(1/(4(a+6)),5/(18(a+14))). Для длинных чётных сторон получен асимптотический коэффициент 1/4.",
+          "remaining": "Общий явный закон для двух произвольных размеров ещё не установлен.",
+          "verification": "Прямое локальное воспроизведение прошло; новая полная проверка Lean не завершена.",
+          "scope": "Конечные случаи не являются общей формулой."
+        }
+      },
+      "case_table": {
+        "caption": {
+          "en": "Two exact torus cases from the working proof",
+          "ru": "Два точных случая для торов из рабочего доказательства"
+        },
+        "columns": [
+          {
+            "en": "Torus",
+            "ru": "Тор"
+          },
+          {
+            "en": "Original",
+            "ru": "Исходный интервал"
+          },
+          {
+            "en": "Before",
+            "ru": "Было"
+          },
+          {
+            "en": "Current",
+            "ru": "Сейчас"
+          }
+        ],
+        "rows": [
+          {
+            "cells": [
+              {
+                "en": "42×190",
+                "ru": "42×190"
+              },
+              {
+                "en": "[998,1056]",
+                "ru": "[998,1056]"
+              },
+              {
+                "en": "[999,1000]",
+                "ru": "[999,1000]"
+              },
+              {
+                "en": "1000",
+                "ru": "1000"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "54×300",
+                "ru": "54×300"
+              },
+              {
+                "en": "[2025,2100]",
+                "ru": "[2025,2100]"
+              },
+              {
+                "en": "[2027,2028]",
+                "ru": "[2027,2028]"
+              },
+              {
+                "en": "2028",
+                "ru": "2028"
+              }
+            ],
+            "ref": 0
+          }
+        ]
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "en": "6 widths + infinite families",
+          "ru": "6 ширин + бесконечные семейства"
+        },
+        "summary": {
+          "en": "Exact structural algorithm, widths 5–10, even squares and infinite seam families; general explicit defect still open.",
+          "ru": "Точный алгоритм, ширины 5–10, чётные квадраты и бесконечные семейства швов; общая явная формула дефекта открыта."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m14-affine-first",
+          "m14-affine-second",
+          "m14-even-square",
+          "m14-rounded-equality",
+          "m14-seams",
+          "m14-structural",
+          "m14-width10",
+          "m14-width5",
+          "m14-width6",
+          "m14-width7",
+          "m14-width8",
+          "m14-width9"
+        ],
+        "formal": {
+          "en": "The general original question remains open.",
+          "ru": "Общая исходная задача остаётся открытой."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "The study continues disjunctive domination on Cartesian products of cycles, extending known exact families to general dimensions.",
+          "ru": "Исследование продолжает задачи о дизъюнктивном доминировании на декартовых произведениях циклов; известные точные семейства служат отправной точкой для общих размеров."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Цяо, Ся и Хун / Qiao–Xia–Hong",
+            "url": "https://arxiv.org/abs/2605.19497"
+          },
+          {
+            "label": "Дрюс, Харрис и Рэндольф / Drews–Harris–Randolph",
+            "url": "https://arxiv.org/abs/1711.11116"
+          }
+        ]
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Сетка m×n замкнута по горизонтали и вертикали. Нужно выбрать минимум вершин так, чтобы любая невыбранная вершина имела выбранного соседа либо две разные выбранные вершины на расстоянии ровно два. Найти минимум для произвольных размеров.",
+          "meaning": "Получены точные формулы для ряда ширин и бесконечных семейств, например 42×190 требует 1000 вершин, 54×300 — 2028. Новая общая нижняя оценка дефекта относится к нечётным ширинам.",
+          "method": "Анализ краевых швов, локальных групп и совместных бюджетов на торе.",
+          "next": "Общий явный закон для двух произвольных размеров ещё не установлен."
+        },
+        "en": {
+          "question": "An m×n grid wraps horizontally and vertically. Minimize the selected vertices so every unselected vertex has a selected neighbor or two distinct selected vertices at exactly distance two. Determine the minimum for arbitrary dimensions.",
+          "meaning": "Exact laws for several widths and infinite families; for example 42×190 needs 1000 and 54×300 needs 2028. A new lower defect bound applies to odd widths.",
+          "method": "Analyze seams, local groups and joint budgets on the torus.",
+          "next": "The general explicit two-dimensional law remains open."
+        },
+        "ref": 0,
+        "result_date": "2026-12-10"
+      },
+      "proof_outline": {
+        "ru": [
+          "Сетка замкнута в обоих направлениях. Выбранная вершина даёт покрытие на расстоянии ≤1; иначе цели нужны две различные выбранные вершины на расстоянии ровно 2.",
+          "Для фиксированной ширины состояние по столбцам хранит физические недостающие сигналы. Допустимые замкнутые пути конечного графа соответствуют ровно исходным допустимым множествам, вес пути равен числу выбранных вершин.",
+          "Конечная формула сравнивает минимальные замкнутые пути и циклы, а для отдельных ширин выводятся явные аффинные законы. Дополнительные бюджетные неравенства дают нижнюю оценку дефекта при нечётной ширине.",
+          "Общий исходный интервал ⌈mn/8⌉…2⌈m/4⌉⌈n/4⌉ уточняется доказанными семействами. Эффективная конечная формула не равна универсальной простой формуле двух размеров."
+        ],
+        "en": [
+          "Both grid directions wrap. A vertex is covered at distance ≤1, otherwise it needs two distinct selected vertices at distance exactly two.",
+          "For fixed width, column states store actual pending reception deficits. Legal closed paths correspond exactly to feasible sets and path weight equals cardinality.",
+          "A finite formula compares minimum closed paths and cycles; explicit affine laws follow for individual widths. Further budget inequalities lower-bound the defect for odd widths.",
+          "The starting ⌈mn/8⌉…2⌈m/4⌉⌈n/4⌉ envelope is refined by proved families. An effective finite formula is not a simple universal two-variable law."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "b9179c48d9f4df363cc3686c4cf49932eeb5f5e0e4b72c7ffdc3715efa0d03cd",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m14-torus.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m17-periodic",
+  "seed_order": 114,
+  "revisions": [
+    {
+      "id": "m17-periodic",
+      "revision": 1,
+      "date": "2026-12-05",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Periodic-mask domination defects",
+          "problem": "Consider long grid strips with a fixed pattern of holes repeated along their length. How do the ordinary and independent domination numbers, their difference, and equality cases depend on the number of repetitions?",
+          "result": "Fixed width, repeated motif and fixed finite boundaries: both domination numbers are eventually affine with periodic residual; equality lengths are effectively ultimately periodic.",
+          "remaining": "The author argument is ready for review; arbitrary aperiodic masks are outside this theorem.",
+          "verification": "Author mathematical proof in the pinned source; independent scientific and full formal acceptance remain separate.",
+          "scope": "Fixed width, repeated motif and fixed finite boundaries: both domination numbers are eventually affine with periodic residual; equality lengths are effectively ultimately periodic."
+        },
+        "ru": {
+          "title": "Аффинно-периодический закон для повторяющихся масок",
+          "problem": "Рассмотрим длинные сетчатые полосы, в которых один и тот же рисунок отверстий повторяется вдоль длины. Как меняются минимальные размеры обычного и независимого доминирующих множеств, их разность и случаи равенства при увеличении числа повторов?",
+          "result": "Для фиксированной ширины, повторяемого мотива и фиксированных краёв оба числа доминирования со временем аффинны с периодической поправкой; длины равенства эффективно в конечном счёте периодичны.",
+          "remaining": "Авторский аргумент подготовлен; требуется самостоятельная проверка полной теоремы. Произвольные непериодические маски не входят в это утверждение.",
+          "verification": "Авторское математическое доказательство в зафиксированном источнике; независимая научная и полная формальная приёмка отдельно.",
+          "scope": "Для фиксированной ширины, повторяемого мотива и фиксированных краёв оба числа доминирования со временем аффинны с периодической поправкой; длины равенства эффективно в конечном счёте периодичны."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "λn+a(n mod p)",
+          "ru": "λn+a(n mod p)"
+        },
+        "summary": {
+          "en": "Fixed width, repeated motif and fixed finite boundaries: both domination numbers are eventually affine with periodic residual; equality lengths are effectively ultimately periodic.",
+          "ru": "Для фиксированной ширины, повторяемого мотива и фиксированных краёв оба числа доминирования со временем аффинны с периодической поправкой; длины равенства эффективно в конечном счёте периодичны."
+        },
+        "ref": 0
+      },
+      "article": "recursive-perforated-graphs",
+      "release_delta": {
+        "baseline_version": "v1.1",
+        "baseline_commit": "06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+        "baseline_ref": 1,
+        "result_ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Рассмотрим длинные сетчатые полосы, в которых один и тот же рисунок отверстий повторяется вдоль длины. Как меняются минимальные размеры обычного и независимого доминирующих множеств, их разность и случаи равенства при увеличении числа повторов?",
+          "meaning": "Статья о рекурсивных перфорированных графах даёт критерий для фиксированной конфигурации. Новая теорема описывает сразу все достаточно длинные повторения: линейный рост с периодической поправкой и периодический закон равенства двух чисел доминирования.",
+          "method": "Построчная динамика превращает допустимые множества в пути конечного графа. Сравнение соседних длин ограниченной граничной поправкой доказывает общий наклон для всех классов длин.",
+          "next": "Авторский аргумент подготовлен; требуется самостоятельная проверка полной теоремы. Произвольные непериодические маски не входят в это утверждение."
+        },
+        "en": {
+          "question": "Consider long grid strips with a fixed pattern of holes repeated along their length. How do the ordinary and independent domination numbers, their difference, and equality cases depend on the number of repetitions?",
+          "meaning": "The recursive-perforated-graphs paper gives a criterion for a fixed configuration. The new theorem describes every sufficiently long repetition: affine growth with periodic correction, and an ultimately periodic equality law for the two domination numbers.",
+          "method": "Row transfer turns selections into finite-graph paths. A bounded boundary change between consecutive lengths proves a common slope across residues.",
+          "next": "The author argument is ready for review; arbitrary aperiodic masks are outside this theorem."
+        },
+        "ref": 0,
+        "result_date": "2026-12-05"
+      },
+      "editorial": {
+        "background": {
+          "en": "The published recursive perforated graphs paper gives a criterion for a fixed mask. The new work concerns a sequence of grids with the same hole motif repeated as length grows: a new result about how the optimum depends on length, not a repetition of the published criterion.",
+          "ru": "В опубликованной статье о рекурсивных перфорированных графах получен критерий для фиксированной маски. Новое исследование рассматривает последовательность сеток, где один и тот же мотив отверстий повторяется с ростом длины. Это новый результат о зависимости оптимума от длины, а не повторение опубликованного критерия."
+        },
+        "ref": 0,
+        "citations": []
+      },
+      "proof_outline": {
+        "ru": [
+          "Каждый ряд выбранных вершин задаётся битовой маской; состояние хранит ещё не покрытые вершины предыдущего ряда. Для независимого доминирования дополнительно запрещается соседство выбранных вершин.",
+          "Префикс, повторяющийся мотив и суффикс становятся переходами конечного графа; каждый путь соответствует одному допустимому множеству, вес равен его размеру.",
+          "Оптимизация длины пути даёт аффинный закон с периодической поправкой для каждого остатка. Сравнение соседних длин с ограниченной граничной ценой выравнивает наклоны.",
+          "Отсюда разность двух чисел либо ограниченно периодична, либо линейно растёт; множество длин с равенством эффективно в конечном счёте периодично. Произвольные меняющиеся маски не охвачены."
+        ],
+        "en": [
+          "Represent selected vertices of each row by a bitmask; the state stores pending uncovered vertices from the previous row. Independence additionally forbids adjacent selections.",
+          "Compile prefix, repeated motif and suffix into a finite graph. Each path corresponds to one feasible set, with weight equal to cardinality.",
+          "Path optimization gives affine laws with periodic corrections on residue classes. Bounded boundary changes between lengths force common slopes.",
+          "The difference of the two numbers is eventually bounded periodic or grows linearly; equality lengths are effectively ultimately periodic. Arbitrarily changing masks are outside scope."
+        ],
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "author_proof",
+        "children": [],
+        "formal": {
+          "ru": "Авторское математическое доказательство в зафиксированном источнике; независимая научная и полная формальная приёмка отдельно.",
+          "en": "Author mathematical proof in the pinned source; independent scientific and full formal acceptance remain separate."
+        }
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "6fb67cc847bd311654f068c1eaeeb497aef002e54525199282367ee6d0520f45",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m17-periodic.md"
+        },
+        {
+          "label": "Published paper statements / Утверждения опубликованной статьи",
+          "sha256": "fd8ed1f9276a900dd4355d92096e856834a6221b890cbb104c3d0d95d4b61878",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/a2ad83d234f328880885bc190789633c2f255726/docs/recursive-perforated-graphs/statements.json"
+        }
+      ]
+    }
+  ]
+}

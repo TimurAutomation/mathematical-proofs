@@ -1,0 +1,150 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m16-games",
+  "seed_order": 26,
+  "revisions": [
+    {
+      "id": "m16-games",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Domination games on Sierpiński graphs",
+          "problem": "Two players alternately select vertices of a Sierpiński graph, each move covering at least one previously uncovered vertex. One minimizes moves and the other maximizes them. Determine optimal lengths for ordinary domination (self and neighbors) and total domination (neighbors only), with either starting player.",
+          "result": "The total-domination game interval [28,29] is unchanged. New admissible strategy continuations and auxiliary support rules were obtained.",
+          "remaining": "Determine which of the two remaining endpoints is attained.",
+          "verification": "New positions were locally reproductioned; auxiliary Lean rules do not constitute a complete proof.",
+          "scope": "Four distinct games; no pooled completion fraction."
+        },
+        "ru": {
+          "title": "Игры доминирования на графах Серпинского",
+          "problem": "Два игрока по очереди выбирают вершины графа Серпинского, каждый ход должен покрывать хотя бы одну ещё не покрытую вершину. Один игрок стремится закончить игру быстрее, другой — затянуть её. Сколько ходов при оптимальной игре, если в обычном варианте вершина покрывает себя и соседей, а в полном — только соседей, и первым может ходить любой игрок?",
+          "result": "Для игры полного доминирования интервал [28,29] не изменился. Найдены новые допустимые продолжения стратегии и вспомогательные правила поддержки.",
+          "remaining": "Нужно решить, какой из двух оставшихся пределов достигается.",
+          "verification": "Новые позиции воспроизведены локально; вспомогательные правила Lean не заменяют полного доказательства.",
+          "scope": "Четыре разные игры; общего процента нет."
+        }
+      },
+      "case_table": {
+        "caption": {
+          "en": "Total-domination game on the studied S₄³ graph",
+          "ru": "Игра полного доминирования на исследуемом графе S₄³"
+        },
+        "columns": [
+          {
+            "en": "Lower",
+            "ru": "Нижняя"
+          },
+          {
+            "en": "Upper",
+            "ru": "Верхняя"
+          },
+          {
+            "en": "Status",
+            "ru": "Состояние"
+          }
+        ],
+        "rows": [
+          {
+            "cells": [
+              {
+                "en": "28",
+                "ru": "28"
+              },
+              {
+                "en": "29",
+                "ru": "29"
+              },
+              {
+                "en": "Open",
+                "ru": "Открыто"
+              }
+            ],
+            "ref": 0
+          }
+        ]
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "en": "3 exact regions",
+          "ru": "3 точные области"
+        },
+        "summary": {
+          "en": "All four games at level 2, all four on S₃³, ordinary S₄³ values exact; general games open.",
+          "ru": "Точны четыре игры уровня 2, четыре числа S₃³ и обычные игры S₄³; общий случай открыт."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m16-level2",
+          "m16-s33",
+          "m16-s43"
+        ],
+        "formal": {
+          "en": "The general original question remains open.",
+          "ru": "Общая исходная задача остаётся открытой."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "This continues the questions of Dravec et al. on ordinary and total domination games on Sierpiński graphs.",
+          "ru": "Продолжение задач Dravec и соавторов об обычной и полной игре доминирования на графах Серпинского."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Dravec et al.",
+            "url": "https://doi.org/10.1017/S0004972726102159"
+          }
+        ]
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Два игрока по очереди выбирают вершины графа Серпинского, каждый ход должен покрывать хотя бы одну ещё не покрытую вершину. Один игрок стремится закончить игру быстрее, другой — затянуть её. Сколько ходов при оптимальной игре, если в обычном варианте вершина покрывает себя и соседей, а в полном — только соседей, и первым может ходить любой игрок?",
+          "meaning": "Установлены точные значения для нескольких семейств и стартов; для оставшейся игры полного доминирования второго игрока известны 28–29 ходов.",
+          "method": "Стратегии проверяются на допустимых позициях и ответах соперника, новые правила поддержки формализованы.",
+          "next": "Нужно решить, какой из двух оставшихся пределов достигается."
+        },
+        "en": {
+          "question": "Two players alternately select vertices of a Sierpiński graph, each move covering at least one previously uncovered vertex. One minimizes moves and the other maximizes them. Determine optimal lengths for ordinary domination (self and neighbors) and total domination (neighbors only), with either starting player.",
+          "meaning": "Exact values for several families and starts; a remaining total domination game has interval 28–29 moves.",
+          "method": "Check strategies against legal positions and replies; auxiliary support rules have been formalized.",
+          "next": "Determine which of the two remaining endpoints is attained."
+        },
+        "ref": 0,
+        "result_date": "2026-12-10",
+        "date_kind": "finding"
+      },
+      "proof_outline": {
+        "ru": [
+          "В рассматриваемой полной игре на S(4,3) один игрок минимизирует число ходов, другой максимизирует; первым ходит Сталлер. Остаются 28 или 29 ходов.",
+          "Для верхней оценки разделяют множество ещё не покрытых вершин на части и проверяют допустимые физические ответы. Сравнение с усиленной игрой корректно только при включении всех исходных ходов.",
+          "Для нижней оценки каждой возможной физической атаке сопоставляется доказанный остающийся трудный набор; их объединение должно выдерживать все допустимые ответы. Это даёт точное правило построения сертификатов.",
+          "Новые вспомогательные правила не изменили интервал 28–29 ходов. Чтобы получить точное значение, необходимо доказать одну из двух границ."
+        ],
+        "en": [
+          "In the total domination game on S(4,3), one player minimizes moves and the other maximizes, with Staller starting. The value is 28 or 29.",
+          "For upper bounds, partition uncovered vertices and check legal physical replies. The refined comparison game must retain every original move.",
+          "For lower bounds, assign a certified surviving hard core to each physical attack; their union must survive every legal reply. This gives an exact certificate construction rule.",
+          "The new auxiliary rules do not change the interval of 28–29 moves. The exact value requires settling one of the two bounds."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "285d0047f0bb6d75f1bc999bfa6c70c83649d4328bf77f4c4254a8d9f5058b4f",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m16-games.md"
+        }
+      ]
+    }
+  ]
+}

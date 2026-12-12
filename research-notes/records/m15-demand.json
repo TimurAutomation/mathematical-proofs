@@ -1,0 +1,214 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m15-demand",
+  "seed_order": 66,
+  "revisions": [
+    {
+      "id": "m15-demand",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Multiple domination on rectangular grids",
+          "problem": "Assign a nonnegative integer weight to each cell of an m×n rectangular grid. Its weight plus those of its side neighbors must total at least q. Find the minimum total weight for arbitrary dimensions and integers q≥3.",
+          "result": "A new construction for m,n≥8 and q=5t, t≥3 improves boundary estimates. For q=20 on a 100×100 square the interval narrows from [40437,40544] to [40437,40488].",
+          "remaining": "A joint explicit law for arbitrary dimensions and demand remains open.",
+          "verification": "Direct reproduction of 675 rectangles passed; no complete formal acceptance.",
+          "scope": "q≥3 remains open in general."
+        },
+        "ru": {
+          "title": "Кратное доминирование на прямоугольных решётках",
+          "problem": "На прямоугольной сетке m×n каждой клетке присваиваем неотрицательный целый вес. В каждой клетке сумма её веса и весов соседей по сторонам должна быть не меньше q. Какова минимальная сумма всех весов для разных размеров и целых q≥3?",
+          "result": "Новая конструкция для m,n≥8 и q=5t, t≥3 улучшает оценки краевого вклада. Для q=20 на квадрате 100×100 интервал сужен с [40437,40544] до [40437,40488].",
+          "remaining": "Общая явная формула для произвольных размеров и спроса остаётся открытой.",
+          "verification": "Прямое воспроизведение 675 прямоугольников прошло; полной формальной приёмки нет.",
+          "scope": "Общий случай q≥3 открыт."
+        }
+      },
+      "case_table": {
+        "caption": {
+          "en": "Example: demand 20 on a 100×100 grid",
+          "ru": "Пример: спрос 20 на решётке 100×100"
+        },
+        "columns": [
+          {
+            "en": "Original",
+            "ru": "Исходный интервал"
+          },
+          {
+            "en": "Before",
+            "ru": "Было"
+          },
+          {
+            "en": "Current",
+            "ru": "Сейчас"
+          }
+        ],
+        "rows": [
+          {
+            "cells": [
+              {
+                "en": "[40000,40544]",
+                "ru": "[40000,40544]"
+              },
+              {
+                "en": "[40437,40544]",
+                "ru": "[40437,40544]"
+              },
+              {
+                "en": "[40437,40488]",
+                "ru": "[40437,40488]"
+              }
+            ],
+            "ref": 0
+          }
+        ]
+      },
+      "article": "grid-domination-parameters",
+      "topic": "integer-demand-domination",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "en": "38 pairs · 14 series",
+          "ru": "38 пар · 14 серий"
+        },
+        "summary": {
+          "en": "Exact formula for every fixed rectangle via active-face thresholds; 38 evaluated dimension pairs, 14 all-length families, five demand-three residue classes. Joint explicit law still open.",
+          "ru": "Точная структурная формула для фиксированного прямоугольника; 38 пар размеров, 14 семейств всех длин, пять классов остатков при спросе 3. Общая явная формула открыта."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m15-active-face",
+          "m15-demand-3x10",
+          "m15-demand-3x11",
+          "m15-demand-3x13",
+          "m15-demand-3x14",
+          "m15-demand-3x15",
+          "m15-demand-3x3",
+          "m15-demand-3x4",
+          "m15-demand-3x5",
+          "m15-demand-3x6",
+          "m15-demand-3x7",
+          "m15-demand-3x8",
+          "m15-demand-3x9",
+          "m15-demand-4x10",
+          "m15-demand-4x11",
+          "m15-demand-4x12",
+          "m15-demand-4x13",
+          "m15-demand-4x14",
+          "m15-demand-4x15",
+          "m15-demand-4x4",
+          "m15-demand-4x5",
+          "m15-demand-4x6",
+          "m15-demand-4x7",
+          "m15-demand-4x8",
+          "m15-demand-4x9",
+          "m15-demand-5x10",
+          "m15-demand-5x12",
+          "m15-demand-5x13",
+          "m15-demand-5x18",
+          "m15-demand-5x5",
+          "m15-demand-5x6",
+          "m15-demand-5x7",
+          "m15-demand-5x9",
+          "m15-demand-6x6",
+          "m15-demand-6x7",
+          "m15-demand-6x8",
+          "m15-demand-7x7",
+          "m15-demand-7x8",
+          "m15-demand-8x8",
+          "m15-folded-width3",
+          "m15-length-3-q10",
+          "m15-length-3-q17",
+          "m15-length-3-q24",
+          "m15-length-3-q3",
+          "m15-length-3-q4",
+          "m15-length-3-q5",
+          "m15-length-3-q6",
+          "m15-length-3-q7",
+          "m15-length-3-q8",
+          "m15-length-3-q9",
+          "m15-length-4-q3",
+          "m15-length-4-q4",
+          "m15-length-4-q5",
+          "m15-length-5-q3",
+          "m15-q3-compatible"
+        ],
+        "formal": {
+          "en": "The general original question remains open.",
+          "ru": "Общая исходная задача остаётся открытой."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Statement 15 of our published v2 paper proves eventual demand scaling for each fixed rectangle, but gives no uniform threshold or exact formula for all sizes and demands. The new work derives explicit formulas for 38 size pairs and new bounds for larger rectangles.",
+          "ru": "Утверждение 15 нашей опубликованной статьи v2 доказывает закономерность масштабирования спроса для каждого фиксированного прямоугольника, но не даёт общего порога или точной формулы для всех размеров и спросов. В новой работе получены явные формулы для 38 пар размеров и новые оценки для больших прямоугольников."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Ли и Лю / Lee–Liu",
+            "url": "https://arxiv.org/abs/2502.00134"
+          }
+        ]
+      },
+      "release_delta": {
+        "baseline_version": "v2",
+        "baseline_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+        "baseline_ref": 1,
+        "result_ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На прямоугольной сетке m×n каждой клетке присваиваем неотрицательный целый вес. В каждой клетке сумма её веса и весов соседей по сторонам должна быть не меньше q. Какова минимальная сумма всех весов для разных размеров и целых q≥3?",
+          "meaning": "Статья Grid Domination Parameters дала общий принцип масштабирования. Новая работа даёт точные формулы для 38 пар размеров при всех q≥3 и новые бесконечные семейства; при q=20 на 100×100 верхняя оценка уменьшена на 56 единиц.",
+          "method": "Используются периодические целочисленные поправки, конечные активные ограничения и совместимые трёхрядные граничные конструкции.",
+          "next": "Общая явная формула для произвольных размеров и спроса остаётся открытой."
+        },
+        "en": {
+          "question": "Assign a nonnegative integer weight to each cell of an m×n rectangular grid. Its weight plus those of its side neighbors must total at least q. Find the minimum total weight for arbitrary dimensions and integers q≥3.",
+          "meaning": "The published Grid Domination Parameters paper gave a scaling principle. The new work gives exact laws for 38 size pairs for all q≥3 and infinite families; at q=20 on 100×100 the upper bound dropped by 56.",
+          "method": "Periodic integer corrections, finite active constraints and compatible three-row boundary constructions are used.",
+          "next": "A joint explicit law for arbitrary dimensions and demand remains open."
+        },
+        "ref": 0,
+        "result_date": "2026-12-10"
+      },
+      "proof_outline": {
+        "ru": [
+          "Для фиксированного прямоугольника берём рациональное оптимальное дробное решение и его двойственное решение. Целое масштабирование даёт допустимый период изменения спроса.",
+          "Разница между весом целого решения и дробным минимумом выражается через остатки на активных ограничениях и веса вне активных столбцов. При ограниченном разрыве возможны лишь конечные наборы таких остатков.",
+          "Для каждого остатка решается точное целочисленное условие и определяется первый допустимый уровень масштабирования. Это даёт явные законы для конкретных размеров, а новые граничные конструкции дают оценки при q=5t.",
+          "В общем случае для 100×100 и q=20 верхняя оценка снижена с 40544 до 40488 при нижней 40437. Точный универсальный закон для всех размеров и спросов остаётся открытым."
+        ],
+        "en": [
+          "For a fixed rectangle, choose rational optimal fractional primal and dual solutions. Integer scaling yields an admissible demand period.",
+          "The gap between an integer solution and fractional optimum is expressed by slacks at active constraints and weights outside active columns. Bounded gap leaves finitely many patterns.",
+          "Solve the exact integer condition for each pattern and determine its first feasible scaling level. This gives explicit laws for specific sizes; new boundary constructions bound q=5t.",
+          "For 100×100 and q=20, the upper bound drops from 40,544 to 40,488 with lower 40,437. A universal explicit law for all dimensions and demands remains open."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "521b8db80b0442759a3314509973af55fa219e21cacf913587cc28e5bf5c9628",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m15-demand.md"
+        },
+        {
+          "label": "Published paper statements / Утверждения опубликованной статьи",
+          "sha256": "cd1ef53a695935b87eefb2805df7eb1eecbb0fd1f615a7c0ea0d93ed950aaf4e",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/a2ad83d234f328880885bc190789633c2f255726/docs/grid-domination-parameters/statements.json"
+        }
+      ]
+    }
+  ]
+}

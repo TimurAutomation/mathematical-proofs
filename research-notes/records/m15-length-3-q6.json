@@ -1,0 +1,54 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m15-length-3-q6",
+  "seed_order": 92,
+  "revisions": [
+    {
+      "id": "m15-length-3-q6",
+      "revision": 1,
+      "date": "2026-12-08",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "All lengths: width 3, demand 6",
+          "problem": "Assign a nonnegative integer weight to each cell of an m×n rectangular grid. Its weight plus those of its side neighbors must total at least q. Find the minimum total weight for arbitrary dimensions and integers q≥3.",
+          "result": "γ(n+3)=γ(n)+13 for n≥27; exact seeds for n=1…29: 6, 12, 15, 20, 24, 28, 33, 37, 42, 46, 50, 55, 59, 64, 68, 72, 76, 81, 85, 89, 94, 98, 102, 107, 111, 116, 120, 124, 128. Original scope n≥3.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "γ(n+3)=γ(n)+13 for n≥27; exact seeds for n=1…29: 6, 12, 15, 20, 24, 28, 33, 37, 42, 46, 50, 55, 59, 64, 68, 72, 76, 81, 85, 89, 94, 98, 102, 107, 111, 116, 120, 124, 128. Original scope n≥3."
+        },
+        "ru": {
+          "title": "Все длины: ширина 3, спрос 6",
+          "problem": "На прямоугольной сетке m×n каждой клетке присваиваем неотрицательный целый вес. В каждой клетке сумма её веса и весов соседей по сторонам должна быть не меньше q. Какова минимальная сумма всех весов для разных размеров и целых q≥3?",
+          "result": "γ(n+3)=γ(n)+13 при n≥27; точные начальные значения n=1…29: 6, 12, 15, 20, 24, 28, 33, 37, 42, 46, 50, 55, 59, 64, 68, 72, 76, 81, 85, 89, 94, 98, 102, 107, 111, 116, 120, 124, 128. Исходная область n≥3.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "γ(n+3)=γ(n)+13 при n≥27; точные начальные значения n=1…29: 6, 12, 15, 20, 24, 28, 33, 37, 42, 46, 50, 55, 59, 64, 68, 72, 76, 81, 85, 89, 94, 98, 102, 107, 111, 116, 120, 124, 128. Исходная область n≥3."
+        }
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "γ(n+3)=γ(n)+13",
+          "ru": "γ(n+3)=γ(n)+13"
+        },
+        "summary": {
+          "en": "All n≥3; recurrence and exact finite seed values.",
+          "ru": "Все n≥3; рекурсия и точные начальные значения."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m15-demand",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "521b8db80b0442759a3314509973af55fa219e21cacf913587cc28e5bf5c9628",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m15-demand.md"
+        }
+      ]
+    }
+  ]
+}

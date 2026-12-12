@@ -1,0 +1,166 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m13-k5",
+  "seed_order": 77,
+  "revisions": [
+    {
+      "id": "m13-k5",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "bounds",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Shell+self domination on the square grid: k=5",
+          "problem": "On the infinite square grid a selected point covers itself and points at exactly five Manhattan steps, not all closer points. What is the minimum density needed to cover every point?",
+          "result": "The interval is unchanged. Adjacent configurations defeat the previous separate bounds; a finite auxiliary argument was checked in Lean.",
+          "remaining": "The exact minimum density remains open. The latest structural finding did not change the bounds.",
+          "verification": "Finite auxiliary cases checked; the complete theorem is not formalized.",
+          "scope": "Square-grid shell+self model."
+        },
+        "ru": {
+          "title": "Доминирование по оболочкам на квадратной решётке: k=5",
+          "problem": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно в пяти шагах по горизонтали и вертикали вместе. Более близкие точки автоматически не покрываются. Какова минимальная плотность выбора, при которой покрыты все точки?",
+          "result": "Исходный интервал не изменился. Найдены соседние конфигурации, которые нельзя покрыть прежними отдельными оценками; конечный вспомогательный аргумент проверен в Lean.",
+          "remaining": "Остаётся доказать точную минимальную плотность. Последнее структурное уточнение не изменило границы.",
+          "verification": "Вспомогательные конечные случаи проверены; полная теорема не формализована.",
+          "scope": "Модель shell+self на квадратной решётке."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "492/9019",
+          "4/69"
+        ],
+        "before": [
+          "11774647684800/211943658326399",
+          "4/69"
+        ],
+        "current": [
+          "11774647684800/211943658326399",
+          "4/69"
+        ]
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "en": "5.56–5.80%",
+          "ru": "5,56–5,80%"
+        },
+        "summary": {
+          "en": "The gap is narrowed and a finite auxiliary argument is checked in Lean.",
+          "ru": "Сужен исходный интервал; вспомогательный конечный аргумент проверен в Lean."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "en": "The general original question remains open.",
+          "ru": "Общая исходная задача остаётся открытой."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Das, Das and Sadhukhan posed the exact-distance problem. Sniper proposed [3/55,4/69]; our subsequent research improved the lower bound. The latest local obstruction leaves the general interval unchanged.",
+          "ru": "Das, Das и Sadhukhan поставили задачу. В Sniper предложен интервал [3/55,4/69]. Наша работа усилила нижнюю оценку; последние структурные ограничения общего интервала не меняют."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Das–Das–Sadhukhan",
+            "url": "https://arxiv.org/abs/2607.29648v2"
+          },
+          {
+            "label": "Sniper",
+            "url": "https://github.com/FlareZ123/sniper/blob/d588f5ae0b0c259c724c996a0280262d09459484/problems/exact-distance-grid-domination/im-results/delta5-component-donation-agent48.md"
+          }
+        ],
+        "baseline": {
+          "ru": "Предложенная оценка Sniper",
+          "en": "Sniper proposed bounds"
+        }
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно в пяти шагах по горизонтали и вертикали вместе. Более близкие точки автоматически не покрываются. Какова минимальная плотность выбора, при которой покрыты все точки?",
+          "meaning": "Новая общая граница не получена. Две соседние неблагоприятные конфигурации показали недостаточность прежних раздельных оценок.",
+          "method": "Совместный анализ областей перекрытия и точная конечная проверка вспомогательных случаев.",
+          "next": "Остаётся доказать точную минимальную плотность. Последнее структурное уточнение не изменило границы."
+        },
+        "en": {
+          "question": "On the infinite square grid a selected point covers itself and points at exactly five Manhattan steps, not all closer points. What is the minimum density needed to cover every point?",
+          "meaning": "No new global endpoint; two adjacent adverse configurations show why separate estimates are insufficient.",
+          "method": "Joint overlap analysis and exact checks of auxiliary finite cases.",
+          "next": "The exact minimum density remains open. The latest structural finding did not change the bounds."
+        },
+        "ref": 0,
+        "result_date": "2026-12-10",
+        "date_kind": "finding"
+      },
+      "proof_outline": {
+        "ru": [
+          "При точном расстоянии пять проверяется, могут ли две соседние неблагоприятные группы одновременно появляться в настоящем покрытии.",
+          "Для 52 оставшихся конфигураций динамически расширяем обязательный ореол. Выбранный свидетель создаёт новые необходимые условия; перебор охватывает все допустимые ветви.",
+          "Все 52 реализованы в буквальных покрытиях 80×80; независимая проверка включает 332 800 условий покрытия. Две соседние группы имеют отрицательный заряд даже без внешней компенсации.",
+          "Проверены 195 конечных случаев в Lean, но глобальная композиция не закрыта. Это опровержение прежнего раздельного метода; интервал остаётся [11774647684800/211943658326399,4/69]."
+        ],
+        "en": [
+          "For exact distance five, ask whether two adjacent adverse groups can occur together in a genuine cover.",
+          "For 52 surviving configurations, dynamically extend the mandatory halo. Each chosen witness creates new necessary constraints; the finite branching covers all permitted cases.",
+          "All 52 occur in literal 80×80 covers, with 332,800 independent receiver checks. Two adjacent groups have negative raw charge even without external compensation.",
+          "195 finite cases pass Lean, but global composition remains open. This refutes the earlier separate-accounting route; the interval is unchanged."
+        ],
+        "ref": 0
+      },
+      "gap_baseline": {
+        "value": [
+          "3/55",
+          "4/69"
+        ],
+        "ref": 0
+      },
+      "comparison_rows": [
+        {
+          "label": {
+            "ru": "Предложенная оценка Sniper",
+            "en": "Sniper proposed bounds"
+          },
+          "kind": "external",
+          "value": [
+            "3/55",
+            "4/69"
+          ],
+          "ref": 0,
+          "links": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "ru": "Наша текущая оценка",
+            "en": "Our current bound"
+          },
+          "kind": "latest",
+          "value": [
+            "11774647684800/211943658326399",
+            "4/69"
+          ],
+          "ref": 0
+        }
+      ],
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "840036aaa68ee8986d546823d54435f57f14eec8b7c01735adea906ea5fa761e",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m13-k5.md"
+        }
+      ]
+    }
+  ]
+}

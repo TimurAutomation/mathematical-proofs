@@ -1,0 +1,140 @@
+{
+  "schema": "portal-research/v1",
+  "id": "c14-b9-square-1le2-ldb",
+  "seed_order": 118,
+  "revisions": [
+    {
+      "id": "c14-b9-square-1le2-ldb",
+      "revision": 1,
+      "date": "2026-12-05",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Type-B locating domination for up to two targets on the square grid",
+          "problem": "On the infinite square grid detectors see side-neighbor cells. There may be zero, one or two targets, all outside detector cells. Recover the entire target set from the union of detector reports. What is the minimum detector density?",
+          "result": "The exact unrestricted minimum is 19/42.",
+          "remaining": "Formal verification is paused.",
+          "verification": "Computer-assisted proof: the lower bound was independently reproductioned and the attaining construction was checked against the original condition.",
+          "scope": "Distinct unions of closed-neighborhood signatures for subsets of noncode vertices of size at most two, including empty.",
+          "method_steps": [
+            "Distinguish signal unions from one or two targets",
+            "Exact certificate for arbitrary codes",
+            "Attaining pattern: 19 of 42 classes"
+          ]
+        },
+        "ru": {
+          "title": "Локализующие коды типа B для двух целей на квадратной решётке",
+          "problem": "На бесконечной квадратной решётке детекторы видят соседние по стороне клетки. Целей может быть ноль, одна или две, и они находятся только в клетках без детекторов. По общему набору сработавших детекторов нужно однозначно восстановить все цели. Какова минимальная плотность детекторов?",
+          "result": "Точный минимум без ограничений на периодичность — 19/42.",
+          "remaining": "Формальная проверка приостановлена.",
+          "verification": "Точное вычислительное доказательство: нижняя оценка проверена независимо, достигающая конструкция проверена на исходном условии.",
+          "scope": "Различные объединения замкнутых сигнатур для подмножеств некодовых вершин размера до двух, включая пустое.",
+          "method_steps": [
+            "Различение объединений сигналов от одной или двух целей",
+            "Точный сертификат для произвольных кодов",
+            "Периодическая конструкция: 19 из 42 классов"
+          ]
+        }
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "19/42 · 45.24%",
+          "ru": "19/42 · 45,24%"
+        },
+        "summary": {
+          "en": "Distinct unions of closed-neighborhood signatures for subsets of noncode vertices of size at most two, including empty.",
+          "ru": "Различные объединения замкнутых сигнатур для подмножеств некодовых вершин размера до двух, включая пустое."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "queued",
+        "children": [],
+        "formal": {
+          "en": "Protected Lean / Comparator verification queued.",
+          "ru": "Защищённая проверка Lean / Comparator: в очереди."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "2/5",
+          "5/11"
+        ],
+        "current": [
+          "19/42",
+          "19/42"
+        ],
+        "before": [
+          "8444445/18666668",
+          "5/11"
+        ]
+      },
+      "editorial": {
+        "background": {
+          "en": "Das, Lehtilä, Nandi and Sen gave [2/5, 5/11]. We improved the construction and proved the exact minimum.",
+          "ru": "Das, Lehtilä, Nandi и Sen получили [2/5, 5/11]. Мы улучшили конструкцию и доказали новый точный минимум."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Das–Lehtilä–Nandi–Sen",
+            "url": "https://doi.org/10.1016/j.disc.2026.115311"
+          }
+        ],
+        "baseline": {
+          "en": "Das–Lehtilä–Nandi–Sen",
+          "ru": "Das–Lehtilä–Nandi–Sen"
+        }
+      },
+      "preparation": {
+        "stage": "lean",
+        "state": "paused",
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной квадратной решётке детекторы видят соседние по стороне клетки. Целей может быть ноль, одна или две, и они находятся только в клетках без детекторов. По общему набору сработавших детекторов нужно однозначно восстановить все цели. Какова минимальная плотность детекторов?",
+          "meaning": "Минимум 19/42; обе границы Das, Lehtilä, Nandi и Sen улучшены.",
+          "method": "Точный сертификат для объединений сигналов и достигающая периодическая схема 19 из 42 классов.",
+          "next": "Формальная проверка приостановлена."
+        },
+        "en": {
+          "question": "On the infinite square grid detectors see side-neighbor cells. There may be zero, one or two targets, all outside detector cells. Recover the entire target set from the union of detector reports. What is the minimum detector density?",
+          "meaning": "The minimum is 19/42; both bounds of Das, Lehtilä, Nandi and Sen are improved.",
+          "method": "An exact certificate for unions of signals and a periodic 19-of-42 construction.",
+          "next": "Formal verification is paused."
+        },
+        "ref": 0,
+        "result_date": "2026-12-05"
+      },
+      "proof_outline": {
+        "ru": [
+          "Рассматриваются только цели вне выбранного множества. Сигнал от одной или двух целей — объединение их наборов детекторов. Совпадение сигналов имеет связный свидетель не более чем из четырёх целей диаметра ≤6.",
+          "В каждом окне 5×5 собираются все 1373 обязательных условия различения, включая положения целей. Доли и противоположные переносы превращаются в точную нижнюю оценку.",
+          "Независимый перебор всех 2²⁵ масок проверяет 9 692 705 допустимых; сумма исправленных зарядов даёт 19/42 без предположения периодичности.",
+          "Периоды (14,0),(8,3) с 19 выбранными классами. 46 491 буквальная сигнатура в локальных областях проверена; лемма о связном свидетеле распространяет проверку на всю плоскость."
+        ],
+        "en": [
+          "Targets lie outside the selected set. The signal from one or two targets is their union of detectors. A collision has a connected witness of at most four targets with diameter ≤6.",
+          "Collect all 1,373 necessary separation conditions in a 5×5 window, including target locations. Shares and opposite transfers yield an exact lower charge.",
+          "Independent enumeration checks 9,692,705 admitted masks among all 2²⁵. Summing corrected charges gives 19/42 without periodicity.",
+          "Periods (14,0),(8,3) select 19 classes. All 46,491 literal local union signatures are checked; the connected-witness lemma extends the check to the plane."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "cd68618f54ec8a29126adaaa3034502b1c847d48679526464d276647cebd5bf7",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/c14-b9-square-1le2-ldb.md"
+        }
+      ]
+    }
+  ]
+}

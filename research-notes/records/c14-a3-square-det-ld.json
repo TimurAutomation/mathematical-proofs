@@ -1,0 +1,140 @@
+{
+  "schema": "portal-research/v1",
+  "id": "c14-a3-square-det-ld",
+  "seed_order": 108,
+  "revisions": [
+    {
+      "id": "c14-a3-square-det-ld",
+      "revision": 1,
+      "date": "2026-12-06",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Error-detecting locating domination on the square lattice",
+          "problem": "On the square grid detectors distinguish a target at their own cell from one at a side-neighbor cell. Target positions must remain distinguishable after one missed report. What is the minimum detector density?",
+          "result": "The exact unrestricted minimum is 40/69.",
+          "remaining": "Formal verification is paused.",
+          "verification": "Computer-assisted proof: the lower bound was independently reproductioned and the attaining construction was checked against the original condition.",
+          "scope": "Ternary detector reports and one false negative.",
+          "method_steps": [
+            "Ternary one-erasure reports",
+            "Exact bound over all admissible 7×7 windows",
+            "Attaining pattern: 40 of 69 classes"
+          ]
+        },
+        "ru": {
+          "title": "Локализующее доминирование с обнаружением ошибок на квадратной решётке",
+          "problem": "На квадратной решётке детекторы различают сигнал о цели в собственной клетке и в соседней по стороне клетке. Нужно различать положения цели даже при потере одного сообщения. Какова минимальная плотность детекторов при таком правиле?",
+          "result": "Точный минимум без ограничений на периодичность — 40/69.",
+          "remaining": "Формальная проверка приостановлена.",
+          "verification": "Точное вычислительное доказательство: нижняя оценка проверена независимо, достигающая конструкция проверена на исходном условии.",
+          "scope": "Троичные сигналы детекторов и один ложноотрицательный сигнал.",
+          "method_steps": [
+            "Троичные сигналы с одним пропуском",
+            "Точная оценка всех допустимых окон 7×7",
+            "Достигающая конструкция: 40 из 69 классов"
+          ]
+        }
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "40/69 · 57.97%",
+          "ru": "40/69 · 57,97%"
+        },
+        "summary": {
+          "en": "Ternary detector reports and one false negative.",
+          "ru": "Троичные сигналы детекторов и один ложноотрицательный сигнал."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "queued",
+        "children": [],
+        "formal": {
+          "en": "Protected Lean / Comparator verification queued.",
+          "ru": "Защищённая проверка Lean / Comparator: в очереди."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "168/295",
+          "7/12"
+        ],
+        "current": [
+          "40/69",
+          "40/69"
+        ],
+        "before": [
+          "1010708041/1744602624",
+          "40/69"
+        ]
+      },
+      "editorial": {
+        "background": {
+          "en": "Tsujimura gave [168/295, 7/12]. We obtained a better construction and a matching lower bound.",
+          "ru": "В работе Цудзимуры исходный интервал — [168/295, 7/12]. Мы получили более плотную достигающую конструкцию и совпадающую нижнюю оценку."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Tsujimura",
+            "url": "https://doi.org/10.5281/zenodo.23978919"
+          }
+        ],
+        "baseline": {
+          "en": "Tsujimura",
+          "ru": "Tsujimura"
+        }
+      },
+      "preparation": {
+        "stage": "lean",
+        "state": "paused",
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На квадратной решётке детекторы различают сигнал о цели в собственной клетке и в соседней по стороне клетке. Нужно различать положения цели даже при потере одного сообщения. Какова минимальная плотность детекторов при таком правиле?",
+          "meaning": "Минимум 40/69. Улучшены обе исходные границы Цудзимуры [168/295,7/12].",
+          "method": "Точные оценки допустимых окон 7×7 и периодическая конструкция 40 из 69 классов.",
+          "next": "Формальная проверка приостановлена."
+        },
+        "en": {
+          "question": "On the square grid detectors distinguish a target at their own cell from one at a side-neighbor cell. Target positions must remain distinguishable after one missed report. What is the minimum detector density?",
+          "meaning": "The minimum is 40/69, improving both endpoints of Tsujimura’s [168/295,7/12].",
+          "method": "Exact local window inequalities and an attaining periodic construction of 40 of 69 classes.",
+          "next": "Formal verification is paused."
+        },
+        "ref": 0,
+        "result_date": "2026-12-06"
+      },
+      "proof_outline": {
+        "ru": [
+          "Исходное условие — различение при одном пропущенном сигнале в квадратной решётке с тернарными сообщениями. Прежний заряд на окне 5×5 имеет точную нижнюю границу.",
+          "Девять окон соединяются в 7×7. Новая таблица направленных разностей общих полос компенсирует недостаточный заряд, не меняя глобальной суммы.",
+          "Независимо проверены 749 718 низких масок и 52 421 120 физических дополнений активных ключей. Все прочие маски уже выше требуемого порога. Суммирование даёт 40/69.",
+          "Периоды (69,0),(36,1) с 40 выбранными классами достигают оценки. Проверены 69 типов цели и 1656 близких пар по исходным сообщениям."
+        ],
+        "en": [
+          "The original ternary one-false-negative square-grid predicate is retained. The previous 5×5 charge has an exact lower bound.",
+          "Nine windows join into 7×7. New signed overlap-strip terms compensate deficient charge without changing the global sum.",
+          "Independent checks cover 749,718 low masks and 52,421,120 physical completions of active keys. All other masks already exceed the required threshold. Summation gives 40/69.",
+          "A period lattice (69,0),(36,1) selects 40 classes. Literal original reports for 69 targets and 1,656 close pairs verify the matching construction."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "cc5a81e955b8082f8bbc9db594617ba3833fd482047ce3782a435fba64f03d8e",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/c14-a3-square-det-ld.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m21-all-divisors",
+  "seed_order": 110,
+  "revisions": [
+    {
+      "id": "m21-all-divisors",
+      "revision": 1,
+      "date": "2026-12-05",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Exact residue-class partitions with any common divisor",
+          "problem": "For every fixed d≥2 and ε>0, can every sufficiently long integer interval be partitioned into disjoint full residue classes with distinct moduli divisible by d, at least two integers per class, and reciprocal-modulus sum at most 1+ε?",
+          "result": "For each d≥2, H with log(H/2)>d and ξ>0, exact partitions exist for every sufficiently large n, with distinct moduli divisible by d and heft ≤1+ξ.",
+          "remaining": "Independently review the full argument and its use of Kahn’s theorem before formalization.",
+          "verification": "Local analytic proof; checked arithmetic lemmas do not constitute a complete Lean proof.",
+          "scope": "Each fixed d and H; no effective numerical threshold."
+        },
+        "ru": {
+          "title": "Точные разбиения на классы вычетов с произвольным общим делителем",
+          "problem": "Для любого фиксированного d≥2 и любого ε>0 можно ли разбить каждый достаточно длинный отрезок целых чисел на полные непересекающиеся классы вычетов с различными модулями, кратными d, не менее чем двумя числами в каждом классе и суммой обратных модулей не больше 1+ε?",
+          "result": "Для каждого d≥2, H с log(H/2)>d и ξ>0 существуют точные разбиения при всех достаточно больших n с различными модулями, кратными d, и весом ≤1+ξ.",
+          "remaining": "Независимо проверить полный аналитический переход и применимость теоремы Kahn; это проверка аргумента, не только переписывание в Lean.",
+          "verification": "Локальное аналитическое доказательство; проверенные арифметические леммы не заменяют полное доказательство Lean.",
+          "scope": "Каждые фиксированные d и H; без эффективного численного порога."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "Any d≥2",
+          "ru": "Любое d≥2"
+        },
+        "summary": {
+          "en": "An author proof of exact partitions with distinct moduli divisible by any fixed d≥2.",
+          "ru": "Авторское доказательство точных разбиений с различными модулями, кратными любому фиксированному d≥2."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "author_proof",
+        "children": [],
+        "formal": {
+          "en": "Mathematical result established; independent full formal acceptance not established here.",
+          "ru": "Математический результат получен; полная независимая формальная приёмка отдельно."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Previous constructions gave near-full packings or exact partitions for individual divisors. Our argument shares a modulus reservoir across all d lanes and completes the covering.",
+          "ru": "Предыдущие конструкции давали почти полное покрытие или точные разбиения для отдельных делителей. Наш аргумент использует общий резерв модулей для всех классов по модулю d и завершает покрытие."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Мейерсон, Пун и Симпсон (2009) / Myerson–Poon–Simpson (2009)",
+            "url": "https://doi.org/10.1016/j.disc.2009.02.002"
+          },
+          {
+            "label": "Kahn (1996)",
+            "url": "https://doi.org/10.1006/jcta.1996.0001"
+          }
+        ]
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Для любого фиксированного d≥2 и любого ε>0 можно ли разбить каждый достаточно длинный отрезок целых чисел на полные непересекающиеся классы вычетов с различными модулями, кратными d, не менее чем двумя числами в каждом классе и суммой обратных модулей не больше 1+ε?",
+          "meaning": "Предложено полное доказательство существования для любого фиксированного d≥2 и достаточно больших длин. Предыдущий подход Sniper оставлял непокрытые точки.",
+          "method": "Дробное покрытие округляется с общей ёмкостью модулей для всех классов по d; специальные резервные группы поглощают оставшиеся точки без повторения модулей.",
+          "next": "Независимо проверить полный аналитический переход и применимость теоремы Kahn; это проверка аргумента, не только переписывание в Lean."
+        },
+        "en": {
+          "question": "For every fixed d≥2 and ε>0, can every sufficiently long integer interval be partitioned into disjoint full residue classes with distinct moduli divisible by d, at least two integers per class, and reciprocal-modulus sum at most 1+ε?",
+          "meaning": "A complete author argument is proposed for every d≥2; the earlier Sniper packing left uncovered points.",
+          "method": "Round a fractional cover with shared modulus capacities and absorb the uncovered points using reserved classes.",
+          "next": "Independently review the full argument and its use of Kahn’s theorem before formalization."
+        },
+        "ref": 0,
+        "result_date": "2026-12-05"
+      },
+      "proof_outline": {
+        "ru": [
+          "Разделить отрезок на d классов по модулю d. Локальный класс с шагом m становится полным исходным классом с шагом dm.",
+          "Назначить дробные веса классам с 2–H точками. Условие log(H/2)>d оставляет общий запас ёмкости модулей во всех d частях.",
+          "Заранее выделить непересекающиеся резервные пары и тройки. После их удаления восстановить точные дробные степени точек спектральным аргументом, не исчерпывая общую ёмкость.",
+          "Теорема Kahn о раскраске даёт почти полное непересекающееся покрытие с различными модулями. Зарезервированные группы поглощают оставшиеся o(n) точек, сохраняя различие модулей.",
+          "При малых параметрах резерва суммарный вес не превышает 1+ξ. Это полный авторский аргумент; проверке подлежит его применение к исходной задаче, в том числе внешняя теорема о раскраске."
+        ],
+        "en": [
+          "Split the interval into d residue lanes; a local step m lifts to a full class of step dm.",
+          "Assign fractional weights to classes of size 2–H. The condition log(H/2)>d leaves shared modulus capacity across all lanes.",
+          "Reserve disjoint pairs and triples, then repair fractional point degrees spectrally without exhausting shared modulus capacity.",
+          "Kahn’s coloring theorem gives an almost-perfect disjoint cover with distinct moduli; reserved gadgets absorb o(n) leftovers.",
+          "Small reserve parameters give heft at most 1+ξ. The author argument, including its use of the coloring theorem, awaits independent review."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "8a2ed8174f0d51bf948fa7e23fccd71f4786665b3dd380500f5c525a5dde5b54",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m21-all-divisors.md"
+        }
+      ]
+    }
+  ]
+}

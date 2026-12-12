@@ -1,0 +1,112 @@
+name: Scientific Portal
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portal-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  validation:
+    name: portal-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Verify scoped public contribution
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git merge-base --is-ancestor "$BASE" "$HEAD_SHA"
+          python -B tools/portal-scope.py --base "$BASE" --head "$HEAD_SHA" --branch "$HEAD_BRANCH"
+          python -B tools/portal-live-pr-qa.py --base "$BASE" --verify-public-bytes
+      - name: Install pinned renderer
+        run: |
+          python -m pip install -r requirements-portal.txt
+          python -B tools/portal-bootstrap.py --inputs "$RUNNER_TEMP/portal-cache"
+      - name: Parallel integration regression
+        run: python -B tools/portal-parallel-qa.py
+      - name: Hydrate exact public sources and build
+        run: |
+          python -B tools/build-portal.py --hydrate --inputs "$RUNNER_TEMP/portal-cache" --source-root "$RUNNER_TEMP/no-local-research" --indexing-profile release
+          python -B tools/portal-release-check.py fingerprint > "$RUNNER_TEMP/portal-first.json"
+      - name: Offline reproducibility and public boundary
+        run: |
+          python -B tools/build-portal.py --offline --inputs "$RUNNER_TEMP/portal-cache" --source-root "$RUNNER_TEMP/no-local-research" --indexing-profile release
+          python -B tools/portal-release-check.py verify --expected "$RUNNER_TEMP/portal-first.json"
+          python -B tools/portal-live-pr-qa-test.py
+          python -B tools/portal-notes-qa.py
+          python -B tools/portal-qa.py --static-only --out "$RUNNER_TEMP/portal-static-qa"
+      - name: Bind deployment to exact combined commit
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: python -B tools/portal-release-check.py stamp --commit "$GITHUB_SHA"
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: docs
+  deploy:
+    name: portal-deploy
+    needs: validation
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PORTAL_PAGES_MODE == 'actions'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check main freshness immediately before deploy
+        id: fresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          actual=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [ "$actual" = "$GITHUB_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "Superseded commit: skip deployment; newer main has its own run."
+          fi
+      - name: Deploy exact tested artifact
+        if: steps.fresh.outputs.current == 'true'
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      - name: Verify deployment identity
+        if: steps.fresh.outputs.current == 'true'
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python - <<'PY'
+          import json, os, time, urllib.request
+          url=os.environ['PAGE_URL'].rstrip('/')+'/deployment.json?sha='+os.environ['GITHUB_SHA']
+          for _ in range(24):
+              try:
+                  with urllib.request.urlopen(url,timeout=10) as r: data=json.load(r)
+                  if data['commit']==os.environ['GITHUB_SHA']: print('Deployed exact commit',data['commit']); break
+              except (OSError,ValueError,KeyError): pass
+              time.sleep(5)
+          else: raise SystemExit('Pages did not return this deployment identity')
+          PY

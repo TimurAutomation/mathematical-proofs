@@ -1,0 +1,325 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m07-hex",
+  "seed_order": 3,
+  "revisions": [
+    {
+      "id": "m07-hex",
+      "revision": 1,
+      "date": "2026-12-11",
+      "state": "bounds",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Identifying codes on the hexagonal lattice",
+          "problem": "Mark vertices in the infinite hexagonal grid. Every vertex must have a nonempty, distinct set of marked vertices among itself and its neighbors. What is the minimum density, including aperiodic codes?",
+          "result": "The lower bound improved to 41.92261218172727%; the upper bound remains 53/126. The new certificate uses joint configuration constraints without clipping strong contributions.",
+          "remaining": "Matching bounds or a stronger estimate remain to be established.",
+          "verification": "The new lower bound was independently reproductioned locally; no formal or external acceptance.",
+          "scope": "Graph-ball liminf, including nonperiodic codes."
+        },
+        "ru": {
+          "title": "Идентифицирующие коды на гексагональной решётке",
+          "problem": "На бесконечной гексагональной решётке отметим часть вершин. Для каждой вершины рассмотрим отмеченные вершины среди неё самой и ближайших соседей. Все такие наборы должны быть непустыми и попарно различными. Какова минимальная плотность отметок, включая непериодические коды?",
+          "result": "Усилена нижняя граница до 41,92261218172727%; верхняя остаётся 53/126. Новый сертификат учитывает совместные ограничения конфигураций без отсечения сильных вкладов.",
+          "remaining": "Остаётся доказать совпадение границ или получить более сильную оценку.",
+          "verification": "Новый нижний предел независимо воспроизведён внутри проекта; формальной или внешней приёмки нет.",
+          "scope": "Liminf по шарам графа, включая непериодические коды."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "1427623/3410330",
+          "53/126"
+        ],
+        "before": [
+          "577154216619601/1376713800000000",
+          "53/126"
+        ],
+        "current": [
+          "1385170529343169/3304113120000000",
+          "53/126"
+        ]
+      },
+      "article": "identifying-codes",
+      "topic": "hexagonal-grid",
+      "pilot": {
+        "documented_from": "2026-11-29",
+        "stage_since": "2026-11-29",
+        "text": {
+          "ru": {
+            "prior": "Tsujimura получил нижнюю границу 1427623/3410330, Salo и Törmä — верхнюю 53/126. В нашей статье от 29 ноября нижняя составляла 41094989009/98155651209.",
+            "contribution": "Усилена нижняя граница до 41,92261218172727%; верхняя остаётся 53/126. Новый сертификат учитывает совместные ограничения конфигураций без отсечения сильных вкладов.",
+            "difficulty": "Необходим глобальный сертификат, закрывающий оставшийся интервал, либо новая верхняя конструкция.",
+            "verification": "Новый нижний предел независимо воспроизведён внутри проекта; формальной или внешней приёмки нет.",
+            "scope": "Обычные идентифицирующие коды радиуса 1 на бесконечной гексагональной решётке 6³. Рассматривается нижняя предельная плотность по шарам графа, включая непериодические коды.",
+            "summary": "Усилена нижняя граница до 41,92261218172727%; верхняя остаётся 53/126. Новый сертификат учитывает совместные ограничения конфигураций без отсечения сильных вкладов.",
+            "bottleneck": "Необходим глобальный сертификат, закрывающий оставшийся интервал, либо новая верхняя конструкция.",
+            "method": "Начали с локальной оценки числа выбранных вершин. Проверяли не только отдельные окрестности, но и допустимость их объединения: совпадают ли метки общих вершин и выполнены ли условия различимости в общей области.",
+            "method_steps": [
+              "Начали с локальной оценки числа выбранных вершин. Проверяли не только отдельные окрестности, но и допустимость их объединения: совпадают ли метки общих вершин и выполнены ли условия различимости в общей области.",
+              "7 декабря усилили оценку за счёт точных ограничений на соседние конфигурации и перераспределения локальных вкладов. При усреднении по бесконечной решётке поправки взаимно уничтожаются, поэтому они повышают нижнюю оценку, не меняя исходную задачу.",
+              "Усилена нижняя граница до 41,92261218172727%; верхняя остаётся 53/126. Новый сертификат учитывает совместные ограничения конфигураций без отсечения сильных вкладов."
+            ],
+            "method_titles": [
+              "Совместимость соседних областей",
+              "Усиление локальных оценок",
+              "Ограничения для минимизирующих кодов"
+            ],
+            "publication_next": "Новый нижний предел независимо воспроизведён внутри проекта; формальной или внешней приёмки нет."
+          },
+          "en": {
+            "prior": "Tsujimura obtained 1427623/3410330 as a lower bound; Salo and Törmä gave 53/126 as an upper bound. Our 29 November paper gave lower 41094989009/98155651209.",
+            "contribution": "The lower bound improved to 41.92261218172727%; the upper bound remains 53/126. The new certificate uses joint configuration constraints without clipping strong contributions.",
+            "difficulty": "A global certificate closing the remaining interval, or a stronger upper construction, is still needed.",
+            "verification": "The new lower bound was independently reproductioned locally; no formal or external acceptance.",
+            "scope": "Ordinary radius-one identifying codes on the infinite hexagonal lattice 6³, lower limiting graph-ball density, including aperiodic codes.",
+            "summary": "The lower bound improved to 41.92261218172727%; the upper bound remains 53/126. The new certificate uses joint configuration constraints without clipping strong contributions.",
+            "bottleneck": "A global certificate closing the remaining interval, or a stronger upper construction, is still needed.",
+            "method": "We began with local bounds on the number of selected vertices. We checked not only individual neighborhoods but also whether their union is admissible: shared labels must agree and the distinguishing conditions must hold throughout the union.",
+            "method_steps": [
+              "We began with local bounds on the number of selected vertices. We checked not only individual neighborhoods but also whether their union is admissible: shared labels must agree and the distinguishing conditions must hold throughout the union.",
+              "On 7 December we strengthened the bound through exact constraints on neighboring configurations and redistribution of local contributions. The corrections cancel under infinite-lattice averaging, strengthening the lower bound without changing the original problem.",
+              "The lower bound improved to 41.92261218172727%; the upper bound remains 53/126. The new certificate uses joint configuration constraints without clipping strong contributions."
+            ],
+            "method_titles": [
+              "Compatibility of neighboring regions",
+              "Stronger local bounds",
+              "Constraints on minimizing codes"
+            ],
+            "publication_next": "The new lower bound was independently reproductioned locally; no formal or external acceptance."
+          }
+        },
+        "literature": [
+          {
+            "label": "Tsujimura — Zenodo 24136377",
+            "url": "https://doi.org/10.5281/zenodo.24136377"
+          },
+          {
+            "label": "Salo–Törmä — Fundamenta Informatica",
+            "url": "https://doi.org/10.3233/FI-242186"
+          }
+        ],
+        "comparisons": [
+          {
+            "label": {
+              "ru": "Внешние работы",
+              "en": "Prior work"
+            },
+            "before": [
+              "1427623/3410330",
+              "53/126"
+            ],
+            "after": [
+              "1385170529343169/3304113120000000",
+              "53/126"
+            ],
+            "ref": 0
+          },
+          {
+            "label": {
+              "ru": "Наша статья · 29.11",
+              "en": "Our paper · 29 Nov"
+            },
+            "before": [
+              "41094989009/98155651209",
+              "53/126"
+            ],
+            "after": [
+              "1385170529343169/3304113120000000",
+              "53/126"
+            ],
+            "ref": 0
+          }
+        ],
+        "timeline": [
+          {
+            "date": "2026-12-11",
+            "kind": "bounds",
+            "title": {
+              "ru": "Научное обновление",
+              "en": "Research update"
+            },
+            "body": {
+              "ru": "Усилена нижняя граница до 41,92261218172727%; верхняя остаётся 53/126. Новый сертификат учитывает совместные ограничения конфигураций без отсечения сильных вкладов.",
+              "en": "The lower bound improved to 41.92261218172727%; the upper bound remains 53/126. The new certificate uses joint configuration constraints without clipping strong contributions."
+            },
+            "ref": 0
+          }
+        ],
+        "baseline_ref": 0,
+        "current_ref": 0,
+        "stage_ref": 0,
+        "trajectory": [
+          {
+            "label": {
+              "ru": "Плотность",
+              "en": "Density"
+            },
+            "steps": [
+              {
+                "kind": "external",
+                "label": {
+                  "ru": "Внешние работы",
+                  "en": "Prior work"
+                },
+                "date": null,
+                "value": [
+                  "1427623/3410330",
+                  "53/126"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "own",
+                "label": {
+                  "ru": "Наша статья",
+                  "en": "Our paper"
+                },
+                "date": "2026-11-29",
+                "value": [
+                  "41094989009/98155651209",
+                  "53/126"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "own",
+                "label": {
+                  "ru": "Наше усиление",
+                  "en": "Our improvement"
+                },
+                "date": "2026-12-07",
+                "value": [
+                  "69240737639791441/165205656000000000",
+                  "53/126"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "own",
+                "label": {
+                  "ru": "Наше последнее усиление",
+                  "en": "Our latest improvement"
+                },
+                "date": "2026-12-10",
+                "value": [
+                  "577154216619601/1376713800000000",
+                  "53/126"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "latest",
+                "label": {
+                  "ru": "Новая нижняя оценка",
+                  "en": "New lower bound"
+                },
+                "date": "2026-12-11",
+                "value": [
+                  "1385170529343169/3304113120000000",
+                  "53/126"
+                ],
+                "ref": 0
+              }
+            ]
+          }
+        ]
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "en": "41.92–42.06%",
+          "ru": "41,92–42,06%"
+        },
+        "summary": {
+          "en": "The lower bound for arbitrary identifying codes is stronger; the optimum is still open.",
+          "ru": "Усилена нижняя граница для произвольных кодов. Точный минимум открыт."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "en": "The general original question remains open.",
+          "ru": "Общая исходная задача остаётся открытой."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Tsujimura obtained 1427623/3410330 as a lower bound; Salo and Törmä gave 53/126 as an upper bound. Our 29 November paper gave lower 41094989009/98155651209.",
+          "ru": "Tsujimura получил нижнюю границу 1427623/3410330, Salo и Törmä — верхнюю 53/126. В нашей статье от 29 ноября нижняя составляла 41094989009/98155651209."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Цудзимура — 11.11.2026 / Tsujimura — 11 Nov 2026",
+            "url": "https://doi.org/10.5281/zenodo.24136377"
+          },
+          {
+            "label": "Сало и Тёрмя (2024) / Salo–Törmä (2024)",
+            "url": "https://doi.org/10.3233/FI-242186"
+          }
+        ],
+        "baseline": {
+          "en": "Tsujimura; Salo–Törmä",
+          "ru": "Tsujimura; Salo–Törmä"
+        }
+      },
+      "release_delta": {
+        "baseline_version": "1.0.0",
+        "baseline_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+        "baseline_ref": 1,
+        "result_ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной гексагональной решётке отметим часть вершин. Для каждой вершины рассмотрим отмеченные вершины среди неё самой и ближайших соседей. Все такие наборы должны быть непустыми и попарно различными. Какова минимальная плотность отметок, включая непериодические коды?",
+          "meaning": "Новая нижняя оценка выше оценки нашей опубликованной статьи. Минимум всё ещё лежит между нижней и верхней границами; новая работа исключает ещё часть возможных значений.",
+          "method": "Общий бюджет локальных зарядов учитывает совместимые конфигурации; новый точный сертификат новая оценка проверен отдельным вычислением.",
+          "next": "Остаётся доказать совпадение границ или получить более сильную оценку."
+        },
+        "en": {
+          "question": "Mark vertices in the infinite hexagonal grid. Every vertex must have a nonempty, distinct set of marked vertices among itself and its neighbors. What is the minimum density, including aperiodic codes?",
+          "meaning": "The new lower bound improves the bound in our published article. The exact minimum is still between two endpoints.",
+          "method": "The the new bound exact certificate uses a joint budget of local charges and was reproductioned computationally.",
+          "next": "Matching bounds or a stronger estimate remain to be established."
+        },
+        "ref": 0,
+        "result_date": "2026-12-11"
+      },
+      "proof_outline": {
+        "ru": [
+          "Проверяются необходимые условия идентифицирующего кода в области из 96 вершин и её соседней области: 894 условия, включая 738 касающихся ядра.",
+          "Две разные дополнительные паритетные системы дают 40 и 12 проверенных противоречий. Их нельзя объявлять безусловными: без дополнительных условий новых исключений нет. Совместные допустимые исключения используются в соответствующем заряде.",
+          "Полная глобальная оценка строится с сохранением больших положительных зарядов, без прежнего искусственного ограничения. Точный новый нижний предел новая оценка независимо вычислительно воспроизведён.",
+          "Новая нижняя оценка составляет около 41,922612%; известная верхняя оценка 53/126 остаётся прежней. Разрыв сохраняется."
+        ],
+        "en": [
+          "Check original necessary identifying-code conditions on a joint the 96-vertex region chart and touching halo: 894 conditions, 738 touching the core.",
+          "Two additional parity laws yield 40 and 12 verified contradictions. They are conditional, not unconditional; no new unconditional exclusions. Only compatible exclusions enter the corresponding charge.",
+          "The global estimate retains high positive contributions rather than clipping them. The exact new lower bound the new bound has a separate computational reproduction.",
+          "The new lower bound is approximately 41.922612%; the known upper bound 53/126 is unchanged. The gap remains open."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "af13be452b11420e7e61d0d05139e031ec56dd254ec49a4681ec0ead20370c1f",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m07-hex.md"
+        },
+        {
+          "label": "Published paper statements / Утверждения опубликованной статьи",
+          "sha256": "11f69e727265e75ff6d6ad89e7ed678a5ec43b5be4fbb456a65d320badc57b3a",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/a2ad83d234f328880885bc190789633c2f255726/docs/identifying-codes/statements.json"
+        }
+      ]
+    }
+  ]
+}
