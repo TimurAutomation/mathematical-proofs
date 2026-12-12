@@ -1,0 +1,226 @@
+{
+  "schema": "portal-publication/v1",
+  "slug": "optimal-periodic-domination",
+  "order": 100,
+  "catalogue_order": 100,
+  "config": {
+    "w": "optimal-periodic-domination",
+    "repo": "optimal-periodic-domination",
+    "first": "2026-12-12",
+    "rev": "2026-12-12",
+    "version": "v1",
+    "tag": "v1",
+    "reader": "README.md",
+    "pdfs": {
+      "Article.en.pdf": "Article.en.pdf"
+    },
+    "english_only": true,
+    "languages": [
+      "en"
+    ],
+    "statement_count": 3,
+    "reference_count": 5,
+    "msc": [
+      "05C69",
+      "05A15",
+      "68Q45"
+    ],
+    "manuscript_source": "Article.en.tex",
+    "discipline": "Graph theory · Domination",
+    "summary": "Effective regular languages for minimum-weight accepting edge words, rational minimum-set counts at fixed strip width, exact width-four series, and common affine slopes and ultimately periodic equality sets for fixed repeated framed masks. A width-only closed classification and arbitrary nonperiodic masks remain open.",
+    "evidence_text": "Two theorems and one corollary, with exact finite-automaton and periodicity arguments and both generating-function checks reproduced. The full geometric recurrence checker and its inputs are included; not all large computations were rerun. No complete formal machine verification or independent human peer review is claimed.",
+    "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
+    "rights_text": "Original article and scientific material: CC BY 4.0; original supporting code: Apache-2.0, to the extent rights are held. Third-party terms are retained.",
+    "evidence_docs": [
+      [
+        "REPRODUCIBILITY.md",
+        "Reproduction and verification"
+      ],
+      [
+        "proof-material/README.md",
+        "Computational proof material"
+      ]
+    ],
+    "related": [
+      [
+        "https://doi.org/10.5281/zenodo.24794960",
+        "Domination and Enumeration in Perforated Block Grids"
+      ],
+      [
+        "https://doi.org/10.5281/zenodo.25027697",
+        "Domination in Perforated and Recursive Graphs"
+      ]
+    ],
+    "related_text": "Two distinct earlier works supply finite-mask and fixed-corner results; the article establishes the new all-length and periodic results.",
+    "pdf_note": "This page contains the principal statements and a guide to their scope. The English PDF contains the full mathematical proofs and supporting lemmas; this is not a separate publication.",
+    "change_text": "Initial article version.",
+    "public": "2026-12-12",
+    "ref": "e8834dc26e4a5371d6f5fad6c404bff4136a511c",
+    "history": [
+      [
+        "v1",
+        "2026-12-12",
+        "v1"
+      ]
+    ]
+  },
+  "catalogue": {
+    "id": "optimal-periodic-domination",
+    "repository": "https://github.com/TimurAutomation/optimal-periodic-domination",
+    "release": "v1",
+    "doi": null,
+    "landing_url": "https://timurautomation.github.io/mathematical-proofs/optimal-periodic-domination/",
+    "current_publication": {
+      "version": "v1",
+      "release_tag": "v1",
+      "release_url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/tag/v1",
+      "source_commit": "e8834dc26e4a5371d6f5fad6c404bff4136a511c",
+      "doi": null,
+      "doi_status": "not_established",
+      "release_status": "release",
+      "first_manuscript_date": "2026-12-12",
+      "first_public_article_date": "2026-12-12",
+      "revision_date": "2026-12-12",
+      "publication_status": "github_public",
+      "landing_url": "https://timurautomation.github.io/mathematical-proofs/optimal-periodic-domination/",
+      "peer_review_status": "independent_peer_review_not_established",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 69521,
+          "sha256": "8eff4d679efe46df60858bbdadc9f775d9e5e4e697beec4eab66025e88d2d18c",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 21666,
+          "sha256": "1dd690a798226433ed86f6d6e608f0087a88194760d5cf19e006b9037c8c2937",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/Article.en.tex"
+        },
+        {
+          "name": "citation.bib",
+          "size": 262,
+          "sha256": "dd6caf8539e2e9d1c99214567a333d926937d577c5ca4a004585316d9e2f5802",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/citation.bib"
+        },
+        {
+          "name": "CITATION.cff",
+          "size": 1196,
+          "sha256": "8b69132df8aeeb6d4ea22e2d4e4a8e019dab214848e7c105b9a2e651566872fc",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/CITATION.cff"
+        },
+        {
+          "name": "codemeta.json",
+          "size": 1397,
+          "sha256": "445e8dd66f3224ee16acad7744f694552aa50aaa5f35bfdac04862583be0190e",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/codemeta.json"
+        },
+        {
+          "name": "LICENSING.md",
+          "size": 751,
+          "sha256": "a1c6447811228669b08daed1b1b52cdb0a998adb56214a0c41bfc39e0d444086",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/LICENSING.md"
+        },
+        {
+          "name": "Proof-Material.zip",
+          "size": 89850,
+          "sha256": "c4523413cbaa8d76b612e912a7d8e9402a4eafc0d88047aa32004b51b0ae58fe",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/Proof-Material.zip"
+        },
+        {
+          "name": "README.md",
+          "size": 6920,
+          "sha256": "6ea623115eae5c6ea6724468f709d9873c21ce3b5e140d9795bd7e5f32502dc3",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/README.md"
+        },
+        {
+          "name": "REPRODUCIBILITY.md",
+          "size": 1039,
+          "sha256": "7d77695c9efa70e9d9e646971252485235ed343a9d1fa810afce64089c40f5fb",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/REPRODUCIBILITY.md"
+        }
+      ],
+      "landing_status": "local_candidate_not_deployed",
+      "release_published_at": "2026-12-12T10:48:44Z"
+    },
+    "historical_catalogue_record": {
+      "initial_release": true,
+      "release_scope": "Initial public article and supporting proof material."
+    },
+    "previous_publications": []
+  },
+  "history": [
+    {
+      "tag": "v1",
+      "published_at": "2026-12-12T10:48:44Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/tag/v1",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 69521,
+          "digest": "sha256:8eff4d679efe46df60858bbdadc9f775d9e5e4e697beec4eab66025e88d2d18c",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 21666,
+          "digest": "sha256:1dd690a798226433ed86f6d6e608f0087a88194760d5cf19e006b9037c8c2937",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/Article.en.tex"
+        },
+        {
+          "name": "citation.bib",
+          "size": 262,
+          "digest": "sha256:dd6caf8539e2e9d1c99214567a333d926937d577c5ca4a004585316d9e2f5802",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/citation.bib"
+        },
+        {
+          "name": "CITATION.cff",
+          "size": 1196,
+          "digest": "sha256:8b69132df8aeeb6d4ea22e2d4e4a8e019dab214848e7c105b9a2e651566872fc",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/CITATION.cff"
+        },
+        {
+          "name": "codemeta.json",
+          "size": 1397,
+          "digest": "sha256:445e8dd66f3224ee16acad7744f694552aa50aaa5f35bfdac04862583be0190e",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/codemeta.json"
+        },
+        {
+          "name": "LICENSING.md",
+          "size": 751,
+          "digest": "sha256:a1c6447811228669b08daed1b1b52cdb0a998adb56214a0c41bfc39e0d444086",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/LICENSING.md"
+        },
+        {
+          "name": "Proof-Material.zip",
+          "size": 89850,
+          "digest": "sha256:c4523413cbaa8d76b612e912a7d8e9402a4eafc0d88047aa32004b51b0ae58fe",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/Proof-Material.zip"
+        },
+        {
+          "name": "README.md",
+          "size": 6920,
+          "digest": "sha256:6ea623115eae5c6ea6724468f709d9873c21ce3b5e140d9795bd7e5f32502dc3",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/README.md"
+        },
+        {
+          "name": "REPRODUCIBILITY.md",
+          "size": 1039,
+          "digest": "sha256:7d77695c9efa70e9d9e646971252485235ed343a9d1fa810afce64089c40f5fb",
+          "url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/download/v1/REPRODUCIBILITY.md"
+        }
+      ]
+    }
+  ],
+  "registration": null,
+  "status": {
+    "tag": "v1",
+    "version": "v1",
+    "verification": "computational",
+    "development": "in_progress",
+    "basis": "Two theorems and one corollary, with exact finite-automaton and periodicity arguments and both generating-function checks reproduced. The full geometric recurrence checker and its inputs are included; not all large computations were rerun. No complete formal machine verification or independent human peer review is claimed.",
+    "publication_profile": "SHORT"
+  },
+  "topics": null
+}
