@@ -112,7 +112,9 @@ assert (D/'repository-references.md').read_text(encoding='utf8')=='# Current pub
 assert (D/'research-overview.svg').read_bytes()==(G/'assets/research-overview.svg').read_bytes()
 print('REPOSITORY_CATALOGUE_PROJECTIONS PASS',flush=True)
 # Exercise concurrent local review on the actual native build, never on fake science.
-__import__('importlib').import_module('portal-shared-preview-qa').run(G)
+if m['discovery']['indexing']=='release_primary_indexable' and (G/'.git').exists():
+ __import__('importlib').import_module('portal-shared-preview-qa').run(G)
+else:print('Shared-server integration regression requires a native release build in a Git checkout; run separately',flush=True)
 # All localized homepages must show newest first by first public article date.
 works=json.loads((D/'research-index.json').read_bytes())['works']
 expected_order=[w['id'] for w in sorted(works,key=lambda w:w['work']['datePublished'],reverse=True)]
