@@ -23,7 +23,7 @@ def allowed(kind,slug,path,status,bootstrap=False):
     if path.startswith('docs/'):
         return path in {'docs/portal.css','docs/portal.js','docs/reading-design.css','docs/style.css','docs/theme-init.js','docs/.nojekyll'} or (bootstrap and path in {'docs/sitemap.xml','docs/topics.json'})
     if bootstrap and (path.startswith('publications/') or path.startswith('research-notes/records/') or path in GENERATED):return status in ('A','M')
-    if path in GENERATED:return path=='README.md'
+    if path in GENERATED:return path in {'README.md','RESEARCH-INDEX.md'}
     if path.startswith('research-notes/') or path.startswith('publications/'):return False
     return path.startswith(('tools/','.github/','portal-source/')) or path in {'CONTRIBUTING.md','.gitignore','requirements-portal.txt'}
 def delta(base,head):
@@ -98,6 +98,15 @@ def check(base,head,branch):
                 check_article_topics(works[k])
         for k in set(records)-set(orec):require(records[k]['seed_order'] is None,'new note must not claim migration order')
         if kind!='portal':require(meta==om,'global catalogue metadata changed')
+    # Root Markdown sources are stable navigation templates, not a second
+    # mutable catalogue. Only the native build fills their generated blocks.
+    if not bootstrap:
+        nav={'README.md':{'current-publications':'[Current cumulative publication table](https://timurautomation.github.io/mathematical-proofs/repository-index.md)','current-summaries':'[Current abstracts and results](https://timurautomation.github.io/mathematical-proofs/repository-index.md)'},'RESEARCH-INDEX.md':{'current-publications':'[Current version and DOI index](https://timurautomation.github.io/mathematical-proofs/repository-references.md)'}}
+        for path,blocks in nav.items():
+            raw=git('show',head+':'+path).decode('utf8')
+            for name,expected in blocks.items():
+                a='<!-- '+name+':start -->';b='<!-- '+name+':end -->'
+                require(raw.count(a)==raw.count(b)==1 and raw.split(a,1)[1].split(b,1)[0].strip()==expected,'committed catalogue navigation drift: '+path)
     for status,path in changes:
         if status!='D' and (path.startswith('research-notes/') or path.startswith('publications/')):
             raw=git('show',head+':'+path).decode('utf8')
