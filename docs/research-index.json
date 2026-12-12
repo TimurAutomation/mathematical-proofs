@@ -582,8 +582,8 @@
         },
         "url": "https://timurautomation.github.io/mathematical-proofs/myerson/",
         "datePublished": "2026-12-03",
-        "dateModified": "2026-12-08",
-        "version": "1.0.3",
+        "dateModified": "2026-12-12",
+        "version": "4",
         "abstract": "For a semi-magic matrix over the three-element field $\\mathbb{F}_3$, all row and column sums have a common value. Let $\\beta(A)$ denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is $A$. We determine the worst-case value $\\beta(n,3)$ exactly for every order $n\\ge6$:\n\n\n$$\\beta(n,3)=\\left\\lceil\\frac{4n}{3}\\right\\rceil.$$\n\n\nExplicit extremal matrices attain the bound. The upper bound follows from a reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement establishes the remaining cut inequalities, including the exceptional finite cases. This result improves the earlier general bound $2n$ and answers Myerson's question: $\\beta(A)\\le\\lceil 3n/2\\rceil$ in every positive order.",
         "inLanguage": "en",
         "isAccessibleForFree": true,
@@ -641,15 +641,6 @@
             "url": "https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf"
           }
         ],
-        "identifier": {
-          "@type": "PropertyValue",
-          "propertyID": "DOI",
-          "value": "10.5281/zenodo.24794302"
-        },
-        "sameAs": [
-          "https://doi.org/10.5281/zenodo.24794302",
-          "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3"
-        ],
         "keywords": [
           "semi-magic matrices",
           "permutation matrix decomposition",
@@ -681,17 +672,11 @@
       },
       "status": "preprint",
       "manuscript_date": "2026-12-03",
-      "release_published_at": "2026-12-08T01:40:08Z",
+      "release_published_at": "2026-12-11T23:52:55Z",
       "first_release_published_at": "2026-12-03T14:16:29Z",
       "first_work_published_at": "2026-12-03T14:16:29Z",
-      "version": "1.0.3",
-      "doi": {
-        "value": "10.5281/zenodo.24794302",
-        "status": "registered_findable",
-        "registered_utc": "2026-12-08T05:13:12.000Z",
-        "concept_doi": "10.5281/zenodo.24794301",
-        "url": "https://doi.org/10.5281/zenodo.24794302"
-      },
+      "version": "4",
+      "doi": null,
       "abstracts": {
         "en": "For a semi-magic matrix over the three-element field $\\mathbb{F}_3$, all row and column sums have a common value. Let $\\beta(A)$ denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is $A$. We determine the worst-case value $\\beta(n,3)$ exactly for every order $n\\ge6$:\n\n\n$$\\beta(n,3)=\\left\\lceil\\frac{4n}{3}\\right\\rceil.$$\n\n\nExplicit extremal matrices attain the bound. The upper bound follows from a reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement establishes the remaining cut inequalities, including the exceptional finite cases. This result improves the earlier general bound $2n$ and answers Myerson's question: $\\beta(A)\\le\\lceil 3n/2\\rceil$ in every positive order.",
         "ru": "У полумагической матрицы над полем из трёх элементов $\\mathbb{F}_3$ суммы всех строк и столбцов равны одному и тому же элементу поля. Через $\\beta(A)$ обозначим наименьшее число различных перестановочных матриц с ненулевыми коэффициентами, линейная комбинация которых равна $A$. Находим точное максимальное значение $\\beta(n,3)$ по всем таким матрицам для каждого порядка $n\\ge6$:\n\n\n$$\\beta(n,3)=\\left\\lceil\\frac{4n}{3}\\right\\rceil.$$\n\n\nЯвно построенные экстремальные матрицы достигают этой границы. Верхняя оценка получается переходом к знаковым спискам перестановок и целочисленным подъёмам с последующим применением целочисленных потоков в двудольных сетях и округления по категориям. В исключительных случаях дефицитный разрез выделяет конфигурацию повторяющихся строк; изменение числа слагаемых каждого знака и распределение сбалансированных поправок позволяют построить допустимый фактор. В математическом приложении доказаны оставшиеся неравенства разрезов, включая исключительные конечные случаи. Результат улучшает прежнюю общую оценку $2n$ и отвечает на вопрос Мейерсона: $\\beta(A)\\le\\lceil 3n/2\\rceil$ для каждого положительного порядка."
@@ -700,11 +685,11 @@
       "abstract_sources": {
         "en": {
           "path": "article.tex",
-          "commit": "d5090e95d5479057b20c24ab39fd340489c92ac3"
+          "commit": "a38caf897ebb48dd578560800a629def27c999d4"
         },
         "ru": {
           "path": "translations/article.ru.tex",
-          "commit": "d5090e95d5479057b20c24ab39fd340489c92ac3"
+          "commit": "a38caf897ebb48dd578560800a629def27c999d4"
         }
       },
       "keywords": {
@@ -813,33 +798,33 @@
         "zh-Hant": "https://timurautomation.github.io/mathematical-proofs/zh-Hant/myerson/"
       },
       "repository": "https://github.com/TimurAutomation/myerson-permutation-matrix-support",
-      "release": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3",
+      "release": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4",
       "pdfs": [
         {
           "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.en.pdf",
-          "sha256": "5c04a3e30e50c254ca2b250a3d07880e3dc570c9dd6fe38211b1e2f12b91dbfa",
-          "bytes": 133911,
+          "sha256": "e139ce1cbf18943a7148296b25e94c4965f4c4e61f2700e8d16fe661d1033345",
+          "bytes": 133982,
           "language": "en",
           "role": "article"
         },
         {
           "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.pdf",
-          "sha256": "4fb9dde6f4864f4a1ea7cfa8fdde05b8f62ab5f357da9949e97ae51691c47a83",
-          "bytes": 212266,
+          "sha256": "23b6003c0adda171a01a9cad3c3356d71005fafe1161558fdebc14ec984a9cb6",
+          "bytes": 212305,
           "language": "ru",
           "role": "article"
         },
         {
           "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.pdf",
-          "sha256": "d474cf42fa9d659d4cf54363674339c82d423f55eb57be5de8d7511ec0fb23ac",
-          "bytes": 317807,
+          "sha256": "cd62eba78e35dffc339c27c4c82b5f8e046fe5e31a2b42f60af4a8a480a124bd",
+          "bytes": 317931,
           "language": "en",
           "role": "supplement"
         },
         {
           "url": "https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.pdf",
-          "sha256": "ac696341db30da5bff56cfad6dd3d03f33e3f93814629adbeb67c4cc7158616a",
-          "bytes": 406230,
+          "sha256": "f1aaa3d164875d0eeca40f824547bc79f331831f0774f37a23413b3290ffde53",
+          "bytes": 407426,
           "language": "ru",
           "role": "supplement"
         }
@@ -851,9 +836,9 @@
             "role": "article_source",
             "language": "en",
             "media_type": "application/x-tex",
-            "sha256": "697b26259acc80bd1bb710f6d2ae7fb5ccf8e41b7189acc1d37f79715464b9c5",
-            "bytes": 47928,
-            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "sha256": "18d1cb518dcfd23f63d12c307589e1e6b2a8434002c87bf70aa048a46003bb9c",
+            "bytes": 47955,
+            "source_commit": "a38caf897ebb48dd578560800a629def27c999d4",
             "source_path": "article.tex",
             "license": "https://creativecommons.org/licenses/by/4.0/"
           },
@@ -862,9 +847,9 @@
             "role": "article_source",
             "language": "ru",
             "media_type": "application/x-tex",
-            "sha256": "71f1598fc73a73588354d42972e8c29720ca45dda31363ca58be4fdc4d9c36ab",
-            "bytes": 74934,
-            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "sha256": "42f3bf8b35f1d5ab8814d3a340a29e4e4c79e34485575358f4c4c17329c109f9",
+            "bytes": 74961,
+            "source_commit": "a38caf897ebb48dd578560800a629def27c999d4",
             "source_path": "translations/article.ru.tex",
             "license": "https://creativecommons.org/licenses/by/4.0/"
           },
@@ -873,9 +858,9 @@
             "role": "supplement_source",
             "language": "en",
             "media_type": "application/x-tex",
-            "sha256": "b1dbc7022389827f2d479007e273f0e4561d60c421188fcb6d8c6bc470462ad5",
-            "bytes": 165934,
-            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "sha256": "1976d33f7aad7fa8c898b18f7322411495c353d8dcabf0e3c4405bf947ac3826",
+            "bytes": 165953,
+            "source_commit": "a38caf897ebb48dd578560800a629def27c999d4",
             "source_path": "supplement.tex",
             "license": "https://creativecommons.org/licenses/by/4.0/"
           },
@@ -884,9 +869,9 @@
             "role": "supplement_source",
             "language": "ru",
             "media_type": "application/x-tex",
-            "sha256": "d6cec6034113f8b2b18ea8ec7679bd689b79017ca8984219becc216cd8fbca48",
-            "bytes": 290458,
-            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "sha256": "1dd1090b8df0fcd001cdf8dce5c5682c4fc8be536f4436c4e150020f42690643",
+            "bytes": 290472,
+            "source_commit": "a38caf897ebb48dd578560800a629def27c999d4",
             "source_path": "translations/supplement.ru.tex",
             "license": "https://creativecommons.org/licenses/by/4.0/"
           },
@@ -895,8 +880,8 @@
             "role": "article",
             "language": "en",
             "media_type": "application/pdf",
-            "sha256": "5c04a3e30e50c254ca2b250a3d07880e3dc570c9dd6fe38211b1e2f12b91dbfa",
-            "bytes": 133911,
+            "sha256": "e139ce1cbf18943a7148296b25e94c4965f4c4e61f2700e8d16fe661d1033345",
+            "bytes": 133982,
             "license": "https://creativecommons.org/licenses/by/4.0/"
           },
           {
@@ -904,8 +889,8 @@
             "role": "article",
             "language": "ru",
             "media_type": "application/pdf",
-            "sha256": "4fb9dde6f4864f4a1ea7cfa8fdde05b8f62ab5f357da9949e97ae51691c47a83",
-            "bytes": 212266,
+            "sha256": "23b6003c0adda171a01a9cad3c3356d71005fafe1161558fdebc14ec984a9cb6",
+            "bytes": 212305,
             "license": "https://creativecommons.org/licenses/by/4.0/"
           },
           {
@@ -913,8 +898,8 @@
             "role": "supplement",
             "language": "en",
             "media_type": "application/pdf",
-            "sha256": "d474cf42fa9d659d4cf54363674339c82d423f55eb57be5de8d7511ec0fb23ac",
-            "bytes": 317807,
+            "sha256": "cd62eba78e35dffc339c27c4c82b5f8e046fe5e31a2b42f60af4a8a480a124bd",
+            "bytes": 317931,
             "license": "https://creativecommons.org/licenses/by/4.0/"
           },
           {
@@ -922,8 +907,8 @@
             "role": "supplement",
             "language": "ru",
             "media_type": "application/pdf",
-            "sha256": "ac696341db30da5bff56cfad6dd3d03f33e3f93814629adbeb67c4cc7158616a",
-            "bytes": 406230,
+            "sha256": "f1aaa3d164875d0eeca40f824547bc79f331831f0774f37a23413b3290ffde53",
+            "bytes": 407426,
             "license": "https://creativecommons.org/licenses/by/4.0/"
           }
         ],
@@ -933,11 +918,11 @@
             "role": "statement_reader",
             "language": "en",
             "media_type": "text/markdown",
-            "sha256": "b6ce70bf0e25f1813e75907f7d77d3e0a98d83ba119e12011db6b7638c1023f0",
-            "bytes": 15021,
+            "sha256": "ac81094bbf0ae73fa3f858eab6b31abbcc154176d10d9288399a96ebcebc28e0",
+            "bytes": 14980,
             "source_path": "translations/README.en.md",
-            "source_sha256": "35bc90302e3da91c30c28e3e5ff76cf126bcdb9465d603aa3688aae8f6807a53",
-            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "source_sha256": "a8174f97f6f9683dc3ac2881faa3793573a80d4747478eb6cd9f9c6e1ef957a6",
+            "source_commit": "a38caf897ebb48dd578560800a629def27c999d4",
             "scope": "original_manuscript_abstract",
             "reader_url": "https://timurautomation.github.io/mathematical-proofs/myerson/"
           },
@@ -946,11 +931,11 @@
             "role": "statement_reader",
             "language": "ru",
             "media_type": "text/markdown",
-            "sha256": "c7bee4c8114b20d0b37f194ecbdcacf25c9da223bc76f6288211cd0167d8e9b2",
-            "bytes": 23837,
+            "sha256": "d73084d8f1518521dfb2583ff2caf0389472eb3cb4fba4743cfa540a96e669a6",
+            "bytes": 23796,
             "source_path": "translations/README.ru.md",
-            "source_sha256": "1eb85fdac173b81a5ce5f19eab5de51207bd957e51b4c50090288500375a3748",
-            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "source_sha256": "fa61bf71a035347f81beae204da3f8c55f52a84f547f8dcaced0cc2d92c698f0",
+            "source_commit": "a38caf897ebb48dd578560800a629def27c999d4",
             "scope": "original_manuscript_abstract",
             "reader_url": "https://timurautomation.github.io/mathematical-proofs/ru/myerson/"
           },
@@ -959,11 +944,11 @@
             "role": "statement_reader",
             "language": "es",
             "media_type": "text/markdown",
-            "sha256": "aafe3e8919f28d71b5df3e5bf1058acec9140e447938577672c4dec454ef0d45",
-            "bytes": 14877,
+            "sha256": "0726d34de391a6532854e680b457bdc5bad64b3d71b16547b23c3c98d467c396",
+            "bytes": 14836,
             "source_path": "translations/README.es.md",
-            "source_sha256": "1ef5ee7dfb321f867e54fbbcdc1bd382fe3e4a8f96843a8821094027a92ab8c6",
-            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "source_sha256": "2267bd270c2f9a903076f869008377d92ba24f230cdb7289a20a04de895905a9",
+            "source_commit": "a38caf897ebb48dd578560800a629def27c999d4",
             "scope": "localized_overview",
             "reader_url": "https://timurautomation.github.io/mathematical-proofs/es/myerson/"
           },
@@ -972,11 +957,11 @@
             "role": "statement_reader",
             "language": "ja",
             "media_type": "text/markdown",
-            "sha256": "9389d8114f347c2f6a51b767d6b683b99bafe8629cc20e1d7e141698c153e7c6",
-            "bytes": 14931,
+            "sha256": "7d6fc786476d2ffd50769088336b00f98d8fc14d000fe1f6c99203deef207a83",
+            "bytes": 14890,
             "source_path": "translations/README.ja.md",
-            "source_sha256": "94747adc8c3f9f2a7908a33d0fc84c42059a2fbc5f6711783d26af08ece018d3",
-            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "source_sha256": "68ed4997a6603d219fef02207c18911906814670a92290dab813f7a107ec43be",
+            "source_commit": "a38caf897ebb48dd578560800a629def27c999d4",
             "scope": "localized_overview",
             "reader_url": "https://timurautomation.github.io/mathematical-proofs/ja/myerson/"
           },
@@ -985,11 +970,11 @@
             "role": "statement_reader",
             "language": "zh-Hans",
             "media_type": "text/markdown",
-            "sha256": "b1679e0813442ba2fb070c2346c018797dc3154c5e764ca930f5873bc97bdeab",
-            "bytes": 13494,
+            "sha256": "857ce19ddf80a1203aaa4e3faec6cffa091f7d2d9b685f1f42b0e2575e4b9056",
+            "bytes": 13453,
             "source_path": "translations/README.zh-Hans.md",
-            "source_sha256": "7f60a0a3f6535067ed465835d1e54d64e5a2c85d345d95376e7701534f37e300",
-            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "source_sha256": "d0a33bcd94abfb9353beb26b64788c04a7a0a6eb7347d5300cdcec8dbe62994a",
+            "source_commit": "a38caf897ebb48dd578560800a629def27c999d4",
             "scope": "localized_overview",
             "reader_url": "https://timurautomation.github.io/mathematical-proofs/zh-Hans/myerson/"
           },
@@ -998,11 +983,11 @@
             "role": "statement_reader",
             "language": "zh-Hant",
             "media_type": "text/markdown",
-            "sha256": "bc81c2ceaa37d60810a4abe1c30e61c0b5c1e25b37390d892740963bedf236b3",
-            "bytes": 13596,
+            "sha256": "b23a9affec9f0e700a47d66aefb4b8a596a688c38deefdd0c0703ac3c77c6253",
+            "bytes": 13555,
             "source_path": "translations/README.zh-Hant.md",
-            "source_sha256": "e2573b0d640de751639b391213d76c44ad13e20ec209f2e6b4345ca9b3bff3e2",
-            "source_commit": "d5090e95d5479057b20c24ab39fd340489c92ac3",
+            "source_sha256": "0160d57361fbb826fd6fba2447ea042ff1ac7a214dad630e78b4d0472dca6b03",
+            "source_commit": "a38caf897ebb48dd578560800a629def27c999d4",
             "scope": "localized_overview",
             "reader_url": "https://timurautomation.github.io/mathematical-proofs/zh-Hant/myerson/"
           }
@@ -1011,7 +996,7 @@
         "metadata_url": "https://timurautomation.github.io/mathematical-proofs/myerson/metadata.jsonld",
         "linkset_url": "https://timurautomation.github.io/mathematical-proofs/myerson/linkset.json",
         "work_id": "https://timurautomation.github.io/mathematical-proofs/myerson/#work",
-        "version_id": "https://timurautomation.github.io/mathematical-proofs/myerson/#version-v1.0.3-d5090e95d5479057b20c24ab39fd340489c92ac3",
+        "version_id": "https://timurautomation.github.io/mathematical-proofs/myerson/#version-v4-a38caf897ebb48dd578560800a629def27c999d4",
         "statement_count": 12
       }
     },
@@ -1030,8 +1015,8 @@
         },
         "url": "https://timurautomation.github.io/mathematical-proofs/domination/",
         "datePublished": "2026-12-03",
-        "dateModified": "2026-12-08",
-        "version": "v3",
+        "dateModified": "2026-12-12",
+        "version": "4",
         "abstract": "Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let $B$ be the number of blocks and let $\\gamma,i$ denote the ordinary and independent domination numbers. For full $w$-by-$h$ rectangles, $w,h\\ge3$, both numbers equal $2wh+1$ when $|w-h|\\le1$, and $2wh+2$ otherwise. A staircase criterion characterizes equality at $2B+1$ for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies $i-\\gamma\\ge\\lceil n/2\\rceil-2$ for every $n\\ge1$. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.\n\nFor full $m$-by-$m$ and $m$-by-$(m+1)$ rectangles, $m\\ge3$, the numbers of minimum independent dominating sets are $8m-12$ and $4m-4$, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least $2^{\\lfloor(h-8)/3\\rfloor}$ for $h\\ge8$. Separately, a three-column perforated king strip of height $3h$ has $\\gamma=i=h+1$ and exactly $\\max(2,h)$ minimum sets in each mode, $h\\ge1$. The proofs combine structural arguments with exact finite computations.",
         "inLanguage": "en",
         "isAccessibleForFree": true,
@@ -1089,15 +1074,6 @@
             "url": "https://doi.org/10.26493/1855-3974.3608.fc9"
           }
         ],
-        "identifier": {
-          "@type": "PropertyValue",
-          "propertyID": "DOI",
-          "value": "10.5281/zenodo.24794960"
-        },
-        "sameAs": [
-          "https://doi.org/10.5281/zenodo.24794960",
-          "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208"
-        ],
         "keywords": [
           "domination number",
           "independent domination",
@@ -1128,17 +1104,11 @@
       },
       "status": "preprint",
       "manuscript_date": "2026-11-30",
-      "release_published_at": "2026-12-08T01:40:27Z",
+      "release_published_at": "2026-12-11T23:53:10Z",
       "first_release_published_at": "2026-12-01T03:02:28Z",
       "first_work_published_at": "2026-12-03T22:37:58Z",
-      "version": "v3",
-      "doi": {
-        "value": "10.5281/zenodo.24794960",
-        "status": "registered_findable",
-        "registered_utc": "2026-12-08T05:13:33.000Z",
-        "concept_doi": "10.5281/zenodo.24699662",
-        "url": "https://doi.org/10.5281/zenodo.24794960"
-      },
+      "version": "4",
+      "doi": null,
       "abstracts": {
         "en": "Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let $B$ be the number of blocks and let $\\gamma,i$ denote the ordinary and independent domination numbers. For full $w$-by-$h$ rectangles, $w,h\\ge3$, both numbers equal $2wh+1$ when $|w-h|\\le1$, and $2wh+2$ otherwise. A staircase criterion characterizes equality at $2B+1$ for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies $i-\\gamma\\ge\\lceil n/2\\rceil-2$ for every $n\\ge1$. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.\n\nFor full $m$-by-$m$ and $m$-by-$(m+1)$ rectangles, $m\\ge3$, the numbers of minimum independent dominating sets are $8m-12$ and $4m-4$, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least $2^{\\lfloor(h-8)/3\\rfloor}$ for $h\\ge8$. Separately, a three-column perforated king strip of height $3h$ has $\\gamma=i=h+1$ and exactly $\\max(2,h)$ minimum sets in each mode, $h\\ge1$. The proofs combine structural arguments with exact finite computations.",
         "ru": "Каждая занятая клетка конечной квадратной решётки заменяется восьмивершинным циклом; соседние блоки соединяются тремя рёбрами. Пусть $B$ — число блоков, а $\\gamma,i$ — числа обычного и независимого доминирования. Для полных прямоугольников $w$ на $h$, $w,h\\ge3$, оба числа равны $2wh+1$ при $|w-h|\\le1$ и $2wh+2$ в остальных случаях. Для полных рамок с ровно одним истоком и одним стоком в каждом диагональном направлении найден ступенчатый критерий равенства $2B+1$. Построено связное семейство полных рамок ширины 11 (без условия единственности), в котором $i-\\gamma\\ge\\lceil n/2\\rceil-2$ при каждом $n\\ge1$. Точная рекурсия по строкам вычисляет оба минимума и число достигающих их множеств для произвольных конечных масок.\n\nДля полных квадратов $m$ на $m$ и прямоугольников $m$ на $m+1$, $m\\ge3$, число наименьших независимых доминирующих множеств равно соответственно $8m-12$ и $4m-4$. В ряде узких полос числа оптимальных множеств стабилизируются; при ширине четыре число обычных наименьших множеств не меньше $2^{\\lfloor(h-8)/3\\rfloor}$ при $h\\ge8$. Отдельно рассмотрена перфорированная полоса графа ходов короля из трёх столбцов высотой $3h$: $\\gamma=i=h+1$, в каждом режиме имеется ровно $\\max(2,h)$ наименьших множеств, $h\\ge1$. В доказательствах структурные рассуждения сочетаются с точными конечными вычислениями."
@@ -1147,11 +1117,11 @@
       "abstract_sources": {
         "en": {
           "path": "publication/unified/article.tex",
-          "commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e"
+          "commit": "207234081d7e02f849fc1653654dab78e98ed588"
         },
         "ru": {
           "path": "publication/ru/article.ru.tex",
-          "commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e"
+          "commit": "207234081d7e02f849fc1653654dab78e98ed588"
         }
       },
       "keywords": {
@@ -1261,19 +1231,19 @@
         "zh-Hant": "https://timurautomation.github.io/mathematical-proofs/zh-Hant/domination/"
       },
       "repository": "https://github.com/TimurAutomation/domination-in-perforated-grids",
-      "release": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208",
+      "release": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4",
       "pdfs": [
         {
           "url": "https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf",
-          "sha256": "5aa86cc01ee1fc5982c532dd1f5d34fec86c409b00e44b2f0991dad2a72f1b79",
-          "bytes": 158472,
+          "sha256": "b41e459a2d24d1d91e84c118f6ab506cb84597e30b7d02e2872ed26f5061d5e8",
+          "bytes": 158553,
           "language": "en",
           "role": "article"
         },
         {
           "url": "https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.pdf",
-          "sha256": "fffe5ffb190a89c24df260f16402f5fc073c6f2b5db29c6c56a4409cd28a33ac",
-          "bytes": 264258,
+          "sha256": "b8f640100dade64e8b3ca4ef03373c28ae2e7de788ddc191f1a3a33bba413abc",
+          "bytes": 264285,
           "language": "ru",
           "role": "article"
         }
@@ -1285,9 +1255,9 @@
             "role": "article_source",
             "language": "en",
             "media_type": "application/x-tex",
-            "sha256": "2e7283f959b8129af75d00e3b518498b8567c0fc472cbcb59cb4a6afd412bf27",
-            "bytes": 81821,
-            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "sha256": "37f287301330e8122471360bebec7b521418b84e9ab1c45847f60332dbff1bd6",
+            "bytes": 81848,
+            "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
             "source_path": "publication/unified/article.tex",
             "license": "https://creativecommons.org/licenses/by/4.0/"
           },
@@ -1296,9 +1266,9 @@
             "role": "article_source",
             "language": "ru",
             "media_type": "application/x-tex",
-            "sha256": "21db5ab4a763024283df535dcd3e612ee26bf7069c79dc85246053984055b7f2",
-            "bytes": 137442,
-            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "sha256": "78264a383038f0d7c6469391555367084d41a8f3a2355f309b217445de2a7a87",
+            "bytes": 137469,
+            "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
             "source_path": "publication/ru/article.ru.tex",
             "license": "https://creativecommons.org/licenses/by/4.0/"
           },
@@ -1307,8 +1277,8 @@
             "role": "article",
             "language": "en",
             "media_type": "application/pdf",
-            "sha256": "5aa86cc01ee1fc5982c532dd1f5d34fec86c409b00e44b2f0991dad2a72f1b79",
-            "bytes": 158472,
+            "sha256": "b41e459a2d24d1d91e84c118f6ab506cb84597e30b7d02e2872ed26f5061d5e8",
+            "bytes": 158553,
             "license": "https://creativecommons.org/licenses/by/4.0/"
           },
           {
@@ -1316,8 +1286,8 @@
             "role": "article",
             "language": "ru",
             "media_type": "application/pdf",
-            "sha256": "fffe5ffb190a89c24df260f16402f5fc073c6f2b5db29c6c56a4409cd28a33ac",
-            "bytes": 264258,
+            "sha256": "b8f640100dade64e8b3ca4ef03373c28ae2e7de788ddc191f1a3a33bba413abc",
+            "bytes": 264285,
             "license": "https://creativecommons.org/licenses/by/4.0/"
           }
         ],
@@ -1327,11 +1297,11 @@
             "role": "statement_reader",
             "language": "en",
             "media_type": "text/markdown",
-            "sha256": "837978544744b83cf799e133afb5e255b53e621ee2824ad367e3645dcf413014",
-            "bytes": 13112,
+            "sha256": "320752e14495296243a812390d08841c3d8b447eb79044137e958e0a1d37a8ba",
+            "bytes": 13091,
             "source_path": "publication/readers/README.en.md",
-            "source_sha256": "00ba830795eaf9b22c015634488282216fdbedc401492917807c8b014c933e7b",
-            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "source_sha256": "a0aed8cccd35a518d3619a83448ca8143102c72d55f994b7743187feadb0999f",
+            "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
             "scope": "original_manuscript_abstract",
             "reader_url": "https://timurautomation.github.io/mathematical-proofs/domination/"
           },
@@ -1340,11 +1310,11 @@
             "role": "statement_reader",
             "language": "ru",
             "media_type": "text/markdown",
-            "sha256": "9b1080414a3581a19f6c13c67ab879c79d4e8f2ff0c82e536121400f05710738",
-            "bytes": 19616,
+            "sha256": "61b933dfda110f310cad072ae670664259d5763767bdefac28f9304931fdf004",
+            "bytes": 19595,
             "source_path": "publication/readers/README.ru.md",
-            "source_sha256": "ac220024b102d049de82665b49130ea46bf70ddd34c7f7f088afce32ad58ede7",
-            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "source_sha256": "7ba8eb6936edb222775d868534f69bb253d6c8441bfb19e23a12cf29830ddf8c",
+            "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
             "scope": "original_manuscript_abstract",
             "reader_url": "https://timurautomation.github.io/mathematical-proofs/ru/domination/"
           },
@@ -1353,11 +1323,11 @@
             "role": "statement_reader",
             "language": "es",
             "media_type": "text/markdown",
-            "sha256": "470d2fd6bedff1e4a6fcaa9a811876a5d325d29ff3c873dd023cf7f8d351a132",
-            "bytes": 13723,
+            "sha256": "2352dc890c0a3d7fdaa04a6db608e4692dfbaaec5381e2f4eb257a4d5f69a441",
+            "bytes": 13702,
             "source_path": "publication/readers/README.es.md",
-            "source_sha256": "fb6e890177b4fe131354733aacef45a10cf44850ce9a235f416101e235f574d1",
-            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "source_sha256": "c6edaf7a4ff4f6238ac3a8fbf40aec9b6716526d2903308c2ab08abd6968195a",
+            "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
             "scope": "localized_overview",
             "reader_url": "https://timurautomation.github.io/mathematical-proofs/es/domination/"
           },
@@ -1366,11 +1336,11 @@
             "role": "statement_reader",
             "language": "ja",
             "media_type": "text/markdown",
-            "sha256": "5db418bbd35e26dc0eebac0953c3f00b4a41a1a8cf0bc3ed37c56efa349d6530",
-            "bytes": 13557,
+            "sha256": "fc93705549dca53960f4787aeee0586fd52ca134bba040ecc783df6a0d811c37",
+            "bytes": 13536,
             "source_path": "publication/readers/README.ja.md",
-            "source_sha256": "898063e24feb1b9a68cc452b8b1d94bc6007438464cadb931651dc79c521836c",
-            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "source_sha256": "4e602aa29a3951175acdbe37c89dbbc4c08058bb805c78425a4e283b08f9cfce",
+            "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
             "scope": "localized_overview",
             "reader_url": "https://timurautomation.github.io/mathematical-proofs/ja/domination/"
           },
@@ -1379,11 +1349,11 @@
             "role": "statement_reader",
             "language": "zh-Hans",
             "media_type": "text/markdown",
-            "sha256": "993dc160893d3d93759cb2ae8887b4338a1af4a8c1e00a1c2e0ec400a1a663d3",
-            "bytes": 12289,
+            "sha256": "088ca5db28710d2f5484be307b15179f75cd7d0f5fecbd4867c748122058f423",
+            "bytes": 12268,
             "source_path": "publication/readers/README.zh-Hans.md",
-            "source_sha256": "46b95d02fe8d4ba8d8d6fb29316c813f892da8550e3262d65870eb7fa364f69e",
-            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "source_sha256": "dda2bc14158baa0c2e842a356748306841a20df60f3e2f9f8290054e22d6e134",
+            "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
             "scope": "localized_overview",
             "reader_url": "https://timurautomation.github.io/mathematical-proofs/zh-Hans/domination/"
           },
@@ -1392,11 +1362,11 @@
             "role": "statement_reader",
             "language": "zh-Hant",
             "media_type": "text/markdown",
-            "sha256": "02f4e691163e75ea8852d2686869f21219e269835c2a22ade3c657767a0c61c3",
-            "bytes": 12313,
+            "sha256": "2069e2f79b47b7485edad30c27ce3ec25d885a9f93c3cdca6e851b4d78c2573f",
+            "bytes": 12292,
             "source_path": "publication/readers/README.zh-Hant.md",
-            "source_sha256": "8fe719b78647565a1644cdf165e1c0726bc8a3358702c1ab8aa148b2b0a83df5",
-            "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+            "source_sha256": "c357bfb583aff6aaac13694d54f455f5fc40b388697527c8071a78685670e3e0",
+            "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
             "scope": "localized_overview",
             "reader_url": "https://timurautomation.github.io/mathematical-proofs/zh-Hant/domination/"
           }
@@ -1405,7 +1375,7 @@
         "metadata_url": "https://timurautomation.github.io/mathematical-proofs/domination/metadata.jsonld",
         "linkset_url": "https://timurautomation.github.io/mathematical-proofs/domination/linkset.json",
         "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-        "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+        "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
         "statement_count": 11
       }
     },

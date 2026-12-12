@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ExactSupportChallenge",
+  "solution_module": "ExactSupportSolution",
+  "theorem_names": [
+    "Myerson.exact_support"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

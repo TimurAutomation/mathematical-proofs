@@ -1,13 +1,13 @@
 # 三元素有限域上半幻方矩阵的置换矩阵分解支撑数的精确界
 
-> 摘要与命题 · 1.0.3 · zh-Hans
+> 摘要与命题 · 4 · zh-Hans
 > Canonical research work: https://timurautomation.github.io/mathematical-proofs/myerson/
-> Source commit: d5090e95d5479057b20c24ab39fd340489c92ac3
+> Source commit: a38caf897ebb48dd578560800a629def27c999d4
 > This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.
 
 Author: Timur Bakhodirkhodzhaev · https://orcid.org/0009-0009-0068-8582
 
-[Original reader source](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/d5090e95d5479057b20c24ab39fd340489c92ac3/translations/README.zh-Hans.md)
+[Original reader source](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/translations/README.zh-Hans.md)
 
 ## 摘要
 
@@ -44,7 +44,7 @@ $$
 M(n)=\beta(n,3)=\left\lceil \frac{4n}{3}\right\rceil.
 $$
 
-[`Myerson.exact_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean#L6) — Comparator 独立验证的确切目标定理（已接受的证明导出）。
+[`Myerson.exact_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ExactSupportSolution.lean#L7) — Comparator 独立验证的确切目标定理（已接受的证明导出）。
 
 ### 2. 引理 — 带符号表示
 
@@ -52,7 +52,7 @@ $$
 
 对非负整数 $P,Q$，存在恰含 $P$ 个正号置换矩阵出现项与 $Q$ 个负号置换矩阵出现项的表示，当且仅当存在非负整数矩阵 $p,q$，其各自的行和与列和为常数整数 $P,Q$，且满足 $p-q\equiv A\pmod3$。带符号列表的最小长度等于 $\beta(A)$。
 
-[`signed_lift_iff`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L548) · [`signed_to_field_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L1876) — 整数提升及从带符号列表到域上支撑的转换（反向转换见正文）。
+[`signed_lift_iff`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L549) · [`signed_to_field_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L1877) — 整数提升及从带符号列表到域上支撑的转换（反向转换见正文）。
 
 ### 3. 引理 — 按类别舍入
 
@@ -60,7 +60,7 @@ $$
 
 设 $x_{ij}\in[0,1]$ 为有理数，其行和与列和均为整数，且每个单元格属于有限个类别之一。存在具有相同行和与列和的二值矩阵 $X$，使每行、每列中的每个类别小计等于对应分数小计的向下取整或向上取整值。取值为 $x_{ij}=0$ 或 $1$ 的单元格保持该值不变。
 
-[`category_round`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L852) — 属于已接受解答导出的声明；不一定是单独的验证目标
+[`category_round`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L853) — 属于已接受解答导出的声明；不一定是单独的验证目标
 
 ### 4. 引理 — 公共和为零
 
@@ -68,7 +68,7 @@ $$
 
 若公共和为零，则 $\beta(A)\le2\left\lceil 2n/3\right\rceil$。
 
-[`zero_lift`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L440) — 属于已接受解答导出的声明；不一定是单独的验证目标
+[`zero_lift`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L441) — 属于已接受解答导出的声明；不一定是单独的验证目标
 
 ### 5. 引理 — 精确修补剖面
 
@@ -82,7 +82,7 @@ d_\ell=t_\ell+V_\ell-U_\ell,\qquad
  y_\ell\le P-t_\ell-2U_\ell-V_\ell .\tag{1}
 $$
 
-[`exact_profile_iff_signed`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L2106) — 相关源代码；不是已接受解答导出中的声明
+[`exact_profile_iff_signed`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L2107) — 相关源代码；不是已接受解答导出中的声明
 
 ### 6. 引理 — 重复行补全
 
@@ -98,7 +98,7 @@ $$
 
 其中 $t_R$ 为重复行的共同目标值，则存在满足指定预算的带符号表示。
 
-[`complete_scaled`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/UniformCompletionDev.lean#L112) — 公共和为一时的缩放补全；正文给出一般有理数版本。
+[`complete_scaled`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/UniformCompletion.lean#L113) — 公共和为一时的缩放补全；正文给出一般有理数版本。
 
 ### 7. 命题 — 达到精确下界的例子
 
@@ -106,7 +106,7 @@ $$
 
 对每个 $n\ge6$，存在满足 $\beta(A)\ge\left\lceil 4n/3\right\rceil$ 的半幻方矩阵。
 
-[`field_lower`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L7546) · [`lower_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L768) — 域上的下界及带符号列表的见证。
+[`field_lower`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L7547) · [`lower_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L769) — 域上的下界及带符号列表的见证。
 
 ### 8. 引理 — 两个匹配
 
@@ -114,7 +114,7 @@ $$
 
 设 $n\ge4$ 且公共和为一。存在置换 $\sigma,\tau$，使整数矩阵 $W=P_\sigma+P_\tau$ 在余数为二的单元格上满足 $W_{ij}\le1$。若零单元格上 $W_{ij}>0$，则该单元格所在的行和列都另有一个零。
 
-[`allowed_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L7116) · [`second_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L47) — 分别为第一次和第二次匹配。
+[`allowed_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L7117) · [`second_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L48) — 分别为第一次和第二次匹配。
 
 ### 9. 命题 — 余数类一的上界
 
@@ -122,7 +122,7 @@ $$
 
 若 $n=3m+1$ 且 $m\ge2$，则每个半幻方矩阵 $A$ 均满足 $\beta(A)\le4m+2$。
 
-[`modOne_within`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L467) · [`sharp_modOne`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L502) — 完整的带符号上界及域上的结果。
+[`modOne_within`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L468) · [`sharp_modOne`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L503) — 完整的带符号上界及域上的结果。
 
 ### 10. 引理 — 阶数 3m+2
 
@@ -130,7 +130,7 @@ $$
 
 对 $m\ge2$，每个 $3m+2$ 阶半幻方矩阵均有长度至多为 $4m+3$ 的带符号列表。
 
-[`sharp_modTwo`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L511) · [`sharp_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/FinalDev.lean#L772) — 域上的完整上界；由引理2转换为带符号列表。
+[`sharp_modTwo`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L512) · [`sharp_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/Final.lean#L773) — 域上的完整上界；由引理2转换为带符号列表。
 
 ### 11. 引理 — 阶数为三的倍数且公共和为一
 
@@ -138,7 +138,7 @@ $$
 
 对 $m\ge2$，每个公共和为一的 $3m$ 阶矩阵均具有长度至多为 $4m$ 的带符号表示。
 
-[`global_sharp`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean#L61) · [`backward_one_complete`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean#L56) · [`signed_or_directional_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/SmallDirectionalDev.lean#L94) — 完整的全局结果、最后的反向情形和初始归约；由引理2将域上的上界转换为带符号列表。
+[`global_sharp`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ExactGlobal.lean#L62) · [`backward_one_complete`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ExactGlobal.lean#L57) · [`signed_or_directional_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/SmallDirectional.lean#L95) — 完整的全局结果、最后的反向情形和初始归约；由引理2将域上的上界转换为带符号列表。
 
 ### 12. 推论 — 所有正整数阶数的 Myerson 上界
 
@@ -146,7 +146,7 @@ $$
 
 对每个正整数 $n$ 和每个半幻方矩阵 $A$（阶数 $n$，定义于域 $\mathbb{F}_3$ 上），均有 $\beta(A)\le\left\lceil 3n/2\right\rceil$。
 
-[`myerson_upper`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L1921) — 相关源代码；不是已接受解答导出中的声明
+[`myerson_upper`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L1922) — 相关源代码；不是已接受解答导出中的声明
 
 本研究在 GPT-6.2 的大量协助下完成。
 
@@ -160,7 +160,7 @@ $$
 - [article · ru](https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.pdf)
 - [supplement · en](https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.pdf)
 - [supplement · ru](https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.pdf)
-- [Exact release](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3)
+- [Exact release](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4)
 - [Verification](https://timurautomation.github.io/mathematical-proofs/zh-Hans/myerson/#verification)
 
 ## References (original bibliography)

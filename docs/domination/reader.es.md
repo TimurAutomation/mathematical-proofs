@@ -1,13 +1,13 @@
 # Dominación y enumeración en rejillas de bloques perforados
 
-> Resúmenes y enunciados · v3 · es
+> Resúmenes y enunciados · 4 · es
 > Canonical research work: https://timurautomation.github.io/mathematical-proofs/domination/
-> Source commit: f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e
+> Source commit: 207234081d7e02f849fc1653654dab78e98ed588
 > This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.
 
 Author: Timur Bakhodirkhodzhaev · https://orcid.org/0009-0009-0068-8582
 
-[Original reader source](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/readers/README.es.md)
+[Original reader source](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/publication/readers/README.es.md)
 
 ## Resumen
 
@@ -47,7 +47,7 @@ $$
 Para un marco completo, $\gamma\ge2B+1$. Si cada par de esquinas extremas opuestas contiene una esquina bloqueada (falta el bloque diagonal interior), entonces $\gamma\ge2B+2$. Bajo esta condición de esquinas bloqueadas, si $\min(s+t,s'+t')=2$, entonces $\gamma=i=2B+2$.
 
 
-Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionGeneral.lean#L21-L34), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionFrontier.lean#L17-L32), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionResidual.lean#L48-L66)
+Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionGeneral.lean#L21-L34), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionFrontier.lean#L17-L32), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionResidual.lean#L48-L66)
 
 ### 3. Criterio de escalera con extremos diagonales únicos
 
@@ -57,7 +57,7 @@ Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perf
 Supóngase que un marco completo tiene exactamente una fuente y un sumidero en cada orientación diagonal. Entonces $\gamma=i\in\{2B+1,2B+2\}$, y $\gamma=i=2B+1$ si y solo si es admisible al menos una de las 4 orientaciones normalizadas de escalera.
 
 
-Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMask.lean#L37-L52)
+Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionMask.lean#L37-L52)
 
 ### 4. Dominación exacta de rectángulos
 
@@ -72,7 +72,7 @@ $$
 $$
 
 
-Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionRect.lean#L11-L19)
 
 ### 5. Transferencia exacta por filas y recuento
 
@@ -82,7 +82,7 @@ Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perf
 Para toda máscara finita de bloques contenida en una caja de coordenadas no negativas de $w$ por $h$ con $w\ge0$, $h>0$, la transferencia ejecutable por filas devuelve un par (k,c), donde k es el mínimo exacto y c es el número de subconjuntos de vértices del grafo original que alcanzan el mínimo, en modo ordinario o independiente. No se requiere ninguna hipótesis de marco o conexidad. El mínimo devuelto se alcanza, no existe conjunto factible más pequeño, y el recuento devuelto es exactamente el número de conjuntos de cardinalidad mínima. Es un algoritmo exacto, no una expresión universal en forma cerrada ni una afirmación de tiempo polinómico para anchura variable.
 
 
-Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskTransfer.lean#L27-L52)
+Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionMaskTransfer.lean#L27-L52)
 
 ### 6. Brecha aditiva no acotada a anchura fija
 
@@ -101,7 +101,7 @@ $$
 Por consiguiente, $i(G(H_n))-\gamma(G(H_n))\ge\lceil n/2\rceil-2$.
 
 
-Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionConnectedFrame.lean#L9-L16)
+Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionConnectedFrame.lean#L9-L16)
 
 ### 7. Recuento independiente en rectángulos casi cuadrados
 
@@ -111,7 +111,7 @@ Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perf
 Para un rectángulo completo de $m$ por $m$, $m\ge3$, se tiene $c_i=8m-12$. Para $m$ por $(m+1)$, $m\ge3$, se tiene $c_i=4m-4$. Aquí $w,h$ son las dos dimensiones en bloques y la cardinalidad óptima es $2wh+1$ por el teorema 4.
 
 
-Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionCount.lean#L14-L21), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionCount.lean#L14-L21), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionRect.lean#L11-L19)
 
 ### 8. Estabilización a anchura tres
 
@@ -126,7 +126,7 @@ Para un rectángulo completo de $3$ por $h$,
 | Independiente | $h\geq6$ | $6h+2$ | 1152 |
 
 
-Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripE.lean#L24-L28)
+Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripE.lean#L24-L28)
 
 ### 9. Recuentos exactos estabilizados en franjas estrechas
 
@@ -144,7 +144,7 @@ Para las franjas completas de bloques, los siguientes recuentos estabilizados so
 | 4 | Independiente | $h\geq7$ | $8h+2$ | 4608 |
 
 
-Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG4.lean#L23-L26)
+Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG4.lean#L23-L26)
 
 ### 10. Crecimiento exponencial a anchura cuatro
 
@@ -154,7 +154,7 @@ Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perf
 Para un rectángulo completo de bloques de anchura 4 y todo $h\ge8$, el número de subconjuntos dominantes ordinarios de cardinalidad mínima es al menos $2^{\lfloor(h-8)/3\rfloor}$.
 
 
-Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionRect.lean#L11-L19)
 
 ### 11. Mínimos y recuentos exactos en la franja periódica del rey
 
@@ -172,7 +172,7 @@ $$
 y todo conjunto dominante de cardinalidad mínima es independiente.
 
 
-Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionKing.lean#L18-L29)
+Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionKing.lean#L18-L29)
 
 ## Original manuscript / evidence
 
@@ -180,7 +180,7 @@ Objetivos formales: [Lean](https://github.com/TimurAutomation/domination-in-perf
 - [article_source · ru](https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.tex)
 - [article · en](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf)
 - [article · ru](https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.pdf)
-- [Exact release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208)
+- [Exact release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4)
 - [Verification](https://timurautomation.github.io/mathematical-proofs/es/domination/#verification)
 
 ## References (original bibliography)

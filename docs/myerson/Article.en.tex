@@ -3,7 +3,7 @@
 \usepackage[margin=23mm,top=20mm,bottom=20mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Sharp permutation-matrix support of semi-magic matrices over the field of three elements},pdfsubject={DOI: 10.5281/zenodo.24794302; Exact worst-case permutation matrix decomposition modulo 3; Myerson's problem},pdfkeywords={semi-magic matrices, permutation matrix decomposition, finite fields, modulo 3, sparse linear combinations, Myerson's problem},pdfauthor={Timur Bakhodirkhodzhaev}}
+\hypersetup{pdftitle={Sharp permutation-matrix support of semi-magic matrices over the field of three elements},pdfsubject={DOI: 10.5281/zenodo.25085193; Exact worst-case permutation matrix decomposition modulo 3; Myerson's problem},pdfkeywords={semi-magic matrices, permutation matrix decomposition, finite fields, modulo 3, sparse linear combinations, Myerson's problem},pdfauthor={Timur Bakhodirkhodzhaev}}
 \DeclareMathSizes{12}{12}{9}{7}
 \DeclareMathSizes{10}{10}{8}{8}
 \DeclareMathSizes{11}{11}{8}{8}
@@ -25,7 +25,7 @@
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
 \title{Sharp permutation-matrix support of semi-magic matrices over the field of three elements}
 \author{Timur Bakhodirkhodzhaev \quad {\small\href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID: 0009-0009-0068-8582}}}}
-\date{Revised 8 December 2026}
+\date{Revised 12 December 2026}
 \makeatletter\long\def\@makecaption#1#2{\vskip\abovecaptionskip{\noindent\fontsize{11}{13}\selectfont\raggedright\textbf{#1.} #2\par}\vskip\belowcaptionskip}\makeatother
 \begin{document}
 \makeatletter
@@ -33,7 +33,7 @@
 \def\@title{\bfseries\oml@title}
 \makeatother
 \renewenvironment{abstract}{\par\smallskip\noindent{\large\bfseries\abstractname}\par\smallskip\normalsize\noindent}{\par\medskip}
-\begin{center}\vspace*{-3mm}{\fontsize{21}{25}\selectfont\bfseries \makebox[0pt][c]{\raisebox{-12.5pt}[0pt][0pt]{\setbox0=\hbox{{Sharp permutation-matrix support of}}\ifdim\wd0>\linewidth\setbox2=\hbox{\special{pdf:btrans}\special{x:scale 0.85 1.08}\box0\special{pdf:etrans}}\wd2=0.85\wd2\box2\else\hbox{\special{pdf:btrans}\special{x:scale 1 1.08}\box0\special{pdf:etrans}}\fi}}\vphantom{Sharp permutation-matrix support}\\\vphantom{of semi-magic matrices over}\\\makebox[0pt][c]{\raisebox{12.5pt}[0pt][0pt]{\setbox0=\hbox{{semi-magic matrices over the field of three elements}}\ifdim\wd0>\linewidth\setbox2=\hbox{\special{pdf:btrans}\special{x:scale 0.85 1.08}\box0\special{pdf:etrans}}\wd2=0.85\wd2\box2\else\hbox{\special{pdf:btrans}\special{x:scale 1 1.08}\box0\special{pdf:etrans}}\fi}}\vphantom{the field of three elements}\par}\vspace{2mm}{\normalsize Timur Bakhodirkhodzhaev\par}\vspace{1mm}{\normalsize\href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID: 0009-0009-0068-8582}}\par}\vspace{1mm}{\small Revised 8 December 2026\quad\href{https://doi.org/10.5281/zenodo.24794302}{\underline{DOI}}\par}\end{center}\vspace{1mm}
+\begin{center}\vspace*{-3mm}{\fontsize{21}{25}\selectfont\bfseries \makebox[0pt][c]{\raisebox{-12.5pt}[0pt][0pt]{\setbox0=\hbox{{Sharp permutation-matrix support of}}\ifdim\wd0>\linewidth\setbox2=\hbox{\special{pdf:btrans}\special{x:scale 0.85 1.08}\box0\special{pdf:etrans}}\wd2=0.85\wd2\box2\else\hbox{\special{pdf:btrans}\special{x:scale 1 1.08}\box0\special{pdf:etrans}}\fi}}\vphantom{Sharp permutation-matrix support}\\\vphantom{of semi-magic matrices over}\\\makebox[0pt][c]{\raisebox{12.5pt}[0pt][0pt]{\setbox0=\hbox{{semi-magic matrices over the field of three elements}}\ifdim\wd0>\linewidth\setbox2=\hbox{\special{pdf:btrans}\special{x:scale 0.85 1.08}\box0\special{pdf:etrans}}\wd2=0.85\wd2\box2\else\hbox{\special{pdf:btrans}\special{x:scale 1 1.08}\box0\special{pdf:etrans}}\fi}}\vphantom{the field of three elements}\par}\vspace{2mm}{\normalsize Timur Bakhodirkhodzhaev\par}\vspace{1mm}{\normalsize\href{https://orcid.org/0009-0009-0068-8582}{\underline{ORCID: 0009-0009-0068-8582}}\par}\vspace{1mm}{\small Revised 12 December 2026\quad\href{https://doi.org/10.5281/zenodo.25085193}{\underline{DOI: 10.5281/zenodo.25085193}}\par}\end{center}\vspace{1mm}
 \par\smallskip\begingroup\leftskip=4mm\rightskip=4mm plus 1.5em\relax\fontsize{11}{13.5}\selectfont\noindent{\fontsize{12}{14}\selectfont\bfseries Abstract}\par\smallskip\noindent
 
 For a semi-magic matrix over the three-element field \(\F\), all row and column sums have a common value. Let \(\beta(A)\) denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is \(A\). We determine the worst-case value \(\beta(n,3)\) exactly for every order \(n\ge6\):

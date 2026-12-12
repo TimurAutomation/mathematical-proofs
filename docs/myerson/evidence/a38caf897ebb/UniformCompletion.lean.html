@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>UniformCompletion.lean | Timur Automation</title><link rel="stylesheet" href="../../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../style.css"><link rel="stylesheet" href="../../../portal.css"><link rel="stylesheet" href="../../../reading-design.css"><script src="../../../theme-init.js"></script><script defer src="../../../portal.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="../../../index.html">Timur Automation</a><nav aria-label="Research"><a href="../../../index.html">Research</a> <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false"><svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg><svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><main id="content" class="shell"><div class="breadcrumb"><a href="../../index.html#verification" data-portal-back="{&quot;en&quot;: {&quot;href&quot;: &quot;../../index.html&quot;, &quot;label&quot;: &quot;Back to paper&quot;}, &quot;ru&quot;: {&quot;href&quot;: &quot;../../../ru/myerson/index.html&quot;, &quot;label&quot;: &quot;К статье&quot;}, &quot;es&quot;: {&quot;href&quot;: &quot;../../../es/myerson/index.html&quot;, &quot;label&quot;: &quot;Volver al artículo&quot;}, &quot;ja&quot;: {&quot;href&quot;: &quot;../../../ja/myerson/index.html&quot;, &quot;label&quot;: &quot;論文に戻る&quot;}, &quot;zh-Hans&quot;: {&quot;href&quot;: &quot;../../../zh-Hans/myerson/index.html&quot;, &quot;label&quot;: &quot;返回论文&quot;}, &quot;zh-Hant&quot;: {&quot;href&quot;: &quot;../../../zh-Hant/myerson/index.html&quot;, &quot;label&quot;: &quot;返回論文&quot;}}">Back to paper · Verification</a></div><article class="evidence-page"><h1>UniformCompletion.lean</h1><p class="source-note">UniformCompletion.lean · Git blob snapshot a38caf897ebb</p><p class="source-note">Original English source · <code>a38caf897ebb</code> · <a href="../raw/a38caf897ebb/UniformCompletion.lean" download>Download original</a></p><pre class="source-code"><code><span class="code-line" id="L1"><a href="#L1" class="line-no" aria-label="Line 1">1</a><span>module</span></span>
+<span class="code-line" id="L2"><a href="#L2" class="line-no" aria-label="Line 2">2</a><span>public import AReserve</span></span>
+<span class="code-line" id="L3"><a href="#L3" class="line-no" aria-label="Line 3">3</a><span></span></span>
+<span class="code-line" id="L4"><a href="#L4" class="line-no" aria-label="Line 4">4</a><span>namespace MyersonSupportUniformCompletion</span></span>
+<span class="code-line" id="L5"><a href="#L5" class="line-no" aria-label="Line 5">5</a><span>open Finset BigOperators MyersonSupportReserveCut MyersonSupportLiftBridge MyersonSupportBAssembly MyersonSupportFixedFactor MyersonSupportConcreteReserve</span></span>
+<span class="code-line" id="L6"><a href="#L6" class="line-no" aria-label="Line 6">6</a><span>variable {n : ℕ}</span></span>
+<span class="code-line" id="L7"><a href="#L7" class="line-no" aria-label="Line 7">7</a><span></span></span>
+<span class="code-line" id="L8"><a href="#L8" class="line-no" aria-label="Line 8">8</a><span>-- All analytic repeated-row constructions can use one theorem, both</span></span>
+<span class="code-line" id="L9"><a href="#L9" class="line-no" aria-label="Line 9">9</a><span>-- signs, arbitrary positive common denominator, balanced integer U,V.</span></span>
+<span class="code-line" id="L10"><a href="#L10" class="line-no" aria-label="Line 10">10</a><span>theorem complete_scaled_profile (A B : ix n → ix n → ℤ) (R : Finset (ix n))</span></span>
+<span class="code-line" id="L11"><a href="#L11" class="line-no" aria-label="Line 11">11</a><span>    (v : ix n → ℤ) (P Q : ℕ) (s : ℤ) (hs : 0&lt;s)</span></span>
+<span class="code-line" id="L12"><a href="#L12" class="line-no" aria-label="Line 12">12</a><span>    (ur uc vr vc d : ix n → ℤ)</span></span>
+<span class="code-line" id="L13"><a href="#L13" class="line-no" aria-label="Line 13">13</a><span>    (ha : Residues A) (hm : Margins A 1) (hmod : ((P:ℤ)-(Q:ℤ))%3=1)</span></span>
+<span class="code-line" id="L14"><a href="#L14" class="line-no" aria-label="Line 14">14</a><span>    (hR : 0&lt;R.card) (hword : ∀ j,v j=1 ∨ v j=2) (hrep : ∀ i∈R,A i=v)</span></span>
+<span class="code-line" id="L15"><a href="#L15" class="line-no" aria-label="Line 15">15</a><span>    (hn : ∀ i,0≤ur i ∧ 0≤uc i ∧ 0≤vr i ∧ 0≤vc i)</span></span>
+<span class="code-line" id="L16"><a href="#L16" class="line-no" aria-label="Line 16">16</a><span>    (hu : (∑ i,ur i)=∑ j,uc j) (hv : (∑ i,vr i)=∑ j,vc j)</span></span>
+<span class="code-line" id="L17"><a href="#L17" class="line-no" aria-label="Line 17">17</a><span>    (hzero : ∀ i∈R,ur i=0 ∧ vr i=0 ∧ ∀ j,B i j=0)</span></span>
+<span class="code-line" id="L18"><a href="#L18" class="line-no" aria-label="Line 18">18</a><span>    (hb : ∀ i j,0≤B i j ∧ B i j≤s ∧ (A i j=0 → B i j=0))</span></span>
+<span class="code-line" id="L19"><a href="#L19" class="line-no" aria-label="Line 19">19</a><span>    (hmarked : ∀ i,i∉R →</span></span>
+<span class="code-line" id="L20"><a href="#L20" class="line-no" aria-label="Line 20">20</a><span>      (∑ j,B i j)=s*(target (A i) P Q+vr i-ur i) ∧</span></span>
+<span class="code-line" id="L21"><a href="#L21" class="line-no" aria-label="Line 21">21</a><span>      (∑ j,two (A i j) (B i j))≤s*((P:ℤ)-target (A i) P Q-2*ur i-vr i))</span></span>
+<span class="code-line" id="L22"><a href="#L22" class="line-no" aria-label="Line 22">22</a><span>    (hd : ∀ j,0≤d j ∧ d j≤s*(R.card:ℤ))</span></span>
+<span class="code-line" id="L23"><a href="#L23" class="line-no" aria-label="Line 23">23</a><span>    (hc : ∀ j,(∑ i,B i j)+d j=s*(target (fun i=&gt;A i j) P Q+vc j-uc j) ∧</span></span>
+<span class="code-line" id="L24"><a href="#L24" class="line-no" aria-label="Line 24">24</a><span>      (∑ i,two (A i j) (B i j))+two (v j) (d j)≤</span></span>
+<span class="code-line" id="L25"><a href="#L25" class="line-no" aria-label="Line 25">25</a><span>       s*((P:ℤ)-target (fun i=&gt;A i j) P Q-2*uc j-vc j))</span></span>
+<span class="code-line" id="L26"><a href="#L26" class="line-no" aria-label="Line 26">26</a><span>    (htwo : (∑ j,two (v j) (d j))≤s*(R.card:ℤ)*((P:ℤ)-target v P Q)) :</span></span>
+<span class="code-line" id="L27"><a href="#L27" class="line-no" aria-label="Line 27">27</a><span>    ∃ X, Profile A X ur uc vr vc P Q := by</span></span>
+<span class="code-line" id="L28"><a href="#L28" class="line-no" aria-label="Line 28">28</a><span>  classical</span></span>
+<span class="code-line" id="L29"><a href="#L29" class="line-no" aria-label="Line 29">29</a><span>  let h : ℤ := R.card</span></span>
+<span class="code-line" id="L30"><a href="#L30" class="line-no" aria-label="Line 30">30</a><span>  have hp : 0&lt;h := by dsimp [h]; exact_mod_cast hR</span></span>
+<span class="code-line" id="L31"><a href="#L31" class="line-no" aria-label="Line 31">31</a><span>  have htr (i : ix n) := target_exact (A i) P Q (ha i) ((hm.1 i).trans hmod.symm)</span></span>
+<span class="code-line" id="L32"><a href="#L32" class="line-no" aria-label="Line 32">32</a><span>  have htc (j : ix n) := target_exact (fun i=&gt;A i j) P Q (fun i=&gt;ha i j) ((hm.2 j).trans hmod.symm)</span></span>
+<span class="code-line" id="L33"><a href="#L33" class="line-no" aria-label="Line 33">33</a><span>  have heq : (∑ i,target (A i) P Q)=∑ j,target (fun i=&gt;A i j) P Q := by</span></span>
+<span class="code-line" id="L34"><a href="#L34" class="line-no" aria-label="Line 34">34</a><span>    have hr := sum_congr (s₁:=univ) rfl (fun i _=&gt;htr i)</span></span>
+<span class="code-line" id="L35"><a href="#L35" class="line-no" aria-label="Line 35">35</a><span>    have hc&#x27; := sum_congr (s₁:=univ) rfl (fun j _=&gt;htc j)</span></span>
+<span class="code-line" id="L36"><a href="#L36" class="line-no" aria-label="Line 36">36</a><span>    rw [←mul_sum,sum_sub_distrib,sum_add_distrib] at hr hc&#x27;</span></span>
+<span class="code-line" id="L37"><a href="#L37" class="line-no" aria-label="Line 37">37</a><span>    have hsum : (∑ i,∑ j,mass (A i j))=(∑ j,∑ i,mass (A i j)) := sum_comm</span></span>
+<span class="code-line" id="L38"><a href="#L38" class="line-no" aria-label="Line 38">38</a><span>    omega</span></span>
+<span class="code-line" id="L39"><a href="#L39" class="line-no" aria-label="Line 39">39</a><span>  have hrowB (i : ix n) :</span></span>
+<span class="code-line" id="L40"><a href="#L40" class="line-no" aria-label="Line 40">40</a><span>      (∑ j,B i j)+I (i∈R)*(s*target v P Q)=s*(target (A i) P Q+vr i-ur i) := by</span></span>
+<span class="code-line" id="L41"><a href="#L41" class="line-no" aria-label="Line 41">41</a><span>    by_cases hi : i∈R</span></span>
+<span class="code-line" id="L42"><a href="#L42" class="line-no" aria-label="Line 42">42</a><span>    · obtain ⟨hu0,hv0,hb0⟩ := hzero i hi</span></span>
+<span class="code-line" id="L43"><a href="#L43" class="line-no" aria-label="Line 43">43</a><span>      simp [hb0,I,hi,hrep i hi,hu0,hv0]</span></span>
+<span class="code-line" id="L44"><a href="#L44" class="line-no" aria-label="Line 44">44</a><span>    · simpa [I,hi] using (hmarked i hi).1</span></span>
+<span class="code-line" id="L45"><a href="#L45" class="line-no" aria-label="Line 45">45</a><span>  have hsumRow := sum_congr (s₁:=univ) rfl (fun i _=&gt;hrowB i)</span></span>
+<span class="code-line" id="L46"><a href="#L46" class="line-no" aria-label="Line 46">46</a><span>  have hsumCol := sum_congr (s₁:=univ) rfl (fun j _=&gt;(hc j).1)</span></span>
+<span class="code-line" id="L47"><a href="#L47" class="line-no" aria-label="Line 47">47</a><span>  rw [sum_add_distrib,←sum_mul,MyersonSupportZeroBoost.sum_indicator,←mul_sum,sum_sub_distrib,sum_add_distrib] at hsumRow</span></span>
+<span class="code-line" id="L48"><a href="#L48" class="line-no" aria-label="Line 48">48</a><span>  rw [sum_add_distrib,←mul_sum,sum_sub_distrib,sum_add_distrib] at hsumCol</span></span>
+<span class="code-line" id="L49"><a href="#L49" class="line-no" aria-label="Line 49">49</a><span>  have hswap : (∑ i,∑ j,B i j)=(∑ j,∑ i,B i j) := sum_comm</span></span>
+<span class="code-line" id="L50"><a href="#L50" class="line-no" aria-label="Line 50">50</a><span>  have hdtotal : (∑ j,d j)=s*h*target v P Q := by</span></span>
+<span class="code-line" id="L51"><a href="#L51" class="line-no" aria-label="Line 51">51</a><span>    rw [heq,hv,hu,hswap] at hsumRow</span></span>
+<span class="code-line" id="L52"><a href="#L52" class="line-no" aria-label="Line 52">52</a><span>    dsimp [h]</span></span>
+<span class="code-line" id="L53"><a href="#L53" class="line-no" aria-label="Line 53">53</a><span>    nlinarith</span></span>
+<span class="code-line" id="L54"><a href="#L54" class="line-no" aria-label="Line 54">54</a><span>  let F (i j : ix n) := h*B i j+I (i∈R)*d j</span></span>
+<span class="code-line" id="L55"><a href="#L55" class="line-no" aria-label="Line 55">55</a><span>  have hfr (i : ix n) (hi : i∈R) (j : ix n) : F i j=d j := by</span></span>
+<span class="code-line" id="L56"><a href="#L56" class="line-no" aria-label="Line 56">56</a><span>    simp [F,(hzero i hi).2.2 j,I,hi]</span></span>
+<span class="code-line" id="L57"><a href="#L57" class="line-no" aria-label="Line 57">57</a><span>  have hfm (i : ix n) (hi : i∉R) (j : ix n) : F i j=h*B i j := by simp [F,I,hi]</span></span>
+<span class="code-line" id="L58"><a href="#L58" class="line-no" aria-label="Line 58">58</a><span>  have hcell (i j : ix n) : 0≤F i j ∧ F i j≤s*h ∧ (A i j=0 → F i j=0) := by</span></span>
+<span class="code-line" id="L59"><a href="#L59" class="line-no" aria-label="Line 59">59</a><span>    by_cases hi : i∈R</span></span>
+<span class="code-line" id="L60"><a href="#L60" class="line-no" aria-label="Line 60">60</a><span>    · rw [hfr i hi j]</span></span>
+<span class="code-line" id="L61"><a href="#L61" class="line-no" aria-label="Line 61">61</a><span>      refine ⟨(hd j).1,(hd j).2,?_⟩</span></span>
+<span class="code-line" id="L62"><a href="#L62" class="line-no" aria-label="Line 62">62</a><span>      rw [hrep i hi]</span></span>
+<span class="code-line" id="L63"><a href="#L63" class="line-no" aria-label="Line 63">63</a><span>      rcases hword j with e|e &lt;;&gt; simp [e]</span></span>
+<span class="code-line" id="L64"><a href="#L64" class="line-no" aria-label="Line 64">64</a><span>    · rw [hfm i hi j]</span></span>
+<span class="code-line" id="L65"><a href="#L65" class="line-no" aria-label="Line 65">65</a><span>      exact ⟨mul_nonneg hp.le (hb i j).1,</span></span>
+<span class="code-line" id="L66"><a href="#L66" class="line-no" aria-label="Line 66">66</a><span>        by simpa [mul_comm] using mul_le_mul_of_nonneg_left (hb i j).2.1 hp.le,</span></span>
+<span class="code-line" id="L67"><a href="#L67" class="line-no" aria-label="Line 67">67</a><span>        fun e=&gt;by rw [(hb i j).2.2 e,mul_zero]⟩</span></span>
+<span class="code-line" id="L68"><a href="#L68" class="line-no" aria-label="Line 68">68</a><span>  have htwomul (a x : ℤ) : two a (h*x)=h*two a x := by</span></span>
+<span class="code-line" id="L69"><a href="#L69" class="line-no" aria-label="Line 69">69</a><span>    unfold two</span></span>
+<span class="code-line" id="L70"><a href="#L70" class="line-no" aria-label="Line 70">70</a><span>    split &lt;;&gt; simp</span></span>
+<span class="code-line" id="L71"><a href="#L71" class="line-no" aria-label="Line 71">71</a><span>  have htwor (i j : ix n) :</span></span>
+<span class="code-line" id="L72"><a href="#L72" class="line-no" aria-label="Line 72">72</a><span>      two (A i j) (F i j)=h*two (A i j) (B i j)+I (i∈R)*two (v j) (d j) := by</span></span>
+<span class="code-line" id="L73"><a href="#L73" class="line-no" aria-label="Line 73">73</a><span>    by_cases hi : i∈R</span></span>
+<span class="code-line" id="L74"><a href="#L74" class="line-no" aria-label="Line 74">74</a><span>    · rw [hfr i hi j,(hzero i hi).2.2 j,hrep i hi]</span></span>
+<span class="code-line" id="L75"><a href="#L75" class="line-no" aria-label="Line 75">75</a><span>      simp [two,I,hi]</span></span>
+<span class="code-line" id="L76"><a href="#L76" class="line-no" aria-label="Line 76">76</a><span>    · rw [hfm i hi,htwomul]</span></span>
+<span class="code-line" id="L77"><a href="#L77" class="line-no" aria-label="Line 77">77</a><span>      simp [I,hi]</span></span>
+<span class="code-line" id="L78"><a href="#L78" class="line-no" aria-label="Line 78">78</a><span>  have hrows (i : ix n) :</span></span>
+<span class="code-line" id="L79"><a href="#L79" class="line-no" aria-label="Line 79">79</a><span>      (∑ j,F i j)=s*h*(target (A i) P Q+vr i-ur i) ∧</span></span>
+<span class="code-line" id="L80"><a href="#L80" class="line-no" aria-label="Line 80">80</a><span>      (∑ j,two (A i j) (F i j))≤s*h*((P:ℤ)-target (A i) P Q-2*ur i-vr i) := by</span></span>
+<span class="code-line" id="L81"><a href="#L81" class="line-no" aria-label="Line 81">81</a><span>    by_cases hi : i∈R</span></span>
+<span class="code-line" id="L82"><a href="#L82" class="line-no" aria-label="Line 82">82</a><span>    · obtain ⟨hu0,hv0,_⟩ := hzero i hi</span></span>
+<span class="code-line" id="L83"><a href="#L83" class="line-no" aria-label="Line 83">83</a><span>      simp_rw [hfr i hi,hrep i hi,hu0,hv0]</span></span>
+<span class="code-line" id="L84"><a href="#L84" class="line-no" aria-label="Line 84">84</a><span>      exact ⟨by simpa using hdtotal,by simpa [h] using htwo⟩</span></span>
+<span class="code-line" id="L85"><a href="#L85" class="line-no" aria-label="Line 85">85</a><span>    · simp_rw [hfm i hi,htwomul,←mul_sum]</span></span>
+<span class="code-line" id="L86"><a href="#L86" class="line-no" aria-label="Line 86">86</a><span>      constructor</span></span>
+<span class="code-line" id="L87"><a href="#L87" class="line-no" aria-label="Line 87">87</a><span>      · rw [(hmarked i hi).1]</span></span>
+<span class="code-line" id="L88"><a href="#L88" class="line-no" aria-label="Line 88">88</a><span>        ring</span></span>
+<span class="code-line" id="L89"><a href="#L89" class="line-no" aria-label="Line 89">89</a><span>      · have ht := mul_le_mul_of_nonneg_left (hmarked i hi).2 hp.le</span></span>
+<span class="code-line" id="L90"><a href="#L90" class="line-no" aria-label="Line 90">90</a><span>        simpa [mul_assoc,mul_left_comm,mul_comm] using ht</span></span>
+<span class="code-line" id="L91"><a href="#L91" class="line-no" aria-label="Line 91">91</a><span>  have hcols (j : ix n) :</span></span>
+<span class="code-line" id="L92"><a href="#L92" class="line-no" aria-label="Line 92">92</a><span>      (∑ i,F i j)=s*h*(target (fun i=&gt;A i j) P Q+vc j-uc j) ∧</span></span>
+<span class="code-line" id="L93"><a href="#L93" class="line-no" aria-label="Line 93">93</a><span>      (∑ i,two (A i j) (F i j))≤s*h*((P:ℤ)-target (fun i=&gt;A i j) P Q-2*uc j-vc j) := by</span></span>
+<span class="code-line" id="L94"><a href="#L94" class="line-no" aria-label="Line 94">94</a><span>    constructor</span></span>
+<span class="code-line" id="L95"><a href="#L95" class="line-no" aria-label="Line 95">95</a><span>    · simp only [F,sum_add_distrib,←mul_sum,←sum_mul,MyersonSupportZeroBoost.sum_indicator]</span></span>
+<span class="code-line" id="L96"><a href="#L96" class="line-no" aria-label="Line 96">96</a><span>      change h*(∑ i,B i j)+h*d j=_</span></span>
+<span class="code-line" id="L97"><a href="#L97" class="line-no" aria-label="Line 97">97</a><span>      rw [←mul_add,(hc j).1]</span></span>
+<span class="code-line" id="L98"><a href="#L98" class="line-no" aria-label="Line 98">98</a><span>      ring</span></span>
+<span class="code-line" id="L99"><a href="#L99" class="line-no" aria-label="Line 99">99</a><span>    · simp only [htwor,sum_add_distrib,←mul_sum,←sum_mul,MyersonSupportZeroBoost.sum_indicator]</span></span>
+<span class="code-line" id="L100"><a href="#L100" class="line-no" aria-label="Line 100">100</a><span>      change h*(∑ i,two (A i j) (B i j))+h*two (v j) (d j)≤_</span></span>
+<span class="code-line" id="L101"><a href="#L101" class="line-no" aria-label="Line 101">101</a><span>      rw [←mul_add]</span></span>
+<span class="code-line" id="L102"><a href="#L102" class="line-no" aria-label="Line 102">102</a><span>      have ht := mul_le_mul_of_nonneg_left (hc j).2 hp.le</span></span>
+<span class="code-line" id="L103"><a href="#L103" class="line-no" aria-label="Line 103">103</a><span>      simpa [mul_assoc,mul_left_comm,mul_comm] using ht</span></span>
+<span class="code-line" id="L104"><a href="#L104" class="line-no" aria-label="Line 104">104</a><span>  obtain ⟨X,hbX,hrowX,hcolX⟩ := factor_round_scaled A F (s*h) (mul_pos hs hp)</span></span>
+<span class="code-line" id="L105"><a href="#L105" class="line-no" aria-label="Line 105">105</a><span>    (fun i=&gt;target (A i) P Q+vr i-ur i)</span></span>
+<span class="code-line" id="L106"><a href="#L106" class="line-no" aria-label="Line 106">106</a><span>    (fun j=&gt;target (fun i=&gt;A i j) P Q+vc j-uc j)</span></span>
+<span class="code-line" id="L107"><a href="#L107" class="line-no" aria-label="Line 107">107</a><span>    (fun i=&gt;(P:ℤ)-target (A i) P Q-2*ur i-vr i)</span></span>
+<span class="code-line" id="L108"><a href="#L108" class="line-no" aria-label="Line 108">108</a><span>    (fun j=&gt;(P:ℤ)-target (fun i=&gt;A i j) P Q-2*uc j-vc j) hcell hrows hcols</span></span>
+<span class="code-line" id="L109"><a href="#L109" class="line-no" aria-label="Line 109">109</a><span>  exact ⟨X,hbX,hn,hu,hv,</span></span>
+<span class="code-line" id="L110"><a href="#L110" class="line-no" aria-label="Line 110">110</a><span>    fun i=&gt;(line_iff_adjusted (A i) (X i) (ur i) (vr i) P Q (ha i) ((hm.1 i).trans hmod.symm)).2 (hrowX i),</span></span>
+<span class="code-line" id="L111"><a href="#L111" class="line-no" aria-label="Line 111">111</a><span>    fun j=&gt;(line_iff_adjusted (fun i=&gt;A i j) (fun i=&gt;X i j) (uc j) (vc j) P Q (fun i=&gt;ha i j) ((hm.2 j).trans hmod.symm)).2 (hcolX j)⟩</span></span>
+<span class="code-line" id="L112"><a href="#L112" class="line-no" aria-label="Line 112">112</a><span></span></span>
+<span class="code-line" id="L113"><a href="#L113" class="line-no" aria-label="Line 113">113</a><span>public theorem complete_scaled (A B : ix n → ix n → ℤ) (R : Finset (ix n))</span></span>
+<span class="code-line" id="L114"><a href="#L114" class="line-no" aria-label="Line 114">114</a><span>    (v : ix n → ℤ) (P Q : ℕ) (s : ℤ) (hs : 0&lt;s)</span></span>
+<span class="code-line" id="L115"><a href="#L115" class="line-no" aria-label="Line 115">115</a><span>    (ur uc vr vc d : ix n → ℤ)</span></span>
+<span class="code-line" id="L116"><a href="#L116" class="line-no" aria-label="Line 116">116</a><span>    (ha : Residues A) (hm : Margins A 1) (hmod : ((P:ℤ)-(Q:ℤ))%3=1)</span></span>
+<span class="code-line" id="L117"><a href="#L117" class="line-no" aria-label="Line 117">117</a><span>    (hR : 0&lt;R.card) (hword : ∀ j,v j=1 ∨ v j=2) (hrep : ∀ i∈R,A i=v)</span></span>
+<span class="code-line" id="L118"><a href="#L118" class="line-no" aria-label="Line 118">118</a><span>    (hn : ∀ i,0≤ur i ∧ 0≤uc i ∧ 0≤vr i ∧ 0≤vc i)</span></span>
+<span class="code-line" id="L119"><a href="#L119" class="line-no" aria-label="Line 119">119</a><span>    (hu : (∑ i,ur i)=∑ j,uc j) (hv : (∑ i,vr i)=∑ j,vc j)</span></span>
+<span class="code-line" id="L120"><a href="#L120" class="line-no" aria-label="Line 120">120</a><span>    (hzero : ∀ i∈R,ur i=0 ∧ vr i=0 ∧ ∀ j,B i j=0)</span></span>
+<span class="code-line" id="L121"><a href="#L121" class="line-no" aria-label="Line 121">121</a><span>    (hb : ∀ i j,0≤B i j ∧ B i j≤s ∧ (A i j=0 → B i j=0))</span></span>
+<span class="code-line" id="L122"><a href="#L122" class="line-no" aria-label="Line 122">122</a><span>    (hmarked : ∀ i,i∉R →</span></span>
+<span class="code-line" id="L123"><a href="#L123" class="line-no" aria-label="Line 123">123</a><span>      (∑ j,B i j)=s*(target (A i) P Q+vr i-ur i) ∧</span></span>
+<span class="code-line" id="L124"><a href="#L124" class="line-no" aria-label="Line 124">124</a><span>      (∑ j,two (A i j) (B i j))≤s*((P:ℤ)-target (A i) P Q-2*ur i-vr i))</span></span>
+<span class="code-line" id="L125"><a href="#L125" class="line-no" aria-label="Line 125">125</a><span>    (hd : ∀ j,0≤d j ∧ d j≤s*(R.card:ℤ))</span></span>
+<span class="code-line" id="L126"><a href="#L126" class="line-no" aria-label="Line 126">126</a><span>    (hc : ∀ j,(∑ i,B i j)+d j=s*(target (fun i=&gt;A i j) P Q+vc j-uc j) ∧</span></span>
+<span class="code-line" id="L127"><a href="#L127" class="line-no" aria-label="Line 127">127</a><span>      (∑ i,two (A i j) (B i j))+two (v j) (d j)≤</span></span>
+<span class="code-line" id="L128"><a href="#L128" class="line-no" aria-label="Line 128">128</a><span>       s*((P:ℤ)-target (fun i=&gt;A i j) P Q-2*uc j-vc j))</span></span>
+<span class="code-line" id="L129"><a href="#L129" class="line-no" aria-label="Line 129">129</a><span>    (htwo : (∑ j,two (v j) (d j))≤s*(R.card:ℤ)*((P:ℤ)-target v P Q)) :</span></span>
+<span class="code-line" id="L130"><a href="#L130" class="line-no" aria-label="Line 130">130</a><span>    Signed A P Q := by</span></span>
+<span class="code-line" id="L131"><a href="#L131" class="line-no" aria-label="Line 131">131</a><span>  obtain ⟨X,hX⟩ := complete_scaled_profile A B R v P Q s hs ur uc vr vc d ha hm hmod hR hword hrep hn hu hv hzero hb hmarked hd hc htwo</span></span>
+<span class="code-line" id="L132"><a href="#L132" class="line-no" aria-label="Line 132">132</a><span>  exact profile_to_signed A X ur uc vr vc P Q ha hX</span></span>
+<span class="code-line" id="L133"><a href="#L133" class="line-no" aria-label="Line 133">133</a><span></span></span>
+<span class="code-line" id="L134"><a href="#L134" class="line-no" aria-label="Line 134">134</a><span></span></span>
+<span class="code-line" id="L135"><a href="#L135" class="line-no" aria-label="Line 135">135</a><span>-- Exact elimination of the repeated block for fixed integer repairs</span></span>
+<span class="code-line" id="L136"><a href="#L136" class="line-no" aria-label="Line 136">136</a><span>-- which vanish on the repeated rows. No prechosen C factor or trim sign.</span></span>
+<span class="code-line" id="L137"><a href="#L137" class="line-no" aria-label="Line 137">137</a><span>@[expose] public def deg (a : ix n → ℤ) (P Q : ℕ) (u v : ℤ) := target a P Q+v-u</span></span>
+<span class="code-line" id="L138"><a href="#L138" class="line-no" aria-label="Line 138">138</a><span>@[expose] public def cap (a : ix n → ℤ) (P Q : ℕ) (u v : ℤ) := (P:ℤ)-target a P Q-2*u-v</span></span>
+<span class="code-line" id="L139"><a href="#L139" class="line-no" aria-label="Line 139">139</a><span>@[expose] public def Projected (A B : ix n → ix n → ℤ) (R : Finset (ix n)) (v : ix n → ℤ)</span></span>
+<span class="code-line" id="L140"><a href="#L140" class="line-no" aria-label="Line 140">140</a><span>    (P Q : ℕ) (ur uc vr vc : ix n → ℤ) : Prop :=</span></span>
+<span class="code-line" id="L141"><a href="#L141" class="line-no" aria-label="Line 141">141</a><span>  (∀ i j,Bit (A i j) (B i j)) ∧ (∀ i∈R,∀ j,B i j=0) ∧</span></span>
+<span class="code-line" id="L142"><a href="#L142" class="line-no" aria-label="Line 142">142</a><span>  (∀ i,i∉R → (∑ j,B i j)=deg (A i) P Q (ur i) (vr i) ∧</span></span>
+<span class="code-line" id="L143"><a href="#L143" class="line-no" aria-label="Line 143">143</a><span>    (∑ j,two (A i j) (B i j))≤cap (A i) P Q (ur i) (vr i)) ∧</span></span>
+<span class="code-line" id="L144"><a href="#L144" class="line-no" aria-label="Line 144">144</a><span>  (∀ j,deg (fun i=&gt;A i j) P Q (uc j) (vc j)-(R.card:ℤ)≤(∑ i,B i j) ∧</span></span>
+<span class="code-line" id="L145"><a href="#L145" class="line-no" aria-label="Line 145">145</a><span>    (∑ i,B i j)≤deg (fun i=&gt;A i j) P Q (uc j) (vc j) ∧</span></span>
+<span class="code-line" id="L146"><a href="#L146" class="line-no" aria-label="Line 146">146</a><span>    if v j=2 then</span></span>
+<span class="code-line" id="L147"><a href="#L147" class="line-no" aria-label="Line 147">147</a><span>      deg (fun i=&gt;A i j) P Q (uc j) (vc j)-cap (fun i=&gt;A i j) P Q (uc j) (vc j)≤</span></span>
+<span class="code-line" id="L148"><a href="#L148" class="line-no" aria-label="Line 148">148</a><span>        (∑ i,B i j)-(∑ i,two (A i j) (B i j))</span></span>
+<span class="code-line" id="L149"><a href="#L149" class="line-no" aria-label="Line 149">149</a><span>    else (∑ i,two (A i j) (B i j))≤cap (fun i=&gt;A i j) P Q (uc j) (vc j)) ∧</span></span>
+<span class="code-line" id="L150"><a href="#L150" class="line-no" aria-label="Line 150">150</a><span>  (∑ j,two (v j) (deg (fun i=&gt;A i j) P Q (uc j) (vc j)-(∑ i,B i j)))≤</span></span>
+<span class="code-line" id="L151"><a href="#L151" class="line-no" aria-label="Line 151">151</a><span>    (R.card:ℤ)*((P:ℤ)-target v P Q)</span></span>
+<span class="code-line" id="L152"><a href="#L152" class="line-no" aria-label="Line 152">152</a><span></span></span>
+<span class="code-line" id="L153"><a href="#L153" class="line-no" aria-label="Line 153">153</a><span>theorem projected_to_profile (A B : ix n → ix n → ℤ) (R : Finset (ix n)) (v : ix n → ℤ)</span></span>
+<span class="code-line" id="L154"><a href="#L154" class="line-no" aria-label="Line 154">154</a><span>    (P Q : ℕ) (ur uc vr vc : ix n → ℤ)</span></span>
+<span class="code-line" id="L155"><a href="#L155" class="line-no" aria-label="Line 155">155</a><span>    (ha : Residues A) (hm : Margins A 1) (hmod : ((P:ℤ)-(Q:ℤ))%3=1)</span></span>
+<span class="code-line" id="L156"><a href="#L156" class="line-no" aria-label="Line 156">156</a><span>    (hR : 0&lt;R.card) (hword : ∀ j,v j=1 ∨ v j=2) (hrep : ∀ i∈R,A i=v)</span></span>
+<span class="code-line" id="L157"><a href="#L157" class="line-no" aria-label="Line 157">157</a><span>    (hn : ∀ i,0≤ur i ∧ 0≤uc i ∧ 0≤vr i ∧ 0≤vc i)</span></span>
+<span class="code-line" id="L158"><a href="#L158" class="line-no" aria-label="Line 158">158</a><span>    (hu : (∑ i,ur i)=∑ j,uc j) (hv : (∑ i,vr i)=∑ j,vc j)</span></span>
+<span class="code-line" id="L159"><a href="#L159" class="line-no" aria-label="Line 159">159</a><span>    (hzero : ∀ i∈R,ur i=0 ∧ vr i=0)</span></span>
+<span class="code-line" id="L160"><a href="#L160" class="line-no" aria-label="Line 160">160</a><span>    (hp : Projected A B R v P Q ur uc vr vc) :</span></span>
+<span class="code-line" id="L161"><a href="#L161" class="line-no" aria-label="Line 161">161</a><span>    ∃ X,Profile A X ur uc vr vc P Q := by</span></span>
+<span class="code-line" id="L162"><a href="#L162" class="line-no" aria-label="Line 162">162</a><span>  let d j := deg (fun i=&gt;A i j) P Q (uc j) (vc j)-(∑ i,B i j)</span></span>
+<span class="code-line" id="L163"><a href="#L163" class="line-no" aria-label="Line 163">163</a><span>  have hB (i j : ix n) : 0≤B i j ∧ B i j≤1 ∧ (A i j=0 → B i j=0) := by</span></span>
+<span class="code-line" id="L164"><a href="#L164" class="line-no" aria-label="Line 164">164</a><span>    obtain ⟨hb,hz⟩ := hp.1 i j</span></span>
+<span class="code-line" id="L165"><a href="#L165" class="line-no" aria-label="Line 165">165</a><span>    exact ⟨by omega,by omega,hz⟩</span></span>
+<span class="code-line" id="L166"><a href="#L166" class="line-no" aria-label="Line 166">166</a><span>  have hd (j : ix n) : 0≤d j ∧ d j≤(R.card:ℤ) := by</span></span>
+<span class="code-line" id="L167"><a href="#L167" class="line-no" aria-label="Line 167">167</a><span>    have hh := hp.2.2.2.1 j</span></span>
+<span class="code-line" id="L168"><a href="#L168" class="line-no" aria-label="Line 168">168</a><span>    dsimp [d]</span></span>
+<span class="code-line" id="L169"><a href="#L169" class="line-no" aria-label="Line 169">169</a><span>    omega</span></span>
+<span class="code-line" id="L170"><a href="#L170" class="line-no" aria-label="Line 170">170</a><span>  have hc (j : ix n) : (∑ i,B i j)+d j=deg (fun i=&gt;A i j) P Q (uc j) (vc j) ∧</span></span>
+<span class="code-line" id="L171"><a href="#L171" class="line-no" aria-label="Line 171">171</a><span>      (∑ i,two (A i j) (B i j))+two (v j) (d j)≤cap (fun i=&gt;A i j) P Q (uc j) (vc j) := by</span></span>
+<span class="code-line" id="L172"><a href="#L172" class="line-no" aria-label="Line 172">172</a><span>    have hh := (hp.2.2.2.1 j).2.2</span></span>
+<span class="code-line" id="L173"><a href="#L173" class="line-no" aria-label="Line 173">173</a><span>    by_cases hj : v j=2</span></span>
+<span class="code-line" id="L174"><a href="#L174" class="line-no" aria-label="Line 174">174</a><span>    · simp [hj] at hh</span></span>
+<span class="code-line" id="L175"><a href="#L175" class="line-no" aria-label="Line 175">175</a><span>      simp only [d,two,hj,ite_true] at hh ⊢</span></span>
+<span class="code-line" id="L176"><a href="#L176" class="line-no" aria-label="Line 176">176</a><span>      constructor &lt;;&gt; omega</span></span>
+<span class="code-line" id="L177"><a href="#L177" class="line-no" aria-label="Line 177">177</a><span>    · simp [hj] at hh</span></span>
+<span class="code-line" id="L178"><a href="#L178" class="line-no" aria-label="Line 178">178</a><span>      simp [two,hj,d] at hh ⊢</span></span>
+<span class="code-line" id="L179"><a href="#L179" class="line-no" aria-label="Line 179">179</a><span>      exact hh</span></span>
+<span class="code-line" id="L180"><a href="#L180" class="line-no" aria-label="Line 180">180</a><span>  apply complete_scaled_profile A B R v P Q 1 (by omega) ur uc vr vc d ha hm hmod hR hword hrep hn hu hv</span></span>
+<span class="code-line" id="L181"><a href="#L181" class="line-no" aria-label="Line 181">181</a><span>    (fun i hi=&gt;⟨(hzero i hi).1,(hzero i hi).2,hp.2.1 i hi⟩) hB</span></span>
+<span class="code-line" id="L182"><a href="#L182" class="line-no" aria-label="Line 182">182</a><span>  · intro i hi</span></span>
+<span class="code-line" id="L183"><a href="#L183" class="line-no" aria-label="Line 183">183</a><span>    simpa [deg,cap] using hp.2.2.1 i hi</span></span>
+<span class="code-line" id="L184"><a href="#L184" class="line-no" aria-label="Line 184">184</a><span>  · intro j</span></span>
+<span class="code-line" id="L185"><a href="#L185" class="line-no" aria-label="Line 185">185</a><span>    simpa using hd j</span></span>
+<span class="code-line" id="L186"><a href="#L186" class="line-no" aria-label="Line 186">186</a><span>  · intro j</span></span>
+<span class="code-line" id="L187"><a href="#L187" class="line-no" aria-label="Line 187">187</a><span>    simpa [deg,cap] using hc j</span></span>
+<span class="code-line" id="L188"><a href="#L188" class="line-no" aria-label="Line 188">188</a><span>  · simpa [d] using hp.2.2.2.2</span></span>
+<span class="code-line" id="L189"><a href="#L189" class="line-no" aria-label="Line 189">189</a><span></span></span>
+<span class="code-line" id="L190"><a href="#L190" class="line-no" aria-label="Line 190">190</a><span>theorem profile_to_projected (A X : ix n → ix n → ℤ) (R : Finset (ix n)) (v : ix n → ℤ)</span></span>
+<span class="code-line" id="L191"><a href="#L191" class="line-no" aria-label="Line 191">191</a><span>    (P Q : ℕ) (ur uc vr vc : ix n → ℤ)</span></span>
+<span class="code-line" id="L192"><a href="#L192" class="line-no" aria-label="Line 192">192</a><span>    (ha : Residues A) (hm : Margins A 1) (hmod : ((P:ℤ)-(Q:ℤ))%3=1)</span></span>
+<span class="code-line" id="L193"><a href="#L193" class="line-no" aria-label="Line 193">193</a><span>    (hrep : ∀ i∈R,A i=v) (hzero : ∀ i∈R,ur i=0 ∧ vr i=0)</span></span>
+<span class="code-line" id="L194"><a href="#L194" class="line-no" aria-label="Line 194">194</a><span>    (hp : Profile A X ur uc vr vc P Q) :</span></span>
+<span class="code-line" id="L195"><a href="#L195" class="line-no" aria-label="Line 195">195</a><span>    ∃ B,Projected A B R v P Q ur uc vr vc := by</span></span>
+<span class="code-line" id="L196"><a href="#L196" class="line-no" aria-label="Line 196">196</a><span>  classical</span></span>
+<span class="code-line" id="L197"><a href="#L197" class="line-no" aria-label="Line 197">197</a><span>  let B (i j : ix n) := if i∈R then 0 else X i j</span></span>
+<span class="code-line" id="L198"><a href="#L198" class="line-no" aria-label="Line 198">198</a><span>  let d (j : ix n) := ∑ i,if i∈R then X i j else 0</span></span>
+<span class="code-line" id="L199"><a href="#L199" class="line-no" aria-label="Line 199">199</a><span>  have hbit (i j : ix n) := hp.1 i j</span></span>
+<span class="code-line" id="L200"><a href="#L200" class="line-no" aria-label="Line 200">200</a><span>  have hrow (i : ix n) := (line_iff_adjusted (A i) (X i) (ur i) (vr i) P Q (ha i) ((hm.1 i).trans hmod.symm)).1 (hp.2.2.2.2.1 i)</span></span>
+<span class="code-line" id="L201"><a href="#L201" class="line-no" aria-label="Line 201">201</a><span>  have hcol (j : ix n) := (line_iff_adjusted (fun i=&gt;A i j) (fun i=&gt;X i j) (uc j) (vc j) P Q (fun i=&gt;ha i j) ((hm.2 j).trans hmod.symm)).1 (hp.2.2.2.2.2 j)</span></span>
+<span class="code-line" id="L202"><a href="#L202" class="line-no" aria-label="Line 202">202</a><span>  have hsplit (j : ix n) : (∑ i,B i j)+d j=∑ i,X i j := by</span></span>
+<span class="code-line" id="L203"><a href="#L203" class="line-no" aria-label="Line 203">203</a><span>    unfold B d</span></span>
+<span class="code-line" id="L204"><a href="#L204" class="line-no" aria-label="Line 204">204</a><span>    rw [←sum_add_distrib]</span></span>
+<span class="code-line" id="L205"><a href="#L205" class="line-no" aria-label="Line 205">205</a><span>    apply sum_congr rfl</span></span>
+<span class="code-line" id="L206"><a href="#L206" class="line-no" aria-label="Line 206">206</a><span>    intro i _</span></span>
+<span class="code-line" id="L207"><a href="#L207" class="line-no" aria-label="Line 207">207</a><span>    by_cases hi : i∈R &lt;;&gt; simp [hi]</span></span>
+<span class="code-line" id="L208"><a href="#L208" class="line-no" aria-label="Line 208">208</a><span>  have hdd (j : ix n) : d j=deg (fun i=&gt;A i j) P Q (uc j) (vc j)-(∑ i,B i j) := by</span></span>
+<span class="code-line" id="L209"><a href="#L209" class="line-no" aria-label="Line 209">209</a><span>    have hh:=hsplit j</span></span>
+<span class="code-line" id="L210"><a href="#L210" class="line-no" aria-label="Line 210">210</a><span>    rw [(hcol j).1] at hh</span></span>
+<span class="code-line" id="L211"><a href="#L211" class="line-no" aria-label="Line 211">211</a><span>    unfold deg</span></span>
+<span class="code-line" id="L212"><a href="#L212" class="line-no" aria-label="Line 212">212</a><span>    omega</span></span>
+<span class="code-line" id="L213"><a href="#L213" class="line-no" aria-label="Line 213">213</a><span>  have hd0 (j : ix n) : 0≤d j := by</span></span>
+<span class="code-line" id="L214"><a href="#L214" class="line-no" aria-label="Line 214">214</a><span>    apply sum_nonneg</span></span>
+<span class="code-line" id="L215"><a href="#L215" class="line-no" aria-label="Line 215">215</a><span>    intro i _</span></span>
+<span class="code-line" id="L216"><a href="#L216" class="line-no" aria-label="Line 216">216</a><span>    have hh := (hbit i j).1</span></span>
+<span class="code-line" id="L217"><a href="#L217" class="line-no" aria-label="Line 217">217</a><span>    split &lt;;&gt; omega</span></span>
+<span class="code-line" id="L218"><a href="#L218" class="line-no" aria-label="Line 218">218</a><span>  have hd1 (j : ix n) : d j≤(R.card:ℤ) := by</span></span>
+<span class="code-line" id="L219"><a href="#L219" class="line-no" aria-label="Line 219">219</a><span>    rw [←MyersonSupportZeroBoost.sum_indicator R]</span></span>
+<span class="code-line" id="L220"><a href="#L220" class="line-no" aria-label="Line 220">220</a><span>    apply sum_le_sum</span></span>
+<span class="code-line" id="L221"><a href="#L221" class="line-no" aria-label="Line 221">221</a><span>    intro i _</span></span>
+<span class="code-line" id="L222"><a href="#L222" class="line-no" aria-label="Line 222">222</a><span>    have hh := (hbit i j).1</span></span>
+<span class="code-line" id="L223"><a href="#L223" class="line-no" aria-label="Line 223">223</a><span>    by_cases hi : i∈R &lt;;&gt; simp [hi,I] &lt;;&gt; omega</span></span>
+<span class="code-line" id="L224"><a href="#L224" class="line-no" aria-label="Line 224">224</a><span>  have htwoSplit (j : ix n) : (∑ i,two (A i j) (B i j))+two (v j) (d j)=∑ i,two (A i j) (X i j) := by</span></span>
+<span class="code-line" id="L225"><a href="#L225" class="line-no" aria-label="Line 225">225</a><span>    have he : two (v j) (d j)=∑ i,if i∈R then two (A i j) (X i j) else 0 := by</span></span>
+<span class="code-line" id="L226"><a href="#L226" class="line-no" aria-label="Line 226">226</a><span>      by_cases hj : v j=2</span></span>
+<span class="code-line" id="L227"><a href="#L227" class="line-no" aria-label="Line 227">227</a><span>      · simp only [two,hj,ite_true,d]</span></span>
+<span class="code-line" id="L228"><a href="#L228" class="line-no" aria-label="Line 228">228</a><span>        apply sum_congr rfl</span></span>
+<span class="code-line" id="L229"><a href="#L229" class="line-no" aria-label="Line 229">229</a><span>        intro i _</span></span>
+<span class="code-line" id="L230"><a href="#L230" class="line-no" aria-label="Line 230">230</a><span>        by_cases hi : i∈R &lt;;&gt; simp [hi,hrep i,hj]</span></span>
+<span class="code-line" id="L231"><a href="#L231" class="line-no" aria-label="Line 231">231</a><span>      · simp only [two,hj,ite_false]</span></span>
+<span class="code-line" id="L232"><a href="#L232" class="line-no" aria-label="Line 232">232</a><span>        symm</span></span>
+<span class="code-line" id="L233"><a href="#L233" class="line-no" aria-label="Line 233">233</a><span>        apply sum_eq_zero</span></span>
+<span class="code-line" id="L234"><a href="#L234" class="line-no" aria-label="Line 234">234</a><span>        intro i _</span></span>
+<span class="code-line" id="L235"><a href="#L235" class="line-no" aria-label="Line 235">235</a><span>        by_cases hi : i∈R &lt;;&gt; simp [hi,hrep i,hj]</span></span>
+<span class="code-line" id="L236"><a href="#L236" class="line-no" aria-label="Line 236">236</a><span>    rw [he,←sum_add_distrib]</span></span>
+<span class="code-line" id="L237"><a href="#L237" class="line-no" aria-label="Line 237">237</a><span>    apply sum_congr rfl</span></span>
+<span class="code-line" id="L238"><a href="#L238" class="line-no" aria-label="Line 238">238</a><span>    intro i _</span></span>
+<span class="code-line" id="L239"><a href="#L239" class="line-no" aria-label="Line 239">239</a><span>    by_cases hi : i∈R &lt;;&gt; simp [B,hi,two]</span></span>
+<span class="code-line" id="L240"><a href="#L240" class="line-no" aria-label="Line 240">240</a><span>  refine ⟨B,?_,?_,?_,?_,?_⟩</span></span>
+<span class="code-line" id="L241"><a href="#L241" class="line-no" aria-label="Line 241">241</a><span>  · intro i j</span></span>
+<span class="code-line" id="L242"><a href="#L242" class="line-no" aria-label="Line 242">242</a><span>    by_cases hi : i∈R</span></span>
+<span class="code-line" id="L243"><a href="#L243" class="line-no" aria-label="Line 243">243</a><span>    · simp [B,hi,Bit]</span></span>
+<span class="code-line" id="L244"><a href="#L244" class="line-no" aria-label="Line 244">244</a><span>    · simpa [B,hi] using hbit i j</span></span>
+<span class="code-line" id="L245"><a href="#L245" class="line-no" aria-label="Line 245">245</a><span>  · intro i hi j</span></span>
+<span class="code-line" id="L246"><a href="#L246" class="line-no" aria-label="Line 246">246</a><span>    simp [B,hi]</span></span>
+<span class="code-line" id="L247"><a href="#L247" class="line-no" aria-label="Line 247">247</a><span>  · intro i hi</span></span>
+<span class="code-line" id="L248"><a href="#L248" class="line-no" aria-label="Line 248">248</a><span>    simpa [B,hi,deg,cap] using hrow i</span></span>
+<span class="code-line" id="L249"><a href="#L249" class="line-no" aria-label="Line 249">249</a><span>  · intro j</span></span>
+<span class="code-line" id="L250"><a href="#L250" class="line-no" aria-label="Line 250">250</a><span>    have h0 := hd0 j</span></span>
+<span class="code-line" id="L251"><a href="#L251" class="line-no" aria-label="Line 251">251</a><span>    have h1 := hd1 j</span></span>
+<span class="code-line" id="L252"><a href="#L252" class="line-no" aria-label="Line 252">252</a><span>    rw [hdd] at h0 h1</span></span>
+<span class="code-line" id="L253"><a href="#L253" class="line-no" aria-label="Line 253">253</a><span>    refine ⟨by omega,by omega,?_⟩</span></span>
+<span class="code-line" id="L254"><a href="#L254" class="line-no" aria-label="Line 254">254</a><span>    have he := htwoSplit j</span></span>
+<span class="code-line" id="L255"><a href="#L255" class="line-no" aria-label="Line 255">255</a><span>    have hc := (hcol j).2</span></span>
+<span class="code-line" id="L256"><a href="#L256" class="line-no" aria-label="Line 256">256</a><span>    rw [←he,hdd] at hc</span></span>
+<span class="code-line" id="L257"><a href="#L257" class="line-no" aria-label="Line 257">257</a><span>    by_cases hj : v j=2 &lt;;&gt; simp [two,hj,cap] at hc ⊢</span></span>
+<span class="code-line" id="L258"><a href="#L258" class="line-no" aria-label="Line 258">258</a><span>    all_goals try simp only [deg] at hc ⊢</span></span>
+<span class="code-line" id="L259"><a href="#L259" class="line-no" aria-label="Line 259">259</a><span>    all_goals omega</span></span>
+<span class="code-line" id="L260"><a href="#L260" class="line-no" aria-label="Line 260">260</a><span>  · have he (j : ix n) : two (v j) (d j)=∑ i,if i∈R then two (A i j) (X i j) else 0 := by</span></span>
+<span class="code-line" id="L261"><a href="#L261" class="line-no" aria-label="Line 261">261</a><span>      by_cases hj : v j=2</span></span>
+<span class="code-line" id="L262"><a href="#L262" class="line-no" aria-label="Line 262">262</a><span>      · simp only [two,hj,ite_true,d]</span></span>
+<span class="code-line" id="L263"><a href="#L263" class="line-no" aria-label="Line 263">263</a><span>        apply sum_congr rfl</span></span>
+<span class="code-line" id="L264"><a href="#L264" class="line-no" aria-label="Line 264">264</a><span>        intro i _</span></span>
+<span class="code-line" id="L265"><a href="#L265" class="line-no" aria-label="Line 265">265</a><span>        by_cases hi : i∈R &lt;;&gt; simp [hi,hrep i,hj]</span></span>
+<span class="code-line" id="L266"><a href="#L266" class="line-no" aria-label="Line 266">266</a><span>      · simp only [two,hj,ite_false]</span></span>
+<span class="code-line" id="L267"><a href="#L267" class="line-no" aria-label="Line 267">267</a><span>        symm</span></span>
+<span class="code-line" id="L268"><a href="#L268" class="line-no" aria-label="Line 268">268</a><span>        apply sum_eq_zero</span></span>
+<span class="code-line" id="L269"><a href="#L269" class="line-no" aria-label="Line 269">269</a><span>        intro i _</span></span>
+<span class="code-line" id="L270"><a href="#L270" class="line-no" aria-label="Line 270">270</a><span>        by_cases hi : i∈R &lt;;&gt; simp [hi,hrep i,hj]</span></span>
+<span class="code-line" id="L271"><a href="#L271" class="line-no" aria-label="Line 271">271</a><span>    simp_rw [←hdd,he]</span></span>
+<span class="code-line" id="L272"><a href="#L272" class="line-no" aria-label="Line 272">272</a><span>    rw [sum_comm]</span></span>
+<span class="code-line" id="L273"><a href="#L273" class="line-no" aria-label="Line 273">273</a><span>    have hs (i : ix n) : (∑ j,if i∈R then two (A i j) (X i j) else 0)≤I (i∈R)*((P:ℤ)-target v P Q) := by</span></span>
+<span class="code-line" id="L274"><a href="#L274" class="line-no" aria-label="Line 274">274</a><span>      by_cases hi : i∈R</span></span>
+<span class="code-line" id="L275"><a href="#L275" class="line-no" aria-label="Line 275">275</a><span>      · have hh := (hrow i).2</span></span>
+<span class="code-line" id="L276"><a href="#L276" class="line-no" aria-label="Line 276">276</a><span>        rw [hrep i hi,(hzero i hi).1,(hzero i hi).2] at hh</span></span>
+<span class="code-line" id="L277"><a href="#L277" class="line-no" aria-label="Line 277">277</a><span>        simpa [I,hi,hrep i hi] using hh</span></span>
+<span class="code-line" id="L278"><a href="#L278" class="line-no" aria-label="Line 278">278</a><span>      · simp [I,hi]</span></span>
+<span class="code-line" id="L279"><a href="#L279" class="line-no" aria-label="Line 279">279</a><span>    calc</span></span>
+<span class="code-line" id="L280"><a href="#L280" class="line-no" aria-label="Line 280">280</a><span>      _ ≤ ∑ i,I (i∈R)*((P:ℤ)-target v P Q) := sum_le_sum (fun i _=&gt;hs i)</span></span>
+<span class="code-line" id="L281"><a href="#L281" class="line-no" aria-label="Line 281">281</a><span>      _ = _ := by rw [←sum_mul,MyersonSupportZeroBoost.sum_indicator]</span></span>
+<span class="code-line" id="L282"><a href="#L282" class="line-no" aria-label="Line 282">282</a><span></span></span>
+<span class="code-line" id="L283"><a href="#L283" class="line-no" aria-label="Line 283">283</a><span>public theorem projected_iff_profile (A : ix n → ix n → ℤ) (R : Finset (ix n)) (v : ix n → ℤ)</span></span>
+<span class="code-line" id="L284"><a href="#L284" class="line-no" aria-label="Line 284">284</a><span>    (P Q : ℕ) (ur uc vr vc : ix n → ℤ)</span></span>
+<span class="code-line" id="L285"><a href="#L285" class="line-no" aria-label="Line 285">285</a><span>    (ha : Residues A) (hm : Margins A 1) (hmod : ((P:ℤ)-(Q:ℤ))%3=1)</span></span>
+<span class="code-line" id="L286"><a href="#L286" class="line-no" aria-label="Line 286">286</a><span>    (hR : 0&lt;R.card) (hword : ∀ j,v j=1 ∨ v j=2) (hrep : ∀ i∈R,A i=v)</span></span>
+<span class="code-line" id="L287"><a href="#L287" class="line-no" aria-label="Line 287">287</a><span>    (hn : ∀ i,0≤ur i ∧ 0≤uc i ∧ 0≤vr i ∧ 0≤vc i)</span></span>
+<span class="code-line" id="L288"><a href="#L288" class="line-no" aria-label="Line 288">288</a><span>    (hu : (∑ i,ur i)=∑ j,uc j) (hv : (∑ i,vr i)=∑ j,vc j)</span></span>
+<span class="code-line" id="L289"><a href="#L289" class="line-no" aria-label="Line 289">289</a><span>    (hzero : ∀ i∈R,ur i=0 ∧ vr i=0) :</span></span>
+<span class="code-line" id="L290"><a href="#L290" class="line-no" aria-label="Line 290">290</a><span>    (∃ B,Projected A B R v P Q ur uc vr vc) ↔ ∃ X,Profile A X ur uc vr vc P Q := by</span></span>
+<span class="code-line" id="L291"><a href="#L291" class="line-no" aria-label="Line 291">291</a><span>  constructor</span></span>
+<span class="code-line" id="L292"><a href="#L292" class="line-no" aria-label="Line 292">292</a><span>  · rintro ⟨B,hB⟩</span></span>
+<span class="code-line" id="L293"><a href="#L293" class="line-no" aria-label="Line 293">293</a><span>    exact projected_to_profile A B R v P Q ur uc vr vc ha hm hmod hR hword hrep hn hu hv hzero hB</span></span>
+<span class="code-line" id="L294"><a href="#L294" class="line-no" aria-label="Line 294">294</a><span>  · rintro ⟨X,hX⟩</span></span>
+<span class="code-line" id="L295"><a href="#L295" class="line-no" aria-label="Line 295">295</a><span>    exact profile_to_projected A X R v P Q ur uc vr vc ha hm hmod hrep hzero hX</span></span>
+<span class="code-line" id="L296"><a href="#L296" class="line-no" aria-label="Line 296">296</a><span></span></span>
+<span class="code-line" id="L297"><a href="#L297" class="line-no" aria-label="Line 297">297</a><span>end MyersonSupportUniformCompletion</span></span>
+<span class="code-line" id="L298"><a href="#L298" class="line-no" aria-label="Line 298">298</a><span>#print axioms MyersonSupportUniformCompletion.complete_scaled</span></span>
+<span class="code-line" id="L299"><a href="#L299" class="line-no" aria-label="Line 299">299</a><span></span></span>
+<span class="code-line" id="L300"><a href="#L300" class="line-no" aria-label="Line 300">300</a><span>#print axioms MyersonSupportUniformCompletion.complete_scaled_profile</span></span>
+<span class="code-line" id="L301"><a href="#L301" class="line-no" aria-label="Line 301">301</a><span></span></span>
+<span class="code-line" id="L302"><a href="#L302" class="line-no" aria-label="Line 302">302</a><span>#print axioms MyersonSupportUniformCompletion.projected_iff_profile</span></span>
+</code></pre><p class="source-note"><a href="https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/UniformCompletion.lean">Original technical repository</a></p></article></main><footer class="shell site-footer"><span>Timur Automation</span><a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></footer></body></html>

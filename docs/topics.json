@@ -8,13 +8,13 @@
       "title": "General domination bounds for perforated block grids",
       "context": "A coarse mask selects eight-vertex rings. The question is how the geometry of the mask constrains ordinary and independent domination. The incidence argument bounds both parameters in terms of block count and the two diagonal orientations.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-1"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-1"
       ],
       "results": [
         1
@@ -39,13 +39,13 @@
       "title": "Domination bounds for complete frames",
       "context": "A complete outer frame imposes extra boundary constraints beyond the general block-count estimate. The result isolates these constraints and the effect of blocked extreme corners.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-2"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-2"
       ],
       "results": [
         2
@@ -60,7 +60,7 @@
         "zh-Hant": "完整框架的支配數界"
       },
       "statement_hashes": [
-        "175a26d74473bf7a416ea73159434ea55c6f1305ec21a2881ce55f2cfb1e279c"
+        "6cedaba905ee8eb0dafdab13ad5842daf5f0e42c57b1cfbd2ccb881d9a1eaaa6"
       ]
     },
     {
@@ -70,13 +70,13 @@
       "title": "Exact staircase criterion for framed masks",
       "context": "For a complete frame with unique source and sink in each diagonal orientation, the result gives a structural recognition criterion distinguishing the two possible optimum values. It addresses when the lower alternative can actually be attained.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-3"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-3"
       ],
       "results": [
         3
@@ -91,7 +91,7 @@
         "zh-Hant": "對角極值唯一時的階梯判準"
       },
       "statement_hashes": [
-        "0c42d7abd450da139f8d8417a14dbe35e8c734269390850f8c2419c7243bc642"
+        "7d7e1d28091543233165e2b9a6315812c1ece8f639b402da6a8db7467ffd3720"
       ]
     },
     {
@@ -101,13 +101,13 @@
       "title": "Exact domination of full perforated rectangles",
       "context": "The theorem classifies every full coarse rectangle of width and height at least three. In particular, near-square and elongated rectangles have different exact costs, while ordinary and independent domination agree.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-4"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-4"
       ],
       "results": [
         4
@@ -122,7 +122,7 @@
         "zh-Hant": "矩形的精確支配數"
       },
       "statement_hashes": [
-        "821d684fee7118d5807658afdc8b768adf43fd8f4715b554e3c76ec99e465cdf"
+        "b684349d1f398a3575c43a315a26f9afb35b7f387fa47078940df205bbf57340"
       ]
     },
     {
@@ -132,13 +132,13 @@
       "title": "Exact row-transfer algorithm for finite masks",
       "context": "A finite row-transfer construction computes the optimum and counts the minimum subsets. This is an algorithmic result for arbitrary finite coarse masks, not a polynomial-time claim for unbounded width.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-5"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-5"
       ],
       "results": [
         5
@@ -153,7 +153,7 @@
         "zh-Hant": "精確逐行轉移與計數"
       },
       "statement_hashes": [
-        "1c9f18ec3b2cda3bf8438c984f4a43079d0ea4316a3a6cbadf612967f63ab6c3"
+        "dd6a57195f359da9f13f34c0dfc6e21e6d8e541f547b36ddac5c0031e8be9c83"
       ]
     },
     {
@@ -163,13 +163,13 @@
       "title": "Unbounded separation of ordinary and independent domination",
       "context": "The construction answers a distinct question: whether the additive difference between the two domination parameters is bounded at fixed coarse width. A connected complete-frame family witnesses unbounded separation.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-6"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-6"
       ],
       "results": [
         6
@@ -184,7 +184,7 @@
         "zh-Hant": "固定寬度下無界的加性差距"
       },
       "statement_hashes": [
-        "df3d546fd0e59afaa86524e8955ee2e9282bf8179e288666b355c406bbe39aa7"
+        "327d3a5a86dfbdf39d47115e1c9188ee1f35c1b0e38cd0972d7253b3865ddcd1"
       ]
     },
     {
@@ -194,13 +194,13 @@
       "title": "Counting minimum independent dominating sets in near-square rectangles",
       "context": "The minimum cardinality does not determine the number of minimum sets. This result gives exact independent optimum counts for square and near-square full rectangles.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-7"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-7"
       ],
       "results": [
         7
@@ -215,7 +215,7 @@
         "zh-Hant": "近正方形矩形的最小獨立支配集計數"
       },
       "statement_hashes": [
-        "e8312ffa1ba44568552f329aca256d6f4124db0c1ba8d396b3a27707d6f9a8b9"
+        "f8b63cbc4efb0a60361d4226caeca9086021e606d39e6850e77aa90ed0c1ac80"
       ]
     },
     {
@@ -225,13 +225,13 @@
       "title": "Stabilization of minimum-set counts at width three",
       "context": "For the width-three full strip, exact ordinary and independent minimum-set counts become constant beyond their respective length thresholds. Both the minimum sizes and the multiplicities are specified.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-8"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-8"
       ],
       "results": [
         8
@@ -246,7 +246,7 @@
         "zh-Hant": "寬度三時的計數穩定性"
       },
       "statement_hashes": [
-        "e916addcb9a5c4ada98dfcc103ed617d56cf114804a51036103ab0428f8180af"
+        "f4767b5e07600fabddef31bc9954721fcd01c05c39364ae3c9393de65eac1901"
       ]
     },
     {
@@ -256,13 +256,13 @@
       "title": "Exact stabilized counts at widths one, two and four",
       "context": "The theorem determines the stabilized multiplicities for ordinary and independent domination at widths one and two, and independent domination at width four. It complements the separate width-three result.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-9"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-9"
       ],
       "results": [
         9
@@ -277,7 +277,7 @@
         "zh-Hant": "窄帶區域的精確穩定計數"
       },
       "statement_hashes": [
-        "70085277267ee31388f2cddbf034c818cdf9ed0decb6bd1b72bf0757876ad548"
+        "54b527b6f917d435deb8d393b914d6193fc716641d15c477381f58a59feedbc0"
       ]
     },
     {
@@ -287,13 +287,13 @@
       "title": "Exponential growth of ordinary minimum-set counts at width four",
       "context": "In contrast to stabilization of independent optimum counts, ordinary minimum dominating subsets can grow exponentially with strip length. The theorem supplies an explicit all-length lower bound.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-10"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-10"
       ],
       "results": [
         10
@@ -308,7 +308,7 @@
         "zh-Hant": "寬度四時的指數成長"
       },
       "statement_hashes": [
-        "361c99c03954d33798b71c9e7c42ea801bd220b4828fe0fee3625e92ea119d39"
+        "9b8dad64fe1096742e05581e5d94520ed0e932e78c6dfe43abf28219802d6957"
       ]
     },
     {
@@ -318,13 +318,13 @@
       "title": "Domination and minimum-set counts in the periodic perforated king strip",
       "context": "This result concerns a different adjacency model: a periodic perforated king strip. It determines both domination parameters, both optimum counts, and independence of every minimum set. It is not a statement about the ordinary lattice strip.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-11"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-11"
       ],
       "results": [
         11
@@ -339,7 +339,7 @@
         "zh-Hant": "週期性穿孔國王圖帶狀區域的精確最小值與計數"
       },
       "statement_hashes": [
-        "f04a57a8290a64c518b24982973b3dbbe7bb43a1286eb4be7e97d4098eaee442"
+        "ed55c168ad89cda7db83fbb2c9c7a4c886af5c77eaae7f465326426b20f3092d"
       ]
     },
     {

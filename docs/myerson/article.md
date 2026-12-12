@@ -1,13 +1,13 @@
 # Sharp permutation-matrix support of semi-magic matrices over the field of three elements
 
-> Research summaries and statements · 1.0.3 · en
+> Research summaries and statements · 4 · en
 > Canonical research work: https://timurautomation.github.io/mathematical-proofs/myerson/
-> Source commit: d5090e95d5479057b20c24ab39fd340489c92ac3
+> Source commit: a38caf897ebb48dd578560800a629def27c999d4
 > This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.
 
 Author: Timur Bakhodirkhodzhaev · https://orcid.org/0009-0009-0068-8582
 
-[Original reader source](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/d5090e95d5479057b20c24ab39fd340489c92ac3/translations/README.en.md)
+[Original reader source](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/translations/README.en.md)
 
 ## Manuscript abstract
 
@@ -54,7 +54,7 @@ $$
 M(n)=\beta(n,3)=\left\lceil \frac{4n}{3}\right\rceil.
 $$
 
-[`Myerson.exact_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean#L6) — Exact theorem configured for independent Comparator verification (accepted proof export).
+[`Myerson.exact_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ExactSupportSolution.lean#L7) — Exact theorem configured for independent Comparator verification (accepted proof export).
 
 ### 2. Lemma — Signed representation
 
@@ -62,7 +62,7 @@ $$
 
 For nonnegative integers $P,Q$, a representation by exactly $P$ positive and $Q$ negative permutation occurrences exists if and only if there are nonnegative integer matrices $p,q$ with respective constant integer line sums $P,Q$ and $p-q\equiv A\pmod3$. The minimum length of a signed list equals $\beta(A)$.
 
-[`signed_lift_iff`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L548) · [`signed_to_field_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L1876) — Integer lift and conversion from signed lists to field support (the reverse conversion is in the article).
+[`signed_lift_iff`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L549) · [`signed_to_field_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L1877) — Integer lift and conversion from signed lists to field support (the reverse conversion is in the article).
 
 ### 3. Lemma — Category-preserving rounding
 
@@ -70,7 +70,7 @@ For nonnegative integers $P,Q$, a representation by exactly $P$ positive and $Q$
 
 Suppose $x_{ij}\in[0,1]$ are rational, their row and column sums are integers, and each cell has one of finitely many categories. There is a binary matrix $X$ with the same line sums such that each category subtotal on each line is either the floor or the ceiling of its fractional subtotal. A cell with $x_{ij}=0$ or $1$ retains that value.
 
-[`category_round`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L852) — Member of accepted solution export; not necessarily a separate verification target
+[`category_round`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L853) — Member of accepted solution export; not necessarily a separate verification target
 
 ### 4. Lemma — Zero common sum
 
@@ -78,7 +78,7 @@ Suppose $x_{ij}\in[0,1]$ are rational, their row and column sums are integers, a
 
 If the common sum is zero, then $\beta(A)\le2\left\lceil 2n/3\right\rceil$.
 
-[`zero_lift`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L440) — Member of accepted solution export; not necessarily a separate verification target
+[`zero_lift`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L441) — Member of accepted solution export; not necessarily a separate verification target
 
 ### 5. Lemma — Exact repair profile
 
@@ -92,7 +92,7 @@ d_\ell=t_\ell+V_\ell-U_\ell,\qquad
  y_\ell\le P-t_\ell-2U_\ell-V_\ell .\tag{1}
 $$
 
-[`exact_profile_iff_signed`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L2106) — Related source only; not a declaration in the accepted solution export
+[`exact_profile_iff_signed`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L2107) — Related source only; not a declaration in the accepted solution export
 
 ### 6. Lemma — Repeated-row completion
 
@@ -108,7 +108,7 @@ $$
 
 where $t_R$ is the common repeated-row target, then a signed representation with the prescribed budgets exists.
 
-[`complete_scaled`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/UniformCompletionDev.lean#L112) — Scaled completion for common sum one; the article states the general rational version.
+[`complete_scaled`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/UniformCompletion.lean#L113) — Scaled completion for common sum one; the article states the general rational version.
 
 ### 7. Proposition — Sharp lower-bound witnesses
 
@@ -116,7 +116,7 @@ where $t_R$ is the common repeated-row target, then a signed representation with
 
 For every $n\ge6$ there is a semi-magic matrix with $\beta(A)\ge\left\lceil 4n/3\right\rceil$.
 
-[`field_lower`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L7546) · [`lower_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L768) — Field lower bound and signed-list witnesses.
+[`field_lower`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L7547) · [`lower_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L769) — Field lower bound and signed-list witnesses.
 
 ### 8. Lemma — Two matchings
 
@@ -124,7 +124,7 @@ For every $n\ge6$ there is a semi-magic matrix with $\beta(A)\ge\left\lceil 4n/3
 
 Suppose $n\ge4$ and the common sum is one. There are permutations $\sigma,\tau$ such that $W=P_\sigma+P_\tau$, as an integer matrix, satisfies $W_{ij}\le1$ on residue-two cells. If $W_{ij}>0$ at a zero cell, both its row and its column have another zero.
 
-[`allowed_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L7116) · [`second_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L47) — First and second matchings, respectively.
+[`allowed_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L7117) · [`second_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L48) — First and second matchings, respectively.
 
 ### 9. Proposition — Upper bound in residue class one
 
@@ -132,7 +132,7 @@ Suppose $n\ge4$ and the common sum is one. There are permutations $\sigma,\tau$ 
 
 If $n=3m+1$ with $m\ge2$, then every semi-magic $A$ satisfies $\beta(A)\le4m+2$.
 
-[`modOne_within`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L467) · [`sharp_modOne`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L502) — Complete signed upper bound and the field result.
+[`modOne_within`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L468) · [`sharp_modOne`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L503) — Complete signed upper bound and the field result.
 
 ### 10. Lemma — Order $3m+2$
 
@@ -140,7 +140,7 @@ If $n=3m+1$ with $m\ge2$, then every semi-magic $A$ satisfies $\beta(A)\le4m+2$.
 
 For $m\ge2$, every semi-magic matrix of order $3m+2$ has a signed list of length at most $4m+3$.
 
-[`sharp_modTwo`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L511) · [`sharp_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/FinalDev.lean#L772) — Complete field bound; split nonzero coefficients into signed occurrences as in Lemma 2.
+[`sharp_modTwo`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L512) · [`sharp_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/Final.lean#L773) — Complete field bound; split nonzero coefficients into signed occurrences as in Lemma 2.
 
 ### 11. Lemma — Order divisible by three, common sum one
 
@@ -148,7 +148,7 @@ For $m\ge2$, every semi-magic matrix of order $3m+2$ has a signed list of length
 
 For $m\ge2$, every matrix of order $3m$ whose common sum is one has a signed representation of length at most $4m$.
 
-[`global_sharp`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean#L61) · [`backward_one_complete`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean#L56) · [`signed_or_directional_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/SmallDirectionalDev.lean#L94) — Full global result, terminal backward branch, and initial reduction; the field upper bound gives the signed list by Lemma 2.
+[`global_sharp`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ExactGlobal.lean#L62) · [`backward_one_complete`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ExactGlobal.lean#L57) · [`signed_or_directional_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/SmallDirectional.lean#L95) — Full global result, terminal backward branch, and initial reduction; the field upper bound gives the signed list by Lemma 2.
 
 ### 12. Corollary — Myerson's bound in all positive orders
 
@@ -156,7 +156,7 @@ For $m\ge2$, every matrix of order $3m$ whose common sum is one has a signed rep
 
 For every positive integer $n$ and every semi-magic matrix $A$ of order $n$ over $\mathbb{F}_3$, $\beta(A)\le\left\lceil 3n/2\right\rceil$.
 
-[`myerson_upper`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L1921) — Related source only; not a declaration in the accepted solution export
+[`myerson_upper`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L1922) — Related source only; not a declaration in the accepted solution export
 
 This work was carried out with substantial assistance from GPT-6.2.
 
@@ -170,7 +170,7 @@ This work was carried out with substantial assistance from GPT-6.2.
 - [article · ru](https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.pdf)
 - [supplement · en](https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.pdf)
 - [supplement · ru](https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.pdf)
-- [Exact release](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3)
+- [Exact release](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4)
 - [Verification](https://timurautomation.github.io/mathematical-proofs/myerson/#verification)
 
 ## References (original bibliography)

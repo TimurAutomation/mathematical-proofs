@@ -18,11 +18,11 @@
 <text x="47" y="286" font-size="17" font-weight="700">Sharp permutation-matrix support of semi-magic matrices over</text>
 <text x="47" y="309" font-size="17" font-weight="700">the field of three elements</text>
 <text x="851" y="286" font-size="15" font-weight="600" text-anchor="end">2026-12-03</text>
-<text x="851" y="310" font-size="14" text-anchor="end" fill="#475569">Version 1.0.3</text></g>
+<text x="851" y="310" font-size="14" text-anchor="end" fill="#475569">Version 4</text></g>
 <g data-work="domination"><rect x="28" y="354" width="844" height="70" rx="8" fill="#f3f6f9"/><rect x="28" y="354" width="6" height="70" rx="3" fill="#325f8b"/>
 <text x="47" y="379" font-size="17" font-weight="700">Domination and Enumeration in Perforated Block Grids</text>
 <text x="851" y="379" font-size="15" font-weight="600" text-anchor="end">2026-12-03</text>
-<text x="851" y="403" font-size="14" text-anchor="end" fill="#475569">Version v3</text></g>
+<text x="851" y="403" font-size="14" text-anchor="end" fill="#475569">Version 4</text></g>
 <g data-work="identifying-codes"><rect x="28" y="435" width="844" height="82" rx="8" fill="#f3f6f9"/><rect x="28" y="435" width="6" height="82" rx="3" fill="#325f8b"/>
 <text x="47" y="460" font-size="17" font-weight="700">Exact density and improved bounds for identifying codes in</text>
 <text x="47" y="483" font-size="17" font-weight="700">Archimedean grids</text>

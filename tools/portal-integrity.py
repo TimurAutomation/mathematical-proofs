@@ -44,7 +44,10 @@ def catalogue_rows(index,history,registered):
         for a in v["assets"]:
             require(a["url"]==repo+"/releases/download/"+tag+"/"+quote(a["name"],safe=""),"release file URL")
         days=[date.fromisoformat(v[k]) for k in ("first_manuscript_date","first_public_article_date","revision_date")]
-        days.append(datetime.fromisoformat(v["release_published_at"].replace("Z","+00:00")).date())
+        offset=v.get("release_date_timezone_offset_minutes",0)
+        require(type(offset) is int and -720<=offset<=840,"invalid release calendar offset")
+        from datetime import timezone,timedelta
+        days.append(datetime.fromisoformat(v["release_published_at"].replace("Z","+00:00")).astimezone(timezone(timedelta(minutes=offset))).date())
         require(days==sorted(days),"publication chronology")
         require(v["peer_review_status"]=="independent_peer_review_not_established","unsupported peer review claim")
         require(v["landing_status"]=="local_candidate_not_deployed","false deployment claim")

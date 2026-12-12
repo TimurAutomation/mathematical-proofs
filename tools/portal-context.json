@@ -17,8 +17,8 @@
       "The cited literature supplies the upper bounds for the three unresolved intervals in the public v1.0.0 snapshot."
     ],
     "changes": [
-      "This revision retains the exact theorem and formal proof snapshot, adds the complete classical mathematical supplement, revised exposition, bibliographic references and translations.",
-      "This revision consolidates the earlier structural, enumeration and king-grid results in one article, retaining the eleven theorem statements and seventeen configured Lean targets.",
+      "Version 4 supplies the normalized formal proof package with 142 locked Lean source files and exact proof exports; the mathematical statements are unchanged.",
+      "Version 4 supplies the normalized formal proof package with 390 locked Lean source files and exact proof exports; the eleven mathematical statements are unchanged.",
       "Original public release; three density intervals are unresolved in this version."
     ],
     "current": "Current revision",
@@ -44,8 +44,8 @@
       "Верхние оценки трёх незакрытых интервалов опубликованной версии 1.0.0 взяты из указанной литературы."
     ],
     "changes": [
-      "В редакции сохранены точная теорема и формальный снимок доказательства, добавлены полное классическое приложение, улучшенное изложение, библиография и переводы.",
-      "Редакция объединяет прежние структурные результаты, перечисление и результаты для ходов короля в одной статье, сохраняя одиннадцать теорем и семнадцать настроенных целей Lean.",
+      "Версия 4 включает нормализованный формальный пакет со 142 зафиксированными файлами Lean и точными экспортами доказательств; математические утверждения не изменены.",
+      "Версия 4 включает нормализованный формальный пакет с 390 зафиксированными файлами Lean и точными экспортами доказательств; одиннадцать математических утверждений не изменены.",
       "Первоначальный публичный релиз; три интервала плотности не закрыты в этой версии."
     ],
     "current": "Текущая редакция",
@@ -71,8 +71,8 @@
       "La literatura citada proporciona las cotas superiores de los tres intervalos no resueltos en la versión pública 1.0.0."
     ],
     "changes": [
-      "Conserva el teorema exacto y la prueba formal; añade el suplemento clásico completo, la exposición revisada, referencias y traducciones.",
-      "Consolida los resultados estructurales, de enumeración y de movimientos de rey; conserva los once teoremas y los diecisiete objetivos Lean configurados.",
+      "La versión 4 incluye el paquete formal normalizado con 142 archivos fuente de Lean fijados y exportaciones exactas de las pruebas; los enunciados matemáticos no cambian.",
+      "La versión 4 incluye el paquete formal normalizado con 390 archivos fuente de Lean fijados y exportaciones exactas de las pruebas; los once enunciados matemáticos no cambian.",
       "Versión pública original; tres intervalos siguen abiertos en esta versión."
     ],
     "current": "Revisión actual",
@@ -98,8 +98,8 @@
       "公開版 1.0.0 の未解決の三つの区間の上界は引用文献に基づきます。"
     ],
     "changes": [
-      "正確な定理と形式証明を保持し、完全な古典的補遺、改訂された説明、文献と翻訳を追加しました。",
-      "構造、数え上げ、キング移動の結果を統合し、11 個の定理と設定済みの 17 個の Lean 対象を保持します。",
+      "第4版には、固定された142個の Lean ソースファイルと厳密な証明エクスポートを含む正規化済み形式証明パッケージが含まれます。数学的主張は変更されていません。",
+      "第4版には、固定された390個の Lean ソースファイルと厳密な証明エクスポートを含む正規化済み形式証明パッケージが含まれます。11個の数学的主張は変更されていません。",
       "最初の公開版。この版では三つの密度区間が未解決です。"
     ],
     "current": "現在の改訂版",
@@ -125,8 +125,8 @@
       "公开版本 1.0.0 中三个未解决区间的上界来自所引文献。"
     ],
     "changes": [
-      "保留精确定理和形式证明快照，增加完整经典补充材料、修订论述、文献和译文。",
-      "合并结构、计数和王步网格结果，保留十一条定理及十七个配置的 Lean 目标。",
+      "第4版提供规范化的形式证明包，包含142个锁定的 Lean 源文件和精确的证明导出；数学命题保持不变。",
+      "第4版提供规范化的形式证明包，包含390个锁定的 Lean 源文件和精确的证明导出；11个数学命题保持不变。",
       "首个公开版本；本版本中三个密度区间仍未解决。"
     ],
     "current": "当前修订版",
@@ -152,8 +152,8 @@
       "公開版本 1.0.0 中三個未解決區間的上界來自所引文獻。"
     ],
     "changes": [
-      "保留精確定理和形式證明快照，增加完整經典補充資料、修訂論述、文獻及譯文。",
-      "合併結構、計數和王步網格結果，保留十一條定理及十七個配置的 Lean 目標。",
+      "第4版提供正規化的形式證明套件，包含142個鎖定的 Lean 原始檔與精確的證明匯出；數學命題維持不變。",
+      "第4版提供正規化的形式證明套件，包含390個鎖定的 Lean 原始檔與精確的證明匯出；11個數學命題維持不變。",
       "首個公開版本；本版本中三個密度區間仍未解決。"
     ],
     "current": "目前修訂版",

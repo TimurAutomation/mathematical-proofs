@@ -2,13 +2,39 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://timurautomation.github.io/mathematical-proofs/</id>
   <title>Timur Automation — research updates</title>
-  <updated>2026-12-10T08:33:51Z</updated>
+  <updated>2026-12-11T23:53:10Z</updated>
   <link href="https://timurautomation.github.io/mathematical-proofs/" />
   <link href="https://timurautomation.github.io/mathematical-proofs/atom.xml" rel="self" type="application/atom+xml" />
   <author>
     <name>Timur Bakhodirkhodzhaev</name>
     <uri>https://orcid.org/0009-0009-0068-8582</uri>
   </author>
+  <entry>
+    <id>https://timurautomation.github.io/mathematical-proofs/myerson/#work</id>
+    <title>Sharp permutation-matrix support of semi-magic matrices over the field of three elements</title>
+    <published>2026-12-03T14:16:29Z</published>
+    <updated>2026-12-11T23:52:55Z</updated>
+    <link href="https://timurautomation.github.io/mathematical-proofs/myerson/" />
+    <summary>For a semi-magic matrix over the three-element field $\mathbb{F}_3$, all row and column sums have a common value. Let $\beta(A)$ denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is $A$. We determine the worst-case value $\beta(n,3)$ exactly for every order $n\ge6$:
+
+
+$$\beta(n,3)=\left\lceil\frac{4n}{3}\right\rceil.$$
+
+
+Explicit extremal matrices attain the bound. The upper bound follows from a reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement establishes the remaining cut inequalities, including the exceptional finite cases. This result improves the earlier general bound $2n$ and answers Myerson's question: $\beta(A)\le\lceil 3n/2\rceil$ in every positive order.</summary>
+    <category term="preprint" />
+  </entry>
+  <entry>
+    <id>https://timurautomation.github.io/mathematical-proofs/domination/#work</id>
+    <title>Domination and Enumeration in Perforated Block Grids</title>
+    <published>2026-12-03T22:37:58Z</published>
+    <updated>2026-12-11T23:53:10Z</updated>
+    <link href="https://timurautomation.github.io/mathematical-proofs/domination/" />
+    <summary>Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let $B$ be the number of blocks and let $\gamma,i$ denote the ordinary and independent domination numbers. For full $w$-by-$h$ rectangles, $w,h\ge3$, both numbers equal $2wh+1$ when $|w-h|\le1$, and $2wh+2$ otherwise. A staircase criterion characterizes equality at $2B+1$ for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies $i-\gamma\ge\lceil n/2\rceil-2$ for every $n\ge1$. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.
+
+For full $m$-by-$m$ and $m$-by-$(m+1)$ rectangles, $m\ge3$, the numbers of minimum independent dominating sets are $8m-12$ and $4m-4$, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least $2^{\lfloor(h-8)/3\rfloor}$ for $h\ge8$. Separately, a three-column perforated king strip of height $3h$ has $\gamma=i=h+1$ and exactly $\max(2,h)$ minimum sets in each mode, $h\ge1$. The proofs combine structural arguments with exact finite computations.</summary>
+    <category term="preprint" />
+  </entry>
   <entry>
     <id>https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/#work</id>
     <title>Exact Broadcast Densities and Integer-Demand Domination Bounds on Grid Graphs</title>
@@ -29,32 +55,6 @@ For integer-weight domination on Cartesian products of paths, a boundary-correct
     <summary>We investigate the minimum cardinalities of dominating sets and independent dominating sets in two families of finite grid graphs. In the first family, each occupied cell of an arbitrary finite square-grid mask is replaced by an eight-vertex cycle, with adjacency inherited from the integer lattice. Fixing the selected corners reduces the remaining port choices to Boolean implications. If the forced closures are consistent and, in independent mode, the chosen corners are independent, the minimum extension has size $|C|+f+\nu(J)$, where $C$ is the corner set, $f$ counts forced selected ports and $\nu(J)$ is a maximum matching in a bipartite reachability graph. Minimizing over corner labels gives both domination numbers, with an exact criterion for their equality. This reduction does not require connectedness or bounded width.
 
 For the finite Menger voxel graphs $G_n$, defined by ternary digit restrictions and face adjacency, we prove $\gamma(G_n)=i(G_n)=6$ for $n=1$ and $\gamma(G_n)=i(G_n)=4\cdot20^{n-1}+4$ for every $n\ge2$. The upper bound is attained by an independent parity construction; the unrestricted lower bound follows from a weighted neighborhood packing and a finite local verification valid at every level.</summary>
-    <category term="preprint" />
-  </entry>
-  <entry>
-    <id>https://timurautomation.github.io/mathematical-proofs/myerson/#work</id>
-    <title>Sharp permutation-matrix support of semi-magic matrices over the field of three elements</title>
-    <published>2026-12-03T14:16:29Z</published>
-    <updated>2026-12-08T05:13:12.000Z</updated>
-    <link href="https://timurautomation.github.io/mathematical-proofs/myerson/" />
-    <summary>For a semi-magic matrix over the three-element field $\mathbb{F}_3$, all row and column sums have a common value. Let $\beta(A)$ denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is $A$. We determine the worst-case value $\beta(n,3)$ exactly for every order $n\ge6$:
-
-
-$$\beta(n,3)=\left\lceil\frac{4n}{3}\right\rceil.$$
-
-
-Explicit extremal matrices attain the bound. The upper bound follows from a reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement establishes the remaining cut inequalities, including the exceptional finite cases. This result improves the earlier general bound $2n$ and answers Myerson's question: $\beta(A)\le\lceil 3n/2\rceil$ in every positive order.</summary>
-    <category term="preprint" />
-  </entry>
-  <entry>
-    <id>https://timurautomation.github.io/mathematical-proofs/domination/#work</id>
-    <title>Domination and Enumeration in Perforated Block Grids</title>
-    <published>2026-12-03T22:37:58Z</published>
-    <updated>2026-12-08T05:13:33.000Z</updated>
-    <link href="https://timurautomation.github.io/mathematical-proofs/domination/" />
-    <summary>Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let $B$ be the number of blocks and let $\gamma,i$ denote the ordinary and independent domination numbers. For full $w$-by-$h$ rectangles, $w,h\ge3$, both numbers equal $2wh+1$ when $|w-h|\le1$, and $2wh+2$ otherwise. A staircase criterion characterizes equality at $2B+1$ for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies $i-\gamma\ge\lceil n/2\rceil-2$ for every $n\ge1$. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.
-
-For full $m$-by-$m$ and $m$-by-$(m+1)$ rectangles, $m\ge3$, the numbers of minimum independent dominating sets are $8m-12$ and $4m-4$, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least $2^{\lfloor(h-8)/3\rfloor}$ for $h\ge8$. Separately, a three-column perforated king strip of height $3h$ has $\gamma=i=h+1$ and exactly $\max(2,h)$ minimum sets in each mode, $h\ge1$. The proofs combine structural arguments with exact finite computations.</summary>
     <category term="preprint" />
   </entry>
   <entry>

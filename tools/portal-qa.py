@@ -2,7 +2,7 @@ from pathlib import Path
 import argparse, concurrent.futures, functools, hashlib, http.server, json, re, threading, urllib.parse
 from html.parser import HTMLParser
 G=Path(__file__).resolve().parents[1];D=G/'docs'
-parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,required=True);parser.add_argument('--static-only',action='store_true',help='No browser; does not satisfy visual QA');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,required=True);parser.add_argument('--static-only',action='store_true',help='No browser; does not satisfy visual QA');parser.add_argument('--browser-channel',choices=('chrome','msedge'),help='Use an already installed browser without downloading a new runtime');args=parser.parse_args()
 out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
 m=json.loads((G/'portal-build-manifest.json').read_text(encoding='utf8'));H=json.loads((G/'tools/portal-release-history.json').read_text(encoding='utf8'))
 class Page(HTMLParser):
@@ -67,7 +67,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start();base='http://1
 checks=[];journeys=[];pdfs=[]
 try:
  with sync_playwright() as pw:
-  browser=pw.chromium.launch(headless=True)
+  browser=pw.chromium.launch(headless=True,**({'channel':args.browser_channel} if args.browser_channel else {}))
   for width,height in ((1440,1000),(390,844)):
    ctx=browser.new_context(viewport={'width':width,'height':height},accept_downloads=True)
    ctx.grant_permissions(['clipboard-read','clipboard-write'],origin=base.rstrip('/'))
@@ -121,15 +121,37 @@ try:
     count=work['discovery']['statement_count'];assert page.locator('.result-entry').count()==count
     if count>1:
      page.locator('#result-'+str(count)+'>summary').click();page.wait_for_function("location.hash==='#result-"+str(count)+"'")
-    page.locator('#result-'+str(count)+' a[href*="evidence/"]').first.click();page.wait_for_load_state('load')
-    assert '/evidence/' in page.url and 'from=result-'+str(count) in page.url
-    page.locator('[data-portal-back]').click();page.wait_for_load_state('load')
-    assert page.url.endswith('/'+slug+'/index.html#result-'+str(count))
+    proof=page.locator('#result-'+str(count)+' a[href*="evidence/"]')
+    if proof.count():
+     proof.first.click();page.wait_for_load_state('load')
+     assert '/evidence/' in page.url and 'from=result-'+str(count) in page.url
+     page.locator('[data-portal-back]').click();page.wait_for_load_state('load')
+     assert page.url.endswith('/'+slug+'/index.html#result-'+str(count))
+     proof_route='local_evidence_and_return'
+    else:
+     # Analytic/PDF-only results must point to the exact manuscript and valid page;
+     # never manufacture a Lean link just to satisfy the browser journey.
+     pdf=page.locator('#result-'+str(count)+' a[href*=".pdf#page="]').first
+     assert pdf.count()==1,(slug,count,'missing proof route')
+     u=urllib.parse.urljoin(page.url,pdf.get_attribute('href'));v=urllib.parse.urlsplit(u)
+     rel=v.path.lstrip('/');expected=next(a for a in work['pdfs'] if urllib.parse.urlsplit(a['url']).path.endswith('/'+rel))
+     response=ctx.request.get(u);raw=response.body()
+     assert response.ok and hashlib.sha256(raw).hexdigest()==expected['sha256'] and 1<=int(v.fragment.split('=')[1])<=m['pdf_pages'][rel]
+     proof_route='exact_manuscript_page'
     page.locator('.article-nav a[href="#citation"]').click();page.locator('.copy-bib').click()
     page.wait_for_function('document.querySelector(".copy-status").textContent.length>0')
     assert page.evaluate('navigator.clipboard.readText()').replace('\r\n','\n')==page.locator('#bibtex').text_content()
     assert not errors,errors
-    journeys.append({'width':width,'english_only_work':slug,'catalogue_fallback':True,'exact_result_proof_return':True,'bibtex_exact_clipboard':True})
+    journeys.append({'width':width,'english_only_work':slug,'catalogue_fallback':True,'proof_route':proof_route,'bibtex_exact_clipboard':True})
+   if 'domination' in m.get('publication_preview',{}) or any(v['tag']=='v4' for v in H['domination']):
+    page.goto(base+'ru/domination/index.html#result-4',wait_until='load')
+    page.locator('.other-langs summary').click();page.locator('a[data-language="es"]').click();page.wait_for_load_state('load')
+    assert page.url.endswith('/es/domination/index.html#result-4'),page.url
+    page.locator('#result-4 a[href*="evidence/"]').first.click();page.wait_for_load_state('load')
+    assert '/evidence/' in page.url and 'from=result-4' in page.url and page.locator('.code-line.highlight').count()>0,page.url
+    page.locator('[data-portal-back]').click();page.wait_for_load_state('load')
+    assert page.url.endswith('/es/domination/index.html#result-4') and not errors
+    journeys.append({'width':width,'work':'domination','language_same_result':True,'proof_local_and_return':True})
    ctx.close()
   # Every original PDF is served from the same local origin and matches release SHA-256.
   request=browser.new_context().request
@@ -137,10 +159,16 @@ try:
    for i,version in enumerate(versions):
     for a in version['assets']:
      if not a['name'].endswith('.pdf'):continue
-     path=slug+'/'+a['name'] if i==0 else slug+'/history/'+version['tag']+'/'+a['name']
+     path=slug+'/'+a['name'] if i==0 and slug not in m.get('publication_preview',{}) else slug+'/history/'+version['tag']+'/'+a['name']
      response=request.get(base+path);raw=response.body()
      assert response.ok and response.headers['content-type'].startswith('application/pdf') and raw.startswith(b'%PDF-') and len(raw)==a['size'] and 'sha256:'+hashlib.sha256(raw).hexdigest()==a['digest'],path
      pdfs.append({'path':path,'sha256':a['digest'].split(':')[1]})
+  for slug,p in m.get('publication_preview',{}).items():
+   for a in p['assets']:
+    path=slug+'/'+(a['name'] if a['name'].endswith('.pdf') else 'preview-files/'+a['name'])
+    response=request.get(base+path);raw=response.body()
+    assert response.ok and len(raw)==a['size'] and hashlib.sha256(raw).hexdigest()==a['sha256'],path
+    if a['name'].endswith('.pdf'):pdfs.append({'path':path,'sha256':a['sha256']})
   browser.close()
 finally:server.shutdown();server.server_close()
 receipt={'status':'PASS_LOCAL','pages':len(pages),'links_checked':n,'broken':bad,'math':m['math_count'],'duplicate_ids':[(p,q.duplicates) for p,q in pages.items() if q.duplicates],'viewport_checks':checks,'journeys':journeys,'pdfs':pdfs,'publication':'local_only'}

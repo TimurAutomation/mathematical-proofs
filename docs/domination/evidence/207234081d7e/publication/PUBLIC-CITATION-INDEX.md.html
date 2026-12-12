@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Domination — theorem and proof index | Timur Automation</title><link rel="stylesheet" href="../../../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../../style.css"><link rel="stylesheet" href="../../../../portal.css"><link rel="stylesheet" href="../../../../reading-design.css"><script src="../../../../theme-init.js"></script><script defer src="../../../../portal.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="../../../../index.html">Timur Automation</a><nav aria-label="Research"><a href="../../../../index.html">Research</a> <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false"><svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg><svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><main id="content" class="shell"><div class="breadcrumb"><a href="../../../index.html#verification" data-portal-back="{&quot;en&quot;: {&quot;href&quot;: &quot;../../../index.html&quot;, &quot;label&quot;: &quot;Back to paper&quot;}, &quot;ru&quot;: {&quot;href&quot;: &quot;../../../../ru/domination/index.html&quot;, &quot;label&quot;: &quot;К статье&quot;}, &quot;es&quot;: {&quot;href&quot;: &quot;../../../../es/domination/index.html&quot;, &quot;label&quot;: &quot;Volver al artículo&quot;}, &quot;ja&quot;: {&quot;href&quot;: &quot;../../../../ja/domination/index.html&quot;, &quot;label&quot;: &quot;論文に戻る&quot;}, &quot;zh-Hans&quot;: {&quot;href&quot;: &quot;../../../../zh-Hans/domination/index.html&quot;, &quot;label&quot;: &quot;返回论文&quot;}, &quot;zh-Hant&quot;: {&quot;href&quot;: &quot;../../../../zh-Hant/domination/index.html&quot;, &quot;label&quot;: &quot;返回論文&quot;}}">Back to paper · Verification</a></div><article class="evidence-page"><h1>Domination — theorem and proof index</h1><p class="source-note">publication/PUBLIC-CITATION-INDEX.md · Git blob snapshot 207234081d7e</p><p class="source-note">Original English source · <code>207234081d7e</code> · <a href="../../raw/207234081d7e/publication/PUBLIC-CITATION-INDEX.md" download>Download original</a></p><p>Article: <a href="../../../Article.en.pdf">full PDF</a> · <a href="unified/article.tex.html">TeX</a> · <a href="../../../Article.ru.pdf">full Russian translation</a>.
+English TeX SHA-256: 37f287301330e8122471360bebec7b521418b84e9ab1c45847f60332dbff1bd6. English PDF SHA-256: b41e459a2d24d1d91e84c118f6ab506cb84597e30b7d02e2872ed26f5061d5e8.
+For the previous publication see <a href="https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208">v3</a>. Version 4, 12 December 2026; <a href="https://doi.org/10.5281/zenodo.24699662">concept DOI</a>. DOI: <a href="../../../index.html#citation">10.5281/zenodo.25085095</a>. The current proof is the normalized verified source accompanying version 4.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Theorem</th>
+<th>Current local text</th>
+<th>Required proof bridge and local reproducibility evidence</th>
+<th>Exact formal correspondence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. General bounds</td>
+<td><a href="../../../Article.en.pdf#page=6">EN p.6</a> · <a href="../../../Article.ru.pdf#page=7">RU p.7</a>; TeX L217–222</td>
+<td>Section 3: incidence and diagonal upper bound.</td>
+<td>Analytic; no whole-theorem configured target.</td>
+</tr>
+<tr>
+<td>2. Complete frames</td>
+<td><a href="../../../Article.en.pdf#page=6">EN p.6</a> · <a href="../../../Article.ru.pdf#page=7">RU p.7</a>; TeX L230–230</td>
+<td>Section 3: boundary budget and rigidity.</td>
+<td><a href="../SolutionGeneral.lean.html">General domination bounds</a> L21–34 (<a href="../SolutionGeneral.lean.html#L21-L34">proof</a>); <a href="../SolutionFrontier.lean.html">Frontier bounds</a> L17–32 (<a href="../SolutionFrontier.lean.html#L17-L32">proof</a>); <a href="../SolutionResidual.lean.html">Residual rigidity</a> L48–66 (<a href="../SolutionResidual.lean.html#L48-L66">proof</a>)</td>
+</tr>
+<tr>
+<td>3. Staircase recognition</td>
+<td><a href="../../../Article.en.pdf#page=7">EN p.7</a> · <a href="../../../Article.ru.pdf#page=9">RU p.9</a>; TeX L259–261</td>
+<td>Section 3; §4.3 support conditions; §5.1 counterexample.</td>
+<td><a href="../SolutionMask.lean.html">Staircase recognition</a> L37–52 (<a href="../SolutionMask.lean.html#L37-L52">proof</a>)</td>
+</tr>
+<tr>
+<td>4. Exact rectangles</td>
+<td><a href="../../../Article.en.pdf#page=9">EN p.9</a> · <a href="../../../Article.ru.pdf#page=10">RU p.10</a>; TeX L480–485</td>
+<td>Theorem 3 and §4.3; support interval [1,L−2].</td>
+<td><a href="../SolutionRect.lean.html">Rectangle formula</a> L11–19 (<a href="../SolutionRect.lean.html#L11-L19">proof</a>); <a href="../SolutionMask.lean.html">Staircase recognition</a> L37–52 (<a href="../SolutionMask.lean.html#L37-L52">proof</a>)</td>
+</tr>
+<tr>
+<td>5. Exact row transfer</td>
+<td><a href="../../../Article.en.pdf#page=10">EN p.10</a> · <a href="../../../Article.ru.pdf#page=12">RU p.12</a>; TeX L505–507</td>
+<td>Section 3: row sequence bijection, terminal filter. <a href="reader-replay.py.html">Executable recurrence</a> L51–68.</td>
+<td><a href="../SolutionMaskTransfer.lean.html">Exact row transfer</a> L27–52 (<a href="../SolutionMaskTransfer.lean.html#L27-L52">proof</a>)</td>
+</tr>
+<tr>
+<td>6. Connected fixed-width separation</td>
+<td><a href="../../../Article.en.pdf#page=12">EN p.12</a> · <a href="../../../Article.ru.pdf#page=15">RU p.15</a>; TeX L555–562</td>
+<td>§5.4: finite premise; appendix A: witnesses; relaxed case 2, not case 1. <a href="reader-rup.py.html">RUP checker</a>, <a href="reader-rup-certificates.json.html">three cases</a>.</td>
+<td><a href="../SolutionConnectedFrame.lean.html">Connected fixed-width separation</a> L9–16 (<a href="../SolutionConnectedFrame.lean.html#L9-L16">proof</a>)</td>
+</tr>
+<tr>
+<td>7. Near-square counts</td>
+<td><a href="../../../Article.en.pdf#page=14">EN p.14</a> · <a href="../../../Article.ru.pdf#page=17">RU p.17</a>; TeX L732–734</td>
+<td>Theorems 3–4; parity and switch uniqueness §6.</td>
+<td><a href="../SolutionCount.lean.html">Near-square enumeration</a> L14–21 (<a href="../SolutionCount.lean.html#L14-L21">proof</a>); <a href="../SolutionRect.lean.html">Rectangle formula</a> L11–19 (<a href="../SolutionRect.lean.html#L11-L19">proof</a>)</td>
+</tr>
+<tr>
+<td>8. Width-three stabilization</td>
+<td><a href="../../../Article.en.pdf#page=16">EN p.16</a> · <a href="../../../Article.ru.pdf#page=19">RU p.19</a>; TeX L768–779</td>
+<td>Section 3: full continuation vector; independent h=6 separately. <a href="reader-replay.py.html">Normalized transfer</a> L58–68. <a href="reader-replay.py.html">Exact vector/base checks</a> L116–124.</td>
+<td><a href="../SolutionStripE.lean.html">Width-three stabilization</a> L24–28 (<a href="../SolutionStripE.lean.html#L24-L28">proof</a>)</td>
+</tr>
+<tr>
+<td>9. Other narrow-strip counts</td>
+<td><a href="../../../Article.en.pdf#page=16">EN p.16</a> · <a href="../../../Article.ru.pdf#page=19">RU p.19</a>; TeX L788–802</td>
+<td>Section 3: full continuation vector; width 4 independent h=7 separately. <a href="reader-replay.py.html">Normalized transfer</a> L58–68. <a href="reader-replay.py.html">Exact vector/base checks</a> L116–124.</td>
+<td><a href="../SolutionStripG.lean.html">Narrow-strip counts</a> L25–48 (<a href="../SolutionStripG.lean.html#L25-L48">proof</a>); <a href="../SolutionStripG4.lean.html">Width-four counts</a> L23–26 (<a href="../SolutionStripG4.lean.html#L23-L26">proof</a>)</td>
+</tr>
+<tr>
+<td>10. Width-four growth</td>
+<td><a href="../../../Article.en.pdf#page=16">EN p.16</a> · <a href="../../../Article.ru.pdf#page=19">RU p.19</a>; TeX L810–810</td>
+<td>Theorem 4; appendix B: row words, binary distinction. <a href="reader-replay.py.html">Row-word checks</a> L81–106.</td>
+<td><a href="../SolutionStripG.lean.html">Narrow-strip counts</a> L25–48 (<a href="../SolutionStripG.lean.html#L25-L48">proof</a>); <a href="../SolutionRect.lean.html">Rectangle formula</a> L11–19 (<a href="../SolutionRect.lean.html#L11-L19">proof</a>)</td>
+</tr>
+<tr>
+<td>11. Periodic king graph</td>
+<td><a href="../../../Article.en.pdf#page=17">EN p.17</a> · <a href="../../../Article.ru.pdf#page=21">RU p.21</a>; TeX L865–872</td>
+<td>Separate king graph definition and proof §8.</td>
+<td><a href="../SolutionKing.lean.html">Periodic king graph</a> L18–29 (<a href="../SolutionKing.lean.html#L18-L29">proof</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Auxiliary exact correspondences (not additional paper theorems):</p>
+<ul>
+<li>Known carpet baseline, not a new paper theorem: <a href="../Solution.lean.html">OMA.S_oeis_a291775.main</a> L53–61 (<a href="../Solution.lean.html#L53-L61">proof</a>).</li>
+<li>Eight-block ordinary upper / independent lower: <a href="../SolutionMaskGap.lean.html">Eight-block bounds</a> L12–20 (<a href="../SolutionMaskGap.lean.html#L12-L20">proof</a>).</li>
+<li>Eight-block exact minima and counts: <a href="../SolutionMaskGapCount.lean.html">Eight-block minima and counts</a> L17–35 (<a href="../SolutionMaskGapCount.lean.html#L17-L35">proof</a>).</li>
+<li>Disjoint translated copies, distinct from connected family: <a href="../SolutionMaskFamily.lean.html">Disjoint-copy family</a> L28–33 (<a href="../SolutionMaskFamily.lean.html#L28-L33">proof</a>).</li>
+<li>Exact 35-block full-frame minima; relaxed-interface proof remains the separate case 2: <a href="../SolutionFrameGap.lean.html">Full-frame minima</a> L12–18 (<a href="../SolutionFrameGap.lean.html#L12-L18">proof</a>).</li>
+</ul>
+<p>Other evidence: <a href="../Solution.lean.html">known carpet baseline, exact formal statement</a> L53–61 (not a new paper theorem); <a href="reader-replay.py.html">eight-block and framed finite examples</a>, <a href="census/README.md.html">census</a> (533 finite shapes, not unbounded classification), <a href="VERIFICATION-SUPPLEMENT.md.html">verification scope</a>. Exact target names and full supporting closure remain in <a href="FORMAL-STATEMENT-INDEX.md.html">accepted formal scope</a>, whose exact statement scopes are retained; its current page projection is updated.</p>
+<p>Language summaries (not separate articles): <a href="../../../index.html">en</a> · <a href="../../../../ru/domination/index.html">ru</a> · <a href="../../../../es/domination/index.html">es</a> · <a href="../../../../ja/domination/index.html">ja</a> · <a href="../../../../zh-Hans/domination/index.html">zh-Hans</a> · <a href="../../../../zh-Hant/domination/index.html">zh-Hant</a>.</p>
+<h2 id="version-history">Version history</h2>
+<p>This is one consolidated mathematical article. The existing Zenodo record <a href="https://doi.org/10.5281/zenodo.24774415">version 1.1</a> is its earlier, narrower counting version. Version v3 belongs to the same Zenodo concept. The <a href="https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3">GitHub v3 release</a> preserves the immutable formal source snapshot. The current revised manuscript has reserved DOI <a href="https://doi.org/10.5281/zenodo.24794960">10.5281/zenodo.24794960</a>; it is not yet a registered publication.</p>
+<p>The original carpet problem is <a href="https://oeis.org/A291775">OEIS A291775</a>. The original formula is a known result.</p>
+<p class="source-note"><a href="https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/publication/PUBLIC-CITATION-INDEX.md">Original technical repository</a></p></article></main><footer class="shell site-footer"><span>Timur Automation</span><a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></footer></body></html>

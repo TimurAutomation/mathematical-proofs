@@ -1,0 +1,30 @@
+{
+  "challenge_module": "ChallengeAll",
+  "solution_module": "SolutionAll",
+  "theorem_names": [
+    "PerforatedGridProofConnectedFrame.main",
+    "PerforatedGridProofCountSpec.main",
+    "PerforatedGridProofFrameSpec.main",
+    "PerforatedGridProofFSpec.main",
+    "PerforatedGridProofGSpec.main",
+    "PerforatedGridProofKingSpec.main",
+    "PerforatedGridProofFamilySpec.main",
+    "PerforatedGridProofGapCountSpec.main",
+    "PerforatedGridProofGapSpec.main",
+    "PerforatedGridProofTransferSpec.main",
+    "PerforatedGridProofMaskSpec.main",
+    "PerforatedGridProofRectSpec.main",
+    "PerforatedGridProofResidualSpec.main",
+    "PerforatedGridProofStripSpecE.main",
+    "PerforatedGridProofStripSpecG.main",
+    "PerforatedGridProofStripSpecG4.main",
+    "OMA.S_oeis_a291775.main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

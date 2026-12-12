@@ -1,13 +1,13 @@
 # 穿孔區塊網格圖的支配與計數
 
-> 摘要與命題 · v3 · zh-Hant
+> 摘要與命題 · 4 · zh-Hant
 > Canonical research work: https://timurautomation.github.io/mathematical-proofs/domination/
-> Source commit: f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e
+> Source commit: 207234081d7e02f849fc1653654dab78e98ed588
 > This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.
 
 Author: Timur Bakhodirkhodzhaev · https://orcid.org/0009-0009-0068-8582
 
-[Original reader source](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/readers/README.zh-Hant.md)
+[Original reader source](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/publication/readers/README.zh-Hant.md)
 
 ## 摘要
 
@@ -47,7 +47,7 @@ $$
 對於完整框架，有 $\gamma\ge2B+1$。若每對相對的極端角中均有一個受阻角（向內的對角區塊缺失），則 $\gamma\ge2B+2$。在上述受阻角條件下，若 $\min(s+t,s'+t')=2$，則 $\gamma=i=2B+2$。
 
 
-形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionGeneral.lean#L21-L34), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionFrontier.lean#L17-L32), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionResidual.lean#L48-L66)
+形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionGeneral.lean#L21-L34), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionFrontier.lean#L17-L32), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionResidual.lean#L48-L66)
 
 ### 3. 對角極值唯一時的階梯判準
 
@@ -57,7 +57,7 @@ $$
 設完整框架在每個對角方向上恰有一個源點和一個匯點。則 $\gamma=i\in\{2B+1,2B+2\}$，且 $\gamma=i=2B+1$ 若且唯若 4 個正規化階梯方向中至少一個是可行的。
 
 
-形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMask.lean#L37-L52)
+形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionMask.lean#L37-L52)
 
 ### 4. 矩形的精確支配數
 
@@ -72,7 +72,7 @@ $$
 $$
 
 
-形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionRect.lean#L11-L19)
 
 ### 5. 精確逐行轉移與計數
 
@@ -82,7 +82,7 @@ $$
 對於位於非負座標的 $w$ 乘 $h$ 矩形內且滿足 $w\ge0$、$h>0$ 的任意有限粗網格遮罩，可執行的逐行轉移演算法傳回一對 (k,c)，其中 k 是普通或獨立支配模式下的精確最小值，c 是達到該最小值的原圖頂點子集數量。不需要框架或連通性的假設。傳回的最小值可以達到，不存在更小的可行集合，傳回的計數恰為最小集數量。這是精確演算法，而非普遍的閉式公式，亦不宣稱寬度變動時具有多項式時間複雜度。
 
 
-形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskTransfer.lean#L27-L52)
+形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionMaskTransfer.lean#L27-L52)
 
 ### 6. 固定寬度下無界的加性差距
 
@@ -101,7 +101,7 @@ $$
 因此 $i(G(H_n))-\gamma(G(H_n))\ge\lceil n/2\rceil-2$。
 
 
-形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionConnectedFrame.lean#L9-L16)
+形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionConnectedFrame.lean#L9-L16)
 
 ### 7. 近正方形矩形的最小獨立支配集計數
 
@@ -111,7 +111,7 @@ $$
 對完整的 $m$ 乘 $m$ 矩形，$m\ge3$，有 $c_i=8m-12$。對 $m$ 乘 $(m+1)$ 的矩形，$m\ge3$，有 $c_i=4m-4$。這裡 $w,h$ 是兩個粗網格尺寸，由 定理4 得最佳基數為 $2wh+1$。
 
 
-形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionCount.lean#L14-L21), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionCount.lean#L14-L21), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionRect.lean#L11-L19)
 
 ### 8. 寬度三時的計數穩定性
 
@@ -126,7 +126,7 @@ $$
 | 獨立 | $h\geq6$ | $6h+2$ | 1152 |
 
 
-形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripE.lean#L24-L28)
+形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripE.lean#L24-L28)
 
 ### 9. 窄帶區域的精確穩定計數
 
@@ -144,7 +144,7 @@ $$
 | 4 | 獨立 | $h\geq7$ | $8h+2$ | 4608 |
 
 
-形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG4.lean#L23-L26)
+形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG4.lean#L23-L26)
 
 ### 10. 寬度四時的指數成長
 
@@ -154,7 +154,7 @@ $$
 對於粗網格寬度為 4 的完整矩形以及每個 $h\ge8$，普通最小支配子集的數量至少為 $2^{\lfloor(h-8)/3\rfloor}$。
 
 
-形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionRect.lean#L11-L19)
 
 ### 11. 週期性穿孔國王圖帶狀區域的精確最小值與計數
 
@@ -172,7 +172,7 @@ $$
 且每個最小支配集均為獨立集。
 
 
-形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionKing.lean#L18-L29)
+形式化目標: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionKing.lean#L18-L29)
 
 ## Original manuscript / evidence
 
@@ -180,7 +180,7 @@ $$
 - [article_source · ru](https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.tex)
 - [article · en](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf)
 - [article · ru](https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.pdf)
-- [Exact release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208)
+- [Exact release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4)
 - [Verification](https://timurautomation.github.io/mathematical-proofs/zh-Hant/domination/#verification)
 
 ## References (original bibliography)

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Verification supplement — 2 December 2026 | Timur Automation</title><link rel="stylesheet" href="../../../../vendor/katex/katex.min.css"><link rel="stylesheet" href="../../../../style.css"><link rel="stylesheet" href="../../../../portal.css"><link rel="stylesheet" href="../../../../reading-design.css"><script src="../../../../theme-init.js"></script><script defer src="../../../../portal.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="../../../../index.html">Timur Automation</a><nav aria-label="Research"><a href="../../../../index.html">Research</a> <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme" aria-pressed="false"><svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg><svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><main id="content" class="shell"><div class="breadcrumb"><a href="../../../index.html#verification" data-portal-back="{&quot;en&quot;: {&quot;href&quot;: &quot;../../../index.html&quot;, &quot;label&quot;: &quot;Back to paper&quot;}, &quot;ru&quot;: {&quot;href&quot;: &quot;../../../../ru/domination/index.html&quot;, &quot;label&quot;: &quot;К статье&quot;}, &quot;es&quot;: {&quot;href&quot;: &quot;../../../../es/domination/index.html&quot;, &quot;label&quot;: &quot;Volver al artículo&quot;}, &quot;ja&quot;: {&quot;href&quot;: &quot;../../../../ja/domination/index.html&quot;, &quot;label&quot;: &quot;論文に戻る&quot;}, &quot;zh-Hans&quot;: {&quot;href&quot;: &quot;../../../../zh-Hans/domination/index.html&quot;, &quot;label&quot;: &quot;返回论文&quot;}, &quot;zh-Hant&quot;: {&quot;href&quot;: &quot;../../../../zh-Hant/domination/index.html&quot;, &quot;label&quot;: &quot;返回論文&quot;}}">Back to paper · Verification</a></div><article class="evidence-page"><h1>Verification supplement — 2 December 2026</h1><p class="source-note">publication/VERIFICATION-SUPPLEMENT.md · Git blob snapshot d16d6d9aad2a</p><p class="source-note">Original English source · <code>d16d6d9aad2a</code> · <a href="../../raw/d16d6d9aad2a/publication/VERIFICATION-SUPPLEMENT.md" download>Download original</a></p><p>This supplement describes a distinct, unified module port of the main formal statements. It is not a replay of the exact v1.0.0 release export; the published source and older verification receipts remain preserved. The original carpet result is a known baseline. The independently formalized principal statements, analytic corollaries and finite censuses remain distinct. No human peer review or Palomar registration is claimed.</p>
+<ul>
+<li>Lean 4.36.0; mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842.</li>
+<li>Original project clean source reproduction: 386/386. Unified frozen source closure: 369 modules.</li>
+<li>Challenge SHA-256: a5045d88b4b0be2b0585de41659318d037665004b5aa9c25631df4ef80f4d97a</li>
+<li>Solution SHA-256: 7e50cda2c3ffe5d5c95749d2f1c1779290bbeecc34eea06d85e1f77c0ae2654f</li>
+<li>Configuration SHA-256: ffc3db7f841d5dc3c5e046208652be1ff48c4f947457ec5b0a521a53da816014</li>
+<li>Permitted axioms: propext, Quot.sound, Classical.choice</li>
+</ul>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Result on the frozen port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comparator (NanoDa and stock Lean)</td>
+<td>Accepted all 17 configured targets; inner exit zero; later outer receipt-read error</td>
+</tr>
+<tr>
+<td>Con-Leche</td>
+<td>Verified, 150582 accepted declarations</td>
+</tr>
+<tr>
+<td>Con-Ron</td>
+<td>Verified, 150586 accepted declarations; native engine commit 88739d4e24951e72d7447b83ac4d79c6cd643dd8</td>
+</tr>
+<tr>
+<td>Lean4Lean</td>
+<td>150583 checked declarations; exit zero</td>
+</tr>
+</tbody>
+</table></div>
+<p>Declaration counters differ by engine conventions; they do not count distinct research theorems. Exact internal execution records retained by the maintainer.</p>
+<h2 id="exact-target-names">Exact target names</h2>
+<ul>
+<li>M11ConnectedFrame.main</li>
+<li>M11CountSpec.main</li>
+<li>M11FrameSpec.main</li>
+<li>M11FSpec.main</li>
+<li>M11GSpec.main</li>
+<li>M11KingSpec.main</li>
+<li>M11FamilySpec.main</li>
+<li>M11GapCountSpec.main</li>
+<li>M11GapSpec.main</li>
+<li>M11TransferSpec.main</li>
+<li>M11MaskSpec.main</li>
+<li>M11RectSpec.main</li>
+<li>M11ResidualSpec.main</li>
+<li>M11StripSpecE.main</li>
+<li>M11StripSpecG.main</li>
+<li>M11StripSpecG4.main</li>
+<li>OMA.S_oeis_a291775.main</li>
+</ul>
+<p>Original public release: https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v1.0.0</p>
+<p class="source-note"><a href="https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/publication/VERIFICATION-SUPPLEMENT.md">Original technical repository</a></p></article></main><footer class="shell site-footer"><span>Timur Automation</span><a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></footer></body></html>

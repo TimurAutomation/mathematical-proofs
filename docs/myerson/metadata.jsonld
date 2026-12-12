@@ -12,8 +12,8 @@
   },
   "url": "https://timurautomation.github.io/mathematical-proofs/myerson/",
   "datePublished": "2026-12-03",
-  "dateModified": "2026-12-08",
-  "version": "1.0.3",
+  "dateModified": "2026-12-12",
+  "version": "4",
   "abstract": "For a semi-magic matrix over the three-element field $\\mathbb{F}_3$, all row and column sums have a common value. Let $\\beta(A)$ denote the minimum number of distinct permutation matrices with nonzero coefficients whose linear combination is $A$. We determine the worst-case value $\\beta(n,3)$ exactly for every order $n\\ge6$:\n\n\n$$\\beta(n,3)=\\left\\lceil\\frac{4n}{3}\\right\\rceil.$$\n\n\nExplicit extremal matrices attain the bound. The upper bound follows from a reduction to signed permutation lists and integer lifts, followed by integral bipartite flow and category-preserving rounding. In the exceptional cases, a deficient cut forces a repeated-row configuration; changing the sign budget and allocating balanced repairs gives a feasible factor. The mathematical supplement establishes the remaining cut inequalities, including the exceptional finite cases. This result improves the earlier general bound $2n$ and answers Myerson's question: $\\beta(A)\\le\\lceil 3n/2\\rceil$ in every positive order.",
   "inLanguage": "en",
   "isAccessibleForFree": true,
@@ -70,15 +70,6 @@
       "name": "M. Öztürk, Permutation length of semimagic matrices modulo m, preprint, 6 December 2026.",
       "url": "https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf"
     }
-  ],
-  "identifier": {
-    "@type": "PropertyValue",
-    "propertyID": "DOI",
-    "value": "10.5281/zenodo.24794302"
-  },
-  "sameAs": [
-    "https://doi.org/10.5281/zenodo.24794302",
-    "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3"
   ],
   "keywords": [
     "semi-magic matrices",

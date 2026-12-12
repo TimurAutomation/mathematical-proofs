@@ -1,13 +1,13 @@
 # Точная оценка числа перестановочных матриц в разложении полумагических матриц над полем из трёх элементов
 
-> Аннотации и утверждения · 1.0.3 · ru
+> Аннотации и утверждения · 4 · ru
 > Canonical research work: https://timurautomation.github.io/mathematical-proofs/myerson/
-> Source commit: d5090e95d5479057b20c24ab39fd340489c92ac3
+> Source commit: a38caf897ebb48dd578560800a629def27c999d4
 > This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.
 
 Author: Timur Bakhodirkhodzhaev · https://orcid.org/0009-0009-0068-8582
 
-[Original reader source](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/d5090e95d5479057b20c24ab39fd340489c92ac3/translations/README.ru.md)
+[Original reader source](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/translations/README.ru.md)
 
 ## Аннотация рукописи
 
@@ -54,7 +54,7 @@ $$
 M(n)=\beta(n,3)=\left\lceil \frac{4n}{3}\right\rceil.
 $$
 
-[`Myerson.exact_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean#L6) — Точная теорема, являющаяся настроенной целью независимой проверки Comparator (принятый экспорт доказательства).
+[`Myerson.exact_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ExactSupportSolution.lean#L7) — Точная теорема, являющаяся настроенной целью независимой проверки Comparator (принятый экспорт доказательства).
 
 ### 2. Лемма — знаковое представление
 
@@ -62,7 +62,7 @@ $$
 
 Для неотрицательных целых $P,Q$ представление ровно $P$ положительными и $Q$ отрицательными вхождениями перестановочных матриц существует тогда и только тогда, когда существуют неотрицательные целочисленные матрицы $p,q$ с постоянными целочисленными суммами строк и столбцов, соответственно $P,Q$, и $p-q\equiv A\pmod3$. Минимальная длина знакового списка равна $\beta(A)$.
 
-[`signed_lift_iff`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L548) · [`signed_to_field_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L1876) — Целочисленный подъём и переход от знаковых списков к носителю над полем (обратный переход дан в статье).
+[`signed_lift_iff`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L549) · [`signed_to_field_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L1877) — Целочисленный подъём и переход от знаковых списков к носителю над полем (обратный переход дан в статье).
 
 ### 3. Лемма — округление с сохранением категорий
 
@@ -70,7 +70,7 @@ $$
 
 Пусть $x_{ij}\in[0,1]$ рациональны, суммы по их строкам и столбцам целые, а каждая клетка принадлежит одной из конечного числа категорий. Существует бинарная матрица $X$ с теми же суммами строк и столбцов, в которой сумма по каждой категории в каждой строке и каждом столбце равна либо округлению вниз, либо округлению вверх соответствующей дробной суммы. Клетка с $x_{ij}=0$ или $1$ сохраняет это значение.
 
-[`category_round`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L852) — Декларация входит в принятый экспорт решения; не обязательно отдельная цель проверки
+[`category_round`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L853) — Декларация входит в принятый экспорт решения; не обязательно отдельная цель проверки
 
 ### 4. Лемма — нулевая общая сумма
 
@@ -78,7 +78,7 @@ $$
 
 Если общая сумма равна нулю, то $\beta(A)\le2\left\lceil 2n/3\right\rceil$.
 
-[`zero_lift`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L440) — Декларация входит в принятый экспорт решения; не обязательно отдельная цель проверки
+[`zero_lift`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L441) — Декларация входит в принятый экспорт решения; не обязательно отдельная цель проверки
 
 ### 5. Лемма — точный профиль поправок
 
@@ -92,7 +92,7 @@ d_\ell=t_\ell+V_\ell-U_\ell,\qquad
  y_\ell\le P-t_\ell-2U_\ell-V_\ell .\tag{1}
 $$
 
-[`exact_profile_iff_signed`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L2106) — Связанный исходник; декларация не входит в принятый экспорт решения
+[`exact_profile_iff_signed`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L2107) — Связанный исходник; декларация не входит в принятый экспорт решения
 
 ### 6. Лемма — дополнение повторяющихся строк
 
@@ -108,7 +108,7 @@ $$
 
 где $t_R$ — общая целевая степень повторяющихся строк, то существует знаковое представление с заданными числами вхождений.
 
-[`complete_scaled`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/UniformCompletionDev.lean#L112) — Масштабированное дополнение для общей суммы один; статья формулирует общий рациональный вариант.
+[`complete_scaled`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/UniformCompletion.lean#L113) — Масштабированное дополнение для общей суммы один; статья формулирует общий рациональный вариант.
 
 ### 7. Предложение — примеры, достигающие нижней границы
 
@@ -116,7 +116,7 @@ $$
 
 Для каждого $n\ge6$ существует полумагическая матрица с $\beta(A)\ge\left\lceil 4n/3\right\rceil$.
 
-[`field_lower`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L7546) · [`lower_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L768) — Нижняя оценка над полем и примеры для знаковых списков.
+[`field_lower`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L7547) · [`lower_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L769) — Нижняя оценка над полем и примеры для знаковых списков.
 
 ### 8. Лемма — два паросочетания
 
@@ -124,7 +124,7 @@ $$
 
 Пусть $n\ge4$ и общая сумма равна единице. Существуют перестановки $\sigma,\tau$ такие, что $W=P_\sigma+P_\tau$ как целочисленная матрица удовлетворяет $W_{ij}\le1$ на клетках с остатком два. Если $W_{ij}>0$ в нулевой клетке, то и её строка, и её столбец содержат ещё один нуль.
 
-[`allowed_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L7116) · [`second_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L47) — Первое и второе паросочетания соответственно.
+[`allowed_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L7117) · [`second_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L48) — Первое и второе паросочетания соответственно.
 
 ### 9. Предложение — верхняя граница в классе остатка один
 
@@ -132,7 +132,7 @@ $$
 
 Если $n=3m+1$ при $m\ge2$, то каждая полумагическая матрица $A$ удовлетворяет $\beta(A)\le4m+2$.
 
-[`modOne_within`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L467) · [`sharp_modOne`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L502) — Полная верхняя оценка для знаковых списков и результат над полем.
+[`modOne_within`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L468) · [`sharp_modOne`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L503) — Полная верхняя оценка для знаковых списков и результат над полем.
 
 ### 10. Лемма — порядок 3m+2
 
@@ -140,7 +140,7 @@ $$
 
 При $m\ge2$ каждая полумагическая матрица порядка $3m+2$ допускает знаковый список длины не более $4m+3$.
 
-[`sharp_modTwo`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L511) · [`sharp_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/FinalDev.lean#L772) — Полная оценка над полем; переход к знаковым спискам по лемме 2.
+[`sharp_modTwo`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L512) · [`sharp_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/Final.lean#L773) — Полная оценка над полем; переход к знаковым спискам по лемме 2.
 
 ### 11. Лемма — порядок, кратный трём, общая сумма один
 
@@ -148,7 +148,7 @@ $$
 
 При $m\ge2$ каждая матрица порядка $3m$ с общей суммой один допускает знаковое представление длины не более $4m$.
 
-[`global_sharp`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean#L61) · [`backward_one_complete`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean#L56) · [`signed_or_directional_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/SmallDirectionalDev.lean#L94) — Полный глобальный результат, заключительный обратный случай и начальное сведение; переход от верхней оценки над полем к списку по лемме 2.
+[`global_sharp`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ExactGlobal.lean#L62) · [`backward_one_complete`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ExactGlobal.lean#L57) · [`signed_or_directional_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/SmallDirectional.lean#L95) — Полный глобальный результат, заключительный обратный случай и начальное сведение; переход от верхней оценки над полем к списку по лемме 2.
 
 ### 12. Следствие — оценка Мейерсона для всех положительных порядков
 
@@ -156,7 +156,7 @@ $$
 
 Для каждого положительного целого $n$ и каждой полумагической матрицы $A$ порядка $n$ над $\mathbb{F}_3$ выполняется $\beta(A)\le\left\lceil 3n/2\right\rceil$.
 
-[`myerson_upper`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L1921) — Связанный исходник; декларация не входит в принятый экспорт решения
+[`myerson_upper`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L1922) — Связанный исходник; декларация не входит в принятый экспорт решения
 
 Исследование выполнено при существенной помощи GPT-6.2.
 
@@ -170,7 +170,7 @@ $$
 - [article · ru](https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.pdf)
 - [supplement · en](https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.pdf)
 - [supplement · ru](https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.pdf)
-- [Exact release](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3)
+- [Exact release](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4)
 - [Verification](https://timurautomation.github.io/mathematical-proofs/ru/myerson/#verification)
 
 ## References (original bibliography)

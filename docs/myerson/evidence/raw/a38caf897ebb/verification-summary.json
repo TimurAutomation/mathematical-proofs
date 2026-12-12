@@ -1,0 +1,162 @@
+{
+  "status": "FULL_VERIFICATION_PASS",
+  "scope": "Version 4 normalized proof; mathematical article body unchanged",
+  "date": "2026-12-11",
+  "source_files": 142,
+  "formal_targets": 1,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "source_lock_sha256": "039aaae200f41e9df09c24cca53550563cad2234a2d0af2c55e113ffa727e753",
+  "transport_sha256": "3ce820339ad05942e69612366bfca4988e9c83c0a82158e3ca6b1e5f6296eacd",
+  "terminal_receipt": {
+    "tag": "myerson-interface-repair2-portable",
+    "status": "FULL_VERIFICATION_PASS",
+    "exit": 0,
+    "receipt_sha256": "43a641b70180178ddd259c723b4c49d1ead5d71a4a54a799359cde30ea11745c",
+    "source_lock": "039aaae200f41e9df09c24cca53550563cad2234a2d0af2c55e113ffa727e753",
+    "packet_sha256": "3ce820339ad05942e69612366bfca4988e9c83c0a82158e3ca6b1e5f6296eacd",
+    "scope_inactive": true,
+    "log_sha256": "bde79cd2d13e45a5ff2e646327b8f2aafe3fcb6e1a625d157522575b7c0bc9fa",
+    "terminal_utc": "2026-12-11T08:56:02.7096420Z"
+  },
+  "positive_config": "verification/comparator-exact-support.json",
+  "comparator": [
+    {
+      "key": "exact-support",
+      "status": "ACCEPTED",
+      "config_sha256": "10b0dc257b15c484bde91ccf29a5e6c24a8e38bc1a2549d1177f2f212e2ec7e4",
+      "proof_receipt_sha256": "49a30d735c563a8f22e7c1c286e1492589264f50fe60e77c2f4a4d8613e4dfa6",
+      "log_sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171",
+      "roles": {
+        "challenge": {
+          "member": "exports/aedd4202865b4486c68da8240a5391b46003dde6e314490454d7f39afc31af51.ndjson",
+          "sha256": "710cd64917fec96f2b1156d126f56092b6a5deb4e29772c2172e891846adfe9d",
+          "module": "ExactSupportChallenge"
+        },
+        "solution": {
+          "member": "exports/9f86c66c081b1b536bbd6e4eff9b69a93be31b5deb27f834868e6f877c136272.ndjson",
+          "sha256": "f9bcb78fa5635e38b4ae653c37938a873cbf65fc663aa25b30bccee5fadfb573",
+          "module": "ExactSupportSolution"
+        }
+      },
+      "native_result": "ACCEPTED"
+    },
+    {
+      "key": "exact-support-wrong",
+      "status": "REJECTED_AS_EXPECTED",
+      "config_sha256": "25a613215f41c5ee24f42b0e04b49f13a11328c1a1c9170f3888b2d6c44a1cab",
+      "proof_receipt_sha256": "9c7be3236c2c60d37d6be5373e061e4dbbe53287caee06f77c949b2b69d9a309",
+      "log_sha256": "9df0bd93c676c55dc7ebe66234a2710b8784d591a22053d010782b8662eab278",
+      "roles": {
+        "challenge": {
+          "member": "exports/d4111344b04e777439c4981a37c3c1eb2abfb9d8b4323ef63e5a20e1219c866f.ndjson",
+          "sha256": "0349342a70befb763bc940cde7d2cf52890caa2668fcdcc308a7dbe3969932dd",
+          "module": "ExactSupportNegative"
+        },
+        "solution": {
+          "member": "exports/9f86c66c081b1b536bbd6e4eff9b69a93be31b5deb27f834868e6f877c136272.ndjson",
+          "sha256": "f9bcb78fa5635e38b4ae653c37938a873cbf65fc663aa25b30bccee5fadfb573",
+          "module": "ExactSupportSolution"
+        }
+      },
+      "native_result": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "key": "exact-support-admitted",
+      "status": "REJECTED_AS_EXPECTED",
+      "config_sha256": "5f619b4c55a22c7ba57e474cf9d004c5e6046048ceef0407cef83f4638e6b4d6",
+      "proof_receipt_sha256": "258e17a49b1f518bc5ff1fba4fc6dcdaa1521fe2c66db57c7d146fe9412437be",
+      "log_sha256": "ffc1065f609b1fa8a2f6f54473846bae73479aaaf459a90493e2e9bd06a54e2b",
+      "roles": {
+        "challenge": {
+          "member": "exports/aedd4202865b4486c68da8240a5391b46003dde6e314490454d7f39afc31af51.ndjson",
+          "sha256": "710cd64917fec96f2b1156d126f56092b6a5deb4e29772c2172e891846adfe9d",
+          "module": "ExactSupportChallenge"
+        },
+        "solution": {
+          "member": "exports/caf029b4315029a3a1fee9180e098edd47d98f3b80f814ab893d604c01a56ed5.ndjson",
+          "sha256": "611a1d10116a662786f9f936b7240e1c7779e84c211a246a529b8d674a803f8f",
+          "module": "AdmittedSolution"
+        }
+      },
+      "native_result": "REJECTED_AS_EXPECTED"
+    }
+  ],
+  "proof_export_archive": {
+    "name": "Myerson-Proof-Exports-v4.zip",
+    "sha256": "28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5"
+  },
+  "historical_proof": {
+    "commit": "b1d1a4f1acd0dc540c913b27926575a30f75965c",
+    "summary_sha256": "231719c28c341f39b7054520ba2a46f3848178d8501026761639c8c77961aae4",
+    "scope": "Earlier immutable public release; not evidence of additional kernel runs for this candidate."
+  },
+  "published_manuscript": {
+    "version": "1.0.3",
+    "doi": "10.5281/zenodo.24794302",
+    "concept_doi": "10.5281/zenodo.24794301",
+    "pdf_tex_unchanged": false
+  },
+  "manuscript": {
+    "version": "4",
+    "doi": "10.5281/zenodo.25085193",
+    "concept_doi": "10.5281/zenodo.24794301",
+    "manuscript_artifacts": [
+      {
+        "work": "Myerson",
+        "tex": "article.tex",
+        "pdf": "Article.en.pdf",
+        "pages": 11,
+        "changed_render_pages": [
+          1
+        ],
+        "changed_text_pages": [
+          1
+        ],
+        "tex_sha256": "18d1cb518dcfd23f63d12c307589e1e6b2a8434002c87bf70aa048a46003bb9c",
+        "pdf_sha256": "e139ce1cbf18943a7148296b25e94c4965f4c4e61f2700e8d16fe661d1033345"
+      },
+      {
+        "work": "Myerson",
+        "tex": "supplement.tex",
+        "pdf": "Supplement.en.pdf",
+        "pages": 48,
+        "changed_render_pages": [
+          1
+        ],
+        "changed_text_pages": [
+          1
+        ],
+        "tex_sha256": "1976d33f7aad7fa8c898b18f7322411495c353d8dcabf0e3c4405bf947ac3826",
+        "pdf_sha256": "cd62eba78e35dffc339c27c4c82b5f8e046fe5e31a2b42f60af4a8a480a124bd"
+      },
+      {
+        "work": "Myerson",
+        "tex": "translations/article.ru.tex",
+        "pdf": "translations/Article.ru.pdf",
+        "pages": 13,
+        "changed_render_pages": [
+          1
+        ],
+        "changed_text_pages": [
+          1
+        ],
+        "tex_sha256": "42f3bf8b35f1d5ab8814d3a340a29e4e4c79e34485575358f4c4c17329c109f9",
+        "pdf_sha256": "23b6003c0adda171a01a9cad3c3356d71005fafe1161558fdebc14ec984a9cb6"
+      },
+      {
+        "work": "Myerson",
+        "tex": "translations/supplement.ru.tex",
+        "pdf": "translations/Supplement.ru.pdf",
+        "pages": 55,
+        "changed_render_pages": [
+          1
+        ],
+        "changed_text_pages": [
+          1
+        ],
+        "tex_sha256": "1dd1090b8df0fcd001cdf8dce5c5682c4fc8be536f4436c4e150020f42690643",
+        "pdf_sha256": "f1aaa3d164875d0eeca40f824547bc79f331831f0774f37a23413b3290ffde53"
+      }
+    ]
+  }
+}

@@ -8,20 +8,20 @@
     "publication_profile": "SHORT"
   },
   "myerson": {
-    "tag": "v1.0.3",
-    "version": "1.0.3",
+    "tag": "v4",
+    "version": "4",
     "verification": "lean",
     "development": "verified_scope",
-    "basis": "Accepted exact theorem and formal proof for the published scope; independent computational evidence distinct.",
-    "publication_profile": "LEGACY"
+    "basis": "Exact 142 locked Lean source files and retained independently verified proof exports. Fresh clean archive Linux reproduction not asserted.",
+    "publication_profile": "FULL"
   },
   "domination": {
-    "tag": "v3-manuscript-20261208",
-    "version": "v3",
+    "tag": "v4",
+    "version": "4",
     "verification": "lean",
     "development": "verified_scope",
-    "basis": "17 pinned formal targets corresponding to the published theorem scope, accepted reproducibility evidence. Not a claim that every paragraph of the manuscript is formalized.",
-    "publication_profile": "LEGACY"
+    "basis": "Exact 390 locked Lean source files and retained independently verified proof exports. Fresh clean archive Linux reproduction not asserted.",
+    "publication_profile": "FULL"
   },
   "identifying-codes": {
     "tag": "v1.0.0",

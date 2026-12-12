@@ -13,13 +13,13 @@
   - [Metadata](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/metadata.jsonld)
   - [Statements](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/statements.json)
   - [Linkset](https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/linkset.json)
-- [Sharp permutation-matrix support of semi-magic matrices over the field of three elements](https://timurautomation.github.io/mathematical-proofs/myerson/article.md): 1.0.3; original abstract and statement reader. Full proof materials are linked within.
-  - [Canonical article](https://timurautomation.github.io/mathematical-proofs/myerson/) · [Version DOI](https://doi.org/10.5281/zenodo.24794302)
+- [Sharp permutation-matrix support of semi-magic matrices over the field of three elements](https://timurautomation.github.io/mathematical-proofs/myerson/article.md): 4; original abstract and statement reader. Full proof materials are linked within.
+  - [Canonical article](https://timurautomation.github.io/mathematical-proofs/myerson/)
   - [Metadata](https://timurautomation.github.io/mathematical-proofs/myerson/metadata.jsonld)
   - [Statements](https://timurautomation.github.io/mathematical-proofs/myerson/statements.json)
   - [Linkset](https://timurautomation.github.io/mathematical-proofs/myerson/linkset.json)
-- [Domination and Enumeration in Perforated Block Grids](https://timurautomation.github.io/mathematical-proofs/domination/article.md): v3; original abstract and statement reader. Full proof materials are linked within.
-  - [Canonical article](https://timurautomation.github.io/mathematical-proofs/domination/) · [Version DOI](https://doi.org/10.5281/zenodo.24794960)
+- [Domination and Enumeration in Perforated Block Grids](https://timurautomation.github.io/mathematical-proofs/domination/article.md): 4; original abstract and statement reader. Full proof materials are linked within.
+  - [Canonical article](https://timurautomation.github.io/mathematical-proofs/domination/)
   - [Metadata](https://timurautomation.github.io/mathematical-proofs/domination/metadata.jsonld)
   - [Statements](https://timurautomation.github.io/mathematical-proofs/domination/statements.json)
   - [Linkset](https://timurautomation.github.io/mathematical-proofs/domination/linkset.json)

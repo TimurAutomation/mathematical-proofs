@@ -1,13 +1,13 @@
 # Domination and Enumeration in Perforated Block Grids
 
-> Research summaries and statements · v3 · en
+> Research summaries and statements · 4 · en
 > Canonical research work: https://timurautomation.github.io/mathematical-proofs/domination/
-> Source commit: f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e
+> Source commit: 207234081d7e02f849fc1653654dab78e98ed588
 > This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.
 
 Author: Timur Bakhodirkhodzhaev · https://orcid.org/0009-0009-0068-8582
 
-[Original reader source](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/readers/README.en.md)
+[Original reader source](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/publication/readers/README.en.md)
 
 ## Manuscript abstract
 
@@ -49,7 +49,7 @@ $$
 For a complete frame, $\gamma\ge2B+1$. If each pair of opposite extreme corners contains a blocked corner (the inward diagonal block is missing), then $\gamma\ge2B+2$. Under this blocked-corner condition, if $\min(s+t,s'+t')=2$, then $\gamma=i=2B+2$.
 
 
-Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionGeneral.lean#L21-L34), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionFrontier.lean#L17-L32), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionResidual.lean#L48-L66)
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionGeneral.lean#L21-L34), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionFrontier.lean#L17-L32), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionResidual.lean#L48-L66)
 
 ### 3. Staircase criterion for framed masks with unique diagonal extrema
 
@@ -59,7 +59,7 @@ Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforat
 Suppose a complete frame has exactly one source and one sink in each diagonal orientation. Then $\gamma=i\in\{2B+1,2B+2\}$, with $\gamma=i=2B+1$ if and only if at least one of the four normalized staircase orientations is admissible.
 
 
-Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMask.lean#L37-L52)
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionMask.lean#L37-L52)
 
 ### 4. Exact domination and independent domination of rectangles
 
@@ -74,7 +74,7 @@ $$
 $$
 
 
-Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionRect.lean#L11-L19)
 
 ### 5. Exact row-transfer algorithm for domination and minimum-set counting
 
@@ -84,7 +84,7 @@ Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforat
 For every finite coarse mask in a nonnegative $w$-by-$h$ box with $w\ge0$, $h>0$, the executable row transfer returns a pair (k,c), where k is the exact minimum and c is the number of minimizing original-graph subsets, for ordinary or independent mode. No frame or connectivity assumption is required. The returned minimum is attained, no feasible set is smaller, and the returned count is exactly the number of minimum subsets. This is an exact algorithm, not a universal closed-form expression or a polynomial-time claim for varying width.
 
 
-Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskTransfer.lean#L27-L52)
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionMaskTransfer.lean#L27-L52)
 
 ### 6. Unbounded additive domination gap at fixed width
 
@@ -101,7 +101,7 @@ $$
 Consequently $i(G(H_n))-\gamma(G(H_n))\ge\lceil n/2\rceil-2$.
 
 
-Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionConnectedFrame.lean#L9-L16)
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionConnectedFrame.lean#L9-L16)
 
 ### 7. Exact minimum independent dominating-set counts in near-square rectangles
 
@@ -111,7 +111,7 @@ Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforat
 For a full $m$-by-$m$ rectangle, $m\ge3$, $c_i=8m-12$. For $m$-by-$(m+1)$, $m\ge3$, $c_i=4m-4$. Here $w,h$ are the two coarse dimensions, and the optimum size is $2wh+1$ by Theorem 4.
 
 
-Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionCount.lean#L14-L21), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionCount.lean#L14-L21), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionRect.lean#L11-L19)
 
 ### 8. Stabilization of ordinary and independent minimum-set counts at coarse width three
 
@@ -126,7 +126,7 @@ For a full $3$-by-$h$ rectangle,
 | Independent | $h\geq6$ | $6h+2$ | 1152 |
 
 
-Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripE.lean#L24-L28)
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripE.lean#L24-L28)
 
 ### 9. Exact stabilized minimum-set counts in narrow strips
 
@@ -144,7 +144,7 @@ For full coarse strips the following stabilized counts are exact:
 | 4 | Independent | $h\geq7$ | $8h+2$ | 4608 |
 
 
-Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG4.lean#L23-L26)
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG4.lean#L23-L26)
 
 ### 10. Exponential growth of ordinary minimum dominating-set counts at coarse width four
 
@@ -154,7 +154,7 @@ Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforat
 For a full coarse rectangle of width four and every $h\ge8$, in ordinary mode, the number of minimum dominating subsets is at least $2^{\lfloor(h-8)/3\rfloor}$.
 
 
-Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionRect.lean#L11-L19)
 
 ### 11. Exact domination and minimum dominating-set counts in the periodic perforated king strip
 
@@ -171,7 +171,7 @@ $$
 and every minimum dominating set is independent.
 
 
-Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionKing.lean#L18-L29)
+Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionKing.lean#L18-L29)
 
 ## Original manuscript / evidence
 
@@ -179,7 +179,7 @@ Formal targets: [Lean](https://github.com/TimurAutomation/domination-in-perforat
 - [article_source · ru](https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.tex)
 - [article · en](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf)
 - [article · ru](https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.pdf)
-- [Exact release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208)
+- [Exact release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4)
 - [Verification](https://timurautomation.github.io/mathematical-proofs/domination/#verification)
 
 ## References (original bibliography)

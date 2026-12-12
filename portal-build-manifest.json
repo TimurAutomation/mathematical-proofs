@@ -1,65 +1,65 @@
 {
   "schema": "academic-portal/1",
   "sources": {
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/translations/README.en.md": {
-      "git_blob": "c3fba9bd278f0ae133ad3e57973ca48636e44ca5",
-      "sha256": "35bc90302e3da91c30c28e3e5ff76cf126bcdb9465d603aa3688aae8f6807a53",
-      "bytes": 10234
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/translations/README.en.md": {
+      "git_blob": "99a57fc85b4dafe78b11709783ca7bddc4bf8dd3",
+      "sha256": "a8174f97f6f9683dc3ac2881faa3793573a80d4747478eb6cd9f9c6e1ef957a6",
+      "bytes": 8076
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/translations/README.ru.md": {
-      "git_blob": "42d4714071e348b71fdb29268fb148123a930597",
-      "sha256": "1eb85fdac173b81a5ce5f19eab5de51207bd957e51b4c50090288500375a3748",
-      "bytes": 17707
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/translations/README.ru.md": {
+      "git_blob": "1022caad0647b75e0a8b890f6c4bf013fe3525a2",
+      "sha256": "fa61bf71a035347f81beae204da3f8c55f52a84f547f8dcaced0cc2d92c698f0",
+      "bytes": 15558
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/translations/README.es.md": {
-      "git_blob": "83bf764feab63b1a723925baf04fb32a65b5ff35",
-      "sha256": "1ef5ee7dfb321f867e54fbbcdc1bd382fe3e4a8f96843a8821094027a92ab8c6",
-      "bytes": 11186
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/translations/README.es.md": {
+      "git_blob": "1d283aa61dbdaf0bc2354eec51a2d28be9bbf303",
+      "sha256": "2267bd270c2f9a903076f869008377d92ba24f230cdb7289a20a04de895905a9",
+      "bytes": 9033
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/translations/README.ja.md": {
-      "git_blob": "9448f3464f1138e0095046f4769d92260b063741",
-      "sha256": "94747adc8c3f9f2a7908a33d0fc84c42059a2fbc5f6711783d26af08ece018d3",
-      "bytes": 11218
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/translations/README.ja.md": {
+      "git_blob": "e6ffc92e00180e9aa082166303150cfc8358db70",
+      "sha256": "68ed4997a6603d219fef02207c18911906814670a92290dab813f7a107ec43be",
+      "bytes": 9063
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/translations/README.zh-Hans.md": {
-      "git_blob": "66e6669c6ced5999280d786cef559510ea8faf67",
-      "sha256": "7f60a0a3f6535067ed465835d1e54d64e5a2c85d345d95376e7701534f37e300",
-      "bytes": 9748
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/translations/README.zh-Hans.md": {
+      "git_blob": "bc6fab2c6f739b3bb805e08fe0d593577c7077e9",
+      "sha256": "d0a33bcd94abfb9353beb26b64788c04a7a0a6eb7347d5300cdcec8dbe62994a",
+      "bytes": 7593
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/translations/README.zh-Hant.md": {
-      "git_blob": "ec6d406ff00e566b2f6cbb5f388e387007ad71b3",
-      "sha256": "e2573b0d640de751639b391213d76c44ad13e20ec209f2e6b4345ca9b3bff3e2",
-      "bytes": 9850
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/translations/README.zh-Hant.md": {
+      "git_blob": "7b6e4e10916b9698d86a18015973d8deacc36e6b",
+      "sha256": "0160d57361fbb826fd6fba2447ea042ff1ac7a214dad630e78b4d0472dca6b03",
+      "bytes": 7695
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/readers/README.en.md": {
-      "git_blob": "35053ebc893720728c257d84f16191331c10e6f7",
-      "sha256": "00ba830795eaf9b22c015634488282216fdbedc401492917807c8b014c933e7b",
-      "bytes": 10112
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/readers/README.en.md": {
+      "git_blob": "a56ae63a767e2c879460a9bfc086b1a88a80ca72",
+      "sha256": "a0aed8cccd35a518d3619a83448ca8143102c72d55f994b7743187feadb0999f",
+      "bytes": 8555
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/readers/README.ru.md": {
-      "git_blob": "4d6a86a17df382bc243a152ec9c164cc183377b0",
-      "sha256": "ac220024b102d049de82665b49130ea46bf70ddd34c7f7f088afce32ad58ede7",
-      "bytes": 16201
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/readers/README.ru.md": {
+      "git_blob": "c31a743f76c1b90b3c37837e393514fa0af09b6d",
+      "sha256": "7ba8eb6936edb222775d868534f69bb253d6c8441bfb19e23a12cf29830ddf8c",
+      "bytes": 14655
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/readers/README.es.md": {
-      "git_blob": "98848aba57a98088fdc00eb70b91d80768e0ff05",
-      "sha256": "fb6e890177b4fe131354733aacef45a10cf44850ce9a235f416101e235f574d1",
-      "bytes": 10797
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/readers/README.es.md": {
+      "git_blob": "5629b31bb99f9cf4aa7c7b559c8388c46f52663d",
+      "sha256": "c6edaf7a4ff4f6238ac3a8fbf40aec9b6716526d2903308c2ab08abd6968195a",
+      "bytes": 9248
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/readers/README.ja.md": {
-      "git_blob": "82d81cc307bd181ef9bd7a573eaf5b141d05e837",
-      "sha256": "898063e24feb1b9a68cc452b8b1d94bc6007438464cadb931651dc79c521836c",
-      "bytes": 10591
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/readers/README.ja.md": {
+      "git_blob": "7d3d00670e1298753cc606ec0b31c3036b9991ee",
+      "sha256": "4e602aa29a3951175acdbe37c89dbbc4c08058bb805c78425a4e283b08f9cfce",
+      "bytes": 9033
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/readers/README.zh-Hans.md": {
-      "git_blob": "d2d98f0708f9001b2a6dd11b0b87a1db29d32e4b",
-      "sha256": "46b95d02fe8d4ba8d8d6fb29316c813f892da8550e3262d65870eb7fa364f69e",
-      "bytes": 9275
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/readers/README.zh-Hans.md": {
+      "git_blob": "94077f1eb746c3125dcc88dccf30335ca92d554a",
+      "sha256": "dda2bc14158baa0c2e842a356748306841a20df60f3e2f9f8290054e22d6e134",
+      "bytes": 7717
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/readers/README.zh-Hant.md": {
-      "git_blob": "fe03747e9e9bd358dc8d01a59d47367ca3c2d222",
-      "sha256": "8fe719b78647565a1644cdf165e1c0726bc8a3358702c1ab8aa148b2b0a83df5",
-      "bytes": 9299
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/readers/README.zh-Hant.md": {
+      "git_blob": "fa495bda19983d53d418fd19010d2671bcc41ae8",
+      "sha256": "c357bfb583aff6aaac13694d54f455f5fc40b388697527c8071a78685670e3e0",
+      "bytes": 7741
     },
     "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/README.md": {
       "git_blob": "ffe6e8b30fd18644751a8431d17d507012db815e",
@@ -71,25 +71,25 @@
       "sha256": "b6ebe4ed0661f8d9e82477512b6cb170b8bd5808dc9522b05fc0bf5ba21201a1",
       "bytes": 12118
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/article.tex": {
-      "git_blob": "1cf5f732b6cacc4b2e72b1e0940dccb1abb75cf6",
-      "sha256": "697b26259acc80bd1bb710f6d2ae7fb5ccf8e41b7189acc1d37f79715464b9c5",
-      "bytes": 47928
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/article.tex": {
+      "git_blob": "8166ceec1fb2df3c726e376cc417dad8a5abf04a",
+      "sha256": "18d1cb518dcfd23f63d12c307589e1e6b2a8434002c87bf70aa048a46003bb9c",
+      "bytes": 47955
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/translations/article.ru.tex": {
-      "git_blob": "42d5179a95641c744d649a0dec1c264b7651fe1c",
-      "sha256": "71f1598fc73a73588354d42972e8c29720ca45dda31363ca58be4fdc4d9c36ab",
-      "bytes": 74934
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/translations/article.ru.tex": {
+      "git_blob": "2602591869686f44543bb0a85c002b2d582b1ba2",
+      "sha256": "42f3bf8b35f1d5ab8814d3a340a29e4e4c79e34485575358f4c4c17329c109f9",
+      "bytes": 74961
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/unified/article.tex": {
-      "git_blob": "cd526ac81b420f7d68b94e64c20327b5d16f6660",
-      "sha256": "2e7283f959b8129af75d00e3b518498b8567c0fc472cbcb59cb4a6afd412bf27",
-      "bytes": 81821
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/unified/article.tex": {
+      "git_blob": "50ada727f151d3312213e5da175401c49b5ffdaf",
+      "sha256": "37f287301330e8122471360bebec7b521418b84e9ab1c45847f60332dbff1bd6",
+      "bytes": 81848
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/ru/article.ru.tex": {
-      "git_blob": "eae903045c6e9097a381e3dd029a21bb9c52373a",
-      "sha256": "21db5ab4a763024283df535dcd3e612ee26bf7069c79dc85246053984055b7f2",
-      "bytes": 137442
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/ru/article.ru.tex": {
+      "git_blob": "d896401f3fea2450e48f0b8cca3fcd713807db39",
+      "sha256": "78264a383038f0d7c6469391555367084d41a8f3a2355f309b217445de2a7a87",
+      "bytes": 137469
     },
     "M7/2f358e09c24d79ef5107532e25eb300a4276f45a/paper.tex": {
       "git_blob": "14d369b16c7b6d776e89c927d1207dfdffff0373",
@@ -106,15 +106,15 @@
       "sha256": "a6b8aaf557b4e0c6f9940a8e25bb51efb76addb1d0df56e2e29dd12b77971ac7",
       "bytes": 52826
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/supplement.tex": {
-      "git_blob": "66c7aaec20f4599075eb73ee9bf2111223338bd2",
-      "sha256": "b1dbc7022389827f2d479007e273f0e4561d60c421188fcb6d8c6bc470462ad5",
-      "bytes": 165934
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/supplement.tex": {
+      "git_blob": "36584b1b61e6ba61a0b6707a790e862343fe87e1",
+      "sha256": "1976d33f7aad7fa8c898b18f7322411495c353d8dcabf0e3c4405bf947ac3826",
+      "bytes": 165953
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/translations/supplement.ru.tex": {
-      "git_blob": "aeceaec025294d72f7ba0068a60448c2637d3c13",
-      "sha256": "d6cec6034113f8b2b18ea8ec7679bd689b79017ca8984219becc216cd8fbca48",
-      "bytes": 290458
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/translations/supplement.ru.tex": {
+      "git_blob": "a5e79b8d70d16c4993734b46a6a84e4ca3618d3a",
+      "sha256": "1dd1090b8df0fcd001cdf8dce5c5682c4fc8be536f4436c4e150020f42690643",
+      "bytes": 290472
     },
     "M7/2f358e09c24d79ef5107532e25eb300a4276f45a/README.md": {
       "git_blob": "77c09d9b5735e5b5b2d01124ca3e531d3500c43c",
@@ -126,172 +126,172 @@
       "sha256": "b67bb88cc443a38b813b4ebbc7c72bf8f1ef49a35af29cd61d5b8147ffdc60bc",
       "bytes": 30580
     },
-    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean": {
-      "git_blob": "114ed25ca36df4590c3ca64f8db2e5958bb1719b",
-      "sha256": "fb76c0cebf1bc9c6e95ee204c7e4b362db025a30ffd596d2e9adb104ea539476",
-      "bytes": 933
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/ExactSupportSolution.lean": {
+      "git_blob": "4ca70415e6af692b2891f40af003e4c2b01be119",
+      "sha256": "4012f2dec770ae64bbab02aaea122c0570a83157710a29d368b8fb0093291639",
+      "bytes": 962
     },
-    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean": {
-      "git_blob": "30bfb14a23b6de68be430cdce2e646234c247dac",
-      "sha256": "fb4186177d04b9a4065e72b23853efbd1a149b67a5872b85826294b6941296f5",
-      "bytes": 349795
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean": {
+      "git_blob": "d444aca7a90f85a6c8d71208a8bf1cb207a32e5d",
+      "sha256": "80edeaa7072724292371ba505222ef8a70dae8a2adf658d219433e1f8f32f789",
+      "bytes": 356279
     },
-    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean": {
-      "git_blob": "31bc95c333331712283a4a5b71e16bf7c76de540",
-      "sha256": "10253cba6292dc98351e5ace98f8a1b097b960164dc522650ae2104287f3d562",
-      "bytes": 26634
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean": {
+      "git_blob": "ae542c26fcc227f249df0a2a4e26a679a6ce63e8",
+      "sha256": "bc3171c8cd42596da58e9f05f8ce5962cefd58139a6a43db32bfa42bca107ca4",
+      "bytes": 27957
     },
-    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/UniformCompletionDev.lean": {
-      "git_blob": "37d5f202f3677d28dcaca8b64ff23635430aa497",
-      "sha256": "a450cb826f584ed4d725131989c2118c0b864f5d27f8483afa3655e90c89060c",
-      "bytes": 14137
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/UniformCompletion.lean": {
+      "git_blob": "f4cc454915cbd9d1569f64f43f07f574cc76f389",
+      "sha256": "50bc1e6296a90ad77e085ab69cf00f682ef302189ebdca7eb11a828c1eed3d54",
+      "bytes": 14378
     },
-    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/FinalDev.lean": {
-      "git_blob": "afe42e5e5792e2fca3788d9a4f3c9eb3f98cc09d",
-      "sha256": "b4c35a1a14ce4ea9b33af8a003bcee02a98cad46ac8276a798ed2e5fd85aaec1",
-      "bytes": 34863
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/Final.lean": {
+      "git_blob": "ce70a9464bc04277c700e5fadcceec97534985ee",
+      "sha256": "eb0ea32864c5e24cc4d3385e355c8c2f6d8a50b02490c6af377bd35148ab5f35",
+      "bytes": 35398
     },
-    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean": {
-      "git_blob": "6f16dd4b942b56ef72cbc207d75205fdfb6b1051",
-      "sha256": "39698528465f2e7259418a5c7fd68c722f1cff060061fb17456d62e416fdbb05",
-      "bytes": 3430
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/ExactGlobal.lean": {
+      "git_blob": "d3e65a7ce8f90eac64007b6cbb8e83aa3b5ddf12",
+      "sha256": "9ea550eafe4a14f4debfa5359f46f77d7c0f4dcb0a7e7d0dcbb7e6bdce86c397",
+      "bytes": 3716
     },
-    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/SmallDirectionalDev.lean": {
-      "git_blob": "73b9588e3bf72f0f71ae8338ef8a3bb19e0d865f",
-      "sha256": "368c5d4d9d1d5eedfd21bed4a4b32544720cd0637757ea5fefa52b1101119d7a",
-      "bytes": 13354
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/SmallDirectional.lean": {
+      "git_blob": "109aca5eae39bf56a76f896bc1b3e5439100975f",
+      "sha256": "7ae210d8ff367bd3447ebf7508c59910134fa88e958e4e4c7ab190e7ef9f3b53",
+      "bytes": 13753
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/VERIFICATION.md": {
-      "git_blob": "2ccc7519c24084de64012536ca85c8b2a1433dea",
-      "sha256": "3ec3d5c1f31f6bab794c5248c29414a01a9d4f29a12a7aa30b2c4231034f8cd4",
-      "bytes": 3132
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/VERIFICATION.md": {
+      "git_blob": "54a47b0b357f62e225c882e704fae662cf8121a9",
+      "sha256": "a154175e96d96151417ccdb3b5c027bceaa8c552e314f7de2f9babaee2613516",
+      "bytes": 1828
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/CITATION.cff": {
-      "git_blob": "be24d96875169ae865d3823e9bde0c5a6bb27d18",
-      "sha256": "0449723561b7534b8f90ef270677cb2db97221b3e8d8cb9aa464d63cb26dfc71",
-      "bytes": 2289
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/CITATION.cff": {
+      "git_blob": "f525c18b88c2a957a5c32fafe409f49d27c61ec2",
+      "sha256": "71eed93a75db793c717003619fa271bb0a856015446dae3d19709445a31ee3de",
+      "bytes": 2103
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/CITATION.bib": {
-      "git_blob": "777d7bdeabadcfb154ac075b3aa2aab65dbb7767",
-      "sha256": "416dfb0e3b2609de3a569d8c8964530f4ae4a46bdbc336b87c2b4baa44c775e8",
-      "bytes": 878
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/CITATION.bib": {
+      "git_blob": "141db9cdc8da4ad23eef6542fa8f52b29cea27f9",
+      "sha256": "df371577aaf2e3eedd26b94c167ac8c20935f3c9a5cff6cfe293b4cb40543d72",
+      "bytes": 330
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/LICENSE": {
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/LICENSE": {
       "git_blob": "137069b823873b8bcf42979bcf8e9371052d26a2",
       "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
       "bytes": 10280
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/LICENSE-ARTICLE.txt": {
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/LICENSE-ARTICLE.txt": {
       "git_blob": "13ca539f377dc705af32b8d2ce89262298ea2f06",
       "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
       "bytes": 17023
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/THIRD-PARTY-NOTICES.md": {
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/THIRD-PARTY-NOTICES.md": {
       "git_blob": "0f4bd674bcfc2eb425868a7139b45a665ea093b8",
       "sha256": "066a9f9d1c9849cb3bf80f77d87cb84f5c2a3eed780139b0f1f098223c533917",
       "bytes": 3304
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionGeneral.lean": {
-      "git_blob": "010fa3482d925d994f2c88a98c124aba60fb2da9",
-      "sha256": "6e0eba13e72014a71a19e3107b49d2a604ab39c3501011725abd9109d24d43f2",
-      "bytes": 1484
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionGeneral.lean": {
+      "git_blob": "a504028a43ea3fe547124f8ee0e5276b77ccc149",
+      "sha256": "75036d52fb848c5e654bb0d347b95d37342b35f8f555062361304c6886a9f412",
+      "bytes": 1548
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionFrontier.lean": {
-      "git_blob": "ef99e0e6519ec22b561746ad4398810a4e1b2ff0",
-      "sha256": "af12f204dbfbe003a2fb46e64aa24e89b7f25ff4958867e7c723e61479b741b0",
-      "bytes": 1377
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionFrontier.lean": {
+      "git_blob": "b8951ee8c9f58698f2c705607fc4ef91ae078f66",
+      "sha256": "c418f94b016aae004673ad24835601b58a6c31a7449e5215b893d72f282c2fe9",
+      "bytes": 1457
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionResidual.lean": {
-      "git_blob": "7b09c3d03e35b928c6c4ad271648c19bb4594f59",
-      "sha256": "6b0758499342d70461bbfbd31e93291b4f95b9393f0edce59d5d5df7b1d55a85",
-      "bytes": 3109
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionResidual.lean": {
+      "git_blob": "10d62fa6f9d770db9b4ee90fb7ba2a4045cf3113",
+      "sha256": "8a46bb75684c42a5572355540db47b4a9f651cbf3c15a3b74e7c5e62eb9cc532",
+      "bytes": 3221
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMask.lean": {
-      "git_blob": "7a32eae50a3d8038644f5ebfc2e23b25af8889dc",
-      "sha256": "ebe2c11dc84e3efb9d61bfbf26ebf3e1e10c91edf5c264d74e530cc62971c03d",
-      "bytes": 2310
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionMask.lean": {
+      "git_blob": "8299378f9f22e6a1ee29716f70fc16db1b51156a",
+      "sha256": "715cef7545df9ca0e65119d22221f309e7c4b50d350bb52b3f42233a6745a837",
+      "bytes": 2406
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean": {
-      "git_blob": "ecd402b45a146e77cbf34553164579ed44e5f24d",
-      "sha256": "d7574f78a48523d170d512e4412998bc4cff865e1d0c647326856d112acd17a0",
-      "bytes": 898
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionRect.lean": {
+      "git_blob": "514eb7a1cdee036b8fd165f258ff0dacedb123c4",
+      "sha256": "88ecf1f2f0921619251bd28e3f3c980efd7551c2e07b4a09687f4ad235821cea",
+      "bytes": 962
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskTransfer.lean": {
-      "git_blob": "e96c1fe9c2f106e425b62356e3cdf4b33c4b192b",
-      "sha256": "ed6bfa1b53fc8ba1ce89413cf4f4a23f0e8d6494cc6db76cd0b1d759b9d48c03",
-      "bytes": 2676
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionMaskTransfer.lean": {
+      "git_blob": "91d3f01d9f68d24e570d6389a9dbbfd3b27f8a7b",
+      "sha256": "fe547eeed5fb6ee4b7d766961d6633a9e45360472ab455db201bef0259a8d800",
+      "bytes": 3028
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionConnectedFrame.lean": {
-      "git_blob": "fd9d0900ca5b77971e117fbe503842ea3c8807d6",
-      "sha256": "cb2ae26fc836cc24243e69a2d1ecd738d214eadb8ec9d6821a39a5b640b79c32",
-      "bytes": 589
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionConnectedFrame.lean": {
+      "git_blob": "25a625ba19019c94d7da7d441e5c067bf2b26955",
+      "sha256": "f50e44b797389bb614606076800af4bd3ccb4e6e269ed4315113d0e1e8d91cee",
+      "bytes": 653
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionCount.lean": {
-      "git_blob": "58e4fba7de3f9cb8041079566bd049fdaada8beb",
-      "sha256": "c892a70665ec7129d1b92eb2ffa70d4cfb38c704bd3a394842ab21f21b9bba45",
-      "bytes": 973
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionCount.lean": {
+      "git_blob": "6ab6c9a3e2f263a9994d5694b313e0dd40a6d83f",
+      "sha256": "fa4bf793b27dcbad59e5f5526844d75a4530ec294dc7866c85cb4f65546c76c6",
+      "bytes": 1037
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripE.lean": {
-      "git_blob": "154d2e775c80792b3c62250d54e381a0a39eb873",
-      "sha256": "b31bcded953038de72e594130ff4da494c6c2438ad799db8e4684ce0e1cc4482",
-      "bytes": 1261
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripE.lean": {
+      "git_blob": "371e84eb1753595d3d92c380b28a60864cd66ef7",
+      "sha256": "3835c6691f10224448e8c32215d5e689c7cb7f5f9c88479be282d5ff196c8c17",
+      "bytes": 1341
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean": {
-      "git_blob": "c452827c9a6681b3e52d113be034567aa2c85486",
-      "sha256": "07119be5c9a50af3ad8fd905e3b0db57656a2790b1e636c06398631c713a330f",
-      "bytes": 2369
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG.lean": {
+      "git_blob": "2834cbac931453a72bc0c9f9299ca22246f0f9e4",
+      "sha256": "1dd6f30499c2a3119329d18612f5f4544e8d555df005eb835e3c64b87cca7f89",
+      "bytes": 2561
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG4.lean": {
-      "git_blob": "bcd138c4a5b025d30c83e18b7c395a92a4fc7ddf",
-      "sha256": "c82f434766ca34de0f952b6fecbff7b460868970af7bded6ea7898f584a9633f",
-      "bytes": 1127
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG4.lean": {
+      "git_blob": "f84b761435927ce4db7ec9785e2db598e1e0f42e",
+      "sha256": "9fd56bf402fa46457073b729106c8429fc51038a82263f88cb99dbfc96d8cb4b",
+      "bytes": 1191
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionKing.lean": {
-      "git_blob": "cb5026c2f141f6776706144dbbae3d34be34758c",
-      "sha256": "1ed07cbf3fcd2924a9326dc01fc969c8dd495d7e47f74535ffb6e9c8eec62a62",
-      "bytes": 1079
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionKing.lean": {
+      "git_blob": "b1f5ac16aa8a4820d241fa22abebf85a447bc475",
+      "sha256": "d1e1b3c85dea52b4c946d2bbfc8275f64f9fbffbe9d667f8745a12cb19303a7d",
+      "bytes": 1175
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/PUBLIC-CITATION-INDEX.md": {
-      "git_blob": "005cef72713278a1f9317dc7f8bc321e5b54dd46",
-      "sha256": "c91f521c82bcb71ee0e29a8541178bf75d4dc90ff9d416b4b4c3b4af67ec39ee",
-      "bytes": 9320
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/PUBLIC-CITATION-INDEX.md": {
+      "git_blob": "c71bd2e4170ad3562b770f63dee5c5db133a2fb7",
+      "sha256": "0a1b6573792b4f5d312e92a3ce2532494163de35bcf95e645b0c4fe391156e1d",
+      "bytes": 7174
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/FORMAL-STATEMENT-INDEX.md": {
-      "git_blob": "ca1ee3fe653d3dde939f712b884bb5b0609ae292",
-      "sha256": "dbd7860bc932c6f01db7417ae15d03fdea76f32ab6feb724637569b16e3ed61a",
-      "bytes": 11176
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/FORMAL-STATEMENT-INDEX.md": {
+      "git_blob": "0ea97ef350d87bef847d45aa95ef199a5eb6785e",
+      "sha256": "6ad47df42974c52ce76a0df392e6a72d2c6d7d780433fc63bd59ea82fdbed5c5",
+      "bytes": 7812
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/FORMAL-DEPENDENCY-INDEX.md": {
-      "git_blob": "e322daf7b7a58c3ad9d0fee12159208feb15ba17",
-      "sha256": "19c91385811d67f48b4ab94eadcb3d7c2ade7066ca1f459102047a9fddd2df45",
-      "bytes": 4535
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/FORMAL-DEPENDENCY-INDEX.md": {
+      "git_blob": "711f6aa09258d5c8a6874fbd2455ca12bc88b105",
+      "sha256": "d132acba3de59dcb319f4357b1cffe95a66db45797cd3dc60b250ecd08cd6e45",
+      "bytes": 412
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/VERIFICATION-SUPPLEMENT.md": {
-      "git_blob": "5562566756ec6d7f38eb0867da2328861712ea4d",
-      "sha256": "667942f2167908989d38586a535ffde7efe051be6fadfde78feb39da4b023200",
-      "bytes": 2017
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/VERIFICATION-SUPPLEMENT.md": {
+      "git_blob": "9484dd98cf58f5a50bc7771bb7c238418d6cf694",
+      "sha256": "f6e988dfe62641b7c56a303536ab594175478fb88dee2449693c7181a96aef54",
+      "bytes": 1740
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/census/README.md": {
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/census/README.md": {
       "git_blob": "a8b2d91857b33c8369724eda4fffca9b9f3fafef",
       "sha256": "8985c3a9387df84eccb34b4bd4d59fa3f0bff7ca5cb9d82977a020e0ccd9e626",
       "bytes": 891
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/CITATION.cff": {
-      "git_blob": "d311ed7ad79b4c5ca37dd71e5c192c1bd612d579",
-      "sha256": "5208dde194ef6d549d373a4bb7a006cfc1fe160fe4b24e19ab1cd5305e7c432e",
-      "bytes": 3171
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/CITATION.cff": {
+      "git_blob": "263afb45e9d529b48e93245f2369c5a63333285f",
+      "sha256": "8ace4c49dcc0da156861fd32015f4d5f9fe43ecb509cece86043fdf718329976",
+      "bytes": 2915
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/LICENSE": {
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/LICENSE": {
       "git_blob": "813da297567374691eaae7a88739dbbefd2afdfd",
       "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
       "bytes": 9160
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/LICENSE-ARTICLE.txt": {
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/LICENSE-ARTICLE.txt": {
       "git_blob": "13ca539f377dc705af32b8d2ce89262298ea2f06",
       "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
       "bytes": 17023
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/THIRD-PARTY-NOTICES.md": {
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/THIRD-PARTY-NOTICES.md": {
       "git_blob": "b8ef5eec61821dd4762bc1a9c0e89f6426c64bec",
       "sha256": "d0079b28e2e2421f387091dc4a4f7686a0199bff79e814e107fd494facca6b3b",
       "bytes": 1502
@@ -416,6 +416,376 @@
       "sha256": "e866afc953ab4e0a5f8df258e62bd6b7b9a6a7c47b26158967288d49803a9c9b",
       "bytes": 332
     },
+    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean": {
+      "git_blob": "6f16dd4b942b56ef72cbc207d75205fdfb6b1051",
+      "sha256": "39698528465f2e7259418a5c7fd68c722f1cff060061fb17456d62e416fdbb05",
+      "bytes": 3430
+    },
+    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean": {
+      "git_blob": "114ed25ca36df4590c3ca64f8db2e5958bb1719b",
+      "sha256": "fb76c0cebf1bc9c6e95ee204c7e4b362db025a30ffd596d2e9adb104ea539476",
+      "bytes": 933
+    },
+    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/FinalDev.lean": {
+      "git_blob": "afe42e5e5792e2fca3788d9a4f3c9eb3f98cc09d",
+      "sha256": "b4c35a1a14ce4ea9b33af8a003bcee02a98cad46ac8276a798ed2e5fd85aaec1",
+      "bytes": 34863
+    },
+    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean": {
+      "git_blob": "30bfb14a23b6de68be430cdce2e646234c247dac",
+      "sha256": "fb4186177d04b9a4065e72b23853efbd1a149b67a5872b85826294b6941296f5",
+      "bytes": 349795
+    },
+    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean": {
+      "git_blob": "31bc95c333331712283a4a5b71e16bf7c76de540",
+      "sha256": "10253cba6292dc98351e5ace98f8a1b097b960164dc522650ae2104287f3d562",
+      "bytes": 26634
+    },
+    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/SmallDirectionalDev.lean": {
+      "git_blob": "73b9588e3bf72f0f71ae8338ef8a3bb19e0d865f",
+      "sha256": "368c5d4d9d1d5eedfd21bed4a4b32544720cd0637757ea5fefa52b1101119d7a",
+      "bytes": 13354
+    },
+    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/UniformCompletionDev.lean": {
+      "git_blob": "37d5f202f3677d28dcaca8b64ff23635430aa497",
+      "sha256": "a450cb826f584ed4d725131989c2118c0b864f5d27f8483afa3655e90c89060c",
+      "bytes": 14137
+    },
+    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/VERIFICATION.md": {
+      "git_blob": "29d7a649e667be0fd2e38a2abda18887e8621d43",
+      "sha256": "6fe45efaa41bf7e75ebaedb31c666460924f446ed309848841a6767421a3ade5",
+      "bytes": 1674
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/CITATION.bib": {
+      "git_blob": "777d7bdeabadcfb154ac075b3aa2aab65dbb7767",
+      "sha256": "416dfb0e3b2609de3a569d8c8964530f4ae4a46bdbc336b87c2b4baa44c775e8",
+      "bytes": 878
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/CITATION.cff": {
+      "git_blob": "be24d96875169ae865d3823e9bde0c5a6bb27d18",
+      "sha256": "0449723561b7534b8f90ef270677cb2db97221b3e8d8cb9aa464d63cb26dfc71",
+      "bytes": 2289
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/ExactSupportChallengeDev.lean": {
+      "git_blob": "91fe2ff8bd341c1aff0b84e8792a175800fabaf2",
+      "sha256": "80ec8a0e6bfdc791965fb85c10826cf3819b5083ad9baff2b1cfa3d19c6b6c0f",
+      "bytes": 981
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/ExactSupportNegativeDev.lean": {
+      "git_blob": "86a63de373447d69e96604fac494ce4c20386f0d",
+      "sha256": "b95c478097b1d43f5b6a9d1d58bc75d62cbd5a63c1705bcecf398af0c51a551f",
+      "bytes": 988
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/ExactSupportSolutionDev.lean": {
+      "git_blob": "114ed25ca36df4590c3ca64f8db2e5958bb1719b",
+      "sha256": "fb76c0cebf1bc9c6e95ee204c7e4b362db025a30ffd596d2e9adb104ea539476",
+      "bytes": 933
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/LICENSE-ARTICLE.txt": {
+      "git_blob": "13ca539f377dc705af32b8d2ce89262298ea2f06",
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "bytes": 17023
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/LICENSE": {
+      "git_blob": "137069b823873b8bcf42979bcf8e9371052d26a2",
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+      "bytes": 10280
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/THIRD-PARTY-NOTICES.md": {
+      "git_blob": "0f4bd674bcfc2eb425868a7139b45a665ea093b8",
+      "sha256": "066a9f9d1c9849cb3bf80f77d87cb84f5c2a3eed780139b0f1f098223c533917",
+      "bytes": 3304
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/VERIFICATION.md": {
+      "git_blob": "2ccc7519c24084de64012536ca85c8b2a1433dea",
+      "sha256": "3ec3d5c1f31f6bab794c5248c29414a01a9d4f29a12a7aa30b2c4231034f8cd4",
+      "bytes": 3132
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/licenses/Cli-LICENSE.txt": {
+      "git_blob": "98b19b60b19889fb74443ff5fe2cf36babf017f9",
+      "sha256": "f7e95706807e931782b6efd9a9d2789508a52423ad67b56ee7e5e324362d4aac",
+      "bytes": 1062
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/licenses/Lean-LICENSE.txt": {
+      "git_blob": "813da297567374691eaae7a88739dbbefd2afdfd",
+      "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+      "bytes": 9160
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/licenses/mathlib-LICENSE.txt": {
+      "git_blob": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "bytes": 11357
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/licenses/plausible-LICENSE.txt": {
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/verification-summary.json": {
+      "git_blob": "812c51bff490c2cfb629147378003ff5928372a8",
+      "sha256": "231719c28c341f39b7054520ba2a46f3848178d8501026761639c8c77961aae4",
+      "bytes": 3448
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/verification/comparator-exact-support-negative.json": {
+      "git_blob": "031158b7e9b2ba584ec829eceac869fe7af8609a",
+      "sha256": "4fa8b2185bfa6b55e7cad854662c95b030d181c5820233fc67e0dd39d24d6816",
+      "bytes": 290
+    },
+    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/verification/comparator-exact-support.json": {
+      "git_blob": "baadf3bc8a8e7a0ab0686f44bf7e5890b4577c23",
+      "sha256": "930bc37f97cea7a2d697120da294acb3c8bcb2443e2c2f092598a874c88789a6",
+      "bytes": 291
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/Solution.lean": {
+      "git_blob": "18f0065589f04d46da4176c7bb2e1a190dece87e",
+      "sha256": "c5892bb583da3fcc77875d075b5795f537c0533d82a9206dc606ada746928c4e",
+      "bytes": 1765
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionConnectedFrame.lean": {
+      "git_blob": "fd9d0900ca5b77971e117fbe503842ea3c8807d6",
+      "sha256": "cb2ae26fc836cc24243e69a2d1ecd738d214eadb8ec9d6821a39a5b640b79c32",
+      "bytes": 589
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionCount.lean": {
+      "git_blob": "58e4fba7de3f9cb8041079566bd049fdaada8beb",
+      "sha256": "c892a70665ec7129d1b92eb2ffa70d4cfb38c704bd3a394842ab21f21b9bba45",
+      "bytes": 973
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionFrameGap.lean": {
+      "git_blob": "75dbe570402dd5e4a87a32799d30ab4998fcb1d3",
+      "sha256": "1a72c0ef48313cf6a9b64850ac9782597e442c059391c2dfb405a8a65f138906",
+      "bytes": 898
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionFrontier.lean": {
+      "git_blob": "ef99e0e6519ec22b561746ad4398810a4e1b2ff0",
+      "sha256": "af12f204dbfbe003a2fb46e64aa24e89b7f25ff4958867e7c723e61479b741b0",
+      "bytes": 1377
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionGeneral.lean": {
+      "git_blob": "010fa3482d925d994f2c88a98c124aba60fb2da9",
+      "sha256": "6e0eba13e72014a71a19e3107b49d2a604ab39c3501011725abd9109d24d43f2",
+      "bytes": 1484
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionKing.lean": {
+      "git_blob": "cb5026c2f141f6776706144dbbae3d34be34758c",
+      "sha256": "1ed07cbf3fcd2924a9326dc01fc969c8dd495d7e47f74535ffb6e9c8eec62a62",
+      "bytes": 1079
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMask.lean": {
+      "git_blob": "7a32eae50a3d8038644f5ebfc2e23b25af8889dc",
+      "sha256": "ebe2c11dc84e3efb9d61bfbf26ebf3e1e10c91edf5c264d74e530cc62971c03d",
+      "bytes": 2310
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskFamily.lean": {
+      "git_blob": "31415fd7c8ba297f3de30c06fe132f0e571106f2",
+      "sha256": "a60cbc24c30975f8b60c0170008b2cdb1ced409c02cc7955657a67d1270b0da1",
+      "bytes": 1323
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskGap.lean": {
+      "git_blob": "9632cc02b7115da5e76e4d8dd61c391a16d89791",
+      "sha256": "c854db49eff3d6b929ab2790dd67cff385110c3442cea22cd054373318b8bf6e",
+      "bytes": 845
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskGapCount.lean": {
+      "git_blob": "2dcf2b2ca0b5fcb1094fc420a7f9d55e60387379",
+      "sha256": "f15e346630dbc70b9cac2718258e47524e8da14cad66a4d28b38eb68fe6a1da6",
+      "bytes": 1697
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskTransfer.lean": {
+      "git_blob": "e96c1fe9c2f106e425b62356e3cdf4b33c4b192b",
+      "sha256": "ed6bfa1b53fc8ba1ce89413cf4f4a23f0e8d6494cc6db76cd0b1d759b9d48c03",
+      "bytes": 2676
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean": {
+      "git_blob": "ecd402b45a146e77cbf34553164579ed44e5f24d",
+      "sha256": "d7574f78a48523d170d512e4412998bc4cff865e1d0c647326856d112acd17a0",
+      "bytes": 898
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionResidual.lean": {
+      "git_blob": "7b09c3d03e35b928c6c4ad271648c19bb4594f59",
+      "sha256": "6b0758499342d70461bbfbd31e93291b4f95b9393f0edce59d5d5df7b1d55a85",
+      "bytes": 3109
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripE.lean": {
+      "git_blob": "154d2e775c80792b3c62250d54e381a0a39eb873",
+      "sha256": "b31bcded953038de72e594130ff4da494c6c2438ad799db8e4684ce0e1cc4482",
+      "bytes": 1261
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean": {
+      "git_blob": "c452827c9a6681b3e52d113be034567aa2c85486",
+      "sha256": "07119be5c9a50af3ad8fd905e3b0db57656a2790b1e636c06398631c713a330f",
+      "bytes": 2369
+    },
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG4.lean": {
+      "git_blob": "bcd138c4a5b025d30c83e18b7c395a92a4fc7ddf",
+      "sha256": "c82f434766ca34de0f952b6fecbff7b460868970af7bded6ea7898f584a9633f",
+      "bytes": 1127
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/CITATION.cff": {
+      "git_blob": "d311ed7ad79b4c5ca37dd71e5c192c1bd612d579",
+      "sha256": "5208dde194ef6d549d373a4bb7a006cfc1fe160fe4b24e19ab1cd5305e7c432e",
+      "bytes": 3171
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/LICENSE-ARTICLE.txt": {
+      "git_blob": "13ca539f377dc705af32b8d2ce89262298ea2f06",
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "bytes": 17023
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/LICENSE": {
+      "git_blob": "813da297567374691eaae7a88739dbbefd2afdfd",
+      "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+      "bytes": 9160
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/Solution.lean": {
+      "git_blob": "18f0065589f04d46da4176c7bb2e1a190dece87e",
+      "sha256": "c5892bb583da3fcc77875d075b5795f537c0533d82a9206dc606ada746928c4e",
+      "bytes": 1765
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionConnectedFrame.lean": {
+      "git_blob": "fd9d0900ca5b77971e117fbe503842ea3c8807d6",
+      "sha256": "cb2ae26fc836cc24243e69a2d1ecd738d214eadb8ec9d6821a39a5b640b79c32",
+      "bytes": 589
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionCount.lean": {
+      "git_blob": "58e4fba7de3f9cb8041079566bd049fdaada8beb",
+      "sha256": "c892a70665ec7129d1b92eb2ffa70d4cfb38c704bd3a394842ab21f21b9bba45",
+      "bytes": 973
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionFrameGap.lean": {
+      "git_blob": "75dbe570402dd5e4a87a32799d30ab4998fcb1d3",
+      "sha256": "1a72c0ef48313cf6a9b64850ac9782597e442c059391c2dfb405a8a65f138906",
+      "bytes": 898
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionFrontier.lean": {
+      "git_blob": "ef99e0e6519ec22b561746ad4398810a4e1b2ff0",
+      "sha256": "af12f204dbfbe003a2fb46e64aa24e89b7f25ff4958867e7c723e61479b741b0",
+      "bytes": 1377
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionGeneral.lean": {
+      "git_blob": "010fa3482d925d994f2c88a98c124aba60fb2da9",
+      "sha256": "6e0eba13e72014a71a19e3107b49d2a604ab39c3501011725abd9109d24d43f2",
+      "bytes": 1484
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionKing.lean": {
+      "git_blob": "cb5026c2f141f6776706144dbbae3d34be34758c",
+      "sha256": "1ed07cbf3fcd2924a9326dc01fc969c8dd495d7e47f74535ffb6e9c8eec62a62",
+      "bytes": 1079
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionMask.lean": {
+      "git_blob": "7a32eae50a3d8038644f5ebfc2e23b25af8889dc",
+      "sha256": "ebe2c11dc84e3efb9d61bfbf26ebf3e1e10c91edf5c264d74e530cc62971c03d",
+      "bytes": 2310
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionMaskFamily.lean": {
+      "git_blob": "31415fd7c8ba297f3de30c06fe132f0e571106f2",
+      "sha256": "a60cbc24c30975f8b60c0170008b2cdb1ced409c02cc7955657a67d1270b0da1",
+      "bytes": 1323
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionMaskGap.lean": {
+      "git_blob": "9632cc02b7115da5e76e4d8dd61c391a16d89791",
+      "sha256": "c854db49eff3d6b929ab2790dd67cff385110c3442cea22cd054373318b8bf6e",
+      "bytes": 845
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionMaskGapCount.lean": {
+      "git_blob": "2dcf2b2ca0b5fcb1094fc420a7f9d55e60387379",
+      "sha256": "f15e346630dbc70b9cac2718258e47524e8da14cad66a4d28b38eb68fe6a1da6",
+      "bytes": 1697
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionMaskTransfer.lean": {
+      "git_blob": "e96c1fe9c2f106e425b62356e3cdf4b33c4b192b",
+      "sha256": "ed6bfa1b53fc8ba1ce89413cf4f4a23f0e8d6494cc6db76cd0b1d759b9d48c03",
+      "bytes": 2676
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionRect.lean": {
+      "git_blob": "ecd402b45a146e77cbf34553164579ed44e5f24d",
+      "sha256": "d7574f78a48523d170d512e4412998bc4cff865e1d0c647326856d112acd17a0",
+      "bytes": 898
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionResidual.lean": {
+      "git_blob": "7b09c3d03e35b928c6c4ad271648c19bb4594f59",
+      "sha256": "6b0758499342d70461bbfbd31e93291b4f95b9393f0edce59d5d5df7b1d55a85",
+      "bytes": 3109
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionStripE.lean": {
+      "git_blob": "154d2e775c80792b3c62250d54e381a0a39eb873",
+      "sha256": "b31bcded953038de72e594130ff4da494c6c2438ad799db8e4684ce0e1cc4482",
+      "bytes": 1261
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionStripG.lean": {
+      "git_blob": "c452827c9a6681b3e52d113be034567aa2c85486",
+      "sha256": "07119be5c9a50af3ad8fd905e3b0db57656a2790b1e636c06398631c713a330f",
+      "bytes": 2369
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionStripG4.lean": {
+      "git_blob": "bcd138c4a5b025d30c83e18b7c395a92a4fc7ddf",
+      "sha256": "c82f434766ca34de0f952b6fecbff7b460868970af7bded6ea7898f584a9633f",
+      "bytes": 1127
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/THIRD-PARTY-NOTICES.md": {
+      "git_blob": "b8ef5eec61821dd4762bc1a9c0e89f6426c64bec",
+      "sha256": "d0079b28e2e2421f387091dc4a4f7686a0199bff79e814e107fd494facca6b3b",
+      "bytes": 1502
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/FORMAL-DEPENDENCY-INDEX.md": {
+      "git_blob": "e322daf7b7a58c3ad9d0fee12159208feb15ba17",
+      "sha256": "19c91385811d67f48b4ab94eadcb3d7c2ade7066ca1f459102047a9fddd2df45",
+      "bytes": 4535
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/FORMAL-STATEMENT-INDEX.md": {
+      "git_blob": "ca1ee3fe653d3dde939f712b884bb5b0609ae292",
+      "sha256": "dbd7860bc932c6f01db7417ae15d03fdea76f32ab6feb724637569b16e3ed61a",
+      "bytes": 11176
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/PUBLIC-CITATION-INDEX.md": {
+      "git_blob": "005cef72713278a1f9317dc7f8bc321e5b54dd46",
+      "sha256": "c91f521c82bcb71ee0e29a8541178bf75d4dc90ff9d416b4b4c3b4af67ec39ee",
+      "bytes": 9320
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/VERIFICATION-SUPPLEMENT.md": {
+      "git_blob": "5562566756ec6d7f38eb0867da2328861712ea4d",
+      "sha256": "667942f2167908989d38586a535ffde7efe051be6fadfde78feb39da4b023200",
+      "bytes": 2017
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/census/README.md": {
+      "git_blob": "a8b2d91857b33c8369724eda4fffca9b9f3fafef",
+      "sha256": "8985c3a9387df84eccb34b4bd4d59fa3f0bff7ca5cb9d82977a020e0ccd9e626",
+      "bytes": 891
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/census/accepted-output.log": {
+      "git_blob": "a2db045476c5940921a9eb85d9447296d52ca4f6",
+      "sha256": "5d07a895a7662b8c1cc3bcd94550860ed20e58c1941ca172cba1857d61fee3fc",
+      "bytes": 917
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/formal-dependency-index.json": {
+      "git_blob": "6a9cf7445916e1ef80d1db8ec4076f0961c61416",
+      "sha256": "af726ed4d67aec84f19a6db43cf3c7a7c139bb727b3b357658c4167816fc10cf",
+      "bytes": 38323
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/reader-replay.py": {
+      "git_blob": "7bbabfa6e75801d4975539a87c279f4952a523a2",
+      "sha256": "7709dd7929502ea4604ba179f1131104ba0544489bf0a7a0307e4a3765546169",
+      "bytes": 5700
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/reader-rup-certificates.json": {
+      "git_blob": "f76ca7e180325ecb9f60dcd431988ccf82e512d1",
+      "sha256": "7e5abf8924a17106e5659197b973341d17b3f1154e36bd49ab79dc748b0770e8",
+      "bytes": 408565
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/reader-rup.py": {
+      "git_blob": "4e1c678bc4c1efcd2bef013283332ba215cf9207",
+      "sha256": "0accbd0aab568172c148e7541022210bcd26f30172c6b10ed37abe026ae795cc",
+      "bytes": 6404
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/unified/article.tex": {
+      "git_blob": "cd526ac81b420f7d68b94e64c20327b5d16f6660",
+      "sha256": "2e7283f959b8129af75d00e3b518498b8567c0fc472cbcb59cb4a6afd412bf27",
+      "bytes": 81821
+    },
+    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/verification-summary.json": {
+      "git_blob": "2a17b74f44416eac8ee9dd7dd2dab94ffa108474",
+      "sha256": "7c72cd6827af7c8e4c194083741549472368b0d5257eeaba2b7cf569fece0865",
+      "bytes": 16150
+    },
     "recursive-perforated-graphs/67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371/ChallengeHall.lean": {
       "git_blob": "94bf728b9ec0392681aa838b091a6a1c4aa1afc4",
       "sha256": "2c75d2715ffe1d0ba0ca48b6b8bd2095804818eef0fdc8286acc3b9262244900",
@@ -476,205 +846,125 @@
       "sha256": "fb6233b7cda4022c0c453b854d04dfafc9e4b43d9b2d3c4efdda24140c782c85",
       "bytes": 1153
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/ExactSupportSolutionDev.lean": {
-      "git_blob": "114ed25ca36df4590c3ca64f8db2e5958bb1719b",
-      "sha256": "fb76c0cebf1bc9c6e95ee204c7e4b362db025a30ffd596d2e9adb104ea539476",
-      "bytes": 933
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/ExactSupportChallenge.lean": {
+      "git_blob": "f28b0aee0f5d6411900c5f52967f986f76a90964",
+      "sha256": "3438c8329fd3cf7c650f0a94d006a09225419704dab7c694e117eca225b19284",
+      "bytes": 1009
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/ExactSupportChallengeDev.lean": {
-      "git_blob": "91fe2ff8bd341c1aff0b84e8792a175800fabaf2",
-      "sha256": "80ec8a0e6bfdc791965fb85c10826cf3819b5083ad9baff2b1cfa3d19c6b6c0f",
-      "bytes": 981
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/verification/comparator-exact-support.json": {
+      "git_blob": "17c6e18dde128a908945e4b01fcbef8d47eb79f9",
+      "sha256": "10b0dc257b15c484bde91ccf29a5e6c24a8e38bc1a2549d1177f2f212e2ec7e4",
+      "bytes": 285
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/ExactSupportNegativeDev.lean": {
-      "git_blob": "86a63de373447d69e96604fac494ce4c20386f0d",
-      "sha256": "b95c478097b1d43f5b6a9d1d58bc75d62cbd5a63c1705bcecf398af0c51a551f",
-      "bytes": 988
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/source-lock.json": {
+      "git_blob": "f90c69e7d2ec0f66cf68034a54c2b469fc38722c",
+      "sha256": "039aaae200f41e9df09c24cca53550563cad2234a2d0af2c55e113ffa727e753",
+      "bytes": 13507
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/verification-summary.json": {
-      "git_blob": "812c51bff490c2cfb629147378003ff5928372a8",
-      "sha256": "231719c28c341f39b7054520ba2a46f3848178d8501026761639c8c77961aae4",
-      "bytes": 3448
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/verification-summary.json": {
+      "git_blob": "79ef49f23d04d53fab702850baa40c40682d3670",
+      "sha256": "315a87290162937cdda227e862ebfc3ff1a76c2f02743822434b0f74a2868c2d",
+      "bytes": 6477
     },
-    "M10/b1d1a4f1acd0dc540c913b27926575a30f75965c/VERIFICATION.md": {
-      "git_blob": "29d7a649e667be0fd2e38a2abda18887e8621d43",
-      "sha256": "6fe45efaa41bf7e75ebaedb31c666460924f446ed309848841a6767421a3ade5",
-      "bytes": 1674
-    },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/licenses/plausible-LICENSE.txt": {
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/licenses/plausible-LICENSE.txt": {
       "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "bytes": 11357
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/licenses/Cli-LICENSE.txt": {
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/licenses/Cli-LICENSE.txt": {
       "git_blob": "98b19b60b19889fb74443ff5fe2cf36babf017f9",
       "sha256": "f7e95706807e931782b6efd9a9d2789508a52423ad67b56ee7e5e324362d4aac",
       "bytes": 1062
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/licenses/mathlib-LICENSE.txt": {
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/licenses/mathlib-LICENSE.txt": {
       "git_blob": "8dada3edaf50dbc082c9a125058f25def75e625a",
       "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
       "bytes": 11357
     },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/licenses/Lean-LICENSE.txt": {
+    "M10/a38caf897ebb48dd578560800a629def27c999d4/licenses/Lean-LICENSE.txt": {
       "git_blob": "813da297567374691eaae7a88739dbbefd2afdfd",
       "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
       "bytes": 9160
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionGeneral.lean": {
-      "git_blob": "010fa3482d925d994f2c88a98c124aba60fb2da9",
-      "sha256": "6e0eba13e72014a71a19e3107b49d2a604ab39c3501011725abd9109d24d43f2",
-      "bytes": 1484
-    },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionFrontier.lean": {
-      "git_blob": "ef99e0e6519ec22b561746ad4398810a4e1b2ff0",
-      "sha256": "af12f204dbfbe003a2fb46e64aa24e89b7f25ff4958867e7c723e61479b741b0",
-      "bytes": 1377
-    },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionResidual.lean": {
-      "git_blob": "7b09c3d03e35b928c6c4ad271648c19bb4594f59",
-      "sha256": "6b0758499342d70461bbfbd31e93291b4f95b9393f0edce59d5d5df7b1d55a85",
-      "bytes": 3109
-    },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionMask.lean": {
-      "git_blob": "7a32eae50a3d8038644f5ebfc2e23b25af8889dc",
-      "sha256": "ebe2c11dc84e3efb9d61bfbf26ebf3e1e10c91edf5c264d74e530cc62971c03d",
-      "bytes": 2310
-    },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionRect.lean": {
-      "git_blob": "ecd402b45a146e77cbf34553164579ed44e5f24d",
-      "sha256": "d7574f78a48523d170d512e4412998bc4cff865e1d0c647326856d112acd17a0",
-      "bytes": 898
-    },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/reader-replay.py": {
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/reader-replay.py": {
       "git_blob": "7bbabfa6e75801d4975539a87c279f4952a523a2",
       "sha256": "7709dd7929502ea4604ba179f1131104ba0544489bf0a7a0307e4a3765546169",
       "bytes": 5700
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionMaskTransfer.lean": {
-      "git_blob": "e96c1fe9c2f106e425b62356e3cdf4b33c4b192b",
-      "sha256": "ed6bfa1b53fc8ba1ce89413cf4f4a23f0e8d6494cc6db76cd0b1d759b9d48c03",
-      "bytes": 2676
-    },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/reader-rup.py": {
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/reader-rup.py": {
       "git_blob": "4e1c678bc4c1efcd2bef013283332ba215cf9207",
       "sha256": "0accbd0aab568172c148e7541022210bcd26f30172c6b10ed37abe026ae795cc",
       "bytes": 6404
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/reader-rup-certificates.json": {
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/reader-rup-certificates.json": {
       "git_blob": "f76ca7e180325ecb9f60dcd431988ccf82e512d1",
       "sha256": "7e5abf8924a17106e5659197b973341d17b3f1154e36bd49ab79dc748b0770e8",
       "bytes": 408565
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionConnectedFrame.lean": {
-      "git_blob": "fd9d0900ca5b77971e117fbe503842ea3c8807d6",
-      "sha256": "cb2ae26fc836cc24243e69a2d1ecd738d214eadb8ec9d6821a39a5b640b79c32",
-      "bytes": 589
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/Solution.lean": {
+      "git_blob": "d8fc57c88b25b43e66d49483605579243dd58a16",
+      "sha256": "04d70ac6e984873d5be155905f8e7e69874d65a37eba0fd02d3917ed136dd593",
+      "bytes": 1909
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionCount.lean": {
-      "git_blob": "58e4fba7de3f9cb8041079566bd049fdaada8beb",
-      "sha256": "c892a70665ec7129d1b92eb2ffa70d4cfb38c704bd3a394842ab21f21b9bba45",
-      "bytes": 973
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionMaskGap.lean": {
+      "git_blob": "15e0b8ee7fa7a83816b0e18567157f18119a32c7",
+      "sha256": "97df54e96dc30e4a975e77a5a58e9fa5bbe9d40a0a1cdb4cc98549035e29ada7",
+      "bytes": 989
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionStripE.lean": {
-      "git_blob": "154d2e775c80792b3c62250d54e381a0a39eb873",
-      "sha256": "b31bcded953038de72e594130ff4da494c6c2438ad799db8e4684ce0e1cc4482",
-      "bytes": 1261
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionMaskGapCount.lean": {
+      "git_blob": "664c2d0ec6bb91b0f459ac0fe7ed8e57c8ebfcb7",
+      "sha256": "a3fe27b4be2f5c7473d5c4009c1f9e1608b9d1cb74e5e28e90265bf86ff163aa",
+      "bytes": 1873
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionStripG.lean": {
-      "git_blob": "c452827c9a6681b3e52d113be034567aa2c85486",
-      "sha256": "07119be5c9a50af3ad8fd905e3b0db57656a2790b1e636c06398631c713a330f",
-      "bytes": 2369
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionMaskFamily.lean": {
+      "git_blob": "a50b42e95335da34e469dd257596c94eca561599",
+      "sha256": "b908bcb619934ee5238364eaecb4b86d68891d869f1b054da0326af8b93a8346",
+      "bytes": 1451
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionStripG4.lean": {
-      "git_blob": "bcd138c4a5b025d30c83e18b7c395a92a4fc7ddf",
-      "sha256": "c82f434766ca34de0f952b6fecbff7b460868970af7bded6ea7898f584a9633f",
-      "bytes": 1127
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionFrameGap.lean": {
+      "git_blob": "ecb343126fde640e64418c118ac8513a81b80456",
+      "sha256": "efd02d1b053f457985c2dbb426a3ab2ed891a4a229ff2e2746a03f58f44d9857",
+      "bytes": 962
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionKing.lean": {
-      "git_blob": "cb5026c2f141f6776706144dbbae3d34be34758c",
-      "sha256": "1ed07cbf3fcd2924a9326dc01fc969c8dd495d7e47f74535ffb6e9c8eec62a62",
-      "bytes": 1079
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/verification-summary.json": {
+      "git_blob": "a5a2e8549dd2cb7dfbf74f0c615ab98f29002898",
+      "sha256": "3507bf45f9811e85a81850210d412bc6c8e7b256c69ce155754aa2d1f327d25d",
+      "bytes": 5571
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/Solution.lean": {
-      "git_blob": "18f0065589f04d46da4176c7bb2e1a190dece87e",
-      "sha256": "c5892bb583da3fcc77875d075b5795f537c0533d82a9206dc606ada746928c4e",
-      "bytes": 1765
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/ChallengeAll.lean": {
+      "git_blob": "f6f35c09b28f8eddbb7632d64c6982ffb52969a7",
+      "sha256": "27a7ed65e0724a4996eedd301865ec680ad1a555d6bef7577cee52807e9875cc",
+      "bytes": 30222
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/Solution.lean": {
-      "git_blob": "18f0065589f04d46da4176c7bb2e1a190dece87e",
-      "sha256": "c5892bb583da3fcc77875d075b5795f537c0533d82a9206dc606ada746928c4e",
-      "bytes": 1765
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/SolutionAll.lean": {
+      "git_blob": "6c7ae6f3ba89d053f3ac22bc535e1944104da0d7",
+      "sha256": "962261e305e955fda89581afea2c89386def211b24cb6799d2b49c65f78d1e4d",
+      "bytes": 521
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionMaskGap.lean": {
-      "git_blob": "9632cc02b7115da5e76e4d8dd61c391a16d89791",
-      "sha256": "c854db49eff3d6b929ab2790dd67cff385110c3442cea22cd054373318b8bf6e",
-      "bytes": 845
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/verification/comparator.json": {
+      "git_blob": "7bdc99e3cc1f570c6d4f9ea46bdbb610fab4a17c",
+      "sha256": "6c544d4281f3c7d8152b496cb13311a1b18de117c2e40813a77edd8bb8e4d049",
+      "bytes": 961
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskGap.lean": {
-      "git_blob": "9632cc02b7115da5e76e4d8dd61c391a16d89791",
-      "sha256": "c854db49eff3d6b929ab2790dd67cff385110c3442cea22cd054373318b8bf6e",
-      "bytes": 845
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/source-lock.json": {
+      "git_blob": "13c2078511bab8fbbf279205882a66fc6a21c4b7",
+      "sha256": "2db2084e4ea325802bf74a0bd4c808b0a6f06b583bf70ccce08f43a1db7c92b1",
+      "bytes": 37118
     },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionMaskGapCount.lean": {
-      "git_blob": "2dcf2b2ca0b5fcb1094fc420a7f9d55e60387379",
-      "sha256": "f15e346630dbc70b9cac2718258e47524e8da14cad66a4d28b38eb68fe6a1da6",
-      "bytes": 1697
+    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/publication/VERIFICATION-SUPPLEMENT.md": {
+      "git_blob": "5562566756ec6d7f38eb0867da2328861712ea4d",
+      "sha256": "667942f2167908989d38586a535ffde7efe051be6fadfde78feb39da4b023200",
+      "bytes": 2017
     },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskGapCount.lean": {
-      "git_blob": "2dcf2b2ca0b5fcb1094fc420a7f9d55e60387379",
-      "sha256": "f15e346630dbc70b9cac2718258e47524e8da14cad66a4d28b38eb68fe6a1da6",
-      "bytes": 1697
-    },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionMaskFamily.lean": {
-      "git_blob": "31415fd7c8ba297f3de30c06fe132f0e571106f2",
-      "sha256": "a60cbc24c30975f8b60c0170008b2cdb1ced409c02cc7955657a67d1270b0da1",
-      "bytes": 1323
-    },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskFamily.lean": {
-      "git_blob": "31415fd7c8ba297f3de30c06fe132f0e571106f2",
-      "sha256": "a60cbc24c30975f8b60c0170008b2cdb1ced409c02cc7955657a67d1270b0da1",
-      "bytes": 1323
-    },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/SolutionFrameGap.lean": {
-      "git_blob": "75dbe570402dd5e4a87a32799d30ab4998fcb1d3",
-      "sha256": "1a72c0ef48313cf6a9b64850ac9782597e442c059391c2dfb405a8a65f138906",
-      "bytes": 898
-    },
-    "M11/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionFrameGap.lean": {
-      "git_blob": "75dbe570402dd5e4a87a32799d30ab4998fcb1d3",
-      "sha256": "1a72c0ef48313cf6a9b64850ac9782597e442c059391c2dfb405a8a65f138906",
-      "bytes": 898
-    },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/formal-dependency-index.json": {
-      "git_blob": "6a9cf7445916e1ef80d1db8ec4076f0961c61416",
-      "sha256": "af726ed4d67aec84f19a6db43cf3c7a7c139bb727b3b357658c4167816fc10cf",
-      "bytes": 38323
-    },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/census/accepted-output.log": {
+    "M11/207234081d7e02f849fc1653654dab78e98ed588/publication/census/accepted-output.log": {
       "git_blob": "a2db045476c5940921a9eb85d9447296d52ca4f6",
       "sha256": "5d07a895a7662b8c1cc3bcd94550860ed20e58c1941ca172cba1857d61fee3fc",
       "bytes": 917
-    },
-    "M11/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/verification-summary.json": {
-      "git_blob": "2a17b74f44416eac8ee9dd7dd2dab94ffa108474",
-      "sha256": "7c72cd6827af7c8e4c194083741549472368b0d5257eeaba2b7cf569fece0865",
-      "bytes": 16150
     },
     "recursive-perforated-graphs/06e0ea1477f7eef1bb0d47ef8469d54154e9faee/licenses/CC-BY-4.0.txt": {
       "git_blob": "13ca539f377dc705af32b8d2ce89262298ea2f06",
       "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
       "bytes": 17023
-    },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/verification/comparator-exact-support-negative.json": {
-      "git_blob": "031158b7e9b2ba584ec829eceac869fe7af8609a",
-      "sha256": "4fa8b2185bfa6b55e7cad854662c95b030d181c5820233fc67e0dd39d24d6816",
-      "bytes": 290
-    },
-    "M10/d5090e95d5479057b20c24ab39fd340489c92ac3/verification/comparator-exact-support.json": {
-      "git_blob": "baadf3bc8a8e7a0ab0686f44bf7e5890b4577c23",
-      "sha256": "930bc37f97cea7a2d697120da294acb3c8bcb2443e2c2f092598a874c88789a6",
-      "bytes": 291
     }
   },
   "reader_pages": [
@@ -787,13 +1077,13 @@
       "title": "General domination bounds for perforated block grids",
       "context": "A coarse mask selects eight-vertex rings. The question is how the geometry of the mask constrains ordinary and independent domination. The incidence argument bounds both parameters in terms of block count and the two diagonal orientations.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-1"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-1"
       ],
       "results": [
         1
@@ -818,13 +1108,13 @@
       "title": "Domination bounds for complete frames",
       "context": "A complete outer frame imposes extra boundary constraints beyond the general block-count estimate. The result isolates these constraints and the effect of blocked extreme corners.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-2"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-2"
       ],
       "results": [
         2
@@ -839,7 +1129,7 @@
         "zh-Hant": "完整框架的支配數界"
       },
       "statement_hashes": [
-        "175a26d74473bf7a416ea73159434ea55c6f1305ec21a2881ce55f2cfb1e279c"
+        "6cedaba905ee8eb0dafdab13ad5842daf5f0e42c57b1cfbd2ccb881d9a1eaaa6"
       ]
     },
     {
@@ -849,13 +1139,13 @@
       "title": "Exact staircase criterion for framed masks",
       "context": "For a complete frame with unique source and sink in each diagonal orientation, the result gives a structural recognition criterion distinguishing the two possible optimum values. It addresses when the lower alternative can actually be attained.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-3"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-3"
       ],
       "results": [
         3
@@ -870,7 +1160,7 @@
         "zh-Hant": "對角極值唯一時的階梯判準"
       },
       "statement_hashes": [
-        "0c42d7abd450da139f8d8417a14dbe35e8c734269390850f8c2419c7243bc642"
+        "7d7e1d28091543233165e2b9a6315812c1ece8f639b402da6a8db7467ffd3720"
       ]
     },
     {
@@ -880,13 +1170,13 @@
       "title": "Exact domination of full perforated rectangles",
       "context": "The theorem classifies every full coarse rectangle of width and height at least three. In particular, near-square and elongated rectangles have different exact costs, while ordinary and independent domination agree.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-4"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-4"
       ],
       "results": [
         4
@@ -901,7 +1191,7 @@
         "zh-Hant": "矩形的精確支配數"
       },
       "statement_hashes": [
-        "821d684fee7118d5807658afdc8b768adf43fd8f4715b554e3c76ec99e465cdf"
+        "b684349d1f398a3575c43a315a26f9afb35b7f387fa47078940df205bbf57340"
       ]
     },
     {
@@ -911,13 +1201,13 @@
       "title": "Exact row-transfer algorithm for finite masks",
       "context": "A finite row-transfer construction computes the optimum and counts the minimum subsets. This is an algorithmic result for arbitrary finite coarse masks, not a polynomial-time claim for unbounded width.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-5"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-5"
       ],
       "results": [
         5
@@ -932,7 +1222,7 @@
         "zh-Hant": "精確逐行轉移與計數"
       },
       "statement_hashes": [
-        "1c9f18ec3b2cda3bf8438c984f4a43079d0ea4316a3a6cbadf612967f63ab6c3"
+        "dd6a57195f359da9f13f34c0dfc6e21e6d8e541f547b36ddac5c0031e8be9c83"
       ]
     },
     {
@@ -942,13 +1232,13 @@
       "title": "Unbounded separation of ordinary and independent domination",
       "context": "The construction answers a distinct question: whether the additive difference between the two domination parameters is bounded at fixed coarse width. A connected complete-frame family witnesses unbounded separation.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-6"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-6"
       ],
       "results": [
         6
@@ -963,7 +1253,7 @@
         "zh-Hant": "固定寬度下無界的加性差距"
       },
       "statement_hashes": [
-        "df3d546fd0e59afaa86524e8955ee2e9282bf8179e288666b355c406bbe39aa7"
+        "327d3a5a86dfbdf39d47115e1c9188ee1f35c1b0e38cd0972d7253b3865ddcd1"
       ]
     },
     {
@@ -973,13 +1263,13 @@
       "title": "Counting minimum independent dominating sets in near-square rectangles",
       "context": "The minimum cardinality does not determine the number of minimum sets. This result gives exact independent optimum counts for square and near-square full rectangles.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-7"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-7"
       ],
       "results": [
         7
@@ -994,7 +1284,7 @@
         "zh-Hant": "近正方形矩形的最小獨立支配集計數"
       },
       "statement_hashes": [
-        "e8312ffa1ba44568552f329aca256d6f4124db0c1ba8d396b3a27707d6f9a8b9"
+        "f8b63cbc4efb0a60361d4226caeca9086021e606d39e6850e77aa90ed0c1ac80"
       ]
     },
     {
@@ -1004,13 +1294,13 @@
       "title": "Stabilization of minimum-set counts at width three",
       "context": "For the width-three full strip, exact ordinary and independent minimum-set counts become constant beyond their respective length thresholds. Both the minimum sizes and the multiplicities are specified.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-8"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-8"
       ],
       "results": [
         8
@@ -1025,7 +1315,7 @@
         "zh-Hant": "寬度三時的計數穩定性"
       },
       "statement_hashes": [
-        "e916addcb9a5c4ada98dfcc103ed617d56cf114804a51036103ab0428f8180af"
+        "f4767b5e07600fabddef31bc9954721fcd01c05c39364ae3c9393de65eac1901"
       ]
     },
     {
@@ -1035,13 +1325,13 @@
       "title": "Exact stabilized counts at widths one, two and four",
       "context": "The theorem determines the stabilized multiplicities for ordinary and independent domination at widths one and two, and independent domination at width four. It complements the separate width-three result.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-9"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-9"
       ],
       "results": [
         9
@@ -1056,7 +1346,7 @@
         "zh-Hant": "窄帶區域的精確穩定計數"
       },
       "statement_hashes": [
-        "70085277267ee31388f2cddbf034c818cdf9ed0decb6bd1b72bf0757876ad548"
+        "54b527b6f917d435deb8d393b914d6193fc716641d15c477381f58a59feedbc0"
       ]
     },
     {
@@ -1066,13 +1356,13 @@
       "title": "Exponential growth of ordinary minimum-set counts at width four",
       "context": "In contrast to stabilization of independent optimum counts, ordinary minimum dominating subsets can grow exponentially with strip length. The theorem supplies an explicit all-length lower bound.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-10"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-10"
       ],
       "results": [
         10
@@ -1087,7 +1377,7 @@
         "zh-Hant": "寬度四時的指數成長"
       },
       "statement_hashes": [
-        "361c99c03954d33798b71c9e7c42ea801bd220b4828fe0fee3625e92ea119d39"
+        "9b8dad64fe1096742e05581e5d94520ed0e932e78c6dfe43abf28219802d6957"
       ]
     },
     {
@@ -1097,13 +1387,13 @@
       "title": "Domination and minimum-set counts in the periodic perforated king strip",
       "context": "This result concerns a different adjacency model: a periodic perforated king strip. It determines both domination parameters, both optimum counts, and independence of every minimum set. It is not a statement about the ordinary lattice strip.",
       "language": "en",
-      "source_version": "v3",
-      "release_tag": "v3-manuscript-20261208",
-      "source_commit": "f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "source_version": "4",
+      "release_tag": "v4",
+      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
       "work_id": "https://timurautomation.github.io/mathematical-proofs/domination/#work",
-      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e",
+      "version_id": "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588",
       "statement_ids": [
-        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v3-manuscript-20261208-f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e-result-11"
+        "https://timurautomation.github.io/mathematical-proofs/domination/#version-v4-207234081d7e02f849fc1653654dab78e98ed588-result-11"
       ],
       "results": [
         11
@@ -1118,7 +1408,7 @@
         "zh-Hant": "週期性穿孔國王圖帶狀區域的精確最小值與計數"
       },
       "statement_hashes": [
-        "f04a57a8290a64c518b24982973b3dbbe7bb43a1286eb4be7e97d4098eaee442"
+        "ed55c168ad89cda7db83fbb2c9c7a4c886af5c77eaae7f465326426b20f3092d"
       ]
     },
     {
@@ -1460,6 +1750,42 @@
   ],
   "generated_pages": [
     "domination/complete-frame-bounds/index.html",
+    "domination/evidence/207234081d7e/CITATION.cff.html",
+    "domination/evidence/207234081d7e/ChallengeAll.lean.html",
+    "domination/evidence/207234081d7e/LICENSE-ARTICLE.txt.html",
+    "domination/evidence/207234081d7e/LICENSE.html",
+    "domination/evidence/207234081d7e/Solution.lean.html",
+    "domination/evidence/207234081d7e/SolutionAll.lean.html",
+    "domination/evidence/207234081d7e/SolutionConnectedFrame.lean.html",
+    "domination/evidence/207234081d7e/SolutionCount.lean.html",
+    "domination/evidence/207234081d7e/SolutionFrameGap.lean.html",
+    "domination/evidence/207234081d7e/SolutionFrontier.lean.html",
+    "domination/evidence/207234081d7e/SolutionGeneral.lean.html",
+    "domination/evidence/207234081d7e/SolutionKing.lean.html",
+    "domination/evidence/207234081d7e/SolutionMask.lean.html",
+    "domination/evidence/207234081d7e/SolutionMaskFamily.lean.html",
+    "domination/evidence/207234081d7e/SolutionMaskGap.lean.html",
+    "domination/evidence/207234081d7e/SolutionMaskGapCount.lean.html",
+    "domination/evidence/207234081d7e/SolutionMaskTransfer.lean.html",
+    "domination/evidence/207234081d7e/SolutionRect.lean.html",
+    "domination/evidence/207234081d7e/SolutionResidual.lean.html",
+    "domination/evidence/207234081d7e/SolutionStripE.lean.html",
+    "domination/evidence/207234081d7e/SolutionStripG.lean.html",
+    "domination/evidence/207234081d7e/SolutionStripG4.lean.html",
+    "domination/evidence/207234081d7e/THIRD-PARTY-NOTICES.md.html",
+    "domination/evidence/207234081d7e/publication/FORMAL-DEPENDENCY-INDEX.md.html",
+    "domination/evidence/207234081d7e/publication/FORMAL-STATEMENT-INDEX.md.html",
+    "domination/evidence/207234081d7e/publication/PUBLIC-CITATION-INDEX.md.html",
+    "domination/evidence/207234081d7e/publication/VERIFICATION-SUPPLEMENT.md.html",
+    "domination/evidence/207234081d7e/publication/census/README.md.html",
+    "domination/evidence/207234081d7e/publication/census/accepted-output.log.html",
+    "domination/evidence/207234081d7e/publication/reader-replay.py.html",
+    "domination/evidence/207234081d7e/publication/reader-rup-certificates.json.html",
+    "domination/evidence/207234081d7e/publication/reader-rup.py.html",
+    "domination/evidence/207234081d7e/publication/unified/article.tex.html",
+    "domination/evidence/207234081d7e/publication/verification-summary.json.html",
+    "domination/evidence/207234081d7e/source-lock.json.html",
+    "domination/evidence/207234081d7e/verification/comparator.json.html",
     "domination/evidence/d16d6d9aad2a/Solution.lean.html",
     "domination/evidence/d16d6d9aad2a/SolutionConnectedFrame.lean.html",
     "domination/evidence/d16d6d9aad2a/SolutionCount.lean.html",
@@ -1477,6 +1803,7 @@
     "domination/evidence/d16d6d9aad2a/SolutionStripE.lean.html",
     "domination/evidence/d16d6d9aad2a/SolutionStripG.lean.html",
     "domination/evidence/d16d6d9aad2a/SolutionStripG4.lean.html",
+    "domination/evidence/d16d6d9aad2a/publication/VERIFICATION-SUPPLEMENT.md.html",
     "domination/evidence/f2fd4612909b/CITATION.cff.html",
     "domination/evidence/f2fd4612909b/LICENSE-ARTICLE.txt.html",
     "domination/evidence/f2fd4612909b/LICENSE.html",
@@ -1556,6 +1883,27 @@
     "ja/identifying-codes/index.html",
     "ja/index.html",
     "ja/myerson/index.html",
+    "myerson/evidence/a38caf897ebb/CITATION.bib.html",
+    "myerson/evidence/a38caf897ebb/CITATION.cff.html",
+    "myerson/evidence/a38caf897ebb/ExactGlobal.lean.html",
+    "myerson/evidence/a38caf897ebb/ExactSupportChallenge.lean.html",
+    "myerson/evidence/a38caf897ebb/ExactSupportSolution.lean.html",
+    "myerson/evidence/a38caf897ebb/Final.lean.html",
+    "myerson/evidence/a38caf897ebb/LICENSE-ARTICLE.txt.html",
+    "myerson/evidence/a38caf897ebb/LICENSE.html",
+    "myerson/evidence/a38caf897ebb/LowerBase22.lean.html",
+    "myerson/evidence/a38caf897ebb/ModOne.lean.html",
+    "myerson/evidence/a38caf897ebb/SmallDirectional.lean.html",
+    "myerson/evidence/a38caf897ebb/THIRD-PARTY-NOTICES.md.html",
+    "myerson/evidence/a38caf897ebb/UniformCompletion.lean.html",
+    "myerson/evidence/a38caf897ebb/VERIFICATION.md.html",
+    "myerson/evidence/a38caf897ebb/licenses/Cli-LICENSE.txt.html",
+    "myerson/evidence/a38caf897ebb/licenses/Lean-LICENSE.txt.html",
+    "myerson/evidence/a38caf897ebb/licenses/mathlib-LICENSE.txt.html",
+    "myerson/evidence/a38caf897ebb/licenses/plausible-LICENSE.txt.html",
+    "myerson/evidence/a38caf897ebb/source-lock.json.html",
+    "myerson/evidence/a38caf897ebb/verification-summary.json.html",
+    "myerson/evidence/a38caf897ebb/verification/comparator-exact-support.json.html",
     "myerson/evidence/b1d1a4f1acd0/ExactGlobalDev.lean.html",
     "myerson/evidence/b1d1a4f1acd0/ExactSupportSolutionDev.lean.html",
     "myerson/evidence/b1d1a4f1acd0/FinalDev.lean.html",
@@ -1639,6 +1987,10 @@
     "myerson/history/v1.0.0/article.pdf": 9,
     "myerson/history/v1.0.1/article.pdf": 10,
     "myerson/history/v1.0.2/article.pdf": 12,
+    "myerson/history/v1.0.3/Article.en.pdf": 11,
+    "myerson/history/v1.0.3/Article.ru.pdf": 13,
+    "myerson/history/v1.0.3/Supplement.en.pdf": 48,
+    "myerson/history/v1.0.3/Supplement.ru.pdf": 55,
     "grid-domination-parameters/history/v1/Article.en.pdf": 16,
     "grid-domination-parameters/history/v1/Technical-Supplement.en.pdf": 11,
     "grid-domination-parameters/history/v1.1/Article.en.pdf": 16,
@@ -1652,10 +2004,12 @@
     "domination/history/v1.1.1/enumeration-paper.pdf": 6,
     "domination/history/v1.1.1/king-paper.pdf": 2,
     "domination/history/v1.1.1/structural-paper.pdf": 11,
-    "domination/history/v3/article.pdf": 16
+    "domination/history/v3/article.pdf": 16,
+    "domination/history/v3-manuscript-20261208/Article.en.pdf": 20,
+    "domination/history/v3-manuscript-20261208/Article.ru.pdf": 23
   },
-  "pdf_references": 659,
-  "pdf_page_anchors": 261,
+  "pdf_references": 730,
+  "pdf_page_anchors": 294,
   "unmapped_source_links": [],
   "renderer": {
     "markdown_it": "4.0.0",

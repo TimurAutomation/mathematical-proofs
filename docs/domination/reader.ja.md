@@ -1,13 +1,13 @@
 # 穴あきブロック格子グラフの支配と数え上げ
 
-> 概要と命題 · v3 · ja
+> 概要と命題 · 4 · ja
 > Canonical research work: https://timurautomation.github.io/mathematical-proofs/domination/
-> Source commit: f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e
+> Source commit: 207234081d7e02f849fc1653654dab78e98ed588
 > This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.
 
 Author: Timur Bakhodirkhodzhaev · https://orcid.org/0009-0009-0068-8582
 
-[Original reader source](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/f2fd4612909b33a6b9c7dc2a5bb011b0df37e36e/publication/readers/README.ja.md)
+[Original reader source](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/publication/readers/README.ja.md)
 
 ## 概要
 
@@ -47,7 +47,7 @@ $$
 完全な枠について $\gamma\ge2B+1$ が成り立つ。向かい合う極端な角の各組に、内側の対角ブロックが欠けた角が含まれるならば $\gamma\ge2B+2$ が成り立つ。この角の条件のもとで $\min(s+t,s'+t')=2$ ならば $\gamma=i=2B+2$ が成り立つ。
 
 
-形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionGeneral.lean#L21-L34), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionFrontier.lean#L17-L32), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionResidual.lean#L48-L66)
+形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionGeneral.lean#L21-L34), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionFrontier.lean#L17-L32), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionResidual.lean#L48-L66)
 
 ### 3. 対角極値が一意な枠の階段状判定条件
 
@@ -57,7 +57,7 @@ $$
 完全な枠が各対角方向にちょうど一つの始点と終点を持つと仮定する。このとき $\gamma=i\in\{2B+1,2B+2\}$ が成り立ち、$\gamma=i=2B+1$ であることは、4 つの正規化された階段状方向のうち少なくとも一つが許容されることと同値である。
 
 
-形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMask.lean#L37-L52)
+形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionMask.lean#L37-L52)
 
 ### 4. 長方形の厳密な支配数
 
@@ -72,7 +72,7 @@ $$
 $$
 
 
-形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionRect.lean#L11-L19)
 
 ### 5. 厳密な行転送法と数え上げ
 
@@ -82,7 +82,7 @@ $$
 非負座標の $w$ × $h$ の箱（$w\ge0$、$h>0$）内の任意の有限粗格子マスクについて、実行可能な行転送法は組 (k,c) を返す。k は通常または独立支配モードの厳密な最小要素数、c はその値を達成する元のグラフの頂点部分集合の個数である。枠や連結性の仮定は不要である。返された最小値は達成され、それより小さい実行可能集合は存在せず、個数は最小集合の個数と厳密に一致する。これは厳密なアルゴリズムであり、普遍的な閉形式の公式でも、幅が変わる場合の多項式時間の主張でもない。
 
 
-形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionMaskTransfer.lean#L27-L52)
+形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionMaskTransfer.lean#L27-L52)
 
 ### 6. 固定幅で非有界な加法差
 
@@ -101,7 +101,7 @@ $$
 従って $i(G(H_n))-\gamma(G(H_n))\ge\lceil n/2\rceil-2$ が成り立つ。
 
 
-形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionConnectedFrame.lean#L9-L16)
+形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionConnectedFrame.lean#L9-L16)
 
 ### 7. 正方形に近い長方形の最小独立支配集合の個数
 
@@ -111,7 +111,7 @@ $$
 完全な $m$ × $m$ 長方形で $m\ge3$ のとき、$c_i=8m-12$ である。$m$ × $(m+1)$ 長方形で $m\ge3$ のとき、$c_i=4m-4$ である。ここで $w,h$ は二つの粗格子寸法であり、定理4 により最適な要素数は $2wh+1$ である。
 
 
-形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionCount.lean#L14-L21), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionCount.lean#L14-L21), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionRect.lean#L11-L19)
 
 ### 8. 幅3での個数の安定化
 
@@ -126,7 +126,7 @@ $$
 | 独立 | $h\geq6$ | $6h+2$ | 1152 |
 
 
-形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripE.lean#L24-L28)
+形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripE.lean#L24-L28)
 
 ### 9. 狭い帯の厳密な安定個数
 
@@ -144,7 +144,7 @@ $$
 | 4 | 独立 | $h\geq7$ | $8h+2$ | 4608 |
 
 
-形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG4.lean#L23-L26)
+形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG4.lean#L23-L26)
 
 ### 10. 幅4での指数的増加
 
@@ -154,7 +154,7 @@ $$
 粗格子幅 4 の完全な長方形について、すべての $h\ge8$ で通常の最小支配部分集合の個数は少なくとも $2^{\lfloor(h-8)/3\rfloor}$ である。
 
 
-形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionRect.lean#L11-L19)
+形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionStripG.lean#L25-L48), [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionRect.lean#L11-L19)
 
 ### 11. 周期的穴あきキンググラフの最小値と個数
 
@@ -172,7 +172,7 @@ $$
 かつ、すべての最小支配集合は独立である。
 
 
-形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/d16d6d9aad2aff3b7ff8428931f9342cad479f81/SolutionKing.lean#L18-L29)
+形式化対象: [Lean](https://github.com/TimurAutomation/domination-in-perforated-grids/blob/207234081d7e02f849fc1653654dab78e98ed588/SolutionKing.lean#L18-L29)
 
 ## Original manuscript / evidence
 
@@ -180,7 +180,7 @@ $$
 - [article_source · ru](https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.tex)
 - [article · en](https://timurautomation.github.io/mathematical-proofs/domination/Article.en.pdf)
 - [article · ru](https://timurautomation.github.io/mathematical-proofs/domination/Article.ru.pdf)
-- [Exact release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208)
+- [Exact release](https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4)
 - [Verification](https://timurautomation.github.io/mathematical-proofs/ja/domination/#verification)
 
 ## References (original bibliography)

@@ -1,13 +1,13 @@
 # Cota exacta del soporte de matrices de permutación en matrices semimágicas sobre el cuerpo de tres elementos
 
-> Resúmenes y enunciados · 1.0.3 · es
+> Resúmenes y enunciados · 4 · es
 > Canonical research work: https://timurautomation.github.io/mathematical-proofs/myerson/
-> Source commit: d5090e95d5479057b20c24ab39fd340489c92ac3
+> Source commit: a38caf897ebb48dd578560800a629def27c999d4
 > This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.
 
 Author: Timur Bakhodirkhodzhaev · https://orcid.org/0009-0009-0068-8582
 
-[Original reader source](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/d5090e95d5479057b20c24ab39fd340489c92ac3/translations/README.es.md)
+[Original reader source](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/translations/README.es.md)
 
 ## Resumen
 
@@ -44,7 +44,7 @@ $$
 M(n)=\beta(n,3)=\left\lceil \frac{4n}{3}\right\rceil.
 $$
 
-[`Myerson.exact_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactSupportSolutionDev.lean#L6) — Teorema exacto configurado para la verificación independiente con Comparator (exportación aceptada de la prueba).
+[`Myerson.exact_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ExactSupportSolution.lean#L7) — Teorema exacto configurado para la verificación independiente con Comparator (exportación aceptada de la prueba).
 
 ### 2. Lema — representación con signo
 
@@ -52,7 +52,7 @@ $$
 
 Para enteros no negativos $P,Q$, existe una representación con exactamente $P$ apariciones positivas y $Q$ negativas de matrices de permutación si y solo si existen matrices enteras no negativas $p,q$ con sumas constantes enteras de filas y columnas, respectivamente $P,Q$, y $p-q\equiv A\pmod3$. La longitud mínima de una lista con signo es $\beta(A)$.
 
-[`signed_lift_iff`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L548) · [`signed_to_field_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L1876) — Levantamiento entero y conversión de listas con signo a soporte sobre el cuerpo (la conversión inversa está en el artículo).
+[`signed_lift_iff`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L549) · [`signed_to_field_support`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L1877) — Levantamiento entero y conversión de listas con signo a soporte sobre el cuerpo (la conversión inversa está en el artículo).
 
 ### 3. Lema — redondeo por categorías
 
@@ -60,7 +60,7 @@ Para enteros no negativos $P,Q$, existe una representación con exactamente $P$ 
 
 Supongamos que $x_{ij}\in[0,1]$ son racionales, que sus sumas de filas y columnas son enteras y que cada celda pertenece a una de un número finito de categorías. Existe una matriz binaria $X$ con las mismas sumas de filas y columnas, de modo que cada subtotal de categoría en cada fila y columna es el suelo o el techo de su subtotal fraccionario. Una celda con $x_{ij}=0$ o $1$ conserva ese valor.
 
-[`category_round`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L852) — Declaración del export aceptado; no necesariamente un objetivo de verificación separado
+[`category_round`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L853) — Declaración del export aceptado; no necesariamente un objetivo de verificación separado
 
 ### 4. Lema — suma común nula
 
@@ -68,7 +68,7 @@ Supongamos que $x_{ij}\in[0,1]$ son racionales, que sus sumas de filas y columna
 
 Si la suma común es cero, entonces $\beta(A)\le2\left\lceil 2n/3\right\rceil$.
 
-[`zero_lift`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L440) — Declaración del export aceptado; no necesariamente un objetivo de verificación separado
+[`zero_lift`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L441) — Declaración del export aceptado; no necesariamente un objetivo de verificación separado
 
 ### 5. Lema — perfil exacto de reparación
 
@@ -82,7 +82,7 @@ d_\ell=t_\ell+V_\ell-U_\ell,\qquad
  y_\ell\le P-t_\ell-2U_\ell-V_\ell .\tag{1}
 $$
 
-[`exact_profile_iff_signed`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L2106) — Fuente relacionada; no es una declaración del export aceptado
+[`exact_profile_iff_signed`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L2107) — Fuente relacionada; no es una declaración del export aceptado
 
 ### 6. Lema — completado de filas repetidas
 
@@ -98,7 +98,7 @@ $$
 
 donde $t_R$ es el objetivo común de las filas repetidas, entonces existe una representación con signo con los presupuestos prescritos.
 
-[`complete_scaled`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/UniformCompletionDev.lean#L112) — Completación escalada para suma común uno; el artículo enuncia la versión racional general.
+[`complete_scaled`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/UniformCompletion.lean#L113) — Completación escalada para suma común uno; el artículo enuncia la versión racional general.
 
 ### 7. Proposición — testigos de la cota inferior exacta
 
@@ -106,7 +106,7 @@ donde $t_R$ es el objetivo común de las filas repetidas, entonces existe una re
 
 Para todo $n\ge6$ existe una matriz semimágica con $\beta(A)\ge\left\lceil 4n/3\right\rceil$.
 
-[`field_lower`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L7546) · [`lower_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L768) — Cota inferior sobre el cuerpo y testigos para listas con signo.
+[`field_lower`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L7547) · [`lower_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L769) — Cota inferior sobre el cuerpo y testigos para listas con signo.
 
 ### 8. Lema — dos emparejamientos
 
@@ -114,7 +114,7 @@ Para todo $n\ge6$ existe una matriz semimágica con $\beta(A)\ge\left\lceil 4n/3
 
 Supongamos $n\ge4$ y suma común uno. Existen permutaciones $\sigma,\tau$ tales que $W=P_\sigma+P_\tau$, como matriz entera, satisface $W_{ij}\le1$ en las celdas de residuo dos. Si $W_{ij}>0$ en una celda nula, tanto su fila como su columna contienen otro cero.
 
-[`allowed_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L7116) · [`second_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L47) — Primer y segundo emparejamiento, respectivamente.
+[`allowed_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L7117) · [`second_matching`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L48) — Primer y segundo emparejamiento, respectivamente.
 
 ### 9. Proposición — cota superior en la clase de residuo uno
 
@@ -122,7 +122,7 @@ Supongamos $n\ge4$ y suma común uno. Existen permutaciones $\sigma,\tau$ tales 
 
 Si $n=3m+1$ con $m\ge2$, entonces toda matriz semimágica $A$ satisface $\beta(A)\le4m+2$.
 
-[`modOne_within`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L467) · [`sharp_modOne`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L502) — Cota superior completa con signo y resultado sobre el cuerpo.
+[`modOne_within`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L468) · [`sharp_modOne`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L503) — Cota superior completa con signo y resultado sobre el cuerpo.
 
 ### 10. Lema — orden 3m+2
 
@@ -130,7 +130,7 @@ Si $n=3m+1$ con $m\ge2$, entonces toda matriz semimágica $A$ satisface $\beta(A
 
 Para $m\ge2$, toda matriz semimágica de orden $3m+2$ admite una lista con signo de longitud a lo sumo $4m+3$.
 
-[`sharp_modTwo`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ModOneDev.lean#L511) · [`sharp_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/FinalDev.lean#L772) — Cota completa sobre el cuerpo; conversión a listas con signo mediante el lema 2.
+[`sharp_modTwo`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ModOne.lean#L512) · [`sharp_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/Final.lean#L773) — Cota completa sobre el cuerpo; conversión a listas con signo mediante el lema 2.
 
 ### 11. Lema — orden divisible por tres, suma común uno
 
@@ -138,7 +138,7 @@ Para $m\ge2$, toda matriz semimágica de orden $3m+2$ admite una lista con signo
 
 Para $m\ge2$, toda matriz de orden $3m$ cuya suma común sea uno admite una representación con signo de longitud a lo sumo $4m$.
 
-[`global_sharp`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean#L61) · [`backward_one_complete`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/ExactGlobalDev.lean#L56) · [`signed_or_directional_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/SmallDirectionalDev.lean#L94) — Resultado global completo, caso inverso final y reducción inicial; el lema 2 convierte la cota sobre el cuerpo en una lista con signo.
+[`global_sharp`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ExactGlobal.lean#L62) · [`backward_one_complete`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/ExactGlobal.lean#L57) · [`signed_or_directional_all`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/SmallDirectional.lean#L95) — Resultado global completo, caso inverso final y reducción inicial; el lema 2 convierte la cota sobre el cuerpo en una lista con signo.
 
 ### 12. Corolario — cota de Myerson en todos los órdenes positivos
 
@@ -146,7 +146,7 @@ Para $m\ge2$, toda matriz de orden $3m$ cuya suma común sea uno admite una repr
 
 Para todo entero positivo $n$ y toda matriz semimágica $A$ de orden $n$ sobre $\mathbb{F}_3$, se cumple $\beta(A)\le\left\lceil 3n/2\right\rceil$.
 
-[`myerson_upper`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/b1d1a4f1acd0dc540c913b27926575a30f75965c/LowerBase22.lean#L1921) — Fuente relacionada; no es una declaración del export aceptado
+[`myerson_upper`](https://github.com/TimurAutomation/myerson-permutation-matrix-support/blob/a38caf897ebb48dd578560800a629def27c999d4/LowerBase22.lean#L1922) — Fuente relacionada; no es una declaración del export aceptado
 
 Este trabajo se realizó con ayuda sustancial de GPT-6.2.
 
@@ -160,7 +160,7 @@ Este trabajo se realizó con ayuda sustancial de GPT-6.2.
 - [article · ru](https://timurautomation.github.io/mathematical-proofs/myerson/Article.ru.pdf)
 - [supplement · en](https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.en.pdf)
 - [supplement · ru](https://timurautomation.github.io/mathematical-proofs/myerson/Supplement.ru.pdf)
-- [Exact release](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v1.0.3)
+- [Exact release](https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4)
 - [Verification](https://timurautomation.github.io/mathematical-proofs/es/myerson/#verification)
 
 ## References (original bibliography)

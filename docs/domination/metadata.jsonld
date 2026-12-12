@@ -12,8 +12,8 @@
   },
   "url": "https://timurautomation.github.io/mathematical-proofs/domination/",
   "datePublished": "2026-12-03",
-  "dateModified": "2026-12-08",
-  "version": "v3",
+  "dateModified": "2026-12-12",
+  "version": "4",
   "abstract": "Replace each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. Let $B$ be the number of blocks and let $\\gamma,i$ denote the ordinary and independent domination numbers. For full $w$-by-$h$ rectangles, $w,h\\ge3$, both numbers equal $2wh+1$ when $|w-h|\\le1$, and $2wh+2$ otherwise. A staircase criterion characterizes equality at $2B+1$ for complete frames having exactly one source and one sink in each diagonal orientation. A connected family of complete-frame masks of fixed width 11 (without the uniqueness assumption) satisfies $i-\\gamma\\ge\\lceil n/2\\rceil-2$ for every $n\\ge1$. An exact row-transfer recurrence computes both minima and counts their attaining subsets for arbitrary finite masks.\n\nFor full $m$-by-$m$ and $m$-by-$(m+1)$ rectangles, $m\\ge3$, the numbers of minimum independent dominating sets are $8m-12$ and $4m-4$, respectively. Counts stabilize in several narrow strips; at width four the ordinary count is at least $2^{\\lfloor(h-8)/3\\rfloor}$ for $h\\ge8$. Separately, a three-column perforated king strip of height $3h$ has $\\gamma=i=h+1$ and exactly $\\max(2,h)$ minimum sets in each mode, $h\\ge1$. The proofs combine structural arguments with exact finite computations.",
   "inLanguage": "en",
   "isAccessibleForFree": true,
@@ -70,15 +70,6 @@
       "name": "J. A. Martínez, M. Mora, M. L. Puertas and J. Tejel, Domination in cylindrical graphs, Ars Mathematica Contemporanea 26 (2026), #P3.10.",
       "url": "https://doi.org/10.26493/1855-3974.3608.fc9"
     }
-  ],
-  "identifier": {
-    "@type": "PropertyValue",
-    "propertyID": "DOI",
-    "value": "10.5281/zenodo.24794960"
-  },
-  "sameAs": [
-    "https://doi.org/10.5281/zenodo.24794960",
-    "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v3-manuscript-20261208"
   ],
   "keywords": [
     "domination number",
