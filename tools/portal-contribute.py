@@ -66,6 +66,8 @@ def append_note(input_file,apply):
         r['revisions'].append(e);source.write(G/'research-notes/records'/f'{k}.json',r)
 
 def main():
+    if len(sys.argv)>1 and sys.argv[1]=='shared-preview':
+        importlib.import_module('portal-shared-preview').main(sys.argv[2:]);return
     a=argparse.ArgumentParser(description=__doc__);sub=a.add_subparsers(dest='cmd',required=True)
     p=sub.add_parser('start');p.add_argument('kind',choices=['work','note']);p.add_argument('id');p.add_argument('task');p.add_argument('--path',type=Path,required=True)
     sub.add_parser('sync');sub.add_parser('check')

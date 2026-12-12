@@ -759,7 +759,11 @@ write(G/'portal-build-manifest.json',json.dumps({'schema':'academic-portal/1','s
 # The root README table is a projection of the same version identity, not a
 # fourth manually maintained catalogue. Validate the real generated consumer.
 site_index=rd(D/'research-index.json')
-write(G/'assets/research-overview.svg',integrity.overview_svg(site_index))
+overview=integrity.overview_svg(site_index)
+write(G/'assets/research-overview.svg',overview)
+write(D/'research-overview.svg',overview)
+write(D/'repository-index.md','# Publications and mathematical results\n\n'+integrity.catalogue_table(catalogue,site_index)+'\n\n'+integrity.repository_summaries(site_index)+'\n')
+write(D/'repository-references.md','# Current publication citations\n\n'+integrity.reference_table(catalogue,site_index)+'\n')
 for name,table in [('README.md',integrity.catalogue_table(catalogue,site_index)),('RESEARCH-INDEX.md',integrity.reference_table(catalogue,site_index))]:
  text=integrity.replace_table((G/name).read_text(encoding='utf8'),table)
  if name=='README.md':text=integrity.replace_block(text,'current-summaries',integrity.repository_summaries(site_index))

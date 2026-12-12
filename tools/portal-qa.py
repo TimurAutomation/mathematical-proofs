@@ -104,6 +104,17 @@ for p in sorted(set(main)-set(work_pages)):
  catalogue_qa.check_home(p,(D/p).read_text(encoding='utf8'),canonical_works,m,public_index)
 print('CUMULATIVE_PUBLICATIONS_AND_TOPICS',len(canonical_works),len(m['topic_pages']),'canonical topic pages; all locales',flush=True)
 print('CUMULATIVE_NEGATIVE_CONTROLS',catalogue_qa.loss_regression((D/'index.html').read_text(encoding='utf8'),canonical_works,m,public_index),flush=True)
+# Repository navigation must resolve to the exact same generated public data.
+root_catalogue=json.loads((G/'research-index.json').read_bytes())
+repo_integrity=__import__('importlib').import_module('portal-integrity')
+assert (D/'repository-index.md').read_text(encoding='utf8')=='# Publications and mathematical results\n\n'+repo_integrity.catalogue_table(root_catalogue,public_index)+'\n\n'+repo_integrity.repository_summaries(public_index)+'\n'
+assert (D/'repository-references.md').read_text(encoding='utf8')=='# Current publication citations\n\n'+repo_integrity.reference_table(root_catalogue,public_index)+'\n'
+assert (D/'research-overview.svg').read_bytes()==(G/'assets/research-overview.svg').read_bytes()
+print('REPOSITORY_CATALOGUE_PROJECTIONS PASS',flush=True)
+# Exercise concurrent local review on the actual native build, never on fake science.
+if m['discovery']['indexing']=='release_primary_indexable' and (G/'.git').exists():
+ __import__('importlib').import_module('portal-shared-preview-qa').run(G)
+else:print('Shared-server integration regression requires a native release build in a Git checkout; run separately',flush=True)
 # All localized homepages must show newest first by first public article date.
 works=json.loads((D/'research-index.json').read_bytes())['works']
 expected_order=[w['id'] for w in sorted(works,key=lambda w:w['work']['datePublished'],reverse=True)]
