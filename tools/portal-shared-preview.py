@@ -5,7 +5,7 @@ contains only reviewed generations and is never part of a public Git commit.
 Registration validates outside the lock; a short compare-and-swap transaction
 merges one slug, verifies the combined catalogue, then replaces state.json.
 """
-import argparse, contextlib, hashlib, importlib, io, json, os, re, subprocess, sys, tempfile, time
+import argparse, contextlib, hashlib, importlib, io, json, os, re, subprocess, sys, tempfile, threading, time
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path, PurePosixPath
@@ -242,6 +242,12 @@ def scoped_record(worktree,base):
     p=w/'publications'/f'{slug}.json';record=read(p)
     require(record['slug']==slug,'own publication record mismatch')
     scope.check_article_topics(record,released=bool(record['config'].get('tag')))
+    if slug in base['records']:
+        previous=source.Revision(w,base['commit']).get('publications/'+slug+'.json')
+        require(digest(previous)==base['records'][slug],'previous article identity mismatch')
+        require((previous['order'],previous['catalogue_order'],previous['config']['repo'],previous['config']['w'])==(record['order'],record['catalogue_order'],record['config']['repo'],record['config']['w']),'local review must preserve publication identity')
+        history={x['tag']:x for x in record['history']}
+        require(all(history.get(x['tag'])==x for x in previous['history']),'local review cannot rewrite published release history')
     return slug,record,p
 
 def active(s):
@@ -302,11 +308,20 @@ def local_html(body,epoch=None):
         body=replace_once(body,'</body>',script+'</body>')
     return body.encode('utf8')
 def make_server(registry,port):
-    registry=Path(registry).resolve();combined(registry,state(registry))
+    registry=Path(registry).resolve()
+    cache_lock=threading.Lock();cached={}
+    def snapshot():
+        s=state(registry)
+        key=(s['epoch'],s['base']['token'],tuple(sorted((k,v['token']) for k,v in s['entries'].items())))
+        with cache_lock:
+            if cached.get('key')!=key:
+                cached.update(key=key,data=combined(registry,s))
+            return s,*cached['data']
+    snapshot()
     class Handler(SimpleHTTPRequestHandler):
         def send_head(self):
             try:
-                s=state(registry);homes,entries,status=combined(registry,s)
+                s,homes,entries,status=snapshot()
                 raw=unquote(urlsplit(self.path).path);name=raw.lstrip('/')
                 if name and not safe_relative(name):self.send_error(404);return None
                 if name=='__preview/status.json':
