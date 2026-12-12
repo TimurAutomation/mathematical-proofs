@@ -1,5 +1,5 @@
 """Actual Git merges of separate files from the current public portal, no scientific test claims."""
-import copy, importlib, itertools, json, os, subprocess, tempfile
+import copy, importlib, itertools, json, os, shutil, subprocess, tempfile
 from pathlib import Path
 src=importlib.import_module('portal-source');scope=importlib.import_module('portal-scope')
 live=importlib.import_module('portal-live');G=src.G
@@ -55,6 +55,46 @@ with tempfile.TemporaryDirectory(prefix='portal-parallel-real-') as tmp:
     a=pubs[0];other,_=version(a,None)
     conflict=git('merge-tree','--write-tree',commits[a][0],other,check=False)
     assert conflict.returncode==1,conflict.stderr.decode()
+    # Rehearse two independently prepared NEW publication records, using actual
+    # published topic-bearing records and their exact bytes (not fictional science).
+    # This isolated Git fixture is not a new public release or a real deletion.
+    new_slugs=[k for k in ordered[3:] if works[k].get('topics')][:2]
+    assert len(new_slugs)==2,'need two actual topic-bearing records for cumulative regression'
+    new_paths=['publications/'+k+'.json' for k in new_slugs]
+    full_paths=['publications/'+k+'.json' for k in ordered]
+    idx=root/'cumulative.index';env=dict(os.environ,GIT_INDEX_FILE=str(idx))
+    out('read-tree','--empty',env=env)
+    blobs={}
+    for p in full_paths:
+        blobs[p]=out('hash-object','-w','--stdin',data=(G/p).read_bytes())
+        if p not in new_paths:out('update-index','--add','--cacheinfo','100644,'+blobs[p]+','+p,env=env)
+    initial=out('commit-tree',out('write-tree',env=env),'-m','Existing canonical publication records')
+    adds=[]
+    for p in new_paths:
+        scope.check_paths(owns(p),[('A',p)])
+        out('read-tree',initial,env=env)
+        out('update-index','--add','--cacheinfo','100644,'+blobs[p]+','+p,env=env)
+        adds.append(out('commit-tree',out('write-tree',env=env),'-p',initial,'-m','Add one actual publication and its topics'))
+    tree1=out('merge-tree','--write-tree',*adds).splitlines()[0]
+    tree2=out('merge-tree','--write-tree',*reversed(adds)).splitlines()[0]
+    assert tree1==tree2
+    merged=out('commit-tree',tree1,'-p',adds[0],'-p',adds[1],'-m','Both cumulative contributions')
+    assert set(out('diff-tree','--no-commit-id','--name-only','-r',initial,merged).splitlines())==set(new_paths)
+    for p in full_paths:assert out('rev-parse',merged+':'+p)==blobs[p],p
+    # Run the real canonical materializer on the merged bytes, with actual
+    # unchanged catalogue metadata and note records. Verify both projections.
+    projection=root/'projection'
+    (projection/'portal-source').mkdir(parents=True)
+    shutil.copy2(G/'portal-source/catalogue.json',projection/'portal-source/catalogue.json')
+    shutil.copytree(G/'research-notes/records',projection/'research-notes/records')
+    (projection/'publications').mkdir()
+    for p in full_paths:(projection/p).write_bytes(git('show',merged+':'+p).stdout)
+    src.materialize(projection)
+    got=src.read(projection/'research-index.json')['projects']
+    assert len(got)==len(works) and {x['id']:x for x in got}=={w['catalogue']['id']:w['catalogue'] for w in works.values()}
+    got_topics=src.read(projection/'tools/portal-topics.json')
+    assert got_topics=={k:w['topics'] for k,w in works.items() if w['topics'] is not None}
+    print('PASS actual cumulative new-publication additions in both orders:',new_slugs,'topics added',sum(len(works[k]['topics']) for k in new_slugs),'all prior records preserved')
 # Check every existing record's actual scope and immutable published history.
 for p in pubs+notes:
     denied(lambda:scope.check_paths(owns(p),[('D',p)]))

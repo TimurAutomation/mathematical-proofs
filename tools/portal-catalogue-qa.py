@@ -3,7 +3,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
 from pathlib import PurePosixPath
-import posixpath
+import posixpath, copy, re
 
 class Catalogue(HTMLParser):
     def __init__(self,body):
@@ -84,3 +84,25 @@ def check_home(cur,body,works,manifest,index):
     for name,n in [('works',len(works)),('topics',sum(topics.values()))]:
         assert page.counts.get(name,'').strip().endswith(' · '+str(n)),(cur,name,'catalogue count mismatch')
     return len(page.cards),len(page.topics)
+
+def loss_regression(body,works,manifest,index):
+    """Negative controls derived from actual current rendered public data."""
+    slug=next(k for k,w in works.items() if w.get('topics'))
+    key=re.escape(slug)
+    card=re.search(r'<li data-work="'+key+r'">.*?</li>',body,re.S)
+    topic=re.search(r'<div class="topic-catalogue-row" data-topic-work="'+key+r'".*?</div>',body,re.S)
+    assert card and topic
+    def denied(name,html,mm=manifest):
+        try:check_home('index.html',html,works,mm,index)
+        except AssertionError:return name
+        raise AssertionError('unsafe catalogue accepted: '+name)
+    wrong=re.sub(r'href="[^"]+"','href="'+slug+'/index.html"',topic[0],count=1)
+    assert wrong!=topic[0]
+    missing=copy.deepcopy(manifest);missing['topic_pages'].pop()
+    return [
+        denied('lost article',body[:card.start()]+body[card.end():]),
+        denied('lost topic',body[:topic.start()]+body[topic.end():]),
+        denied('duplicate topic',body[:topic.start()]+topic[0]+body[topic.start():]),
+        denied('wrong topic destination',body[:topic.start()]+wrong+body[topic.end():]),
+        denied('lost canonical topic route',body,missing),
+    ]

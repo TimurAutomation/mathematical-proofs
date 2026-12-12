@@ -103,6 +103,7 @@ public_index=json.loads((D/'research-index.json').read_bytes())
 for p in sorted(set(main)-set(work_pages)):
  catalogue_qa.check_home(p,(D/p).read_text(encoding='utf8'),canonical_works,m,public_index)
 print('CUMULATIVE_PUBLICATIONS_AND_TOPICS',len(canonical_works),len(m['topic_pages']),'canonical topic pages; all locales',flush=True)
+print('CUMULATIVE_NEGATIVE_CONTROLS',catalogue_qa.loss_regression((D/'index.html').read_text(encoding='utf8'),canonical_works,m,public_index),flush=True)
 # All localized homepages must show newest first by first public article date.
 works=json.loads((D/'research-index.json').read_bytes())['works']
 expected_order=[w['id'] for w in sorted(works,key=lambda w:w['work']['datePublished'],reverse=True)]
