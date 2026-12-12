@@ -57,26 +57,27 @@
         "2026-12-12",
         "v1"
       ]
-    ]
+    ],
+    "doi": "10.5281/zenodo.25116634"
   },
   "catalogue": {
     "id": "sierpinski-domination-games",
     "repository": "https://github.com/TimurAutomation/sierpinski-domination-games",
     "release": "v1",
-    "doi": null,
+    "doi": "10.5281/zenodo.25116634",
     "landing_url": "https://timurautomation.github.io/mathematical-proofs/sierpinski-domination-games/",
     "current_publication": {
       "version": "v1",
       "release_tag": "v1",
       "release_url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/tag/v1",
       "source_commit": "352a3b63081eefd9429b5513fb9e8ceb211923fc",
-      "doi": null,
-      "doi_status": "not_established",
+      "doi": "10.5281/zenodo.25116634",
+      "doi_status": "registered_findable",
       "release_status": "release",
       "first_manuscript_date": "2026-12-12",
       "first_public_article_date": "2026-12-12",
       "revision_date": "2026-12-12",
-      "publication_status": "github_public",
+      "publication_status": "github_and_zenodo_public",
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/sierpinski-domination-games/",
       "peer_review_status": "independent_peer_review_not_established",
       "assets": [
@@ -136,7 +137,13 @@
         }
       ],
       "landing_status": "local_candidate_not_deployed",
-      "release_published_at": "2026-12-12T10:48:24Z"
+      "release_published_at": "2026-12-12T10:48:24Z",
+      "archive_status": "public",
+      "doi_registered_utc": "2026-12-12T16:47:01.000Z",
+      "concept_doi": "10.5281/zenodo.25116633",
+      "doi_url": "https://doi.org/10.5281/zenodo.25116634",
+      "source_archive_sha256": "1c05842813f675a9a27a942b0a4aba7dcaddb4bbd37b8b278eee63ac557deb60",
+      "source_archive_name": "Proof-Material.zip"
     },
     "historical_catalogue_record": {
       "initial_release": true,
@@ -208,7 +215,74 @@
       ]
     }
   ],
-  "registration": null,
+  "registration": {
+    "doi": "10.5281/zenodo.25116634",
+    "concept_doi": "10.5281/zenodo.25116633",
+    "state": "findable",
+    "registered_utc": "2026-12-12T16:47:01.000Z",
+    "version": "v1",
+    "title": "Improved Bounds for Domination Games on Sierpinski Graphs",
+    "release_url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/tag/v1",
+    "doi_url": "https://doi.org/10.5281/zenodo.25116634",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25116634",
+    "archive_api": "https://zenodo.org/api/records/25116634",
+    "assets": [
+      {
+        "name": "Article.en.pdf",
+        "size": 154718,
+        "sha256": "1e7ebea000bbf262a9f0c87a99da863a7fbb443ad44321621de78a9c6e683c0e",
+        "zenodo_checksum": "md5:fb0fb19444c3f91ece68187cf84a3181"
+      },
+      {
+        "name": "Article.en.tex",
+        "size": 88177,
+        "sha256": "b5af76eb39705b0d5d646cda34bedd4bcf55f4e3c964ff89a5b68bf354f5c6ef",
+        "zenodo_checksum": "md5:503586121a775f48d44573b35d2b5165"
+      },
+      {
+        "name": "citation.bib",
+        "size": 269,
+        "sha256": "e7d98449013b98a54080f8cf029b8a1d76437d031f5d086632ce8d0b00eadaf5",
+        "zenodo_checksum": "md5:2b050e162a72fe58815da6dd99c114fb"
+      },
+      {
+        "name": "CITATION.cff",
+        "size": 1117,
+        "sha256": "825cfb661b8307fd18a63b2330ef0ad23ba78cbd6aa99d2d1072a40bcc081dfb",
+        "zenodo_checksum": "md5:536e9ee0bf3fe34c0205104c5c042884"
+      },
+      {
+        "name": "codemeta.json",
+        "size": 1364,
+        "sha256": "f8ce50f5d7180bdff37b1c177ba3b667311b5b9ab9b1bd18e7bf5a1771db257d",
+        "zenodo_checksum": "md5:99c5217671942b1e948e99d503f95c3e"
+      },
+      {
+        "name": "LICENSING.md",
+        "size": 751,
+        "sha256": "a1c6447811228669b08daed1b1b52cdb0a998adb56214a0c41bfc39e0d444086",
+        "zenodo_checksum": "md5:b430ce8966d2592d92298e64b6289251"
+      },
+      {
+        "name": "Proof-Material.zip",
+        "size": 13830585,
+        "sha256": "1c05842813f675a9a27a942b0a4aba7dcaddb4bbd37b8b278eee63ac557deb60",
+        "zenodo_checksum": "md5:4d750c836ac748176114708ffd79d328"
+      },
+      {
+        "name": "README.md",
+        "size": 6103,
+        "sha256": "6b3804962dfc08c5305894e4f80193cc6781f984802fb91c632cf4b9a89d2646",
+        "zenodo_checksum": "md5:fff6619c2cd852ef02b6e3ea35422cb6"
+      },
+      {
+        "name": "REPRODUCIBILITY.md",
+        "size": 1355,
+        "sha256": "375e5a3596dd017e27a59e99e06ea55b453ade4d405eb8c050457a104fff0b1c",
+        "zenodo_checksum": "md5:2fddbdb4895aebf7f06c4ab24bfdd1b5"
+      }
+    ]
+  },
   "status": {
     "tag": "v1",
     "version": "v1",
