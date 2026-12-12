@@ -49,10 +49,18 @@
       [
         "https://doi.org/10.5281/zenodo.25027697",
         "Domination in Perforated and Recursive Graphs"
+      ],
+      [
+        "https://timurautomation.github.io/mathematical-proofs/domination/",
+        "Perforated block grids · portal"
+      ],
+      [
+        "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+        "Recursive graphs · portal"
       ]
     ],
     "related_text": "Two distinct earlier works supply finite-mask and fixed-corner results; the article establishes the new all-length and periodic results.",
-    "pdf_note": "This page contains the principal statements and a guide to their scope. The English PDF contains the full mathematical proofs and supporting lemmas; this is not a separate publication.",
+    "pdf_note": "This page contains both theorems and the corollary in published order, with the original width-four example. The English PDF contains the complete proofs; this is not a separate publication.",
     "change_text": "Initial article version.",
     "public": "2026-12-12",
     "ref": "e8834dc26e4a5371d6f5fad6c404bff4136a511c",
@@ -63,7 +71,8 @@
         "v1"
       ]
     ],
-    "doi": "10.5281/zenodo.25116636"
+    "doi": "10.5281/zenodo.25116636",
+    "topic_definitions": "A retained coarse cell represents the eight vertices of its $3\\times3$ block excluding its center. Edges join fine vertices at Manhattan distance one. Write $\\gamma(G)$ and $i(G)$ for minimum ordinary and independent domination cardinalities. Counts refer to minimum-cardinality sets, not inclusion-minimal sets."
   },
   "catalogue": {
     "id": "optimal-periodic-domination",
@@ -296,5 +305,36 @@
     "basis": "Two theorems and one corollary, with exact finite-automaton and periodicity arguments and both generating-function checks reproduced. The full geometric recurrence checker and its inputs are included; not all large computations were rerun. No complete formal machine verification or independent human peer review is claimed.",
     "publication_profile": "SHORT"
   },
-  "topics": null
+  "topics": [
+    {
+      "slug": "optimal-word-languages",
+      "results": [
+        1,
+        2
+      ],
+      "title": "Optimal-word languages and minimum-set enumeration",
+      "context": "Recognize length-specific minimizing edge words in weighted automata, then count minimum dominating and independent dominating sets in fixed-width perforated strips. Theorem 1 begins on physical PDF page 2 and Corollary 2 on page 3.",
+      "source_commit": "e8834dc26e4a5371d6f5fad6c404bff4136a511c",
+      "source_tag": "v1",
+      "statement_hashes": [
+        "b1673743db20b20d512309bf0338aeb82825f6243aaf9b1410d35a232d25c704",
+        "8e75f59d2fdd86e46c46acf89fbde853001ea85e4795201e1c2250a9eadb0e70"
+      ],
+      "pdf_page": 2
+    },
+    {
+      "slug": "periodic-defects-equality",
+      "results": [
+        3
+      ],
+      "title": "Periodic masks, affine slopes and equality",
+      "context": "For fixed-width framed masks formed by repeating a motif, characterize both domination defects and the ultimately periodic set of equality lengths. Theorem 3 begins on physical PDF page 4.",
+      "source_commit": "e8834dc26e4a5371d6f5fad6c404bff4136a511c",
+      "source_tag": "v1",
+      "statement_hashes": [
+        "8885321ba940468859d6b2308220415ff2b42b7c1c272a6309e2c557245c0276"
+      ],
+      "pdf_page": 4
+    }
+  ]
 }
