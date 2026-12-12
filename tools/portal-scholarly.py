@@ -20,7 +20,7 @@ LABELS={
  'zh-Hant':('原稿摘要','命題指南','參考文獻','原文參考文獻（英語）','研究更新','機器可讀研究索引','研究概述')
 }
 def abstract_md(raw,w,lang):
- if w=='M7':
+ if w=='M7' or re.search(r'\\begin\{abstract\}',raw):
   m=re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}',raw,re.S)
  else:
   marker='Abstract' if lang=='en' else 'Аннотация'
@@ -58,18 +58,22 @@ def refs(raw,expected_count=None):
   out.append({'key':k,'text':t,'urls':urls,'source_tex':s})
  assert len(out)==expected_count if expected_count is not None else len(out) in (5,9)
  return out
+def keywords(raw):
+ """Accept the published semicolon list and the canonical comma-separated SHORT list."""
+ k=re.search(r'\\textbf\{(?:Keywords[.:]|Ключевые слова[.:])\}\s*([^\n\\]+?)\.\s*\\par',raw)
+ if not k:return None
+ words=[x.strip() for x in re.split(r';|,(?=\s)' if re.search(r'\\begin\{abstract\}',raw) else r';',k[1])]
+ assert all(0<len(x)<110 and '\\' not in x for x in words)
+ return words
 def load(c,text):
  w=c['w'];out={'abstracts':{},'sources':{},'keywords':{},'msc':MSC[w]}
  for lang,n in SOURCE[w].items():
   raw=text(c,c['ref'],n)
   out['sources'][lang]={'path':n,'commit':c['ref']}
   out['abstracts'][lang]=abstract_md(raw,w,lang)
-  k=re.search(r'\\textbf\{(?:Keywords[.:]|Ключевые слова[.:])\}\s*([^\n\\]+?)\.\s*\\par',raw)
-  if k:
-   words=[x.strip() for x in k[1].split(';')]
-   assert all(0<len(x)<110 and '\\' not in x for x in words)
-   out['keywords'][lang]=words
-  assert bool(k)==(w!='M7'),(w,lang,'keywords')
+  words=keywords(raw)
+  if words:out['keywords'][lang]=words
+  assert bool(words)==(w!='M7'),(w,lang,'keywords')
   if lang=='en':out['references']=refs(raw,c.get('reference_count'))
  return out
 def citation_markup(meta,lang,link,cur):

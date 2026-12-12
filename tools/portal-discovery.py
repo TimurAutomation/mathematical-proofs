@@ -41,6 +41,20 @@ def entry(c,site,name,kind,language,typ,**extra):
  return {'url':site+c['slug']+'/'+name,'role':kind,'language':language,'media_type':typ,**extra}
 def version_identity(c,landing):
  return landing+'#version-'+quote(c['tag'],safe='')+'-'+c['ref']
+def statement_headings(raw):
+ """Return stable ordinal, exact published title and source spans.
+ Preserve named theorem/corollary numbers even when intervening lemmas are omitted.
+ Legacy numbered headings remain byte-equivalent in projected statement titles.
+ """
+ old=list(re.finditer(r'^### (\d+)\.\s+(.+)$',raw,re.M))
+ named=list(re.finditer(r'^### ((?:Theorem|Corollary|Lemma|Proposition) (\d+) — .+)$',raw,re.M))
+ assert not (old and named),'mixed statement heading conventions'
+ if old:
+  assert [int(m[1]) for m in old]==list(range(1,len(old)+1))
+  return [(i,m[2],m.start(),m.end()) for i,m in enumerate(old,1)]
+ assert named and len({int(m[2]) for m in named})==len(named),'ambiguous named statements'
+ assert [int(m[2]) for m in named]==sorted(int(m[2]) for m in named)
+ return [(i,m[1],m.start(),m.end()) for i,m in enumerate(named,1)]
 def prepare(c,site,author,orcid,langs,reader,titles,L,route,get,write,put,D,inputs):
  slug=c['slug'];landing=site+slug+'/';work=landing+'#work';version=version_identity(c,landing)
  scholarly=importlib.import_module('portal-scholarly')
@@ -70,12 +84,11 @@ def prepare(c,site,author,orcid,langs,reader,titles,L,route,get,write,put,D,inpu
    results=header+'\n'+'\n'.join(rows)+'\n\n'+L[lang]['m7scope']
   else:
    name,overview,raw=reader[(slug,lang)]
-   matches=list(re.finditer(r'^### (\d+)\.\s+(.+)$',raw,re.M));assert len(matches)==c.get('statement_count',12 if c['w']=='M10' else 11)
-   assert [int(m[1]) for m in matches]==list(range(1,len(matches)+1))
+   matches=statement_headings(raw);assert len(matches)==c.get('statement_count',12 if c['w']=='M10' else 11)
    body=[]
-   for i,m in enumerate(matches):
-    b=raw[m.end():matches[i+1].start() if i+1<len(matches) else len(raw)].strip()
-    body.append({'number':int(m[1]),'kind':'statement','title':m[2],'source_markdown':b})
+   for i,(number,title,start,end) in enumerate(matches):
+    b=raw[end:matches[i+1][2] if i+1<len(matches) else len(raw)].strip()
+    body.append({'number':number,'kind':'statement','title':title,'source_markdown':b})
    results=safe_links(raw,c,name,lang,site)
   source_hash=inputs['/'.join((c['w'],c['ref'],name))]['sha256']
   for b in body:
