@@ -120,10 +120,14 @@ for r in I['works']:
   if w!='M7':
    if slug in short:
     section=re.search(r'(?ms)^## Main results\s*\n(.*?)(?=^## |\Z)',original);assert section;original=section[1]
-   headings=list(re.finditer(r'^### (\d+)\.\s+(.+)$',original,re.M));assert len(headings)==n
+   # Independent source extraction for either supported heading convention.
+   headings=list(re.finditer(r'^### (\d+)\.\s+(.+)$',original,re.M))
+   named=not headings
+   if named:headings=list(re.finditer(r'^### ((?:Theorem|Corollary|Lemma|Proposition) (\d+) — .+)$',original,re.M))
+   assert len(headings)==n
    for i,(a,m) in enumerate(zip(rows,headings)):
     b=original[m.end():headings[i+1].start() if i+1<n else len(original)].strip()
-    assert a['source_markdown']==b and a['title']==m[2],(slug,lang,i)
+    assert a['source_markdown']==b and a['title']==(m[1] if named else m[2]),(slug,lang,i)
     assert remove_targets(a['markdown'])==remove_targets(b) and a['markdown'] in txt
     check_local_links(a['markdown'])
     counts['exact_statement_expressions']+=1

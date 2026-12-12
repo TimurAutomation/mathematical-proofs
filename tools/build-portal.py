@@ -154,15 +154,20 @@ def date(d,lang,short=False):
 def compact_results(s,n,lang):
  # Keep each statement body byte-for-byte; only the heading presentation and
  # native disclosure wrapper change. Fail if source numbering is inconsistent.
- pat=r'<h3 id="result-(\d+)">(\d+)\.\s*(.*?)</h3>'
+ pat=r'<h3 id="result-(\d+)">(.*?)</h3>'
  headings=list(re.finditer(pat,s,re.S))
  assert len(headings)==n and [int(m[1]) for m in headings]==list(range(1,n+1))
- assert all(m[1]==m[2] for m in headings)
  prefix=s[:headings[0].start()]
  parts=[]
  for i,m in enumerate(headings):
+  old=re.fullmatch(r'(\d+)\.\s*(.*)',m[2],re.S)
+  if old:
+   assert m[1]==old[1];title=old[2]
+  else:
+   assert re.fullmatch(r'(?:Theorem|Corollary|Lemma|Proposition) \d+ — .+',m[2],re.S)
+   title=m[2]
   body=s[m.end():headings[i+1].start() if i+1<n else len(s)]
-  parts.append(f'<details class="result-entry" id="result-{m[1]}"'+(' open' if i==0 else '')+f'><summary><h3><span class="result-number">{m[1]}</span><span class="result-title">{m[3]}</span></h3></summary><div class="result-body">'+body+'</div></details>')
+  parts.append(f'<details class="result-entry" id="result-{m[1]}"'+(' open' if i==0 else '')+f'><summary><h3><span class="result-number">{m[1]}</span><span class="result-title">{title}</span></h3></summary><div class="result-body">'+body+'</div></details>')
  expand,collapse,label,*_=READING[lang]
  controls=f'<div class="result-toolbar"><span>{n} · {E(label)}</span><div><button type="button" data-results="open">{E(expand)}</button><button type="button" data-results="close">{E(collapse)}</button></div></div>'
  return prefix+controls+'<div class="result-list">'+''.join(parts)+'</div>'
@@ -356,7 +361,15 @@ for slug,c in C.items():
    if a['name'].endswith('.pdf'):
     p=D/slug/'history'/version['tag']/a['name'];raw=p.read_bytes();assert len(raw)==a['size'] and 'sha256:'+sha(raw)==a['digest']
  for a in c['assets']:
-  if a['name'].endswith('.pdf'):assert sha((D/slug/a['name']).read_bytes())==a['sha256']
+  if a['name'].endswith('.pdf'):
+   p=D/slug/a['name']
+   # New article-only bundles must be buildable without tracked generated PDFs.
+   # The immutable Git blob must equal the actual released asset digest and size.
+   if not p.is_file() or sha(p.read_bytes())!=a['sha256']:
+    raw=get(c,c['ref'],a['name'])
+    assert len(raw)==a['size'] and sha(raw)==a['sha256'],(slug,a['name'],'release/source PDF mismatch')
+    put(p,raw)
+   assert p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256']
  c['page_counts']={n:len(PdfReader(D/slug/n).pages) for n in c['pdfs'].values()}
  title=titles[slug]['en'];key='bakhodirkhodzhaev2026'+slug.replace('-','')
  bib='@misc{'+key+',\n  author = {Bakhodirkhodzhaev, Timur},\n  title = {'+title+'},\n  year = {2026},\n  howpublished = {Preprint},\n  note = {Version '+c['version']+'; manuscript dated '+c['first']+('; revised '+c['rev'] if c['rev']!=c['first'] else '')+'},\n'+('  doi = {'+c['registration']['doi']+'},\n' if c.get('registration') else '')+'  url = {'+(c['registration']['doi_url'] if c.get('registration') else c['release'])+'}\n}\n'
