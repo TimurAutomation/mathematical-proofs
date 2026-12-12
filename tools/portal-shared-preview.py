@@ -190,7 +190,7 @@ def make_base(registry,root,ref):
     require(data==source.load(source.Revision(G,ref)),'base is not the exact accepted source revision')
     docs=root/'docs';names=[p.relative_to(docs).as_posix() for p in docs.rglob('*') if p.is_file()]
     files=pin_files(registry,docs,names)
-    return seal({'commit':ref,'records':{s:digest(w) for s,w in data[1].items()},'meta':digest(data[0]),'notes':digest(data[3]),'interface':interface(root),'homes':homes,'files':files})
+    return seal({'commit':ref,'records':{s:digest(w) for s,w in data[1].items()},'record_files':pin_files(registry,root,['publications/'+s+'.json' for s in data[1]]),'meta':digest(data[0]),'notes':digest(data[3]),'interface':interface(root),'homes':homes,'files':files})
 def own_route(name,slug):
     p=PurePosixPath(name).parts
     return bool(p) and (p[0]==slug or len(p)>1 and p[0] in ('ru','es','ja','zh-Hans','zh-Hant') and p[1]==slug)
@@ -214,7 +214,7 @@ def native_entry(registry,base,slug,record,root,*,check_other=True):
     require(names and all(not any(x.startswith('.') for x in PurePosixPath(n).parts) for n in names),'invalid native work route')
     fs=pin_files(registry,docs,names)
     hs={cur:(docs/cur).read_text(encoding='utf8') for cur in homes}
-    return seal({'slug':slug,'record':digest(record),'base_record':base['records'].get(slug),'interface':base['interface'],'fragments':fragments(hs,slug),'files':fs,'kind':'released-review'})
+    return seal({'slug':slug,'record':digest(record),'base_record':base['records'].get(slug),'interface':base['interface'],'fragments':fragments(hs,slug),'files':fs,'record_file':pin(registry,root/'publications'/f'{slug}.json',root),'kind':'released-review'})
 def draft_entry(registry,base,slug,record,record_path,reader,base_root):
     # Reuse the already tested exact-manuscript/reader/statement/license validator.
     # The original base is an immutable native build, not a mutable agent checkout.
@@ -230,7 +230,7 @@ def draft_entry(registry,base,slug,record,record_path,reader,base_root):
     archive={a['name']:a for a in record['catalogue']['current_publication']['assets'] if a['name'].endswith('.zip')}
     for n,a in archive.items():
         p=fs[slug+'/'+n];require((p.get('blob') or p.get('sha256'))==a['sha256'],'draft proof archive differs from reviewed hash')
-    return seal({'slug':slug,'record':digest(record),'base_record':base['records'].get(slug),'interface':base['interface'],'fragments':fragments(homes,slug),'files':fs,'kind':'draft-review'})
+    return seal({'slug':slug,'record':digest(record),'base_record':base['records'].get(slug),'interface':base['interface'],'fragments':fragments(homes,slug),'files':fs,'record_file':pin(registry,record_path,Path(record_path).parent),'kind':'draft-review'})
 def scoped_record(worktree,base):
     w=Path(worktree).resolve();kind,slug=scope.ownership(git(w,'branch','--show-current'))
     require(kind=='work','shared article registration requires work/SLUG/TASK')
@@ -259,13 +259,40 @@ def active(s):
         elif s['base']['interface']!=e['interface']:statuses[slug]='stale-renderer'
         else:out[slug]=e;statuses[slug]='review'
     return out,statuses
+def effective_source(registry,s,entries):
+    """Private, exact cumulative source view; never rewrite a Git checkout."""
+    files=dict(s['base']['record_files'])
+    expected=dict(s['base']['records'])
+    for slug,e in entries.items():
+        files['publications/'+slug+'.json']=e['record_file'];expected[slug]=e['record']
+    require(set(files)=={'publications/'+s+'.json' for s in expected},'local source population mismatch')
+    records={}
+    for path,p in files.items():
+        slug=PurePosixPath(path).stem;record=json.loads(bytes_pin(registry,p))
+        require(record['slug']==slug and digest(record)==expected[slug],'local source identity mismatch: '+slug)
+        records[slug]=record
+    require(len({v['config']['repo'] for v in records.values()})==len(records),'duplicate repository identity in combined local source')
+    require(len({v['config']['w'] for v in records.values()})==len(records),'duplicate work identity in combined local source')
+    return files,records
+def local_readme(records,entries):
+    rows=['# Shared local review source index','','Local preview only. Pending changes are not published or registered DOIs.','',
+          '| Work | Review state | Version | Topics | Reader | Exact source |','|---|---|---|---:|---|---|']
+    for slug,w in sorted(records.items()):
+        state='Local review' if slug in entries else 'Accepted base'
+        version=str(w['config']['version']).replace('|','\\|').replace('\n',' ')
+        rows.append('| '+slug+' | '+state+' | '+version+' | '+str(len(w.get('topics') or []))+' | [Reader](/'+slug+'/) | [JSON](/__preview/publications/'+slug+'.json) |')
+    return ('\n'.join(rows)+'\n').encode('utf8')
 def combined(registry,s):
     entries,statuses=active(s);homes={};size=None
+    files,records=effective_source(registry,s,entries)
     for cur in s['base']['homes']:
         body=bytes_pin(registry,s['base']['files'][cur]).decode('utf8')
         home,nw,nt=compose_home(body,cur,entries)
         require(size is None or size==(nw,nt),'locale catalogue population differs')
         size=(nw,nt);homes[cur]=home
+    require(size[0]==len(records),'catalogue/source publication count mismatch')
+    for cur,html in homes.items():
+        require(set(Blocks(html).cards)==set(records),'catalogue/source identity mismatch: '+cur)
     return homes,entries,{'epoch':s['epoch'],'base_commit':s['base']['commit'],'base_token':s['base']['token'],'publications':size[0],'topics':size[1],'entries':{slug:{'state':statuses[slug],'token':e['token'],'kind':e['kind']} for slug,e in sorted(s['entries'].items())}}
 def set_base(registry,base,expected=None):
     with locked(registry) as r:
@@ -301,7 +328,7 @@ def local_html(body,epoch=None):
     body=body.replace('href="https://timurautomation.github.io/mathematical-proofs/"','href="/index.html"')
     body=re.sub(r'href="http://127\.0\.0\.1:\d+/','href="/',body)
     if epoch is not None:
-        banner='<p role="status" class="summary">Local review · all registered article contributions · <a href="/__preview/status.json">Review status</a></p>'
+        banner='<p role="status" class="summary">Local review · all registered article contributions · <a href="/__preview/README.md">Local source index</a> · <a href="/__preview/status.json">Review status</a></p>'
         body,n=re.subn(r'(<header class="home-intro">.*?</header>)',lambda m:m[1]+banner,body,count=1)
         require(n==1,'native home header drift')
         script='<script>setInterval(async()=>{try{const r=await fetch("/__preview/status.json",{cache:"no-store"});const s=await r.json();if(r.ok&&s.epoch!=='+str(epoch)+')location.reload()}catch(_){}},2500)</script>'
@@ -326,6 +353,15 @@ def make_server(registry,port):
                 if name and not safe_relative(name):self.send_error(404);return None
                 if name=='__preview/status.json':
                     data=json.dumps(status,ensure_ascii=False).encode();mime='application/json';f=io.BytesIO(data);length=len(data)
+                elif name=='__preview/README.md' or re.fullmatch(r'__preview/publications/[a-z0-9][a-z0-9-]{0,100}\.json',name):
+                    files,records=effective_source(registry,s,entries)
+                    if name.endswith('README.md'):
+                        data=local_readme(records,entries);mime='text/plain; charset=utf-8'
+                    else:
+                        path=name.removeprefix('__preview/')
+                        if path not in files:self.send_error(404);return None
+                        data=bytes_pin(registry,files[path]);mime='application/json'
+                    f=io.BytesIO(data);length=len(data)
                 else:
                     if not name or name.endswith('/'):name+='index.html'
                     owned=next((e for slug,e in entries.items() if own_route(name,slug)),None)
