@@ -97,7 +97,9 @@ for r in index['works']:
   if l=='en':assert sch.refs(src,counts[slug])==r['references']
   if w!='M7':
    if slug in short:
-    k=re.search(r'\\textbf\{Keywords[.:]\}\s*([^\n\\]+?)\.\s*\\par',src);assert k and r['keywords'][l]==[x.strip() for x in k[1].split(';')]
+    k=re.search(r'\\textbf\{Keywords[.:]\}\s*([^\n\\]+?)\.\s*\\par',src);assert k
+    words=[x.strip() for x in re.split(r';|,(?=\s)' if r'\begin{abstract}' in src else r';',k[1])]
+    assert r['keywords'][l]==words
    else:assert len(r['keywords'][l])==(6 if w=='M10' else 5)
    assert all(0<len(x)<110 and '\\' not in x for x in r['keywords'][l])
   abstract_count+=1
