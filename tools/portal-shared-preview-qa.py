@@ -17,6 +17,7 @@ def run(root):
         initial=copy.deepcopy(full)
         for slug in chosen:
             del initial['records'][slug]
+            del initial['record_files']['publications/'+slug+'.json']
             initial['files']={k:v for k,v in initial['files'].items() if not p.own_route(k,slug)}
         # Remove the two actual published cards/groups only from a throwaway
         # baseline; the submitted entries below restore exact native fragments.
@@ -48,6 +49,7 @@ def run(root):
             assert proc.returncode==0,(out,err)
         both=p.state(r);homes,active,status=p.combined(r,both)
         assert set(active)==set(chosen) and status['publications']==len(works)
+        assert p.effective_source(r,both,active)[1]==works
         assert status['topics']==p.count_topics(p.Blocks(p.bytes_pin(r,full['files']['index.html']).decode()).groups)
         for cur,html in homes.items():
             got=p.Blocks(html);expected=p.Blocks(p.bytes_pin(r,full['files'][cur]).decode())
@@ -79,7 +81,10 @@ def run(root):
             home,_=get('?catalogue=topics');assert b'/__preview/status.json' in home
             got=p.Blocks(home.decode());assert set(got.cards)==set(works)
             live=json.loads(get('__preview/status.json')[0]);assert set(live['entries'])==set(chosen)
+            local_index=get('__preview/README.md')[0].decode()
+            assert all(s in local_index for s in works)
             for s in chosen:
+                assert json.loads(get('__preview/publications/'+s+'.json')[0])==works[s]
                 assert b'class="article-nav"' in get(s+'/')[0]
                 t=works[s]['topics'][0]['slug'];assert b'class="topic-article"' in get(s+'/'+t+'/')[0]
                 pdf=s+'/Article.en.pdf';_,headers=get(pdf,'HEAD')
