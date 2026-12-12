@@ -8,29 +8,58 @@ document.addEventListener("click",async(e)=>{
     // Never navigate to a translated fragment natively: browser fragment
     // scrolling and our reader restoration were previously competing.
     u.hash="";
-    const h=location.hash.slice(1);
+    // Locale links are reused by the browser; never carry a stale anchor or position.
+    for(const k of ["reader","position","relative","readfrom","closed","researchAt","researchOffset","researchSection","localeY","returnY","catalogue"])u.searchParams.delete(k);
+    const h=readerHash().slice(1);
+    const y=Math.max(0,Math.round(window.scrollY||0));
     if(articleSections.length){
-      u.searchParams.set("reader",validSection.test(h)?h:"abstract");
+      u.searchParams.set("reader",validSection.test(h)?h:defaultReaderSection);
       const navY=navStart?navStart.getBoundingClientRect().top+window.scrollY:0;
       const below=window.scrollY>=navY&&navY>0;
       u.searchParams.set("position",String(Math.round(below?window.scrollY-navY:window.scrollY)));
       if(below)u.searchParams.set("relative","nav");
       if(h==="all")u.searchParams.set("readfrom",returnSection.slice(1));
       if(allCollapsed)u.searchParams.set("closed","1");
-    }else if(document.querySelector('[data-catalogue-view="notes"]:not([hidden])'))u.searchParams.set("catalogue","notes");
-    else if(document.querySelector('[data-catalogue-view="topics"]:not([hidden])'))u.searchParams.set("catalogue","topics");
+    }else if(document.querySelector('.research-reader')){
+      u.searchParams.set("localeY",String(y));
+    }else{
+      const view=document.querySelector('[data-catalogue-view]:not([hidden])');
+      if(view){u.searchParams.set("catalogue",view.dataset.catalogueView);u.searchParams.set("localeY",String(y))}
+    }
+    if(params.has("returnY")&&document.querySelector('[data-research-return]'))u.searchParams.set("returnY",params.get("returnY"));
     a.href=u.href;
+  }
+  const copy=e.target.closest(".copy-research");
+  if(copy){
+    const table=copy.closest("section")?.querySelector(".research-exact table");
+    if(!table)return;
+    const value=[...table.rows].map(row=>[...row.cells].map(cell=>cell.innerText.replace(/\s+/g," ").trim()).join("\t")).join("\n");
+    const status=copy.parentElement.querySelector(".copy-status");
+    try{await writePortalClipboard(value);status.textContent=copy.dataset.copied}catch{status.textContent=copy.dataset.fail}
+    return;
   }
   const button=e.target.closest(".copy-bib");if(!button)return;
   const value=document.querySelector("#bibtex").textContent;
   const status=button.closest(".citation-box").querySelector(".copy-status");
   try{
-    if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
-    else {const t=document.createElement("textarea");t.value=value;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();const ok=document.execCommand("copy");t.remove();if(!ok)throw Error("copy")}
+    await writePortalClipboard(value)
     status.textContent=button.dataset.copied;
   }catch{const range=document.createRange();range.selectNodeContents(document.querySelector("#bibtex"));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);status.textContent=button.dataset.fail}
 });
-const validSection=/^(?:abstract|results|result-\d+|verification|materials|citation|history|rights|all)$/;
+async function writePortalClipboard(value){
+ if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(value);return}catch{}}
+ const t=document.createElement("textarea");t.value=value;t.style.position="fixed";t.style.top="0";t.style.left="0";t.style.opacity="0";document.body.append(t);
+ const active=document.activeElement;const y=window.scrollY||0;
+ try{t.focus({preventScroll:true});t.select();if(!document.execCommand("copy"))throw Error("copy")}finally{t.remove();active?.focus({preventScroll:true});if(window.scrollY!==y)window.scrollTo({top:y,behavior:"instant"})}
+}
+const validSection=/^(?:abstract|results|result-\d+|subresult-[a-z0-9][a-z0-9-]{0,100}|verification|materials|citation|history|rights|all)$/;
+function readerHash(){
+ const h=location.hash;
+ if(h)return h;
+ const q=new URLSearchParams(location.search).get("reader");
+ return validSection.test(q||"")?"#"+q:"";
+}
+
 const params=new URLSearchParams(location.search);
 const incomingReader=params.get("reader");
 const incomingPosition=params.get("position");
@@ -66,8 +95,8 @@ document.addEventListener("click",e=>{
     }
   }
   u.searchParams.set("lang",selected);u.searchParams.set("from",from);
-  if(location.hash==="#all"||params.get("mode")==="full"){
-    u.searchParams.set("mode","full");u.searchParams.set("readfrom",location.hash==="#all"?returnSection.slice(1):params.get("readfrom")||from)
+  if(readerHash()==="#all"||params.get("mode")==="full"){
+    u.searchParams.set("mode","full");u.searchParams.set("readfrom",readerHash()==="#all"?returnSection.slice(1):params.get("readfrom")||from)
   }
   a.href=u.href;
 });
@@ -86,6 +115,8 @@ lineRange();
 /* Progressive enhancement: real section anchors and native details are usable
    without scripting. With JS, keep one reading section in view. */
 const articleSections=[...document.querySelectorAll(".paper-text>section[id]")];
+const isResearchReader=Boolean(document.querySelector(".theorem-reader"));
+const defaultReaderSection=isResearchReader?"all":"abstract";
 const navLinks=[...document.querySelectorAll(".article-nav a[href^='#']")];
 if(articleSections.length){
  document.documentElement.classList.add("reader-enhanced");
@@ -96,29 +127,31 @@ const navStart=document.getElementById("reading-nav-start");
 const modeNote=document.querySelector(".reading-mode-note");
 let fullSnapshot=null;
 const storedReturn=history.state?.portalReturn||params.get("readfrom")||"";
-let returnSection=validSection.test(storedReturn)&&storedReturn!=="all"?"#"+storedReturn:"#abstract";
+let returnSection=validSection.test(storedReturn)&&storedReturn!=="all"?"#"+storedReturn:isResearchReader?"#results":"#"+defaultReaderSection;
 let allCollapsed=history.state?.portalClosed===true||params.get("closed")==="1";
-function saveReaderState(hash=location.hash){
- try{const u=new URL(location.href);u.hash=hash;
+function saveReaderState(hash=readerHash(),keepQuery=false){
+ try{const u=new URL(location.href);u.hash=keepQuery?"":hash;
   u.searchParams.delete("at");u.searchParams.delete("readfrom");u.searchParams.delete("closed");
   u.searchParams.delete("reader");u.searchParams.delete("position");u.searchParams.delete("relative");
+  if(keepQuery)u.searchParams.set("reader",hash.slice(1)||defaultReaderSection);
   if(hash==="#all")u.searchParams.set("readfrom",returnSection.slice(1));
   if(allCollapsed)u.searchParams.set("closed","1");
   history.replaceState({...history.state,portalReturn:returnSection.slice(1),portalClosed:allCollapsed},"",u);renderedHash=hash
  }catch{}
 }
 const readToggle=document.querySelector(".all-sections");
-function readingView(scroll=false){
+function readingView(scroll=false,override=null,keepQuery=false){
  if(!articleSections.length)return;
- let hash;try{hash=decodeURIComponent(location.hash.slice(1))}catch{hash=""}
+ let hash;try{hash=decodeURIComponent((override===null?readerHash():override).slice(1))}catch{hash=""}
  const target=hash?document.getElementById(hash):null;
+ if(isResearchReader&&(!hash||(!target&&hash!=="all")))hash="all";
  const full=hash==="all";
- if(!full)returnSection=validSection.test(hash)?"#"+hash:"#abstract";
+ if(!full)returnSection=validSection.test(hash)?"#"+hash:"#"+defaultReaderSection;
  if(readToggle){readToggle.textContent=full?readToggle.dataset.compactLabel:readToggle.dataset.fullLabel;readToggle.href=full?returnSection:"#all";readToggle.classList.toggle("is-full",full)}
  document.documentElement.classList.toggle("reader-full",full);
  if(modeNote)modeNote.textContent=full?modeNote.dataset.fullHelp:modeNote.dataset.compactHelp;
  const section=target?.closest(".paper-text>section")||articleSections[0];
- for(const item of articleSections)item.hidden=!full&&item!==section;
+ for(const item of articleSections)item.hidden=full?isResearchReader&&["history","materials"].includes(item.id):item!==section;
  if(full&&!fullSnapshot){fullSnapshot=[...document.querySelectorAll(".result-entry")].map(d=>[d,allCollapsed?false:d.open]);for(const [d] of fullSnapshot)d.open=true}
  if(!full&&fullSnapshot){for(const [d,open] of fullSnapshot)d.open=open;fullSnapshot=null}
  for(const a of navLinks){
@@ -126,12 +159,12 @@ function readingView(scroll=false){
   else if(a.classList.contains("all-sections")&&full)a.setAttribute("aria-current","location");
   else a.removeAttribute("aria-current");
  }
- const disclosure=target?.closest(".result-entry");
+ const disclosure=target?.closest(".result-entry, .theorem-reader details[id^='subresult-']");
  if(!full&&allCollapsed)for(const d of document.querySelectorAll(".result-entry"))d.open=false;
  if(disclosure){disclosure.open=true;allCollapsed=false}
  const at=full&&validSection.test(initialAt||"")?document.getElementById(initialAt):null;initialAt=null;
  const scrollTarget=at||target;
- saveReaderState();
+ saveReaderState(hash?"#"+hash:"",keepQuery);
  if(scroll&&scrollTarget)requestAnimationFrame(()=>scrollTarget.scrollIntoView({block:"start",behavior:"instant"}));
 }
 document.addEventListener("click",e=>{
@@ -143,13 +176,13 @@ document.addEventListener("click",e=>{
   // Change state synchronously, then keep the clicked summary at its viewport position.
   e.preventDefault();const d=summary.parentElement;const top=summary.getBoundingClientRect().top;
   d.open=!d.open;
-  if(location.hash!=="#all"){const hash=d.open?"#"+d.id:location.hash==="#"+d.id?"#results":location.hash;allCollapsed=!document.querySelector(".result-entry[open]");if(hash!==location.hash)returnSection=hash;saveReaderState(hash)}
+  if(readerHash()!=="#all"){const hash=d.open?"#"+d.id:readerHash()==="#"+d.id?"#results":readerHash();allCollapsed=!document.querySelector(".result-entry[open]");if(hash!==readerHash())returnSection=hash;saveReaderState(hash)}
   const delta=summary.getBoundingClientRect().top-top;if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:"instant"});
   return;
  }
  const button=e.target.closest("[data-results]");
  if(button){const open=button.dataset.results==="open";for(const d of document.querySelectorAll(".result-entry"))d.open=open;
-  if(location.hash!=="#all"){allCollapsed=!open;if(!open){returnSection="#results";saveReaderState("#results")}else saveReaderState()}return}
+  if(readerHash()!=="#all"){allCollapsed=!open;if(!open){returnSection="#results";saveReaderState("#results")}else saveReaderState()}return}
  const a=e.target.closest("a[href^='#']");
  if(a&&articleSections.length&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&validSection.test(a.hash.slice(1))){
   e.preventDefault();
@@ -159,13 +192,13 @@ document.addEventListener("click",e=>{
   // reader was scrolled deep into an old section, the new section starts
   // at the bar, not at a stale offset in a shorter document.
   const y=Math.min(oldY,Math.max(0,navTop));
-  if(destination!==location.hash){
+  if(destination!==readerHash()){
    try{history.replaceState({...history.state,portalY:oldY},"",location.href)}catch{}
    const u=new URL(location.href);u.hash=destination;
    history.pushState({...history.state,portalY:y},"",u);
   }
   readingView(false);
-  const result=/^#result-\d+$/.test(destination)?document.getElementById(destination.slice(1)):null;
+  const result=/^#(?:result-\d+|subresult-[a-z0-9-]+)$/.test(destination)?document.getElementById(destination.slice(1)):null;
   if(result)result.scrollIntoView({block:"start",behavior:"instant"});
   else if(Math.abs(window.scrollY-y)>1)window.scrollTo({top:y,behavior:"instant"});
   return;
@@ -180,10 +213,10 @@ window.addEventListener("popstate",()=>{
  allCollapsed=history.state?.portalClosed===true;
  readingView(false);
  if(Number.isFinite(history.state?.portalY))restoreReaderPosition(history.state.portalY);
- else if(location.hash&&location.hash!=="#all")document.getElementById(location.hash.slice(1))?.scrollIntoView({block:"start",behavior:"instant"});
+ else if(readerHash()&&readerHash()!=="#all")document.getElementById(readerHash().slice(1))?.scrollIntoView({block:"start",behavior:"instant"});
 });
 window.addEventListener("hashchange",()=>{
- if(!articleSections.length||location.hash===renderedHash)return;
+ if(!articleSections.length||readerHash()===renderedHash)return;
  readingView(true);
 });
 if(!articleSections.length&&initialFragment&&!/^#L\d+/.test(initialFragment)){
@@ -191,18 +224,34 @@ if(!articleSections.length&&initialFragment&&!/^#L\d+/.test(initialFragment)){
  try{const u=new URL(location.href);u.hash=initialFragment;history.replaceState(history.state,"",u)}catch{}
  target?.scrollIntoView({block:"start",behavior:"instant"});
 }
+const navigationType=typeof performance!=="undefined"?performance.getEntriesByType("navigation")[0]?.type:"navigate";
+const readerScrollKey=()=>location.pathname+"::reader:"+(readerHash()||"#"+defaultReaderSection);
+function readScroll(key){try{const value=sessionStorage.getItem(key);return value===null?null:Number(value)}catch{return null}}
+function rememberReader(){
+ const y=window.scrollY||0;
+ try{sessionStorage.setItem(readerScrollKey(),String(y))}catch{}
+}
 if(articleSections.length){
  const incoming=validSection.test(incomingReader||"")?incomingReader:null;
  const initial=incoming?"#"+incoming:initialFragment||location.hash;
- if(initial&&initial!==location.hash){
-  try{const u=new URL(location.href);u.hash=initial;history.replaceState(history.state,"",u)}catch{}
- }
- if(incoming){
-  readingView(false);
-  const n=Number(incomingPosition);
+ const restored=navigationType==="reload"||navigationType==="back_forward";
+ if(incoming&&incomingPosition!==null&&Number.isFinite(Number(incomingPosition))){
+  // No hash in the URL while the translated document is still loading.
+  readingView(false,initial,true);
   const base=incomingRelative==="nav"&&navStart?navStart.getBoundingClientRect().top+window.scrollY:0;
-  if(incomingPosition!==null&&Number.isFinite(n))restoreReaderPosition(base+Math.max(0,n));
- }else readingView(Boolean(initial));
+  restoreReaderPosition(base+Math.max(0,Number(incomingPosition)));
+ }else if(restored){
+  const key=location.pathname+"::reader:"+(initial||"#"+defaultReaderSection);
+  const saved=readScroll(key);
+  const y=Number.isFinite(saved)?saved:Number.isFinite(history.state?.portalY)?history.state.portalY:0;
+  readingView(false,initial,Boolean(initial));restoreReaderPosition(y);
+ }else if(initial){
+  // Explicit deep links still work, through the same controlled view.
+  readingView(!incoming,initial,true);
+ }else readingView(false);
+ window.addEventListener("scroll",rememberReader,{passive:true});
+ window.addEventListener("pagehide",rememberReader);
+ window.addEventListener("beforeunload",rememberReader);
 }
 
 let printing=null;
@@ -249,32 +298,130 @@ if(searchBox){
  const tabs=document.querySelector(".catalogue-views"),views=[...document.querySelectorAll("[data-catalogue-view]")],modes=[...tabs.querySelectorAll("[data-catalogue-mode]")];
  const groups=[...document.querySelectorAll(".topic-catalogue-group")],notes=[...document.querySelectorAll(".research-note")];
  const normal=s=>s.normalize("NFKC").toLocaleLowerCase().trim();
- const initial=new Map(cards.map(c=>[c,c.querySelector(".catalogue-topics")?.open]));
+ const researchFilters=document.querySelector(".research-filters");
+ const field=researchFilters?.querySelector('[data-research-filter="domain"]'),status=researchFilters?.querySelector('[data-research-filter="status"]'),count=researchFilters?.querySelector(".research-filter-count");
+ const originalPlaceholder=input.placeholder;
+ const filterKey="portal:research-filter:"+document.documentElement.lang;
+ function rememberFilters(){
+  if(active!=="research"||!researchFilters)return;
+  try{sessionStorage.setItem(filterKey,JSON.stringify({q:input.value,field:field.value,status:status.value}))}catch{}
+ }
+ if(researchFilters){
+  researchFilters.hidden=false;
+  try{const saved=JSON.parse(sessionStorage.getItem(filterKey)||"null");if(saved&&(params.has("returnY")||["reload","back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type))){input.value=saved.q||"";field.value=saved.field||"";status.value=saved.status||""}}catch{}
+ }
+ let preSearch=null;
  let active="works";
  function filter(){
   const q=normal(input.value);let matches=0,topicMatches=0,noteMatches=0;
+  if(q&&!preSearch)preSearch=new Map(cards.map(c=>[c,c.querySelector(".catalogue-topics")?.open]));
   for(const card of cards){
    const details=card.querySelector(".catalogue-topics"),links=[...card.querySelectorAll(".topic-link")];
    const parent=normal([...card.querySelectorAll(".discipline,h3,.summary")].map(x=>x.textContent).join(" "));
    const parentMatch=!q||parent.includes(q),childMatch=links.some(a=>normal(a.textContent).includes(q));
    card.hidden=!(parentMatch||childMatch);if(!card.hidden)matches++;
    for(const a of links)a.hidden=!!q&&!parentMatch&&!normal(a.textContent).includes(q);
-   if(details){if(q)details.open=!card.hidden&&(childMatch||parentMatch);else details.open=initial.get(card)}
+   if(details){if(q)details.open=!card.hidden&&(childMatch||parentMatch);else if(preSearch)details.open=preSearch.get(card)}
   }
+  if(!q)preSearch=null;
   for(const topic of topics){topic.hidden=!!q&&!normal([topic.textContent,topic.dataset.searchParent||"",topic.dataset.searchTitle||""].join(" ")).includes(q);if(!topic.hidden)topicMatches++}
   for(const group of groups)group.hidden=![...group.querySelectorAll(".topic-catalogue-row")].some(t=>!t.hidden);
-  for(const note of notes){note.hidden=!!q&&!normal(note.textContent).includes(q);if(!note.hidden)noteMatches++}
-  empty.hidden=(active==="works"?matches:active==="topics"?topicMatches:noteMatches)!==0||(!q&&active==="notes"&&!notes.length);
+  for(const note of notes){
+   const text=normal((note.dataset.researchSearch||"")+" "+note.textContent);
+   const match=!q||q.split(/\s+/).every(word=>text.includes(word));
+   const fieldOK=!field?.value||note.dataset.researchDomain===field.value;
+   const statusOK=!status?.value||note.dataset.researchStatus===status.value;
+   note.hidden=!(match&&fieldOK&&statusOK);if(!note.hidden)noteMatches++;
+  }
+  for(const g of document.querySelectorAll('.research-group')){
+   const n=[...g.querySelectorAll('.research-entry')].filter(n=>!n.hidden).length;
+   g.hidden=n===0;const badge=g.querySelector('[data-research-group-count]');if(badge)badge.textContent=n;
+  }
+  if(count)count.textContent=document.documentElement.lang==="ru"?noteMatches+" из "+notes.length:noteMatches+" of "+notes.length;
+  empty.hidden=(active==="works"?matches:active==="topics"?topicMatches:noteMatches)!==0||(!q&&active==="research"&&!notes.length);
+  rememberFilters();
  }
  function mode(next){
   active=next;
+  input.placeholder=active==="research"?(document.documentElement.lang==="ru"?"Теорема, автор, формула…":"Theorem, author, formula…"):originalPlaceholder;
   for(const a of modes)a.setAttribute("aria-pressed",String(a.dataset.catalogueMode===active));
   for(const v of views)v.hidden=v.dataset.catalogueView!==active;
   filter();
  }
  input.addEventListener("input",filter);
- for(const a of modes)a.addEventListener("click",()=>mode(a.dataset.catalogueMode));
- searchBox.hidden=false;tabs.hidden=false;mode(params.get("catalogue")==="notes"||location.hash.startsWith("#note-")||location.hash==="#research-notes"?"notes":params.get("catalogue")==="topics"||location.hash==="#research-topics"?"topics":"works");
+ field?.addEventListener("change",filter);status?.addEventListener("change",filter);
+ for(const a of modes)a.addEventListener("click",()=>{
+  if(a.dataset.catalogueMode===active)return;
+  const y=window.scrollY||0;
+  try{history.replaceState({...history.state,catalogueY:y},"",location.href)}catch{}
+  mode(a.dataset.catalogueMode);
+  const u=new URL(location.href);u.searchParams.set("catalogue",active);u.searchParams.delete("researchAt");u.searchParams.delete("researchOffset");u.searchParams.delete("returnY");u.hash="";history.pushState({catalogueY:y},"",u);
+  if(typeof window.scrollTo==="function")window.scrollTo({top:y,behavior:"instant"});
+ });
+ try{history.scrollRestoration="manual"}catch{}
+ window.addEventListener("popstate",()=>{const v=new URLSearchParams(location.search).get("catalogue");mode(v==="notes"?"research":["works","topics","research"].includes(v)?v:"works");const y=history.state?.catalogueY;if(Number.isFinite(y))window.scrollTo({top:y,behavior:"instant"})});
+ searchBox.hidden=false;tabs.hidden=false;const catalogueHash=window.__catalogueFragment||location.hash;mode(["notes","research"].includes(params.get("catalogue"))||catalogueHash.startsWith("#note-")||catalogueHash.startsWith("#research-")&&catalogueHash!=="#research-topics"?"research":params.get("catalogue")==="topics"||catalogueHash==="#research-topics"?"topics":"works");
+ const researchAt=params.get("researchAt"),offset=Number(params.get("researchOffset"));
+ // Restore actual viewport position, not a stale research heading. No automatic anchor jump on refresh.
+ const navType=typeof performance!=="undefined"?performance.getEntriesByType("navigation")[0]?.type:"navigate";
+ const returnY=params.get("returnY");
+ const scrollKey=()=>location.pathname+"::catalogue:"+active;
+ let sessionY=null;try{sessionY=sessionStorage.getItem(scrollKey())}catch{}
+ const savedY=navType==="reload"&&sessionY!==null?Number(sessionY):history.state?.catalogueY;
+ const validY=y=>y!==null&&y!==undefined&&Number.isFinite(Number(y))&&Number(y)>=0;
+ const legacyFragment=window.__catalogueFragment||"";
+ if(legacyFragment){
+  const u=new URL(location.href);
+  if(!u.searchParams.has("catalogue"))u.searchParams.set("catalogue",active);
+  try{history.replaceState(history.state,"",u)}catch{}
+ }
+ const localeY=params.get("localeY");
+ if(validY(localeY)){
+  const u=new URL(location.href);for(const k of ["localeY","researchAt","researchOffset"])u.searchParams.delete(k);
+  try{history.replaceState({...history.state,catalogueY:Number(localeY)},"",u)}catch{}
+  requestAnimationFrame(()=>window.scrollTo({top:Number(localeY),behavior:"instant"}));
+ }else if(active==="research"&&validY(returnY)){
+  const u=new URL(location.href);u.searchParams.delete("returnY");
+  try{history.replaceState({...history.state,catalogueY:Number(returnY)},"",u)}catch{}
+  requestAnimationFrame(()=>window.scrollTo({top:Number(returnY),behavior:"instant"}));
+ }else if((navType==="reload"||navType==="back_forward")&&validY(savedY)){
+  requestAnimationFrame(()=>window.scrollTo({top:Number(savedY),behavior:"instant"}));
+ }else if(researchAt||params.has("researchOffset")){
+  const u=new URL(location.href);u.searchParams.delete("researchAt");u.searchParams.delete("researchOffset");
+  try{history.replaceState(history.state,"",u)}catch{}
+ }
+ // Persist during scrolling; pagehide alone can occur too late during reload.
+ let scrollWrite=0;
+ function rememberCatalogue(){
+  const y=window.scrollY||0;
+  try{sessionStorage.setItem(scrollKey(),String(y))}catch{}
+  try{history.replaceState({...history.state,catalogueY:y},"",location.href)}catch{}
+ }
+ window.addEventListener("scroll",()=>{
+  try{sessionStorage.setItem(scrollKey(),String(window.scrollY||0))}catch{}
+  if(!scrollWrite)scrollWrite=setTimeout(()=>{scrollWrite=0;rememberCatalogue()},100);
+ },{passive:true});
+ window.addEventListener("pagehide",rememberCatalogue);
+ window.addEventListener("beforeunload",rememberCatalogue);
+ document.addEventListener("click",e=>{
+  const a=e.target.closest(".research-row");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  const u=new URL(a.href,location.href);u.searchParams.set("returnY",String(Math.round(window.scrollY)));
+  a.href=u.href;
+ });
+}
+
+const researchReturn=document.querySelector('[data-research-return]');
+if(researchReturn&&params.has("returnY")){
+ const y=Number(params.get("returnY"));
+ if(Number.isFinite(y)&&y>=0){const u=new URL(researchReturn.href,location.href);u.searchParams.set("returnY",String(y));researchReturn.href=u.href}
+}
+if(document.querySelector('.research-reader')){
+ const y=params.get("localeY");
+ if(y!==null||params.has("researchSection")){
+  const u=new URL(location.href);for(const k of ["localeY","researchSection","researchOffset"])u.searchParams.delete(k);
+  try{history.replaceState(history.state,"",u)}catch{}
+  if(y!==null&&Number.isFinite(Number(y)))requestAnimationFrame(()=>restoreReaderPosition(Number(y)));
+ }
 }
 
 // The native disclosure is overlaid, never changes header height.

@@ -118,7 +118,7 @@ for r in index['works']:
    assert not any(k.startswith('citation_') for k in q.meta)
    assert q.ld[0]['@type']=='WebPage' and q.ld[0]['inLanguage']==l and q.ld[0]['about']['@id']==work['@id']
   assert {x.get('hreflang') for x in q.links if x.get('hreflang')}==set(expected_langs(slug))|{'x-default'}
-  assert any(x.get('type')=='application/atom+xml' for x in q.links)
+  assert not any(x.get('type') in ('application/atom+xml','application/rss+xml') for x in q.links)
   assert any(x.get('rel')=='describedby' and x.get('type')=='application/json' for x in q.links)
 assert (pdf_count,abstract_count,ref_count)==(7+sum(len(c['pdfs']) for c in short.values()),5+len(short),23+sum(c['reference_count'] for c in short.values()))
 ns={'a':'http://www.w3.org/2005/Atom'};feed=ET.parse(D/'atom.xml').getroot();entries=feed.findall('a:entry',ns)

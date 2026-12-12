@@ -6,6 +6,7 @@ import importlib
 scholarly=importlib.import_module('portal-scholarly')
 discovery=importlib.import_module('portal-discovery')
 integrity=importlib.import_module('portal-integrity')
+live=importlib.import_module('portal-live')
 ORCID='0009-0009-0068-8582'
 
 G=Path(__file__).resolve().parents[1]
@@ -16,24 +17,10 @@ parser.add_argument('--offline',action='store_true',help='fail on missing immuta
 parser.add_argument('--indexing-profile',choices=('preview','release'),default='preview',help='local build only; release permits indexing of primary pages, never deploys')
 parser.add_argument('--notes-drafts',type=Path,help='private local note file outside this site repository, preview only')
 parser.add_argument('--research-progress',type=Path,help='private research status snapshot; preview only, outside site repository')
+parser.add_argument('--research-source-root',type=Path,help='private mathematical source root for exact evidence pin validation')
 args=parser.parse_args(); V=args.inputs.resolve(); SRC=args.source_root.resolve(); D=G/'docs'
 if args.indexing_profile=='release' and not args.offline:parser.error('release profile requires --offline')
 indexing='release_primary_indexable' if args.indexing_profile=='release' else 'preview_noindex'
-PROGRESS={}
-if args.research_progress:
- assert indexing=='preview_noindex','unapproved research progress excluded from release'
- source=args.research_progress.resolve()
- assert not source.is_relative_to(G.resolve()),'private progress data must stay outside the site repository'
- snapshot=json.loads(source.read_text(encoding='utf8'))
- assert snapshot['schema']=='research-progress/v1' and snapshot['work']=='identifying-codes'
- from fractions import Fraction
- for entry in snapshot['entries']:
-  assert entry['topic'] not in PROGRESS and entry['state'] in ('formalizing','research')
-  lo,hi,oldlo,oldhi,adlo,adhi=map(Fraction,[entry[k] for k in ('lower','upper','published_lower','published_upper','admitted_lower','admitted_upper')])
-  assert 0<oldlo<=lo<=hi<=oldhi<=1 and oldlo<=adlo<=lo and hi<=adhi<=oldhi
-  assert (lo==hi)==(entry['state']=='formalizing')
-  assert re.fullmatch(r'[a-f0-9]{64}',entry['source_sha256'])
-  PROGRESS[entry['topic']]=entry
 def rd(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 def write(p,s):
  p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s,encoding='utf8',newline='\n')
@@ -170,6 +157,11 @@ MODE_LABELS={'en':('Read in full','By section','Switch color theme'),'ru':('Чи
 READ_UI=rd(G/'tools/portal-reading-labels.json')
 RESEARCH_STATUS=rd(G/'tools/portal-research-status.json')
 NOTES=rd(G/'tools/portal-notes.json')
+LIVE=live.load(NOTES.get('research',[]),args.research_progress,root=args.research_source_root,site_root=G,preview=indexing=='preview_noindex')
+PROGRESS={rows[-1]['topic']:rows for rows in LIVE if rows[-1].get('topic')}
+assert len(PROGRESS)==sum(bool(rows[-1].get('topic')) for rows in LIVE)
+for rows in LIVE:
+ assert not rows[-1].get('article') or rows[-1]['article'] in C
 assert NOTES.get('schema')=='research-notes/v1'
 assert all(n.get('visibility')=='published' for n in NOTES['notes']), 'private drafts must not enter the tracked site data'
 if args.notes_drafts:
@@ -181,6 +173,22 @@ if args.notes_drafts:
  assert all(n.get('visibility')=='draft' for n in draft_notes['notes'])
  NOTES={'schema':'research-notes/v1','notes':NOTES['notes']+draft_notes['notes']}
 TOPIC_SPEC=rd(G/'tools/portal-topics.json')
+for rows in LIVE:
+ e=rows[-1]
+ if e.get('topic'):assert e['topic'] in {r['slug'] for r in TOPIC_SPEC.get(e.get('article'),[])}, 'unknown research topic'
+ if e.get('publication_result'):
+  pr=e['publication_result'];c=C[e['article']]
+  # Historical result pins remain valid as historical claims; a new article release must not wait for editorial review.
+  e['publication_result_current']=pr['commit']==c['ref'] and pr['version']==c['version']
+  assert e['publication_result_current'] or pr['commit'] in c.get('historical_sources',{}) and any(v['tag'].lstrip('vV')==pr['version'].lstrip('vV') for v in H[e['article']]), ('unresolved published result identity',e['id'])
+ if e.get('release_delta'):
+  d=e['release_delta'];c=C[e['article']]
+  assert (d['baseline_commit']==c['ref'] and d['baseline_version']==c['version']) or d['baseline_commit'] in c.get('historical_sources',{}),('review update against actual public statement',e['id'])
+# Published statement entries are retained in the source history, never listed
+# as new work. Independent unpublished descendants are not lost.
+ALL_LIVE=LIVE
+LIVE=live.unreleased_projection(ALL_LIVE)
+PROGRESS={rows[-1]['topic']:rows for rows in LIVE if rows[-1].get('topic')}
 TOPIC_PAGES=[]
 def release_mark(lang,version):
  ui=READ_UI[lang];pre=version['prerelease']
@@ -196,7 +204,7 @@ def scientific_status(c,lang,cur,*,catalogue=False):
  if re.fullmatch(r'V\d+',version):display=version
  elif not catalogue:display=c['version']
  else:display=''
- pieces=[('<span class="research-version">'+E(display)+'</span>') if display else '',('<span class="publication-profile" data-publication-profile="'+profile+'">'+E(profile.title())+'</span>') if profile!='LEGACY' else '', '<span class="scientific-kind" data-scientific-status="preprint">'+E(ui['preprint'])+'</span>']
+ pieces=[('<span class="research-version">'+E(display)+'</span>') if display else '','<span class="scientific-kind" data-scientific-status="preprint">'+E(ui['preprint'])+'</span>']
  return '<div class="research-status" data-status-version="'+E(c['tag'])+'">'+ ' <span aria-hidden="true">·</span> '.join(x for x in pieces if x)+'</div>'
 def language_note(c,lang,cur,*,catalogue=False):
  ui=READ_UI[lang];originals=set(scholarly.SOURCE[c['w']])
@@ -213,6 +221,10 @@ def author_display(lang):return author_ru if lang=='ru' else author
 def locale_nav(current,lang,slug):
  def l(code,label):return link(current,route(code,slug),label,' data-language="'+code+'" lang="'+code+'"'+(' aria-current="page"' if lang==code else ''))
  return '<div class="language-switch" aria-label="'+E(L[lang]['langs'])+'">'+l('en','EN')+l('ru','RU')+'<details class="other-langs"><summary aria-label="'+E(L[lang]['other'])+'">'+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><svg class="locale-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary><div>'+''.join(l(x,native[x]) for x in langs if x not in ('en','ru'))+'</div></details></div>'
+def portal_asset_url(current,name):
+ path=relative(current,name)
+ # Content fingerprint avoids stale CSS/JS after a local refresh.
+ return path+'?v='+sha((D/name).read_bytes())[:12] if indexing=='preview_noindex' else path
 def header(current,lang,title,slug='',article=False,locales=True):
  t=L[lang];meta=''
  if locales:
@@ -229,8 +241,8 @@ def header(current,lang,title,slug='',article=False,locales=True):
    meta+='\n'+''.join(f'<meta name="{key}" content="{E(val)}">' for key,val in fields.items())
   meta+=discovery.head(c,lang,site,ORCID,current,relative)
   meta+='<meta property="og:type" content="article"><meta property="og:title" content="'+E(title)+'"><meta property="og:description" content="'+E(c['summary'] if c.get('english_only') else t[c['w'].lower()])+'"><meta property="og:url" content="'+E(puburl(current))+'">'
- if locales:meta+='<link rel="alternate" type="application/atom+xml" title="Research updates" href="'+relative(current,'atom.xml')+'"><link rel="describedby" type="application/json" href="'+relative(current,'research-index.json')+'">'
- return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="{integrity.robots_policy(indexing,locales)}"><title>{E(title)} | {brand}</title>{meta}<link rel="stylesheet" href="{relative(current,"vendor/katex/katex.min.css")}"><link rel="stylesheet" href="{relative(current,"style.css")}"><link rel="stylesheet" href="{relative(current,"portal.css")}"><link rel="stylesheet" href="{relative(current,"reading-design.css")}"><script src="{relative(current,"theme-init.js")}"></script><script defer src="{relative(current,"portal.js")}"></script></head><body><a class="skip" href="#content">{E(t["skip"])}</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="{relative(current,route(lang))}">{brand}</a><nav aria-label="{E(t["search"])}">{link(current,route(lang),t["search"])} <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav>{locale_nav(current,lang,slug) if locales and len(work_langs(slug))>1 else ""}<button class="theme-toggle" type="button" aria-label="{E(MODE_LABELS[lang][2])}" title="{E(MODE_LABELS[lang][2])}" aria-pressed="false"><svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg><svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><main id="content" class="shell">'
+ if locales:meta+='<link rel="describedby" type="application/json" href="'+relative(current,'research-index.json')+'">'
+ return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="{integrity.robots_policy(indexing,locales)}"><title>{E(title)} | {brand}</title>{meta}<link rel="stylesheet" href="{relative(current,"vendor/katex/katex.min.css")}"><link rel="stylesheet" href="{portal_asset_url(current,"style.css")}"><link rel="stylesheet" href="{portal_asset_url(current,"portal.css")}"><link rel="stylesheet" href="{portal_asset_url(current,"reading-design.css")}"><script src="{portal_asset_url(current,"theme-init.js")}"></script><script defer src="{portal_asset_url(current,"portal.js")}"></script></head><body><a class="skip" href="#content">{E(t["skip"])}</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="{relative(current,route(lang))}">{brand}</a><nav aria-label="{E(t["search"])}">{link(current,route(lang),t["search"])} <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav>{locale_nav(current,lang,slug) if locales and len(work_langs(slug))>1 else ""}<button class="theme-toggle" type="button" aria-label="{E(MODE_LABELS[lang][2])}" title="{E(MODE_LABELS[lang][2])}" aria-pressed="false"><svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg><svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><main id="content" class="shell">'
 def footer(lang):return '</main><footer class="shell site-footer"><span>'+brand+'</span><a href="https://orcid.org/'+ORCID+'">ORCID</a></footer></body></html>\n'
 def section(key,title,body):return f'<section id="{key}"><h2>{E(title)}</h2>{body}</section>'
 def listlinks(current,items):return '<ul class="resource-list">'+''.join('<li>'+link(current,u,l)+'</li>' for u,l in items)+'</ul>'
@@ -364,7 +376,7 @@ def topic_list(c,lang,cur,*,parent=False):
  label=READ_UI[lang]['topics']+' · '+str(len(rows))
  body='<div class="topic-links">'+''.join(link(cur,r['path'],r['labels'].get(lang,r['title'])+(' · EN' if lang!='en' else ''),' class="topic-link" lang="'+(lang if lang in r['labels'] else 'en')+'"') for r in rows)+'</div>'
  if parent:return '<div class="paper-topics"><h2>'+E(label)+'</h2>'+body+'</div>'
- return '<details class="catalogue-topics"'+(' open' if len(rows)<=2 else '')+'><summary>'+E(label)+'</summary>'+body+'</details>'
+ return '<details class="catalogue-topics"><summary>'+E(label)+'</summary>'+body+'</details>'
 def topic_background(row):
  # Mathematical definitions transcribed from the exact published source.
  # Shared context is generated once and reused; no independent proof source.
@@ -403,8 +415,14 @@ def visible_notes():
 def notes_catalogue(lang,cur):
  ui=READ_UI[lang]
  rows=visible_notes()
- out='<section class="notes-catalogue" data-catalogue-view="notes" aria-labelledby="research-notes"><h2 class="sr-only" id="research-notes">'+E(ui['notes'])+'</h2>'
- if not rows:return out+'<p class="notes-empty">'+E(ui['no_notes'])+'</p></section>'
+ for history in LIVE:
+  e=history[-1]
+  if e.get('article'):
+   slug=e['article']
+   e['_article_title']={l:titles[slug][l if l in work_langs(slug) else 'en'] for l in ('ru','en')}
+   e['_article_home']={l:route(l if l in work_langs(slug) else 'en',slug) for l in langs}
+ out='<section class="notes-catalogue research-catalogue" data-catalogue-view="research" aria-labelledby="research-progress"><h2 class="sr-only" id="research-progress">'+E(live.notes_heading(lang))+'</h2><span id="research-notes"></span>'+live.catalogue(LIVE,lang,cur,relative,date)
+ if not rows:return out+('' if LIVE else '<p class="notes-empty">'+E('Новых заметок пока нет.' if lang=='ru' else 'No research notes yet.')+'</p>')+'</section>'
  for n in rows:
   out+='<article class="research-note" id="note-'+E(n['id'])+'" lang="'+E(n['lang'])+'"><div class="note-date">'+date(n['date'],lang)+(' · '+E(ui['note_draft']) if n['visibility']=='draft' else '')+' · '+E(ui['note_'+n['status']])+'</div><h3>'+E(n['title'])+'</h3>'
   # Notes are intentionally plain text; no unsafe HTML, new citation metadata or formal proof package.
@@ -430,27 +448,18 @@ def topic_catalogue(lang,cur):
   out+='</div>'
  return out+'</section>'
 def progress_block(lang,cur,topic=None):
- # This is a local working snapshot, not a released statement or DOI.
- if not PROGRESS:return ''
- from fractions import Fraction
- rows=[PROGRESS[topic]] if topic in PROGRESS else list(PROGRESS.values()) if topic is None else []
- if not rows:return ''
- ru=lang=='ru';labels=({'heading':'Текущие исследования','preview':'Предварительные результаты · не опубликовано','formalizing':'Решено, формализируется','research':'Исследуется','old':'В статье','now':'Сейчас','gap':'Остаток разрыва','gain':'Устранено разрыва статьи','pp':'п.п.','date':'Обновлено','scope':'Плотность','details':'Подробнее','lower':'Нижняя граница','upper':'Верхняя граница'} if ru else {'heading':'Research in progress','preview':'Preliminary results · not published','formalizing':'Solved · formalization in progress','research':'In progress','old':'Published interval','now':'Working interval','gap':'Remaining gap','gain':'Published gap closed','pp':'pp','date':'Updated','scope':'Density','details':'Details','lower':'Lower bound','upper':'Upper bound'})
- def pct(f):return f'{float(f)*100:.6f}%'
- def interval(a,b):return pct(a) if a==b else pct(a)+' – '+pct(b)
- def exact(a,b):return str(a) if a==b else '['+str(a)+', '+str(b)+']'
- out='<section class="live-research"'+(' id="research-progress"' if topic is None else '')+'><h2>'+E(labels['heading'])+'</h2><p class="live-caption">'+E(labels['preview'])+'</p>'
- for e in rows:
-  lo,hi,a,b=map(Fraction,[e[k] for k in ('lower','upper','published_lower','published_upper')]);closed=100*(1-(hi-lo)/(b-a))
-  title={'snub-square-grid':'Плосконосая квадратная решётка','hexagonal-grid':'Гексагональная решётка','truncated-trihexagonal-grid':'Усечённая тригексагональная решётка'}[e['topic']] if ru else e['title']
-  out+='<article class="live-result" data-live-topic="'+E(e['topic'])+'" data-stage="'+e['state']+'">'
-  if topic is None:out+='<h3>'+link(cur,'identifying-codes/'+e['topic']+'/index.html#working-result',title)+'</h3>'
-  out+='<p class="live-stage">'+E(labels[e['state']])+' · '+date(e['date'],lang)+'</p><dl class="live-values"><dt>'+E(labels['old'])+'</dt><dd title="'+E(exact(a,b))+'">'+E(interval(a,b))+'</dd><dt>'+E(labels['now'])+'</dt><dd title="'+E(exact(lo,hi))+'">'+E(interval(lo,hi))+'</dd></dl>'
-  out+='<div class="live-bar" role="progressbar" aria-label="'+E(labels['gain'])+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+f'{float(closed):.8f}'+'"><span style="width:'+f'{float(closed):.8f}'+'%"></span></div><p class="live-metric">'+f'{float(closed):.2f}% '+E(labels['gain'])+' · '+E(labels['gap'])+' '+f'{float(hi-lo)*100:.6f} '+E(labels['pp'])+'</p>'
-  if topic is not None:
-   out+='<p class="live-exact">'+E(labels['lower'])+': '+E(str(lo))+'<br>'+E(labels['upper'])+': '+E(str(hi))+'</p><p>'+E(e['ru'] if ru else e['en'])+'</p><p class="live-caption">'+E(labels['scope'])+': '+E(e['density'])+'</p>'
-  out+='</article>'
- return out+'</section>'
+ # Same source-backed card on catalogue and existing topic page; not an article.
+ rows=[PROGRESS[topic]] if topic in PROGRESS else LIVE if topic is None else []
+ out=''
+ for history in rows:
+  e=history[-1];target=''
+  if e.get('topic') and e.get('article') and topic is None:
+   target=e['article']+'/'+e['topic']+'/index.html#working-result'
+  elif e.get('article') and topic is None:
+   slug=e['article'];target=route(lang if lang in work_langs(slug) else 'en',slug)
+  article_link=link(cur,target,titles[e['article']].get(lang,titles[e['article']]['en'])) if target else None
+  out+='<p class="resource-links">'+link(cur,live.route(lang,e['id']),live.READER[lang][7])+'</p>'
+ return out
 
 def topic_page(row):
  slug=row['work'];c=C[slug];cur=row['path'];title=row['title'];parent=route('en',slug)
@@ -475,7 +484,7 @@ def topic_page(row):
  content+='</section><section id="proof"><h2>Proof</h2>'
  pdf=slug+'/paper.pdf' if c['w']=='M7' else slug+'/Article.en.pdf'
  if row['pdf_page']:pdf+='#page='+str(row['pdf_page'])
- content+='<p class="topic-primary-action">'+link(cur,pdf,'Proof · PDF')+'</p><p class="resource-links">'+link(cur,parent+'#verification','Verification')+' · '+link(cur,parent+'#materials','Sources')+' · '+link(cur,parent+'#citation','References')+'</p></section></div><aside class="topic-aside"><div class="aside-block"><h2>Article</h2><p>'+link(cur,parent,titles[slug]['en'])+'</p><p>'+link(cur,slug+('/paper.pdf' if c['w']=='M7' else '/Article.en.pdf'),'PDF')+' · '+link(cur,c['url'],'GitHub')+(' · '+link(cur,c['registration']['doi_url'],'DOI') if c.get('registration') else '')+'</p></div><div class="aside-block"><h2>Related topics</h2><div class="topic-links">'+''.join(link(cur,r['path'],r['title'],' class="topic-link"') for r in TOPIC_PAGES if r['work']==slug and r['path']!=cur)+'</div></div></aside></div></article>'
+ content+='<p class="topic-primary-action">'+link(cur,pdf,'Proof · PDF')+'</p><p class="resource-links">'+link(cur,parent+'#verification','Verification')+' · '+link(cur,parent+'#materials','Sources')+' · '+link(cur,parent+'#citation','References')+'</p></section></div><aside class="topic-aside"><div class="aside-block"><h2>Article</h2><p>'+link(cur,parent,titles[slug]['en'])+'</p><p>'+link(cur,slug+('/paper.pdf' if c['w']=='M7' else '/Article.en.pdf'),'PDF')+' · '+link(cur,c['url'],'GitHub')+(' · '+link(cur,c['registration']['doi_url'],'DOI') if c.get('registration') else '')+'</p></div><div class="aside-block"><h2>Version history</h2><ul class="resource-list">'+''.join('<li>'+link(cur,parent+'#history',v['tag'])+' <small>'+date(v['published_at'][:10],'en')+'</small></li>' for v in H[slug])+'</ul></div><div class="aside-block"><h2>Related topics</h2><div class="topic-links">'+''.join(link(cur,r['path'],r['title'],' class="topic-link"') for r in TOPIC_PAGES if r['work']==slug and r['path']!=cur)+'</div></div></aside></div></article>'
  return head+content+footer('en')
 
 
@@ -505,7 +514,7 @@ def paper(lang,slug,c):
  if c.get('registration'):out+=link(cur,c['registration']['doi_url'],'DOI',' title="'+E(c['registration']['doi'])+'"')
  out+=link(cur,c['url'],'GitHub')
  if lang not in originals:out+='<span class="reader-language" title="'+E(READ_UI[lang]['reader'])+'">PDF: '+', '.join(x.upper() for x in sorted(originals))+'</span>'
- out+='</div></header>'+topic_list(c,lang,cur)+(progress_block(lang,cur) if slug=='identifying-codes' else '')
+ out+='</div></header>'+topic_list(c,lang,cur)+('<p class="resource-links">'+link(cur,route(lang)+'?catalogue=research',live.labels(lang)['heading'])+'</p>' if any(rows[-1].get('article')==slug for rows in LIVE) else '')
 
  nav=[('abstract','abstract'),('results','results'),('verification','verification'),('materials','materials'),('citation','cite'),('history','history')]
  out+='<div id="reading-nav-start" aria-hidden="true"></div><nav class="article-nav" aria-label="'+E(t['details'])+'">'+''.join(link(cur,'#'+k,t[l]) for k,l in nav)+link(cur,'#all',READ_UI[lang]['full'],' class="all-sections" data-full-label="'+E(READ_UI[lang]['full'])+'" data-compact-label="'+E(READ_UI[lang]['compact'])+'"')+'</nav><div class="paper-layout" id="all"><div class="paper-text">'
@@ -551,10 +560,10 @@ def paper(lang,slug,c):
  out+=section('history',t['history'],hist)
  license_names=['LICENSE','LICENSING.md','THIRD-PARTY-NOTICES.md'] if c.get('english_only') else ['LICENSE','LICENSE-CC-BY-4.0.txt','NOTICE.md'] if c['w']=='M7' else ['LICENSE','LICENSE-ARTICLE.txt','THIRD-PARTY-NOTICES.md']
  lic=[(evidence(c,c['ref'],name),t['proofs'][8+j]) for j,name in enumerate(license_names) if name in trees[(c['w'],c['ref'])]]
- out+=section('rights',t['rights'],'<p>'+E(c['rights_text'] if c.get('english_only') else extra['rightsText'][i])+'</p>'+listlinks(cur,lic)+'<p class="resource-links">'+link(cur,'#materials',t['materials'])+'</p>')+ '</div><aside class="paper-aside" aria-label="'+E(t['materials'])+'"><div class="aside-block">'+files+'</div></aside></div></article>'+footer(lang)
+ out+=section('rights',t['rights'],'<p>'+E(c['rights_text'] if c.get('english_only') else extra['rightsText'][i])+'</p>'+listlinks(cur,lic)+'<p class="resource-links">'+link(cur,'#materials',t['materials'])+'</p>')+ '</div><aside class="paper-aside" aria-label="'+E(t['materials'])+'"><div class="aside-block">'+files+'</div><div class="aside-block"><h2>'+E(t['history'])+'</h2><ul class="resource-list">'+''.join('<li>'+link(cur,'#history',v['tag'])+' <small>'+date(v['published_at'][:10],lang)+'</small></li>' for v in H[slug])+'</ul><p class="resource-links">'+link(cur,'#citation',t['cite'])+' · '+link(cur,'#materials',t['materials'])+'</p></div></aside></div></article>'+footer(lang)
  return out
 for lang,t in L.items():
- cur=route(lang);out=header(cur,lang,t['home'])+'<header class="home-intro"><h1>'+E(t['home'])+'</h1></header><div class="catalogue-search" hidden><label class="sr-only" for="research-search">'+E(READ_UI[lang]['search_topics'])+'</label><input id="research-search" type="search" placeholder="'+E(READ_UI[lang]['search_hint'])+'" autocomplete="off"><p id="research-empty" role="status" hidden>'+E(READ_UI[lang]['empty_topics'])+'</p></div><nav class="catalogue-views" hidden aria-label="'+E(READ_UI[lang]['topic_catalogue'])+'"><button type="button" data-catalogue-mode="works" aria-pressed="true">'+E(READ_UI[lang]['publications'])+' · '+str(len(C))+'</button><button type="button" data-catalogue-mode="topics" aria-pressed="false">'+E(READ_UI[lang]['topic_catalogue'])+' · '+str(len(TOPIC_PAGES)+sum(s not in TOPIC_SPEC for s in C))+'</button><button type="button" data-catalogue-mode="notes" aria-pressed="false">'+E(READ_UI[lang]['notes'])+'</button></nav><section class="works" data-catalogue-view="works" aria-labelledby="works"><h2 class="sr-only" id="works">'+E(t['papers'])+' <span>2026</span></h2><ol class="paper-list">'
+ cur=route(lang);out=header(cur,lang,t['home'])+'<header class="home-intro"><h1>'+E(t['home'])+'</h1></header><div class="catalogue-search" hidden><label class="sr-only" for="research-search">'+E(READ_UI[lang]['search_topics'])+'</label><input id="research-search" type="search" placeholder="'+E(READ_UI[lang]['search_hint'])+'" autocomplete="off"><p id="research-empty" role="status" hidden>'+E(READ_UI[lang]['empty_topics'])+'</p></div><nav class="catalogue-views" hidden aria-label="'+E(READ_UI[lang]['topic_catalogue'])+'"><button type="button" data-catalogue-mode="works" aria-pressed="true">'+E(READ_UI[lang]['publications'])+' · '+str(len(C))+'</button><button type="button" data-catalogue-mode="topics" aria-pressed="false">'+E(READ_UI[lang]['topic_catalogue'])+' · '+str(len(TOPIC_PAGES)+sum(s not in TOPIC_SPEC for s in C))+'</button><button type="button" data-catalogue-mode="research" aria-pressed="false">'+E(live.notes_heading(lang))+'</button></nav><section class="works" data-catalogue-view="works" aria-labelledby="works"><h2 class="sr-only" id="works">'+E(t['papers'])+' <span>2026</span></h2><ol class="paper-list">'
  # New research first; keep original locale-array indices and stable ties.
  for i,(slug,c) in sorted(enumerate(C.items()),key=lambda row:row[1][1]['public'],reverse=True):
   target_lang=lang if lang in work_langs(slug) else 'en'
@@ -565,6 +574,54 @@ for lang,t in L.items():
  for slug,c in C.items():
   if lang in work_langs(slug):generated[route(lang,slug)]=paper(lang,slug,c)
 for row in TOPIC_PAGES:generated[row['path']]=topic_page(row)
+# Research reader routes are a projection of the existing stream; no article metadata/DOI.
+for lang in langs:
+ for history in LIVE:
+  e=history[-1];cur=live.route(lang,e['id']); title=e['text'].get(lang,e['text']['en'])['title']
+  head=header(cur,lang,title,locales=False)
+  nav=locale_nav(cur,lang,'')
+  for l in langs:
+   nav=nav.replace('href="'+E(relative(cur,route(l)))+'"','href="'+E(relative(cur,live.route(l,e['id'])))+'"')
+  head=head.replace('<button class="theme-toggle"',nav+'<button class="theme-toggle"',1)
+  back=link(cur,route(lang)+'?catalogue=research','← '+live.READER[lang][0],' data-research-return')
+  related=''
+  if e.get('article'):
+   slug=e['article']; target=lang if lang in work_langs(slug) else 'en'
+   e['_article_href']=relative(cur,route(target,slug))
+   related=link(cur,route(target,slug),titles[slug][target])
+   if e.get('topic'):
+    topic=next(r for r in TOPIC_PAGES if r['work']==slug and r['path'].split('/')[1]==e['topic'])
+    related+='<p>'+link(cur,topic['path'],topic['labels'].get(lang,topic['title']))+'</p>'
+  if e.get('portfolio_parent'):
+   parent=next(r[-1] for r in LIVE if r[-1]['id']==e['portfolio_parent'])
+   back=link(cur,live.route(lang,parent['id'])+'#subresult-'+e['id'],'← '+parent['text'].get(lang,parent['text']['en'])['title'])
+  siblings=''.join('<p>'+link(cur,live.route(lang,x['id']),x['text'].get(lang,x['text']['en'])['title'])+'</p>' for x in live.related_roots(e,LIVE))
+  e.pop('_private_proof_href',None);e.pop('_private_note_href',None)
+  if indexing=='preview_noindex' and args.research_progress and e['visibility']=='draft':
+   rendered_refs={}
+   for field,record in (('proof',e.get('proof_outline')),('note',e.get('note'))):
+    if not record:continue
+    ref=record['ref']
+    if ref in rendered_refs:
+     e['_private_'+field+'_href']=rendered_refs[ref];continue
+    pin=e['evidence'][ref];root=args.research_source_root.resolve();source=(root/pin['path']).resolve()
+    assert source.is_relative_to(root) and source.is_file() and sha(source.read_bytes())==pin['sha256']
+    # Explicitly private, exact source record; no raw Markdown links executed.
+    proof_cur=posixpath.join(posixpath.dirname(cur),field+'-source.html')
+    rendered_refs[ref]=e['_private_'+field+'_href']=relative(cur,proof_cur)
+    raw=source.read_text(encoding='utf-8-sig');label='Исходный математический материал' if lang=='ru' else 'Original mathematical source record'
+    assert len(raw)<=500000,('oversized selected source',e['id'])
+    caption='Локальный материал' if lang=='ru' else 'Local source record'
+    generated[proof_cur]=header(proof_cur,lang,label,locales=False)+'<article class="manuscript"><div class="breadcrumb">'+link(proof_cur,cur,'← '+title)+'</div><h1>'+E(label)+'</h1><p>'+E(caption)+'</p><p class="source-note">SHA-256: '+E(pin['sha256'])+'</p><pre class="research-source-text">'+E(raw)+'</pre></article>'+footer(lang)
+  generated[cur]=head+live.reader(history,lang,date,related,back,siblings,lambda tex:protect('$'+tex+'$'))+footer(lang)
+# Keep a previously public research-note URL when its claim becomes an article.
+# Private catalogue duplicates need no legacy page.
+for lang in langs:
+ for history in ALL_LIVE:
+  e=history[-1]
+  if not e.get('publication_result') or not any(x['visibility']=='published' for x in history):continue
+  cur=live.route(lang,e['id']);slug=e['article'];target=lang if lang in work_langs(slug) else 'en'
+  generated[cur]=header(cur,lang,e['text'].get(lang,e['text']['en'])['title'])+'<article class="manuscript"><h1>'+E(e['text'].get(lang,e['text']['en'])['title'])+'</h1><p>'+E('Результат включён в статью.' if lang=='ru' else 'This result is included in the paper.')+'</p><p>'+link(cur,route(target,slug),titles[slug][target])+'</p></article>'+footer(lang)
 # Preserve stable historical evidence URLs and exact original bytes.
 for c in C.values():
  for historic_ref,names in c.get('historical_sources',{}).items():
@@ -603,6 +660,14 @@ results=json.loads(r.stdout);errors=[x for x in results if 'error' in x]
 write(V/'math-render-errors.json',json.dumps(errors,ensure_ascii=False,indent=2))
 if errors:raise ValueError(('KaTeX errors',len(errors),errors[:4]))
 replacement={x['key']:x['html'] for x in results}
+# Only remove obsolete generated research HTML in the explicitly private preview.
+# A previous manifest is the deletion allowlist; never touch articles or raw evidence.
+if args.research_progress and indexing=='preview_noindex' and (G/'portal-build-manifest.json').is_file():
+ previous=rd(G/'portal-build-manifest.json')
+ if previous.get('schema')=='academic-portal/1' and previous.get('discovery',{}).get('indexing')=='preview_noindex':
+  for obsolete in set(previous['generated_pages'])-set(generated):
+   if re.fullmatch(r'(?:(?:ru|es|ja|zh-Hans|zh-Hant)/)?research/[a-z0-9][a-z0-9-]{0,100}/(?:index|proof-source|note-source)\.html',obsolete):
+    (D/obsolete).unlink(missing_ok=True)
 for cur,s in generated.items():
  s=re.sub(r'PORTALMATH\d{7}TOKEN',lambda m:replacement[m[0]],s)
  assert 'PORTALMATH' not in s
@@ -668,4 +733,3 @@ for name,table in [('README.md',integrity.catalogue_table(catalogue,site_index))
  write(G/name,text)
 print('CROSS-SURFACE',json.dumps(integrity.run(G)),flush=True)
 print('BUILT',len(generated),'HTML pages;',len(math),'formulas; exact PDFs',flush=True)
-
