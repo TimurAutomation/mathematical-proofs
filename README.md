@@ -2,7 +2,9 @@
 
 Papers, mathematical results and reproducible proofs.
 
-[ORCID](https://orcid.org/0009-0009-0068-8582) · [Current publication index](research-index.json) · [Scholarly pages](https://timurautomation.github.io/mathematical-proofs/)
+[ORCID](https://orcid.org/0009-0009-0068-8582) · [Live publication index](https://timurautomation.github.io/mathematical-proofs/research-index.json) · [Scholarly pages](https://timurautomation.github.io/mathematical-proofs/) · [Contribution workflow](CONTRIBUTING.md)
+
+The live site is built from the independent publication and research sources; the committed catalogue and overview below are the migration baseline.
 
 ![Research overview: versioned research works in reverse chronological order](assets/research-overview.svg)
 

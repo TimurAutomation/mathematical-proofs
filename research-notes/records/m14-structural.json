@@ -1,0 +1,54 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m14-structural",
+  "seed_order": 70,
+  "revisions": [
+    {
+      "id": "m14-structural",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Exact structural formula for every torus",
+          "problem": "An m×n grid wraps horizontally and vertically. Minimize the selected vertices so every unselected vertex has a selected neighbor or two distinct selected vertices at exactly distance two. Determine the minimum for arbitrary dimensions.",
+          "result": "Every m,n≥5: the optimum equals the minimum over a finite bank of closed walks and repeated cycles in a physical deficit graph. This is an exact algorithm, not a simple bivariate closed form.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "Every m,n≥5: the optimum equals the minimum over a finite bank of closed walks and repeated cycles in a physical deficit graph. This is an exact algorithm, not a simple bivariate closed form."
+        },
+        "ru": {
+          "title": "Точная структурная формула для любого тора",
+          "problem": "Сетка m×n замкнута по горизонтали и вертикали. Нужно выбрать минимум вершин так, чтобы любая невыбранная вершина имела выбранного соседа либо две разные выбранные вершины на расстоянии ровно два. Найти минимум для произвольных размеров.",
+          "result": "Для всех m,n≥5 минимум вычисляется через конечный банк замкнутых путей и повторяемых циклов графа физических дефицитов. Это точный алгоритм, не простая явная формула двух размеров.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "Для всех m,n≥5 минимум вычисляется через конечный банк замкнутых путей и повторяемых циклов графа физических дефицитов. Это точный алгоритм, не простая явная формула двух размеров."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "Конечная формула",
+          "ru": "Конечная формула"
+        },
+        "summary": {
+          "en": "Every m,n≥5: the optimum equals the minimum over a finite bank of closed walks and repeated cycles in a physical deficit graph. This is an exact algorithm, not a simple bivariate closed form.",
+          "ru": "Для всех m,n≥5 минимум вычисляется через конечный банк замкнутых путей и повторяемых циклов графа физических дефицитов. Это точный алгоритм, не простая явная формула двух размеров."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m14-torus",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "b9179c48d9f4df363cc3686c4cf49932eeb5f5e0e4b72c7ffdc3715efa0d03cd",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m14-torus.md"
+        }
+      ]
+    }
+  ]
+}

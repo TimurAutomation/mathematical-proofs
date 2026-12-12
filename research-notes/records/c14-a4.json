@@ -1,0 +1,331 @@
+{
+  "schema": "portal-research/v1",
+  "id": "c14-a4",
+  "seed_order": 80,
+  "revisions": [
+    {
+      "id": "c14-a4",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Locating domination in hexagonal strips",
+          "problem": "On an infinite hexagonal strip of width k, select detectors so every unselected vertex has a nonempty set of neighboring detectors distinct from that of every other unselected vertex. Find the minimum density for k=3n+1 and k=3n+2, n≥4.",
+          "result": "Matching working bounds are known: 1/3+1/[3k(k+4)] when k=3n+1, and 1/3+1/[3k(k+2)] when k=3n+2, for n≥4.",
+          "remaining": "The complete author candidate awaits independent verification; the formal run is paused.",
+          "verification": "Owner proof and local checks; independent review pending.",
+          "scope": "n≥4, including nonperiodic configurations."
+        },
+        "ru": {
+          "title": "Локализующее доминирование в гексагональных полосах",
+          "problem": "На бесконечной полосе гексагональной решётки ширины k выбираем детекторы. Каждая невыбранная вершина должна иметь непустой набор соседних детекторов, отличающийся от набора любой другой невыбранной вершины. Найти минимальную плотность для k=3n+1 и k=3n+2, n≥4.",
+          "result": "Получены совпадающие оценки для двух семейств ширин: при k=3n+1 — 1/3+1/[3k(k+4)], при k=3n+2 — 1/3+1/[3k(k+2)].",
+          "remaining": "Полный авторский кандидат проверяется; конкретная независимая формальная проверка приостановлена.",
+          "verification": "Доказательство автора и локальные проверки; независимая проверка предстоит.",
+          "scope": "n≥4, включая непериодические конфигурации."
+        }
+      },
+      "pilot": {
+        "documented_from": "2026-12-04",
+        "stage_since": "2026-12-09",
+        "text": {
+          "ru": {
+            "prior": "Tsujimura получил общую нижнюю формулу 1/3+1/[6k(12n+6)] и верхние конструкции 1/3+1/[3k(k+4)] и 1/3+1/[3k(k+2)].",
+            "contribution": "9 декабря нижняя граница доведена до известных верхних формул для всех n≥4 в обоих семействах. Результат включает непериодические множества.",
+            "difficulty": "Для произвольной ширины необходимо связать ограничения двух краёв полосы. Доказательство использует совместный учёт граничных конфигураций; именно этот переход требует проверки.",
+            "verification": "Доказательство от 9 декабря и локальные проверки завершены; независимая научная проверка ещё не завершена.",
+            "scope": "Локализующее доминирование в бесконечных гексагональных полосах ширины k=3n+r, r=1,2, n≥4. Различаться должны вершины вне выбранного множества; непериодические множества включены. Ширины, кратные трём, и ранее решённые малые ширины не входят в этот результат.",
+            "summary": "9 декабря нижняя граница совпала с известной верхней для всех заявленных ширин двух бесконечных семейств.",
+            "bottleneck": "Независимая проверка доказательства для всех заявленных ширин.",
+            "method": "В исходной работе плотность выражается через локальные дефекты множества. Мы исследовали ограничения на участки без таких дефектов у обеих границ полосы. 6 декабря получили более сильную нижнюю формулу сразу для двух семейств ширин.",
+            "method_steps": [
+              "В исходной работе плотность выражается через локальные дефекты множества. Мы исследовали ограничения на участки без таких дефектов у обеих границ полосы. 6 декабря получили более сильную нижнюю формулу сразу для двух семейств ширин.",
+              "Затем изучили, как дефекты могут распределяться вдоль полосы, и усилили оценки для отдельных ширин с помощью конечных графов допустимых переходов. К 7 декабря значения для ширин 13 и 14 совпали с известными верхними конструкциями.",
+              "9 декабря вместо отдельных ширин получили общее доказательство: совместный учёт граничных конфигураций ограничивает число дефектов для произвольной ширины каждого семейства. Переход к длинным отрезкам снимает требование периодичности. Так совпали нижние и верхние формулы для всех заявленных n≥4."
+            ],
+            "method_titles": [
+              "Дефекты у границ полосы",
+              "Точные значения отдельных ширин",
+              "Общая формула"
+            ],
+            "publication_next": "Доказательство для обеих семейств ширин передано на независимую проверку. До её завершения новый результат не включён в публикацию."
+          },
+          "en": {
+            "prior": "Tsujimura obtained the lower formula 1/3+1/[6k(12n+6)] and the upper constructions 1/3+1/[3k(k+4)] and 1/3+1/[3k(k+2)].",
+            "contribution": "On 9 December the lower bound reached the known upper formulas for every n≥4 in both families, including aperiodic sets.",
+            "difficulty": "Arbitrary widths require a joint argument controlling both strip boundaries. The proof uses their interacting configurations, and this transfer needs verification.",
+            "verification": "The 9 December proof and local checks are complete; independent scientific verification is still pending.",
+            "scope": "Locating domination in infinite hexagonal strips of widths k=3n+r, r=1,2, n≥4. Distinct nonempty signatures are required for vertices outside the selected set; aperiodic sets included. Multiples of three and previously solved small widths are excluded.",
+            "summary": "On 9 December the lower bound matched the known upper bound for all stated widths in both infinite families.",
+            "bottleneck": "Independent verification of the proof for all stated widths.",
+            "method": "In the original work, density is expressed through local defects of the selected set. We studied restrictions on defect-free segments at both strip boundaries. On 6 December we obtained a stronger lower formula for both width families.",
+            "method_steps": [
+              "In the original work, density is expressed through local defects of the selected set. We studied restrictions on defect-free segments at both strip boundaries. On 6 December we obtained a stronger lower formula for both width families.",
+              "We then analyzed the distribution of defects along a strip and strengthened individual-width estimates using finite graphs of admissible transitions. By 7 December the values for widths 13 and 14 matched known upper constructions.",
+              "On 9 December we obtained a general proof rather than separate widths: joint treatment of boundary configurations bounds the number of defects for arbitrary widths in each family. Passing to long intervals removes the periodicity requirement. The lower and upper formulas thus match for every stated n≥4."
+            ],
+            "method_titles": [
+              "Defects at strip boundaries",
+              "Exact values at individual widths",
+              "General formula"
+            ],
+            "publication_next": "The proof for both width families is in the independent verification queue. The new result has not yet been included in a publication."
+          }
+        },
+        "literature": [
+          {
+            "label": "Tsujimura — Zenodo 24136393",
+            "url": "https://doi.org/10.5281/zenodo.24136393"
+          }
+        ],
+        "comparisons": [
+          {
+            "label": {
+              "ru": "Ширина 13",
+              "en": "Width 13"
+            },
+            "before": [
+              "1405/4212",
+              "74/221"
+            ],
+            "after": [
+              "74/221",
+              "74/221"
+            ],
+            "ref": 0
+          },
+          {
+            "label": {
+              "ru": "Ширина 14",
+              "en": "Width 14"
+            },
+            "before": [
+              "1513/4536",
+              "75/224"
+            ],
+            "after": [
+              "75/224",
+              "75/224"
+            ],
+            "ref": 0
+          }
+        ],
+        "timeline": [
+          {
+            "date": "2026-12-09",
+            "kind": "proof",
+            "title": {
+              "ru": "Совпали формулы для всех заявленных ширин",
+              "en": "Formulas matched for all stated widths"
+            },
+            "body": {
+              "ru": "Рабочее доказательство достигло известных верхних формул при всех n≥4; ожидается независимая приёмка.",
+              "en": "Working proof reached the known upper formulas for all n≥4; independent acceptance pending."
+            },
+            "ref": 0
+          }
+        ],
+        "baseline_ref": 0,
+        "current_ref": 0,
+        "stage_ref": 0,
+        "trajectory": [
+          {
+            "label": {
+              "ru": "Ширина 13",
+              "en": "Width 13"
+            },
+            "steps": [
+              {
+                "kind": "external",
+                "label": {
+                  "ru": "Tsujimura",
+                  "en": "Tsujimura"
+                },
+                "date": null,
+                "value": [
+                  "1405/4212",
+                  "74/221"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "own",
+                "label": {
+                  "ru": "Наше усиление",
+                  "en": "Our improvement"
+                },
+                "date": "2026-12-06",
+                "value": [
+                  "521/1560",
+                  "74/221"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "latest",
+                "label": {
+                  "ru": "Доказательство для всех ширин семейства",
+                  "en": "Proof for all widths in the families"
+                },
+                "date": "2026-12-09",
+                "value": [
+                  "74/221",
+                  "74/221"
+                ],
+                "ref": 0
+              }
+            ]
+          },
+          {
+            "label": {
+              "ru": "Ширина 14",
+              "en": "Width 14"
+            },
+            "steps": [
+              {
+                "kind": "external",
+                "label": {
+                  "ru": "Tsujimura",
+                  "en": "Tsujimura"
+                },
+                "date": null,
+                "value": [
+                  "1513/4536",
+                  "75/224"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "own",
+                "label": {
+                  "ru": "Наше усиление",
+                  "en": "Our improvement"
+                },
+                "date": "2026-12-06",
+                "value": [
+                  "673/2016",
+                  "75/224"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "latest",
+                "label": {
+                  "ru": "Доказательство для всех ширин семейства",
+                  "en": "Proof for all widths in the families"
+                },
+                "date": "2026-12-09",
+                "value": [
+                  "75/224",
+                  "75/224"
+                ],
+                "ref": 0
+              }
+            ]
+          }
+        ],
+        "formulas": [
+          {
+            "label": {
+              "ru": "k = 3n + 1",
+              "en": "k = 3n + 1"
+            },
+            "tex": "\\displaystyle \\rho_k=\\frac13+\\frac{1}{3k(k+4)},\\quad n\\ge4"
+          },
+          {
+            "label": {
+              "ru": "k = 3n + 2",
+              "en": "k = 3n + 2"
+            },
+            "tex": "\\displaystyle \\rho_k=\\frac13+\\frac{1}{3k(k+2)},\\quad n\\ge4"
+          }
+        ]
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "2 width families",
+          "ru": "2 семейства ширин"
+        },
+        "summary": {
+          "en": "Exact formulas for all widths k=3n+1 and k=3n+2, n≥4.",
+          "ru": "Точные формулы для всех ширин k=3n+1 и k=3n+2, n≥4."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "queued",
+        "children": [],
+        "formal": {
+          "en": "Complete candidate for both infinite families; protected verification queued, concrete certificate checks not yet independently accepted.",
+          "ru": "Полный авторский кандидат для обеих бесконечных серий; в очереди Lean and comparison checks, конкретные сертификаты ещё не приняты независимо."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Tsujimura obtained the lower formula 1/3+1/[6k(12n+6)] and the upper constructions 1/3+1/[3k(k+4)] and 1/3+1/[3k(k+2)].",
+          "ru": "Tsujimura получил общую нижнюю формулу 1/3+1/[6k(12n+6)] и верхние конструкции 1/3+1/[3k(k+4)] и 1/3+1/[3k(k+2)]."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Tsujimura — Zenodo 24136393",
+            "url": "https://doi.org/10.5281/zenodo.24136393"
+          }
+        ],
+        "baseline": {
+          "en": "Tsujimura",
+          "ru": "Tsujimura"
+        }
+      },
+      "preparation": {
+        "stage": "lean",
+        "state": "paused",
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной полосе гексагональной решётки ширины k выбираем детекторы. Каждая невыбранная вершина должна иметь непустой набор соседних детекторов, отличающийся от набора любой другой невыбранной вершины. Найти минимальную плотность для k=3n+1 и k=3n+2, n≥4.",
+          "meaning": "Получены совпадающие формулы для двух бесконечных семейств ширин: k=3n+1 и k=3n+2, n≥4. Это не вычисление отдельных ширин.",
+          "method": "Периодические конструкции и совместный сертификат нижней оценки для двух семейств.",
+          "next": "Полный авторский кандидат проверяется; конкретная независимая формальная проверка приостановлена."
+        },
+        "en": {
+          "question": "On an infinite hexagonal strip of width k, select detectors so every unselected vertex has a nonempty set of neighboring detectors distinct from that of every other unselected vertex. Find the minimum density for k=3n+1 and k=3n+2, n≥4.",
+          "meaning": "Matching formulas for both infinite width families k=3n+1 and k=3n+2, n≥4, rather than a finite list.",
+          "method": "Periodic constructions and joint lower-bound certificates for both families.",
+          "next": "The complete author candidate awaits independent verification; the formal run is paused."
+        },
+        "ref": 0,
+        "result_date": "2026-12-09"
+      },
+      "proof_outline": {
+        "ru": [
+          "Для ширин k=3n+r, r=1,2, каждому детектору и невыбранной вершине назначается неотрицательный целый дефект. На периоде P его сумма Q=6|S|−2kP.",
+          "Из совместного анализа двух физических швов и точных допустимых последовательностей получается P≤(3n/2+5/2)Q при r=1 и P≤(3n/2+2)Q при r=2.",
+          "Подстановка даёт нижние оценки 1/3+1/[3k(k+4)] и 1/3+1/[3k(k+2)]. Конструкции Цудзимуры достигают их на всех соответствующих ширинах.",
+          "Переход с периодических полос на произвольные коды производится граничным дополнением с исчезающей относительной стоимостью. Авторская композиция требует независимой проверки исходных сертификатов и формального вывода."
+        ],
+        "en": [
+          "For widths k=3n+r, r=1,2, assign a nonnegative integral defect to each vertex. Over a period P its sum is Q=6|S|−2kP.",
+          "The two physical seams and exact admissible words give P≤(3n/2+5/2)Q for r=1 and P≤(3n/2+2)Q for r=2.",
+          "Substitution yields the two claimed lower bounds; Tsujimura’s constructions attain them for all these widths.",
+          "A boundary completion transfers the inequalities to arbitrary codes. Independent review of the certificate dependencies and formal composition is still needed."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "142ad728af8e02597963d60325154125dbe32e30cbccb20b91257a9a525f648a",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/c14-a4.md"
+        }
+      ]
+    }
+  ]
+}

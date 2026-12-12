@@ -1,0 +1,203 @@
+{
+  "schema": "portal-publication/v1",
+  "slug": "identifying-codes",
+  "order": 2,
+  "catalogue_order": 4,
+  "config": {
+    "w": "M7",
+    "repo": "identifying-codes-archimedean",
+    "first": "2026-11-29",
+    "public": "2026-11-29",
+    "rev": "2026-11-29",
+    "version": "1.0.0",
+    "tag": "v1.0.0",
+    "ref": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+    "pdfs": {
+      "paper.pdf": "paper.pdf"
+    },
+    "docs": [
+      [
+        "supplement/README.md",
+        0
+      ],
+      [
+        "README.md",
+        1
+      ]
+    ],
+    "history": [
+      [
+        "1.0.0",
+        "2026-11-29",
+        "v1.0.0"
+      ]
+    ]
+  },
+  "catalogue": {
+    "id": "identifying-codes-archimedean",
+    "repository": "https://github.com/TimurAutomation/identifying-codes-archimedean",
+    "release": "v1.0.0",
+    "doi": null,
+    "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+    "current_publication": {
+      "version": "1.0.0",
+      "release_tag": "v1.0.0",
+      "release_url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0",
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "doi": null,
+      "doi_status": "not_established",
+      "release_status": "stable",
+      "first_manuscript_date": "2026-11-29",
+      "first_public_article_date": "2026-11-29",
+      "revision_date": "2026-11-29",
+      "publication_status": "github_public",
+      "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+      "peer_review_status": "independent_peer_review_not_established",
+      "prior_landing_evidence": {
+        "landing_status": "deployed",
+        "landing_verified_commit": "6be5117914d7eb0250fc86eb9aaa575f72e32955"
+      },
+      "assets": [
+        {
+          "name": "identifying-codes-supplement-public.zip",
+          "size": 12481680,
+          "sha256": "a9b12d85a49f2c0c3e1a7caeb31b6b686e1d6fd16bf05d83fc7fc6e56a827d19",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-supplement-public.zip"
+        },
+        {
+          "name": "identifying-codes-tex-public.zip",
+          "size": 18823,
+          "sha256": "9d78e5e611ed0395426f28889a0b9e0d45450ca59acdfc5c4d18cf056e765928",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-tex-public.zip"
+        },
+        {
+          "name": "paper.pdf",
+          "size": 102037,
+          "sha256": "70ac21e8f2a8389c66c2803f34145f57105acdc937c354986e342bf5e3da5a03",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/paper.pdf"
+        }
+      ],
+      "landing_status": "local_candidate_not_deployed",
+      "release_published_at": "2026-11-29T12:26:28Z"
+    },
+    "historical_catalogue_record": {
+      "id": "identifying-codes-archimedean",
+      "repository": "https://github.com/TimurAutomation/identifying-codes-archimedean",
+      "release": "v1.0.0",
+      "observed_main": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "status": "published_computer_assisted",
+      "formalization_pr": "https://github.com/TimurAutomation/identifying-codes-archimedean/pull/1",
+      "open_proposals": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/91013",
+        "https://github.com/lefttosolve2/open-math-agents/pull/91033",
+        "https://github.com/lefttosolve2/open-math-agents/pull/91055"
+      ],
+      "navigation_url": "https://github.com/TimurAutomation/identifying-codes-archimedean",
+      "claim_record": "https://qed.bot/s/graphs-identifyingcoderhombitrihexagonal",
+      "landing_candidate": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+      "first_manuscript_date": "2026-11-29",
+      "first_public_article_date": "2026-11-29",
+      "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+      "landing_status": "deployed",
+      "landing_verified_commit": "6be5117914d7eb0250fc86eb9aaa575f72e32955",
+      "latest_public_release": "v1.0.0",
+      "latest_public_doi": null,
+      "release_scope": "published snapshot; no registered DOI established"
+    }
+  },
+  "history": [
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-11-29T12:26:28Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0",
+      "assets": [
+        {
+          "name": "identifying-codes-supplement-public.zip",
+          "size": 12481680,
+          "digest": "sha256:a9b12d85a49f2c0c3e1a7caeb31b6b686e1d6fd16bf05d83fc7fc6e56a827d19",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-supplement-public.zip"
+        },
+        {
+          "name": "identifying-codes-tex-public.zip",
+          "size": 18823,
+          "digest": "sha256:9d78e5e611ed0395426f28889a0b9e0d45450ca59acdfc5c4d18cf056e765928",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-tex-public.zip"
+        },
+        {
+          "name": "paper.pdf",
+          "size": 102037,
+          "digest": "sha256:70ac21e8f2a8389c66c2803f34145f57105acdc937c354986e342bf5e3da5a03",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/paper.pdf"
+        }
+      ]
+    }
+  ],
+  "registration": null,
+  "status": {
+    "tag": "v1.0.0",
+    "version": "1.0.0",
+    "verification": "computational",
+    "development": "in_progress",
+    "basis": "23 accepted Windows certificate replay checks in this historical release; no full Lean formalization claimed. Owner identifies remaining formalization and extensions as ongoing.",
+    "publication_profile": "LEGACY"
+  },
+  "topics": [
+    {
+      "slug": "rhombitrihexagonal-grid",
+      "results": [
+        1
+      ],
+      "title": "Identifying codes in the rhombitrihexagonal grid",
+      "context": "The published construction represents vertices as triangle/corner incidences in a triangular lattice. The exact density is obtained by matching lower and upper bounds. The shared local constraints and averaging section is part of the proof.",
+      "pdf_page": 3,
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "e74b72aec3f6a58f67e3da6a3cac531322a8e743b85452e2b1e6018621773589"
+      ]
+    },
+    {
+      "slug": "snub-square-grid",
+      "results": [
+        2
+      ],
+      "title": "Identifying codes in the snub-square grid",
+      "context": "The published grid uses axial edges and alternating diagonals in selected unit squares, with a periodic regular embedding. The archived article proves a density interval. Its lower and upper endpoints are not equal in this published version.",
+      "pdf_page": 4,
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "d278ceb8f0427fb7e0b90cd898c39fde017c3f8fa4e3ed4c36d5147d4738605c"
+      ]
+    },
+    {
+      "slug": "truncated-trihexagonal-grid",
+      "results": [
+        3
+      ],
+      "title": "Identifying codes in the truncated trihexagonal grid",
+      "context": "The published combinatorial model represents edge/triangle/endpoint incidences with square and bridge edges. The archived article gives certified density bounds, not an exact optimal density.",
+      "pdf_page": 5,
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "2fb101bd35f85b6a56ee83928ccf4c142b1f105bdecfe0742cea2a8fc3339f07"
+      ]
+    },
+    {
+      "slug": "hexagonal-grid",
+      "results": [
+        4
+      ],
+      "title": "Identifying codes in the hexagonal grid",
+      "context": "The brick-coordinate model uses two horizontal neighbors and one parity-dependent vertical neighbor. The lower-bound argument reconstructs local discharging and overlap payments, and the published upper construction gives the other endpoint of the interval.",
+      "pdf_page": 6,
+      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "66c76bd21a714eb0c20d8ebde2d658bc40f9ebdd10a6e5305da7cd5ab11c342c"
+      ]
+    }
+  ]
+}

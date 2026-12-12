@@ -1,0 +1,462 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m20-group-values-2-1",
+  "seed_order": 17,
+  "revisions": [
+    {
+      "id": "m20-group-values-2-1",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Exact group values, order four · rank 2 (1)",
+          "problem": "Consider 4×4 matrices over a finite abelian group with a common row and column sum. Decompose them into permutation matrices with group coefficients. For which groups are ten distinct permutations necessary in the worst case, and for which are fewer sufficient?",
+          "result": "30 exact cases from the pinned r29 join; group-specific values below.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "Matrix order four; finite abelian groups listed in the table only."
+        },
+        "ru": {
+          "title": "Точные значения для групп, порядок 4 · ранг 2 (1)",
+          "problem": "Рассмотрим матрицы 4×4 с элементами конечной абелевой группы и одинаковой суммой всех строк и столбцов. Разрешено складывать матрицы перестановок с групповыми коэффициентами. Для каких групп в худшем случае необходимы десять различных перестановок, а для каких достаточно меньшего числа?",
+          "result": "Точные значения для 30 типов из реестра r29; таблица ниже.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "Порядок матриц 4; только конечные абелевы группы, указанные в таблице."
+        }
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "30 cases",
+          "ru": "30 случаев"
+        },
+        "summary": {
+          "en": "30 exact cases from the pinned r29 join; group-specific values below.",
+          "ru": "Точные значения для 30 типов из реестра r29; таблица ниже."
+        },
+        "ref": 0
+      },
+      "case_table": {
+        "caption": {
+          "en": "Exact support maxima",
+          "ru": "Точные максимумы опоры"
+        },
+        "columns": [
+          {
+            "en": "Group",
+            "ru": "Группа"
+          },
+          {
+            "en": "Maximum",
+            "ru": "Максимум"
+          }
+        ],
+        "rows": [
+          {
+            "cells": [
+              {
+                "en": "C2 × C2",
+                "ru": "C2 × C2"
+              },
+              {
+                "en": "6",
+                "ru": "6"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C4",
+                "ru": "C2 × C4"
+              },
+              {
+                "en": "8",
+                "ru": "8"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C3 × C3",
+                "ru": "C3 × C3"
+              },
+              {
+                "en": "8",
+                "ru": "8"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C6",
+                "ru": "C2 × C6"
+              },
+              {
+                "en": "8",
+                "ru": "8"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C8",
+                "ru": "C2 × C8"
+              },
+              {
+                "en": "8",
+                "ru": "8"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C4 × C4",
+                "ru": "C4 × C4"
+              },
+              {
+                "en": "8",
+                "ru": "8"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C3 × C6",
+                "ru": "C3 × C6"
+              },
+              {
+                "en": "8",
+                "ru": "8"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C10",
+                "ru": "C2 × C10"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C12",
+                "ru": "C2 × C12"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C5 × C5",
+                "ru": "C5 × C5"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C3 × C9",
+                "ru": "C3 × C9"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C14",
+                "ru": "C2 × C14"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C16",
+                "ru": "C2 × C16"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C4 × C8",
+                "ru": "C4 × C8"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C18",
+                "ru": "C2 × C18"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C3 × C12",
+                "ru": "C3 × C12"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C6 × C6",
+                "ru": "C6 × C6"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C20",
+                "ru": "C2 × C20"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C22",
+                "ru": "C2 × C22"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C3 × C15",
+                "ru": "C3 × C15"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C24",
+                "ru": "C2 × C24"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C7 × C7",
+                "ru": "C7 × C7"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C26",
+                "ru": "C2 × C26"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C3 × C18",
+                "ru": "C3 × C18"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C28",
+                "ru": "C2 × C28"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C30",
+                "ru": "C2 × C30"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C3 × C21",
+                "ru": "C3 × C21"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C32",
+                "ru": "C2 × C32"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C34",
+                "ru": "C2 × C34"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C36",
+                "ru": "C2 × C36"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          }
+        ]
+      },
+      "portfolio_parent": "m20-groups",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "9705129e9bd9b62dc1d2a2ea097e8600f23117561b0a8bcff238e3f45f824aa5",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-groups.md"
+        }
+      ]
+    }
+  ]
+}

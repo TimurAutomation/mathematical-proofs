@@ -1,0 +1,131 @@
+{
+  "schema": "portal-research/v1",
+  "id": "c14-a2-dynamic-king-ic",
+  "seed_order": 122,
+  "revisions": [
+    {
+      "id": "c14-a2-dynamic-king-ic",
+      "revision": 1,
+      "date": "2026-12-04",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Identifying walks on the king grid",
+          "problem": "A king must walk on an n×n board so that the visited cells among each cell and its eight neighbors form a nonempty set unique to that cell. Count all visits, including repeats. What is the limiting minimum number of visits divided by n²?",
+          "result": "The exact unrestricted minimum is 1/4.",
+          "remaining": "Lean and Comparator are complete; scientific acceptance and manuscript preparation are separate.",
+          "verification": "Computer-assisted proof: the lower bound was independently reproductioned and the attaining construction was checked against the original condition.",
+          "scope": "Minimum asymptotic visit density, counting repeated visits.",
+          "method_steps": [
+            "Account for repeated visits and walk leaves",
+            "Exact local-window certificate",
+            "Diagonal walk with limiting density 1/4"
+          ]
+        },
+        "ru": {
+          "title": "Идентифицирующие обходы королевской решётки",
+          "problem": "Король должен пройти по доске n×n так, чтобы набор посещённых клеток среди каждой клетки и её восьми соседей был непустым и отличал её от всех остальных. Считаем все посещения, включая повторные. Каково минимальное отношение числа посещений к n² при больших n?",
+          "result": "Точный минимум без ограничений на периодичность — 1/4.",
+          "remaining": "Lean и проверка соответствия завершены; дальнейшая научная приёмка и оформление относятся к выпуску.",
+          "verification": "Точное вычислительное доказательство: нижняя оценка проверена независимо, достигающая конструкция проверена на исходном условии.",
+          "scope": "Минимальная асимптотическая плотность посещений с учётом повторов.",
+          "method_steps": [
+            "Учёт повторных посещений и листьев обхода",
+            "Точный сертификат на локальных окнах",
+            "Диагональный обход с предельной плотностью 1/4"
+          ]
+        }
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "1/4 · 25.00%",
+          "ru": "1/4 · 25,00%"
+        },
+        "summary": {
+          "en": "Minimum asymptotic visit density, counting repeated visits.",
+          "ru": "Минимальная асимптотическая плотность посещений с учётом повторов."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "accepted_package",
+        "children": [],
+        "formal": {
+          "en": "Protected package FULL_VERIFICATION_PASS recorded.",
+          "ru": "Зафиксирован FULL_VERIFICATION_PASS пакета."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "28/113",
+          "1/4"
+        ],
+        "current": [
+          "1/4",
+          "1/4"
+        ]
+      },
+      "editorial": {
+        "background": {
+          "en": "Tsujimura established bounds 28/113 and 1/4. The new lower bound accounts for repeated visits and reaches the upper bound.",
+          "ru": "Цудзимура поставил границы 28/113 и 1/4. Новая оценка учитывает стоимость повторных посещений и достигает верхней границы."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Tsujimura",
+            "url": "https://doi.org/10.5281/zenodo.23978867"
+          }
+        ],
+        "baseline": {
+          "en": "Tsujimura",
+          "ru": "Tsujimura"
+        }
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Король должен пройти по доске n×n так, чтобы набор посещённых клеток среди каждой клетки и её восьми соседей был непустым и отличал её от всех остальных. Считаем все посещения, включая повторные. Каково минимальное отношение числа посещений к n² при больших n?",
+          "meaning": "Точный минимум 1/4 вместо прежнего интервала Цудзимуры [28/113,1/4].",
+          "method": "Учёт повторов и локальных ограничений на обход даёт нижнюю оценку; диагональный обход достигает её.",
+          "next": "Lean и проверка соответствия завершены; дальнейшая научная приёмка и оформление относятся к выпуску."
+        },
+        "en": {
+          "question": "A king must walk on an n×n board so that the visited cells among each cell and its eight neighbors form a nonempty set unique to that cell. Count all visits, including repeats. What is the limiting minimum number of visits divided by n²?",
+          "meaning": "The exact minimum is 1/4, closing Tsujimura’s interval [28/113,1/4].",
+          "method": "Local constraints and repeated-visit accounting give the lower bound; a diagonal walk attains it.",
+          "next": "Lean and Comparator are complete; scientific acceptance and manuscript preparation are separate."
+        },
+        "ref": 0,
+        "result_date": "2026-12-04"
+      },
+      "proof_outline": {
+        "ru": [
+          "Стоимость — число посещений M, включая повторы, а не число различных клеток K. Для L листьев графа посещённых клеток M−K≥L−2.",
+          "В каждом допустимом окне 5×5 проверяются непустые различные сигнатуры, связность через границу и точная новая таблица переносов. Она поднимает прежнюю локальную оценку 28/113 до 1/4.",
+          "Независимый алгоритм перебирает все 33 554 432 ориентированные маски и проверяет 4 622 336 обратных переносов. Минимальный нормированный заряд равен 1/4.",
+          "Суммирование с граничной поправкой даёт M≥n²/4−O(n). Известный явный обход имеет стоимость не более n²/4+36n; деление на n² даёт точный предел."
+        ],
+        "en": [
+          "Cost M counts visits including repeats, not distinct cells K; for L leaves of the visited graph M−K≥L−2.",
+          "Each admissible 5×5 window satisfies signature and boundary connectivity tests. A new exact transfer table raises the previous local estimate 28/113 to 1/4.",
+          "Independent enumeration checks all 33,554,432 oriented masks and 4,622,336 reverse transfer entries; the normalized minimum is 1/4.",
+          "Summation with boundary cost gives M≥n²/4−O(n). The known explicit walk costs at most n²/4+36n; division by n² gives the limit."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "a4cfa6c42def22dd021fc89766a48fb9d7bfd52f7ea5cb89478a6379a39fd734",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/c14-a2-dynamic-king-ic.md"
+        }
+      ]
+    }
+  ]
+}

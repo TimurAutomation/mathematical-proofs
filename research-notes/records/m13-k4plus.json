@@ -1,0 +1,111 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m13-k4plus",
+  "seed_order": 78,
+  "revisions": [
+    {
+      "id": "m13-k4plus",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Shell+self domination on the square grid: k≥7",
+          "problem": "On the infinite square grid a selected point covers itself and points at exactly Manhattan distance k. How does the minimum density of a complete cover depend on integers k≥7?",
+          "result": "An analytic bound was obtained for a broad class of bent configurations at even k≥108 and odd k≥217. The unrestricted bounds are unchanged.",
+          "remaining": "Small and straight anchor groups and the unrestricted optimum remain open.",
+          "verification": "Exact controls passed; no unrestricted proof.",
+          "scope": "Parametric problem; no scalar completion percentage."
+        },
+        "ru": {
+          "title": "Доминирование по оболочкам на квадратной решётке: k≥7",
+          "problem": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно на манхэттенском расстоянии k. Как зависит минимальная плотность полного покрытия от целого k≥7?",
+          "result": "Получено аналитическое ограничение для широкого класса изогнутых конфигураций при чётных k≥108 и нечётных k≥217. Общие границы не изменились.",
+          "remaining": "Остаются конфигурации с малыми и прямыми опорными группами и общий минимум.",
+          "verification": "Точные контрольные случаи прошли; общего доказательства нет.",
+          "scope": "Параметрическая задача, без единого процента завершения."
+        }
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "en": "k ≥ 7",
+          "ru": "k ≥ 7"
+        },
+        "summary": {
+          "en": "New analytic bounds for families of bent configurations, not the unrestricted optimum.",
+          "ru": "Получены аналитические оценки для семейств изогнутых конфигураций, не общий минимум."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "en": "The general original question remains open.",
+          "ru": "Общая исходная задача остаётся открытой."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Das, Das and Sadhukhan posed the exact-distance domination problem. Earlier work supplies partial bounds; our work develops the original infinite-grid problem.",
+          "ru": "Исходная задача о доминировании на точном расстоянии сформулирована в работе Das, Das и Sadhukhan. Внешние исследования дают частичные оценки; наша работа развивает их для исходной бесконечной решётки."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Das–Das–Sadhukhan",
+            "url": "https://arxiv.org/abs/2607.29648v2"
+          }
+        ],
+        "baseline": {
+          "en": "Starting research interval",
+          "ru": "Исходный интервал исследования"
+        }
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно на манхэттенском расстоянии k. Как зависит минимальная плотность полного покрытия от целого k≥7?",
+          "meaning": "Доказано новое ограничение для широкого класса изогнутых конфигураций при больших k. Это не общая формула плотности.",
+          "method": "Группы перекрытий связываются деревом, а геометрический изгиб даёт дополнительный запас в нижней оценке.",
+          "next": "Остаются конфигурации с малыми и прямыми опорными группами и общий минимум."
+        },
+        "en": {
+          "question": "On the infinite square grid a selected point covers itself and points at exactly Manhattan distance k. How does the minimum density of a complete cover depend on integers k≥7?",
+          "meaning": "A new bound applies to a broad class of bent configurations at large k, not the general density.",
+          "method": "A weighted overlap tree captures geometric bend savings.",
+          "next": "Small and straight anchor groups and the unrestricted optimum remain open."
+        },
+        "ref": 0,
+        "result_date": "2026-12-10",
+        "date_kind": "finding"
+      },
+      "proof_outline": {
+        "ru": [
+          "При последовательном добавлении центров связной группы новый шар обычно добавляет не более 2k+1 точек. При изгибе появляются дополнительные перекрытия.",
+          "Для нечётного k поворот даёт экономию как минимум k точек; для чётного k после преобразования координат осевой шаг экономит k, диагональный поворот k−1. Каждый шаг учитывается один раз.",
+          "Эта экономия входит в прежнее взвешенное дерево слабых контактов и компенсирует назначенный группе дефицит. Получено достаточное условие для широкого класса изогнутых групп при чётном k≥108 и нечётном k≥217.",
+          "Прямые, малые и недостаточно изогнутые группы требуют отдельного аргумента. Общая нижняя и верхняя оценки не изменились."
+        ],
+        "en": [
+          "Growing a connected group normally adds at most 2k+1 sites per new ball. A bend creates additional overlap.",
+          "An odd-k turn saves at least k sites; in the even-k transformed plane an axial step saves k and a diagonal turn k−1. Count each growth step only once.",
+          "Insert these savings into the weighted weak-contact tree to pay assigned group deficits. This proves a sufficient condition for broad bent families at even k≥108 and odd k≥217.",
+          "Straight, small and insufficiently bent groups need a separate argument. The unrestricted bounds are unchanged."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "4003a61759cb96e563c1b89672e0821b49c97018e787f6a207c8a7a7bce9ac4c",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m13-k4plus.md"
+        }
+      ]
+    }
+  ]
+}

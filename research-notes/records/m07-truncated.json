@@ -1,0 +1,322 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m07-truncated",
+  "seed_order": 1,
+  "revisions": [
+    {
+      "id": "m07-truncated",
+      "revision": 1,
+      "date": "2026-12-11",
+      "state": "formalizing",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Identifying codes on the truncated trihexagonal lattice",
+          "problem": "On the infinite tiling by squares, hexagons and dodecagons, mark vertices so each vertex has a nonempty, unique set of marks among itself and its neighbors. How small can the density be without requiring periodicity?",
+          "result": "The lower bound improved to 43.03775938603428%, with upper bound 83/192. The argument combines local charge conservation and an infinite-lattice transfer.",
+          "remaining": "Numerical search has stopped; formalization concerns the proved lower bound, not an exact optimum.",
+          "verification": "Independent local certificate reproduction passed; full Lean and comparison checks acceptance is pending.",
+          "scope": "Graph-ball liminf; nonperiodic codes included."
+        },
+        "ru": {
+          "title": "Идентифицирующие коды на усечённой тригексагональной решётке",
+          "problem": "Рассмотрим бесконечную решётку из квадратов, шестиугольников и двенадцатиугольников. Нужно отметить вершины так, чтобы у каждой вершины был непустой и уникальный набор отметок среди неё самой и соседей. Как мала может быть плотность, если периодичность не требуется?",
+          "result": "Нижняя граница усилена до 43,03775938603428%, верхняя остаётся 83/192. Доказательство использует совместный учёт локальных зарядов и переход к бесконечной решётке.",
+          "remaining": "Численный поиск остановлен. Продолжается формализация именно доказанной нижней оценки, не точного минимума.",
+          "verification": "Независимая локальная проверка сертификата завершена; полная Lean and comparison checks-приёмка ещё впереди.",
+          "scope": "Liminf по шарам графа, включая непериодические коды."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "107803/250560",
+          "83/192"
+        ],
+        "before": [
+          "1056784581076844564808889/2455488000000000000000000",
+          "83/192"
+        ],
+        "current": [
+          "288502855693674088742826697/670348224000000000000000000",
+          "83/192"
+        ]
+      },
+      "article": "identifying-codes",
+      "topic": "truncated-trihexagonal-grid",
+      "pilot": {
+        "documented_from": "2026-11-29",
+        "stage_since": "2026-12-11",
+        "text": {
+          "ru": {
+            "prior": "Kawakami 1 декабря сообщил интервал [107803/250560, 83/192]. Верхняя конструкция воспроизведена независимо. В нашей статье от 29 ноября использовался интервал [3560438128069/8276688000000, 45/104].",
+            "contribution": "Нижняя граница усилена до 43,03775938603428%, верхняя остаётся 83/192. Доказательство использует совместный учёт локальных зарядов и переход к бесконечной решётке.",
+            "difficulty": "Точный минимум открыт; проводится формальная проверка полученной частичной теоремы.",
+            "verification": "Независимая локальная проверка сертификата завершена; полная Lean and comparison checks-приёмка ещё впереди.",
+            "scope": "Обычные идентифицирующие коды радиуса 1 на бесконечной решётке 4.6.12; нижняя предельная плотность по шарам графа, включая непериодические коды.",
+            "summary": "Нижняя граница усилена до 43,03775938603428%, верхняя остаётся 83/192. Доказательство использует совместный учёт локальных зарядов и переход к бесконечной решётке.",
+            "bottleneck": "Точный минимум открыт; проводится формальная проверка полученной частичной теоремы.",
+            "method": "Сначала исследовали точные ограничения на пересечениях соседних областей и получили нижнюю границу, превышающую оценку Kawakami. Верхняя конструкция 83/192 была воспроизведена отдельно.",
+            "method_steps": [
+              "Сначала исследовали точные ограничения на пересечениях соседних областей и получили нижнюю границу, превышающую оценку Kawakami. Верхняя конструкция 83/192 была воспроизведена отдельно.",
+              "Далее анализировали допустимые изменения известного кода: после удаления выбранных вершин необходимо восстановить все потерянные различия между окрестностями. Для некоторых бесконечных семейств изменений доказали, что уменьшить плотность таким способом нельзя.",
+              "Нижняя граница усилена до 43,03775938603428%, верхняя остаётся 83/192. Доказательство использует совместный учёт локальных зарядов и переход к бесконечной решётке."
+            ],
+            "method_titles": [
+              "Оценка на пересечениях",
+              "Допустимые изменения кода",
+              "Совместные условные минимумы"
+            ],
+            "publication_next": "Независимая локальная проверка сертификата завершена; полная Lean and comparison checks-приёмка ещё впереди."
+          },
+          "en": {
+            "prior": "Kawakami reported [107803/250560, 83/192] on 1 December. The upper construction was independently reproduced. Our 29 November paper used [3560438128069/8276688000000, 45/104].",
+            "contribution": "The lower bound improved to 43.03775938603428%, with upper bound 83/192. The argument combines local charge conservation and an infinite-lattice transfer.",
+            "difficulty": "The exact minimum remains open; formal verification of the partial theorem is underway.",
+            "verification": "Independent local certificate reproduction passed; full Lean and comparison checks acceptance is pending.",
+            "scope": "Ordinary radius-one identifying codes on the infinite 4.6.12 lattice, lower limiting graph-ball density, including aperiodic codes.",
+            "summary": "The lower bound improved to 43.03775938603428%, with upper bound 83/192. The argument combines local charge conservation and an infinite-lattice transfer.",
+            "bottleneck": "The exact minimum remains open; formal verification of the partial theorem is underway.",
+            "method": "We first analyzed exact constraints on overlapping regions and obtained a lower bound stronger than Kawakami's estimate. The upper construction 83/192 was independently reproduced.",
+            "method_steps": [
+              "We first analyzed exact constraints on overlapping regions and obtained a lower bound stronger than Kawakami's estimate. The upper construction 83/192 was independently reproduced.",
+              "We then studied admissible modifications of the known code: deleting selected vertices requires restoring every lost distinction between neighborhoods. For several infinite families of edits, we proved that density cannot be reduced in this way.",
+              "The lower bound improved to 43.03775938603428%, with upper bound 83/192. The argument combines local charge conservation and an infinite-lattice transfer."
+            ],
+            "method_titles": [
+              "Bounds on overlaps",
+              "Admissible code edits",
+              "Joint conditional minima"
+            ],
+            "publication_next": "Independent local certificate reproduction passed; full Lean and comparison checks acceptance is pending."
+          }
+        },
+        "literature": [
+          {
+            "label": "Kawakami — Zenodo 24712762",
+            "url": "https://doi.org/10.5281/zenodo.24712762"
+          }
+        ],
+        "comparisons": [
+          {
+            "label": {
+              "ru": "Внешние работы",
+              "en": "Prior work"
+            },
+            "before": [
+              "107803/250560",
+              "83/192"
+            ],
+            "after": [
+              "288502855693674088742826697/670348224000000000000000000",
+              "83/192"
+            ],
+            "ref": 0
+          },
+          {
+            "label": {
+              "ru": "Наша статья · 29.11",
+              "en": "Our paper · 29 Nov"
+            },
+            "before": [
+              "3560438128069/8276688000000",
+              "45/104"
+            ],
+            "after": [
+              "288502855693674088742826697/670348224000000000000000000",
+              "83/192"
+            ],
+            "ref": 0
+          }
+        ],
+        "timeline": [
+          {
+            "date": "2026-12-11",
+            "kind": "formalizing",
+            "title": {
+              "ru": "Научное обновление",
+              "en": "Research update"
+            },
+            "body": {
+              "ru": "Нижняя граница усилена до 43,03775938603428%, верхняя остаётся 83/192. Доказательство использует совместный учёт локальных зарядов и переход к бесконечной решётке.",
+              "en": "The lower bound improved to 43.03775938603428%, with upper bound 83/192. The argument combines local charge conservation and an infinite-lattice transfer."
+            },
+            "ref": 0
+          }
+        ],
+        "baseline_ref": 0,
+        "current_ref": 0,
+        "stage_ref": 0,
+        "trajectory": [
+          {
+            "label": {
+              "ru": "Плотность",
+              "en": "Density"
+            },
+            "steps": [
+              {
+                "kind": "external",
+                "label": {
+                  "ru": "Kawakami",
+                  "en": "Kawakami"
+                },
+                "date": "2026-12-01",
+                "value": [
+                  "107803/250560",
+                  "83/192"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "own",
+                "label": {
+                  "ru": "Наша статья",
+                  "en": "Our paper"
+                },
+                "date": "2026-11-29",
+                "value": [
+                  "3560438128069/8276688000000",
+                  "45/104"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "own",
+                "label": {
+                  "ru": "Наше усиление",
+                  "en": "Our improvement"
+                },
+                "date": "2026-12-07",
+                "value": [
+                  "3170092726227684444426667/7366464000000000000000000",
+                  "83/192"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "own",
+                "label": {
+                  "ru": "Наше последнее усиление",
+                  "en": "Our latest improvement"
+                },
+                "date": "2026-12-10",
+                "value": [
+                  "1056784581076844564808889/2455488000000000000000000",
+                  "83/192"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "latest",
+                "label": {
+                  "ru": "Новая нижняя оценка",
+                  "en": "New lower bound"
+                },
+                "date": "2026-12-11",
+                "value": [
+                  "288502855693674088742826697/670348224000000000000000000",
+                  "83/192"
+                ],
+                "ref": 0
+              }
+            ]
+          }
+        ]
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "en": "43.04–43.23%",
+          "ru": "43,04–43,23%"
+        },
+        "summary": {
+          "en": "A stronger unrestricted lower bound; a partial theorem is being verified.",
+          "ru": "Усилена нижняя граница для бесконечной решётки; точное значение ещё неизвестно."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "en": "The general original question remains open.",
+          "ru": "Общая исходная задача остаётся открытой."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Kawakami reported [107803/250560, 83/192] on 1 December. The upper construction was independently reproduced. Our 29 November paper used [3560438128069/8276688000000, 45/104].",
+          "ru": "Kawakami 1 декабря сообщил интервал [107803/250560, 83/192]. Верхняя конструкция воспроизведена независимо. В нашей статье от 29 ноября использовался интервал [3560438128069/8276688000000, 45/104]."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Каваками — 01.12.2026 / Kawakami — 1 Dec 2026",
+            "url": "https://doi.org/10.5281/zenodo.24712762"
+          }
+        ],
+        "baseline": {
+          "en": "Kawakami",
+          "ru": "Kawakami"
+        }
+      },
+      "release_delta": {
+        "baseline_version": "1.0.0",
+        "baseline_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+        "baseline_ref": 1,
+        "result_ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Рассмотрим бесконечную решётку из квадратов, шестиугольников и двенадцатиугольников. Нужно отметить вершины так, чтобы у каждой вершины был непустой и уникальный набор отметок среди неё самой и соседей. Как мала может быть плотность, если периодичность не требуется?",
+          "meaning": "По сравнению с прежней опубликованной оценкой мы усиливаем нижнюю границу; верхняя конструкция также уточнена в ходе исследований. Точный минимум пока неизвестен.",
+          "method": "Точные локальные бюджеты и общий учёт переносов дают сертификат нижняя оценка; переход от конечной области к бесконечной решётке выполнен аналитически, вычислительные зависимости перепроверены.",
+          "next": "Численный поиск остановлен. Продолжается формализация именно доказанной нижней оценки, не точного минимума."
+        },
+        "en": {
+          "question": "On the infinite tiling by squares, hexagons and dodecagons, mark vertices so each vertex has a nonempty, unique set of marks among itself and its neighbors. How small can the density be without requiring periodicity?",
+          "meaning": "The research improves the lower bound in our earlier paper and retains a tighter upper construction. The exact optimum remains unknown.",
+          "method": "Local budgets and conserved transfers give the the lower bound certificate; the finite-to-infinite bridge is analytic and computational dependencies were reproductioned.",
+          "next": "Numerical search has stopped; formalization concerns the proved lower bound, not an exact optimum."
+        },
+        "ref": 0,
+        "result_date": "2026-12-11"
+      },
+      "preparation": {
+        "stage": "lean",
+        "state": "active",
+        "ref": 0
+      },
+      "proof_outline": {
+        "ru": [
+          "Фиксируется точный исходный граф 4.6.12 и условие различения всех вершин по замкнутым окрестностям, без ограничения периодом.",
+          "Нижняя оценка строится через конечные локальные заряды и совместные переносы. Доказательство должно охватывать не только сохранённые низкие состояния, но и весь дополнительно допустимый домен.",
+          "Глобальный аргумент переносит локальную оценку на нижнюю предельную плотность графовых шаров с любым центром. Нижняя оценка воспроизведена вычислительно; полная независимая научная проверка не завершена.",
+          "Итог L≈43,0377593860%, U=83/192. В формализацию передано утверждение о нижней оценке, а не недоказанная точная плотность."
+        ],
+        "en": [
+          "Fix the original 4.6.12 graph and closed-neighborhood identification, without periodicity restriction.",
+          "The lower bound uses finite local charges and joint transfers; the argument must cover retained low states and the entire remaining admissible domain.",
+          "The global argument transfers the local bound to lower limiting density over graph balls at every center. The bound has been computationally reproductioned; full independent scientific review remains.",
+          "L≈43.0377593860%, U=83/192. The formalization target is the lower-bound theorem, not an unproved exact optimum."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "a14ffd6d339652a07bb85606ee8830c21a4b174f16cd13143e10dfee359b793e",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m07-truncated.md"
+        },
+        {
+          "label": "Published paper statements / Утверждения опубликованной статьи",
+          "sha256": "11f69e727265e75ff6d6ad89e7ed678a5ec43b5be4fbb456a65d320badc57b3a",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/a2ad83d234f328880885bc190789633c2f255726/docs/identifying-codes/statements.json"
+        }
+      ]
+    }
+  ]
+}

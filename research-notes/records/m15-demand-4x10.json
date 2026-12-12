@@ -1,0 +1,54 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m15-demand-4x10",
+  "seed_order": 53,
+  "revisions": [
+    {
+      "id": "m15-demand-4x10",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Integer domination on 4×10",
+          "problem": "Assign a nonnegative integer weight to each cell of an m×n rectangular grid. Its weight plus those of its side neighbors must total at least q. Find the minimum total weight for arbitrary dimensions and integers q≥3.",
+          "result": "γ(q)=⌈1268/131 · q⌉+[q mod 131∈R or q∈E], q≥3. R=4,7,10,13,16,19,20,22,23,25,26,32,35,38,41,42,47,48,50,51,54,60,63,66,67,69,72,75,76,78,79,82,85,91,94,97,100,103,107,110,113,116,119,122,123,125,126,128,129; E=-.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "γ(q)=⌈1268/131 · q⌉+[q mod 131∈R or q∈E], q≥3. R=4,7,10,13,16,19,20,22,23,25,26,32,35,38,41,42,47,48,50,51,54,60,63,66,67,69,72,75,76,78,79,82,85,91,94,97,100,103,107,110,113,116,119,122,123,125,126,128,129; E=-."
+        },
+        "ru": {
+          "title": "Целочисленное доминирование 4×10",
+          "problem": "На прямоугольной сетке m×n каждой клетке присваиваем неотрицательный целый вес. В каждой клетке сумма её веса и весов соседей по сторонам должна быть не меньше q. Какова минимальная сумма всех весов для разных размеров и целых q≥3?",
+          "result": "γ(q)=⌈1268/131 · q⌉+[q mod 131∈R или q∈E], q≥3. R=4,7,10,13,16,19,20,22,23,25,26,32,35,38,41,42,47,48,50,51,54,60,63,66,67,69,72,75,76,78,79,82,85,91,94,97,100,103,107,110,113,116,119,122,123,125,126,128,129; E=-.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "γ(q)=⌈1268/131 · q⌉+[q mod 131∈R или q∈E], q≥3. R=4,7,10,13,16,19,20,22,23,25,26,32,35,38,41,42,47,48,50,51,54,60,63,66,67,69,72,75,76,78,79,82,85,91,94,97,100,103,107,110,113,116,119,122,123,125,126,128,129; E=-."
+        }
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "⌈1268/131 · q⌉ + ε",
+          "ru": "⌈1268/131 · q⌉ + ε"
+        },
+        "summary": {
+          "en": "All integer demands q≥3; period 131; exact correction residues and exceptions below.",
+          "ru": "Все целые q≥3; период 131; точные остатки и исключения в подробностях."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m15-demand",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "521b8db80b0442759a3314509973af55fa219e21cacf913587cc28e5bf5c9628",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m15-demand.md"
+        }
+      ]
+    }
+  ]
+}

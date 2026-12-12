@@ -1,0 +1,54 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m14-affine-first",
+  "seed_order": 75,
+  "revisions": [
+    {
+      "id": "m14-affine-first",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "First exact affine family of tori",
+          "problem": "An m×n grid wraps horizontally and vertically. Minimize the selected vertices so every unselected vertex has a selected neighbor or two distinct selected vertices at exactly distance two. Determine the minimum for arbitrary dimensions.",
+          "result": "Exact on C₂ₐ×C₂ᵦ, b=a+4, every odd a≥3.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "Exact on C₂ₐ×C₂ᵦ, b=a+4, every odd a≥3."
+        },
+        "ru": {
+          "title": "Первое точное аффинное семейство торов",
+          "problem": "Сетка m×n замкнута по горизонтали и вертикали. Нужно выбрать минимум вершин так, чтобы любая невыбранная вершина имела выбранного соседа либо две разные выбранные вершины на расстоянии ровно два. Найти минимум для произвольных размеров.",
+          "result": "Точный минимум для C₂ₐ×C₂ᵦ, b=a+4, при всех нечётных a≥3.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "Точный минимум для C₂ₐ×C₂ᵦ, b=a+4, при всех нечётных a≥3."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "(a(a+4)+3)/2",
+          "ru": "(a(a+4)+3)/2"
+        },
+        "summary": {
+          "en": "Exact on C₂ₐ×C₂ᵦ, b=a+4, every odd a≥3.",
+          "ru": "Точный минимум для C₂ₐ×C₂ᵦ, b=a+4, при всех нечётных a≥3."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m14-torus",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "b9179c48d9f4df363cc3686c4cf49932eeb5f5e0e4b72c7ffdc3715efa0d03cd",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m14-torus.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m21-supremum",
+  "seed_order": 6,
+  "revisions": [
+    {
+      "id": "m21-supremum",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "bounds",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Maximum heft of residue-class partitions",
+          "problem": "Partition a finite integer interval into disjoint full residue classes with distinct moduli, each containing at least two integers. What is the supremum of the sum of reciprocal moduli over all such partitions and lengths? Is it attained on a finite interval?",
+          "result": "The global supremum Hsup is bounded above by 132862410801/122800000000; the separate Cmax upper bound is 81141768913112774033/75000000000000000000. Recent joint class exclusions retain these bounds.",
+          "remaining": "Matching lower and upper bounds and attainment remain unresolved.",
+          "verification": "Exact exclusion certificates checked; the full upper-bound Lean proof is incomplete.",
+          "scope": "Cmax and Hsup are different quantities."
+        },
+        "ru": {
+          "title": "Максимальный вес разбиений на классы остатков",
+          "problem": "Разобьём конечный отрезок целых чисел на непересекающиеся полные классы вычетов с различными модулями, каждый из которых содержит хотя бы два числа. Каков супремум суммы обратных модулей по всем таким разбиениям и всем длинам отрезка? Достигается ли он на конечном отрезке?",
+          "result": "Общая верхняя граница Hsup — 132862410801/122800000000; отдельная верхняя граница Cmax — 81141768913112774033/75000000000000000000. Последние совместные исключения сохраняют эти оценки.",
+          "remaining": "Нужны совпадающие нижняя и верхняя оценки и решение вопроса о достижимости.",
+          "verification": "Точные сертификаты исключения проверены; полное доказательство верхней границы в Lean не завершено.",
+          "scope": "Cmax и Hsup — разные величины."
+        }
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "en": "Hsup ≤ 1.082",
+          "ru": "Hsup ≤ 1,082"
+        },
+        "summary": {
+          "en": "The global upper bound is strengthened; the exact supremum and its attainment remain open.",
+          "ru": "Усилена общая верхняя граница; точный супремум и его достижение остаются открытыми."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "en": "The general original question remains open.",
+          "ru": "Общая исходная задача остаётся открытой."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "The exact supremum of heft belongs to the study of finite partitions into residue classes with distinct moduli. Here we develop universal upper bounds.",
+          "ru": "Вопрос о точном супремуме веса относится к исследованиям конечных разбиений на классы вычетов с различными модулями. Здесь развиваются общие верхние оценки."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Мейерсон, Пун и Симпсон (2009) / Myerson–Poon–Simpson (2009)",
+            "url": "https://doi.org/10.1016/j.disc.2009.02.002"
+          }
+        ]
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Разобьём конечный отрезок целых чисел на непересекающиеся полные классы вычетов с различными модулями, каждый из которых содержит хотя бы два числа. Каков супремум суммы обратных модулей по всем таким разбиениям и всем длинам отрезка? Достигается ли он на конечном отрезке?",
+          "meaning": "Получена общая верхняя оценка Hsup ≤132862410801/122800000000. Последние проверки исключают дополнительные семейства, но сам предел не изменился.",
+          "method": "Точные ценовые неравенства и совместные ограничения на покрытие точек и выбор модулей исключают недопустимые разбиения.",
+          "next": "Нужны совпадающие нижняя и верхняя оценки и решение вопроса о достижимости."
+        },
+        "en": {
+          "question": "Partition a finite integer interval into disjoint full residue classes with distinct moduli, each containing at least two integers. What is the supremum of the sum of reciprocal moduli over all such partitions and lengths? Is it attained on a finite interval?",
+          "meaning": "A universal upper bound Hsup ≤132862410801/122800000000 is established in the current author work. Later exclusions did not change the endpoint.",
+          "method": "Exact price inequalities and joint constraints on covering points and selecting moduli exclude infeasible partitions.",
+          "next": "Matching lower and upper bounds and attainment remain unresolved."
+        },
+        "ref": 0,
+        "result_date": "2026-12-10",
+        "date_kind": "finding"
+      },
+      "proof_outline": {
+        "ru": [
+          "Исходная задача охватывает все конечные точные разбиения на полные классы с различными модулями. Максимальная сумма обратных модулей может достигаться на исключительной конечной длине.",
+          "Для фиксированной длины остаточное разбиение выбирает по одному варианту каждого модуля и покрывает каждую активную точку ровно один раз. Совместные ограничения учитывают фактическое потребление точек, а не независимые минимумы.",
+          "Численные кандидаты на цены проверяются точными целочисленными неравенствами по буквальным вариантам; независимый просмотр исходных классов и обратная динамика проверяют ограниченные исключения.",
+          "Новая проверка не меняет общий предел 132862410801/122800000000. Предел для асимптотической задачи другой; точный супремум и достижимость остаются открытыми."
+        ],
+        "en": [
+          "The original question covers all finite exact partitions into full classes with distinct moduli. An exceptional finite length may attain the maximal reciprocal sum.",
+          "At fixed length, residual partitions choose one option per modulus and cover each active point exactly once. Joint inequalities account for actual point consumption, not independent minima.",
+          "Numerical price candidates are checked by exact integer inequalities over literal options; an independent class scan and reverse dynamic program verify scoped exclusions.",
+          "The new check leaves the overall upper bound 132862410801/122800000000 unchanged. The asymptotic bound is separate; exact supremum and attainment remain open."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "b75ffdc37b9d1575440adb39ad43a169cb4be2c62cdf7872b9f8346daaea53f3",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m21-supremum.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m16-level2",
+  "seed_order": 105,
+  "revisions": [
+    {
+      "id": "m16-level2",
+      "revision": 1,
+      "date": "2026-12-06",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Exact Sierpinski games at level two",
+          "problem": "Two players alternately select vertices of a Sierpiński graph, each move covering at least one previously uncovered vertex. One minimizes moves and the other maximizes them. Determine optimal lengths for ordinary domination (self and neighbors) and total domination (neighbors only), with either starting player.",
+          "result": "For every p≥3, both ordinary starts equal 2p−2 and both total starts equal 2p−1.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "For every p≥3, both ordinary starts equal 2p−2 and both total starts equal 2p−1."
+        },
+        "ru": {
+          "title": "Точные игры доминирования на графах Серпинского уровня 2",
+          "problem": "Два игрока по очереди выбирают вершины графа Серпинского, каждый ход должен покрывать хотя бы одну ещё не покрытую вершину. Один игрок стремится закончить игру быстрее, другой — затянуть её. Сколько ходов при оптимальной игре, если в обычном варианте вершина покрывает себя и соседей, а в полном — только соседей, и первым может ходить любой игрок?",
+          "result": "Для всех p≥3 обычная игра при обоих первых игроках равна 2p−2, полная — 2p−1.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "Для всех p≥3 обычная игра при обоих первых игроках равна 2p−2, полная — 2p−1."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "2p−2 / 2p−1",
+          "ru": "2p−2 / 2p−1"
+        },
+        "summary": {
+          "en": "For every p≥3, both ordinary starts equal 2p−2 and both total starts equal 2p−1.",
+          "ru": "Для всех p≥3 обычная игра при обоих первых игроках равна 2p−2, полная — 2p−1."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m16-games",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "285d0047f0bb6d75f1bc999bfa6c70c83649d4328bf77f4c4254a8d9f5058b4f",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m16-games.md"
+        }
+      ]
+    }
+  ]
+}

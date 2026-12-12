@@ -1,0 +1,276 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m15-rect2",
+  "seed_order": 84,
+  "revisions": [
+    {
+      "id": "m15-rect2",
+      "revision": 1,
+      "date": "2026-12-08",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Integer demand-two domination of all large rectangles",
+          "problem": "Assign nonnegative integer weights to a rectangular grid; every cell and its side-neighbors must receive total weight at least two. Minimize total weight.",
+          "result": "Let m be the shorter side and n the longer, both at least 11. Set U=⌊(2mn+2m+2n)/5⌋−I, where I=1 if both sides are 4 modulo 5 and 0 otherwise. The table gives exact values; a 20×20 square requires exactly 176 units of weight.",
+          "remaining": "The full stated domain is solved with computational reproduction; end-to-end formal verification is not yet accepted.",
+          "verification": "Author mathematical proof in the pinned source; independent scientific and full formal acceptance remain separate.",
+          "scope": "For 11≤m≤n, U=⌊(2mn+2m+2n)/5⌋−[m,n≡4 mod 5]. m=11: ⌊24n/5⌋+4−[n∈{14,15,17,19,20,24,25,29}]; m=12: ⌊26n/5⌋+4−[n=21]; m=13…17: U−[n∈Eₘ], E₁₃={13,15,18,20}, E₁₄={15,17,22}, E₁₅={15,20,21}, E₁₆={16,17,19}, E₁₇={17}; m≥18: U."
+        },
+        "ru": {
+          "title": "Точное целочисленное доминирование при спросе 2",
+          "problem": "На прямоугольной сетке ставим целые неотрицательные веса. В каждой клетке вместе с её соседями по стороне должно быть не меньше двух единиц веса. Сколько единиц нужно всего?",
+          "result": "Пусть m — меньшая сторона, n — большая, обе не менее 11. Обозначим U=⌊(2mn+2m+2n)/5⌋−I, где I=1, если обе стороны дают остаток 4 при делении на 5, иначе I=0. Точные значения приведены в таблице; квадрат 20×20 требует ровно 176 единиц веса.",
+          "remaining": "Полное решение указанной области получено и вычислительно перепроверено; сквозная формальная проверка ещё не принята.",
+          "verification": "Авторское математическое доказательство в зафиксированном источнике; независимая научная и полная формальная приёмка отдельно.",
+          "scope": "Для 11≤m≤n, U=⌊(2mn+2m+2n)/5⌋−[m,n≡4 mod 5]. m=11: ⌊24n/5⌋+4−[n∈{14,15,17,19,20,24,25,29}]; m=12: ⌊26n/5⌋+4−[n=21]; m=13…17: U−[n∈Eₘ], E₁₃={13,15,18,20}, E₁₄={15,17,22}, E₁₅={15,20,21}, E₁₆={16,17,19}, E₁₇={17}; m≥18: U."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "176 on 20×20",
+          "ru": "176 на 20×20"
+        },
+        "summary": {
+          "en": "Exact minimum weight for all rectangles with both sides ≥11; a 20×20 grid needs 176.",
+          "ru": "Точная формула минимального веса для всех прямоугольников со сторонами ≥11; на сетке 20×20 нужно 176."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "native_replay",
+        "children": [],
+        "formal": {
+          "en": "Complete original-domain mathematical proof with computational independent computational reproduction; end-to-end Lean not yet accepted.",
+          "ru": "Полное математическое решение исходной области с независимой вычислительной перепроверкой; сквозная Lean-приёмка отдельно."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Statement 14 of our published v2 paper proves the general lower bound ceil(q L(m,n)); at demand two it improves the earlier Hare fractional bound in the stated range. It does not give the exact optimum for every rectangle. The new result gives a matching construction and lower bound throughout the domain m,n≥11.",
+          "ru": "Утверждение 14 нашей опубликованной статьи v2 даёт общую нижнюю оценку ⌈qL(m,n)⌉ и усиливает прежнюю дробную оценку Hare при указанных размерах. Это ещё не точное значение для каждого прямоугольника. В новой работе построены достигающие минимумы конструкции и совпадающие нижние оценки для всей области m,n≥11."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Ли и Лю / Lee–Liu",
+            "url": "https://arxiv.org/abs/2502.00134"
+          }
+        ]
+      },
+      "article": "grid-domination-parameters",
+      "release_delta": {
+        "baseline_version": "v2",
+        "baseline_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+        "baseline_ref": 1,
+        "result_ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На прямоугольной сетке ставим целые неотрицательные веса. В каждой клетке вместе с её соседями по стороне должно быть не меньше двух единиц веса. Сколько единиц нужно всего?",
+          "meaning": "Предыдущая статья давала общие нижние оценки. Теперь для любого прямоугольника, обе стороны которого не меньше 11, получена точная формула, включая все исключения. Например, на 20×20 минимум 176.",
+          "method": "Периодические боковые и угловые конструкции дают верхнюю границу; точный учёт дефицита на границе и конечная проверка последних девяти прямоугольников дают совпадающую нижнюю.",
+          "next": "Полное решение указанной области получено и вычислительно перепроверено; сквозная формальная проверка ещё не принята."
+        },
+        "en": {
+          "question": "Assign nonnegative integer weights to a rectangular grid; every cell and its side-neighbors must receive total weight at least two. Minimize total weight.",
+          "meaning": "The earlier paper gave general lower bounds. We now have exact formulas for every rectangle with both sides at least 11, including all exceptions; e.g. 20×20 needs 176.",
+          "method": "Periodic side and corner constructions give the upper bound; exact boundary-deficit accounting and checking the final nine rectangles establish the matching lower bound.",
+          "next": "The full stated domain is solved with computational reproduction; end-to-end formal verification is not yet accepted."
+        },
+        "ref": 0,
+        "result_date": "2026-12-08"
+      },
+      "case_table": {
+        "caption": {
+          "en": "Exact minimum total weight at demand two",
+          "ru": "Точный минимум суммарного веса при спросе 2"
+        },
+        "columns": [
+          {
+            "en": "Shorter side m",
+            "ru": "Меньшая сторона m"
+          },
+          {
+            "en": "Minimum",
+            "ru": "Минимум"
+          },
+          {
+            "en": "Correction",
+            "ru": "Поправка"
+          }
+        ],
+        "rows": [
+          {
+            "cells": [
+              {
+                "en": "11",
+                "ru": "11"
+              },
+              {
+                "en": "⌊24n/5⌋+4",
+                "ru": "⌊24n/5⌋+4"
+              },
+              {
+                "en": "Subtract 1 for n ∈ {14,15,17,19,20,24,25,29}",
+                "ru": "Вычесть 1 при n ∈ {14,15,17,19,20,24,25,29}"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "12",
+                "ru": "12"
+              },
+              {
+                "en": "⌊26n/5⌋+4",
+                "ru": "⌊26n/5⌋+4"
+              },
+              {
+                "en": "Subtract 1 for n=21",
+                "ru": "Вычесть 1 при n=21"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "13",
+                "ru": "13"
+              },
+              {
+                "en": "U",
+                "ru": "U"
+              },
+              {
+                "en": "Subtract 1 for n ∈ {13,15,18,20}",
+                "ru": "Вычесть 1 при n ∈ {13,15,18,20}"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "14",
+                "ru": "14"
+              },
+              {
+                "en": "U",
+                "ru": "U"
+              },
+              {
+                "en": "Subtract 1 for n ∈ {15,17,22}",
+                "ru": "Вычесть 1 при n ∈ {15,17,22}"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "15",
+                "ru": "15"
+              },
+              {
+                "en": "U",
+                "ru": "U"
+              },
+              {
+                "en": "Subtract 1 for n ∈ {15,20,21}",
+                "ru": "Вычесть 1 при n ∈ {15,20,21}"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "16",
+                "ru": "16"
+              },
+              {
+                "en": "U",
+                "ru": "U"
+              },
+              {
+                "en": "Subtract 1 for n ∈ {16,17,19}",
+                "ru": "Вычесть 1 при n ∈ {16,17,19}"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "17",
+                "ru": "17"
+              },
+              {
+                "en": "U",
+                "ru": "U"
+              },
+              {
+                "en": "Subtract 1 for n=17",
+                "ru": "Вычесть 1 при n=17"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "≥18",
+                "ru": "≥18"
+              },
+              {
+                "en": "U",
+                "ru": "U"
+              },
+              {
+                "en": "None",
+                "ru": "Нет"
+              }
+            ],
+            "ref": 0
+          }
+        ]
+      },
+      "proof_outline": {
+        "ru": [
+          "Построения из 36 базовых прямоугольников, боковых и угловых продолжений на пять клеток дают достигаемую верхнюю оценку U для всех размеров ≥11.",
+          "Ширины 11 и 12 решаются точной рекурсией физического дефицита. Для ширин 13–17 используется совместный автомат границы и отдельные конечные исключения.",
+          "Для ширин ≥18 полная периодическая структура оставляет девять конечных прямоугольников. Проверяются все совместимые углы, полосы и заполнения общего ядра. 116 последних строк и 17 условных угловых задач исключены независимыми точными минимумами.",
+          "Таким образом, меньший вес невозможен в каждом оставшемся случае, а конструкции достигают заявленных формул. Например, на 20×20 точный минимум 176; стороны <11 и спрос ≥3 не входят в теорему."
+        ],
+        "en": [
+          "Constructions from 36 base rectangles with five-step side and corner extensions give attainable U for all dimensions ≥11.",
+          "Widths 11 and 12 use an exact physical-deficit recurrence. Widths 13–17 use a coupled boundary automaton and finite exceptions.",
+          "For widths ≥18 the full periodic structure leaves nine finite rectangles. Exhaust compatible corners, strips and common-core fills. Independent exact minima exclude the final 116 rows and 17 conditional corner tasks.",
+          "Smaller weights are impossible throughout the remaining cases, and constructions attain the formulas. For 20×20 the optimum is 176; dimensions <11 and demands ≥3 are outside this theorem."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "dfe09126eefd07dc896e8b725f55105c9550fd9cd7b8d3f92b94edb762f60e11",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m15-rect2.md"
+        },
+        {
+          "label": "Published paper statements / Утверждения опубликованной статьи",
+          "sha256": "cd1ef53a695935b87eefb2805df7eb1eecbb0fd1f615a7c0ea0d93ed950aaf4e",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/a2ad83d234f328880885bc190789633c2f255726/docs/grid-domination-parameters/statements.json"
+        }
+      ]
+    }
+  ]
+}

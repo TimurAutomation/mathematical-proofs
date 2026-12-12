@@ -1,0 +1,198 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m20-integer",
+  "seed_order": 7,
+  "revisions": [
+    {
+      "id": "m20-integer",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Integer semimagic matrices",
+          "problem": "An integer 4×4 matrix has a common row and column sum. Among matrices requiring ten distinct permutation matrices in a decomposition, minimize the largest absolute entry.",
+          "result": "A checked construction has H=48. For H≤47, all integer lifts of 16 selected cyclic donors were excluded; none of 46,589 range-compatible translations yielded a witness. In a separate finite classification 4,630 of 5,752 original pairs are excluded by primary or transported arguments, with 1,122 remaining.",
+          "remaining": "Exclude H≤47 throughout the original class or find a smaller example.",
+          "verification": "Donor lifts were independently reproductioned; 1,689 exclusions in the classification have independent direct reproduction. Full H≤47 exclusion is not established.",
+          "scope": "Integer 4×4, support 10."
+        },
+        "ru": {
+          "title": "Целочисленные полумагические матрицы",
+          "problem": "Целочисленная матрица 4×4 имеет одинаковые суммы всех строк и столбцов. Среди матриц, для разложения которых необходимо десять различных матриц перестановок, требуется найти минимально возможный максимальный модуль элемента.",
+          "result": "Известна проверенная конструкция с H=48. Для H≤47 исключены все целочисленные подъёмы 16 выбранных циклических доноров; 46 589 допустимых по диапазону сдвигов не дали решения. В отдельной конечной классификации исключены 4630 из 5752 исходных пар (основное доказательство или перенос), 1122 остаются.",
+          "remaining": "Доказать невозможность H≤47 во всём исходном классе либо найти меньший пример.",
+          "verification": "Донорские подъёмы независимо перепроверены; для классификации 1689 исключений имеют независимое прямое воспроизведение. Полное исключение H≤47 не доказано.",
+          "scope": "Целочисленные 4×4, поддержка 10."
+        }
+      },
+      "case_table": {
+        "caption": {
+          "en": "Finite exclusion of H≤47 — not proof completion",
+          "ru": "Конечное исключение H≤47 — не процент доказательства"
+        },
+        "columns": [
+          {
+            "en": "Scope",
+            "ru": "Область"
+          },
+          {
+            "en": "Count",
+            "ru": "Количество"
+          },
+          {
+            "en": "Interpretation",
+            "ru": "Значение"
+          }
+        ],
+        "rows": [
+          {
+            "cells": [
+              {
+                "en": "All original pairs",
+                "ru": "Все исходные пары"
+              },
+              {
+                "en": "5752",
+                "ru": "5752"
+              },
+              {
+                "en": "Finite classification",
+                "ru": "Конечная классификация"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "Primary or transported exclusions",
+                "ru": "Исключено основным доказательством или переносом"
+              },
+              {
+                "en": "4630",
+                "ru": "4630"
+              },
+              {
+                "en": "Scoped exclusions",
+                "ru": "Ограниченные исключения"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "Independent direct reproduction",
+                "ru": "Независимое прямое воспроизведение"
+              },
+              {
+                "en": "1689",
+                "ru": "1689"
+              },
+              {
+                "en": "Subset of exclusions",
+                "ru": "Подмножество исключённых"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "Remaining pairs",
+                "ru": "Оставшиеся пары"
+              },
+              {
+                "en": "1122",
+                "ru": "1122"
+              },
+              {
+                "en": "Unresolved",
+                "ru": "Не решены"
+              }
+            ],
+            "ref": 0
+          }
+        ]
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "en": "H ≤ 48",
+          "ru": "H ≤ 48"
+        },
+        "summary": {
+          "en": "A checked construction and exact exclusions in selected bounded classes; H≤47 is not globally excluded.",
+          "ru": "Проверена конструкция с H=48 и исключены отдельные классы при H≤47; общий минимум открыт."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "en": "The general original question remains open.",
+          "ru": "Общая исходная задача остаётся открытой."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "This continues our work on minimal permutation-matrix support, extending from F₃ to other fields, groups and integers, or to the classification of extremizers.",
+          "ru": "Продолжение нашей работы о минимальном числе перестановочных матриц в разложении. От поля F₃ переходим к новым полям, группам и целочисленным коэффициентам либо к классификации достигающих матриц."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Leep–Myerson (1999)",
+            "url": "https://doi.org/10.2307/2589146"
+          }
+        ]
+      },
+      "article": "myerson",
+      "reader_brief": {
+        "ru": {
+          "question": "Целочисленная матрица 4×4 имеет одинаковые суммы всех строк и столбцов. Среди матриц, для разложения которых необходимо десять различных матриц перестановок, требуется найти минимально возможный максимальный модуль элемента.",
+          "meaning": "Известна конструкция с H=48. Для H≤47 исключены целые семейства подъёмов, но не весь класс матриц.",
+          "method": "Целочисленные условия на разложения и исчерпывающие проверки выбранных донорских семейств.",
+          "next": "Доказать невозможность H≤47 во всём исходном классе либо найти меньший пример."
+        },
+        "en": {
+          "question": "An integer 4×4 matrix has a common row and column sum. Among matrices requiring ten distinct permutation matrices in a decomposition, minimize the largest absolute entry.",
+          "meaning": "A construction with H=48 is known; families of lifts with H≤47 have been excluded, not every possible matrix.",
+          "method": "Integer constraints on decompositions and exact exhaustion of selected donor families.",
+          "next": "Exclude H≤47 throughout the original class or find a smaller example."
+        },
+        "ref": 0,
+        "result_date": "2026-12-10",
+        "date_kind": "finding"
+      },
+      "proof_outline": {
+        "ru": [
+          "Для целочисленной полумагической матрицы 4×4 необходимость десяти перестановок проверяется ненулевыми значениями всех 7813 нормалей. Высота H — максимальный модуль элемента.",
+          "Чтобы найти пример H≤47, рассматриваются все сюръективные проекции 16 выбранных конечных групп в их максимальную циклическую компоненту, затем все целые подъёмы с нужными суммами строк и столбцов.",
+          "Получены 704 проекции, 31 214 целых форм и 46 589 допустимых по диапазону сдвигов. Независимый алгоритм непосредственно проверяет все нормали; каждый такой кандидат исключён.",
+          "Проверенный пример H=48 сохраняется. Отсутствие H≤47 в этих семействах не исключает все целые матрицы; точный минимум высоты открыт."
+        ],
+        "en": [
+          "For an integer semi-magic 4×4 matrix, necessity of ten permutations is tested by nonzero values of all 7,813 normals. Height H is the maximum absolute entry.",
+          "To seek H≤47, enumerate all surjective projections of 16 chosen finite groups onto their maximal cyclic component, then all integer lifts with correct line sums.",
+          "There are 704 projections, 31,214 integer shapes and 46,589 range-compatible translations. Independent direct evaluation of all normals excludes every candidate.",
+          "The verified H=48 witness remains. Failure of these families does not exclude every integer matrix; exact minimum height is open."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "012731834c2698a827f4dad9c3d614e6a2973a66d716fe82d7c2c7e98209ab6d",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-integer.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "schema": "portal-publication/v1",
+  "slug": "recursive-perforated-graphs",
+  "order": 3,
+  "catalogue_order": 1,
+  "config": {
+    "w": "recursive-perforated-graphs",
+    "repo": "recursive-perforated-graphs",
+    "first": "2026-12-09",
+    "public": "2026-12-09",
+    "rev": "2026-12-10",
+    "version": "v1.1",
+    "tag": "v1.1",
+    "ref": "06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+    "reader": "README.md",
+    "pdfs": {
+      "Article.en.pdf": "Article.en.pdf"
+    },
+    "english_only": true,
+    "languages": [
+      "en"
+    ],
+    "statement_count": 2,
+    "reference_count": 6,
+    "msc": [
+      "05C69",
+      "05C70",
+      "05C85"
+    ],
+    "manuscript_source": "Article.en.tex",
+    "discipline": "Graph theory · Domination",
+    "summary": "Exact fixed-corner matching for arbitrary perforated grid masks and all-level domination of finite Menger voxel graphs.",
+    "evidence_text": "The two formal Lean proof targets were independently reproduced from the exact publication archive on Linux. Both included positive Comparator exports were accepted by NanoDa and the default Lean kernel. The finite certificates corroborate the analytic arguments; formal verification is not independent human peer review.",
+    "evidence_docs": [
+      [
+        "REPRODUCIBILITY.md",
+        "Reproduction instructions"
+      ],
+      [
+        "FinalHall.lean",
+        "Fixed-corner matching proof"
+      ],
+      [
+        "SolutionMenger.lean",
+        "All-level Menger proof"
+      ]
+    ],
+    "related": [
+      [
+        "https://doi.org/10.1112/jlms/s1-10.37.26",
+        "Hall (1935)"
+      ],
+      [
+        "https://doi.org/10.5281/zenodo.24794960",
+        "Domination and Enumeration in Perforated Block Grids"
+      ],
+      [
+        "https://oeis.org/A306244",
+        "OEIS A306244"
+      ]
+    ],
+    "related_text": "Hall's matching theorem and the preceding perforated-grid study provide context for the first result. The finite sequence prefix in OEIS A306244 is prior evidence for the Menger result, not an all-level proof. No priority claim is made.",
+    "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
+    "rights_text": "Original manuscript: CC BY 4.0; original software and Lean source: Apache-2.0, to the extent rights are held. Third-party terms are retained.",
+    "change_text": "Corrected public formal identifiers, regenerated proof exports and added portable positive and negative verification controls. The mathematical statements and proofs are unchanged.",
+    "pdf_note": "The English PDF contains the full mathematical proofs. This English statement reader is not a separate publication.",
+    "history": [
+      [
+        "v1",
+        "2026-12-09",
+        "v1"
+      ],
+      [
+        "v1.1",
+        "2026-12-10",
+        "v1.1"
+      ]
+    ],
+    "historical_sources": {
+      "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371": [
+        "ChallengeHall.lean",
+        "ChallengeMenger.lean",
+        "CITATION.cff",
+        "FinalHall.lean",
+        "LICENSE",
+        "LICENSING.md",
+        "REPRODUCIBILITY.md",
+        "SolutionMenger.lean",
+        "THIRD-PARTY-NOTICES.md",
+        "licenses/CC-BY-4.0.txt",
+        "certificates/hall/junction-hall-independent.json",
+        "certificates/menger/menger-exact-all-level.json"
+      ]
+    },
+    "doi": "10.5281/zenodo.25027697"
+  },
+  "catalogue": {
+    "id": "recursive-perforated-graphs",
+    "repository": "https://github.com/TimurAutomation/recursive-perforated-graphs",
+    "release": "v1.1",
+    "doi": "10.5281/zenodo.25027697",
+    "landing_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+    "current_publication": {
+      "version": "v1.1",
+      "release_tag": "v1.1",
+      "release_url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1.1",
+      "source_commit": "06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+      "doi": "10.5281/zenodo.25027697",
+      "doi_status": "registered_findable",
+      "release_status": "prerelease",
+      "first_manuscript_date": "2026-12-09",
+      "first_public_article_date": "2026-12-09",
+      "revision_date": "2026-12-10",
+      "publication_status": "github_and_zenodo_public",
+      "landing_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+      "peer_review_status": "independent_peer_review_not_established",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 77750,
+          "sha256": "705ebb9a1c9803b1516a8e8e5a9cc7dddebcd674816eed04f6febcd64586ee76",
+          "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1.1/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 20518,
+          "sha256": "87e3a9e713ac0ef53ec855481099406d1934e2710345e37d5a2737847f79af1c",
+          "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1.1/Article.en.tex"
+        },
+        {
+          "name": "Recursive-Perforated-Graphs-Source-v1.1.zip",
+          "size": 32242820,
+          "sha256": "45a7df72fe5d89c229fcaa60a247c065de5069eadf5074a0c984a0f60addef66",
+          "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1.1/Recursive-Perforated-Graphs-Source-v1.1.zip"
+        }
+      ],
+      "landing_status": "local_candidate_not_deployed",
+      "release_published_at": "2026-12-10T01:31:07Z",
+      "archive_status": "public",
+      "source_archive_sha256": "45a7df72fe5d89c229fcaa60a247c065de5069eadf5074a0c984a0f60addef66",
+      "source_archive_name": "Recursive-Perforated-Graphs-Source-v1.1.zip",
+      "doi_registered_utc": "2026-12-10T08:00:15.000Z",
+      "concept_doi": "10.5281/zenodo.25009800",
+      "doi_url": "https://doi.org/10.5281/zenodo.25027697"
+    },
+    "historical_catalogue_record": {
+      "initial_release": true,
+      "release_scope": "Initial GitHub release and registered Zenodo version; exact article and proof archive."
+    },
+    "previous_publications": [
+      {
+        "version": "v1",
+        "release_tag": "v1",
+        "release_url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1",
+        "source_commit": "67a1c3b8cd666ec03f9ea2edaa9e70fd34d15371",
+        "doi": "10.5281/zenodo.25009801",
+        "doi_status": "registered_findable",
+        "release_status": "prerelease",
+        "first_manuscript_date": "2026-12-09",
+        "first_public_article_date": "2026-12-09",
+        "revision_date": "2026-12-09",
+        "publication_status": "github_and_zenodo_public",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/recursive-perforated-graphs/",
+        "peer_review_status": "independent_peer_review_not_established",
+        "assets": [
+          {
+            "name": "Article.en.pdf",
+            "size": 77668,
+            "sha256": "6ac1fc0523ffc8211299b2f96aaa55fd1ae9bb609821df32227432ff3251f817",
+            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.pdf"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 20516,
+            "sha256": "f402be2eb1043c4de9b84beaa51eaa408df15ea8d006634e80b7abf6d71e0d7c",
+            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.tex"
+          },
+          {
+            "name": "Recursive-Perforated-Graphs-Source-v1.zip",
+            "size": 13068201,
+            "sha256": "35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
+            "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Recursive-Perforated-Graphs-Source-v1.zip"
+          }
+        ],
+        "landing_status": "local_candidate_not_deployed",
+        "release_published_at": "2026-12-09T19:59:49Z",
+        "doi_registered_utc": "2026-12-09T20:59:57.000Z",
+        "concept_doi": "10.5281/zenodo.25009800",
+        "doi_url": "https://doi.org/10.5281/zenodo.25009801",
+        "archive_status": "public",
+        "source_archive_sha256": "35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
+        "source_archive_name": "Recursive-Perforated-Graphs-Source-v1.zip"
+      }
+    ]
+  },
+  "history": [
+    {
+      "tag": "v1.1",
+      "published_at": "2026-12-10T01:31:07Z",
+      "prerelease": true,
+      "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1.1",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 77750,
+          "digest": "sha256:705ebb9a1c9803b1516a8e8e5a9cc7dddebcd674816eed04f6febcd64586ee76",
+          "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1.1/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 20518,
+          "digest": "sha256:87e3a9e713ac0ef53ec855481099406d1934e2710345e37d5a2737847f79af1c",
+          "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1.1/Article.en.tex"
+        },
+        {
+          "name": "Recursive-Perforated-Graphs-Source-v1.1.zip",
+          "size": 32242820,
+          "digest": "sha256:45a7df72fe5d89c229fcaa60a247c065de5069eadf5074a0c984a0f60addef66",
+          "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1.1/Recursive-Perforated-Graphs-Source-v1.1.zip"
+        }
+      ]
+    },
+    {
+      "tag": "v1",
+      "published_at": "2026-12-09T19:59:49Z",
+      "prerelease": true,
+      "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 77668,
+          "digest": "sha256:6ac1fc0523ffc8211299b2f96aaa55fd1ae9bb609821df32227432ff3251f817",
+          "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 20516,
+          "digest": "sha256:f402be2eb1043c4de9b84beaa51eaa408df15ea8d006634e80b7abf6d71e0d7c",
+          "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Article.en.tex"
+        },
+        {
+          "name": "Recursive-Perforated-Graphs-Source-v1.zip",
+          "size": 13068201,
+          "digest": "sha256:35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
+          "url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/download/v1/Recursive-Perforated-Graphs-Source-v1.zip"
+        }
+      ],
+      "registration": {
+        "doi": "10.5281/zenodo.25009801",
+        "concept_doi": "10.5281/zenodo.25009800",
+        "state": "findable",
+        "registered_utc": "2026-12-09T20:59:57.000Z",
+        "version": "v1",
+        "title": "Domination in Perforated and Recursive Graphs",
+        "release_url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1",
+        "doi_url": "https://doi.org/10.5281/zenodo.25009801",
+        "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25009801",
+        "archive_api": "https://zenodo.org/api/records/25009801",
+        "assets": [
+          {
+            "name": "Article.en.pdf",
+            "size": 77668,
+            "sha256": "6ac1fc0523ffc8211299b2f96aaa55fd1ae9bb609821df32227432ff3251f817",
+            "zenodo_checksum": "md5:50d4756b245e533837c9acd0d8fc8c7e"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 20516,
+            "sha256": "f402be2eb1043c4de9b84beaa51eaa408df15ea8d006634e80b7abf6d71e0d7c",
+            "zenodo_checksum": "md5:052678f851cba0a482799299ba750954"
+          },
+          {
+            "name": "Recursive-Perforated-Graphs-Source-v1.zip",
+            "size": 13068201,
+            "sha256": "35ccd9bfca027cc2a8a5661cc25b857142e15253b22acceae4a6791de251adf7",
+            "zenodo_checksum": "md5:1632e51ba6453507df7c2f5643b34601"
+          }
+        ]
+      }
+    }
+  ],
+  "registration": {
+    "doi": "10.5281/zenodo.25027697",
+    "concept_doi": "10.5281/zenodo.25009800",
+    "state": "findable",
+    "registered_utc": "2026-12-10T08:00:15.000Z",
+    "version": "v1.1",
+    "title": "Domination in Perforated and Recursive Graphs",
+    "release_url": "https://github.com/TimurAutomation/recursive-perforated-graphs/releases/tag/v1.1",
+    "doi_url": "https://doi.org/10.5281/zenodo.25027697",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25027697",
+    "archive_api": "https://zenodo.org/api/records/25027697",
+    "assets": [
+      {
+        "name": "Article.en.pdf",
+        "size": 77750,
+        "sha256": "705ebb9a1c9803b1516a8e8e5a9cc7dddebcd674816eed04f6febcd64586ee76",
+        "zenodo_checksum": "md5:8d422410cfcd1d5f8f99074c8c94d11a"
+      },
+      {
+        "name": "Article.en.tex",
+        "size": 20518,
+        "sha256": "87e3a9e713ac0ef53ec855481099406d1934e2710345e37d5a2737847f79af1c",
+        "zenodo_checksum": "md5:912d8ca014f089bd23b4e22bc5063336"
+      },
+      {
+        "name": "Recursive-Perforated-Graphs-Source-v1.1.zip",
+        "size": 32242820,
+        "sha256": "45a7df72fe5d89c229fcaa60a247c065de5069eadf5074a0c984a0f60addef66",
+        "zenodo_checksum": "md5:e4d7a306d98815e01d78464c8d54ae9a"
+      }
+    ]
+  },
+  "status": {
+    "tag": "v1.1",
+    "version": "v1.1",
+    "verification": "lean",
+    "development": "verified_scope",
+    "basis": "Exact current GitHub release with accepted independent clean build and portable Comparator controls.",
+    "publication_profile": "SHORT"
+  },
+  "topics": [
+    {
+      "slug": "fixed-corner-matching",
+      "results": [
+        1
+      ],
+      "title": "Fixed-corner matching in perforated grids",
+      "context": "The problem is to characterize optimal domination extensions once the selected corners are fixed. The proof uses directed implications, forced closures and a bipartite reachability graph; Hall matching accounts for the remaining optimal cost. Global minimization still ranges over corner labels.",
+      "source_commit": "06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+      "source_tag": "v1.1",
+      "statement_hashes": [
+        "1765e6444f9ac8410a6e8740a931ddde95dd9ed2f0de6c936c79f4da2afc3c86"
+      ]
+    },
+    {
+      "slug": "menger-domination",
+      "results": [
+        2
+      ],
+      "title": "Exact domination of finite Menger graphs",
+      "context": "The graph retains ternary voxels with at most one middle digit at each position and uses face adjacency. A parity-based independent construction and a weighted local packing argument give matching bounds at every level, including the separate first-level case.",
+      "source_commit": "06e0ea1477f7eef1bb0d47ef8469d54154e9faee",
+      "source_tag": "v1.1",
+      "statement_hashes": [
+        "49cf90a8dc3066a058a8af381e94a00378112a446f838086eec2f8377e6c2f7d"
+      ]
+    }
+  ]
+}

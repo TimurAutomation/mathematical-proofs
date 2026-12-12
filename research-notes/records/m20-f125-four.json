@@ -1,0 +1,54 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m20-f125-four",
+  "seed_order": 102,
+  "revisions": [
+    {
+      "id": "m20-f125-four",
+      "revision": 1,
+      "date": "2026-12-07",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Exact support over F₁₂₅ at order four",
+          "problem": "Consider 4×4 matrices over a finite abelian group with a common row and column sum. Decompose them into permutation matrices with group coefficients. For which groups are ten distinct permutations necessary in the worst case, and for which are fewer sufficient?",
+          "result": "The maximum over F₁₂₅ at order four equals 9; the same additive-group result holds for C₅³. The F₂₅ upper bound is 9.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "The maximum over F₁₂₅ at order four equals 9; the same additive-group result holds for C₅³. The F₂₅ upper bound is 9."
+        },
+        "ru": {
+          "title": "Точный максимум над F₁₂₅ при порядке 4",
+          "problem": "Рассмотрим матрицы 4×4 с элементами конечной абелевой группы и одинаковой суммой всех строк и столбцов. Разрешено складывать матрицы перестановок с групповыми коэффициентами. Для каких групп в худшем случае необходимы десять различных перестановок, а для каких достаточно меньшего числа?",
+          "result": "Максимум над F₁₂₅ при порядке 4 равен 9; эквивалентный результат для аддитивной группы C₅³. Верхняя граница для F₂₅ — 9.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "Максимум над F₁₂₅ при порядке 4 равен 9; эквивалентный результат для аддитивной группы C₅³. Верхняя граница для F₂₅ — 9."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "9",
+          "ru": "9"
+        },
+        "summary": {
+          "en": "The maximum over F₁₂₅ at order four equals 9; the same additive-group result holds for C₅³. The F₂₅ upper bound is 9.",
+          "ru": "Максимум над F₁₂₅ при порядке 4 равен 9; эквивалентный результат для аддитивной группы C₅³. Верхняя граница для F₂₅ — 9."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m20-groups",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "9705129e9bd9b62dc1d2a2ea097e8600f23117561b0a8bcff238e3f45f824aa5",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-groups.md"
+        }
+      ]
+    }
+  ]
+}

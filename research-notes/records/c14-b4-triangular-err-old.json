@@ -1,0 +1,131 @@
+{
+  "schema": "portal-research/v1",
+  "id": "c14-b4-triangular-err-old",
+  "seed_order": 120,
+  "revisions": [
+    {
+      "id": "c14-b4-triangular-err-old",
+      "revision": 1,
+      "date": "2026-12-05",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Error-correcting open-locating domination on the triangular lattice",
+          "problem": "On the infinite triangular grid each detector observes its six neighbors, not itself. Locate a target despite one erroneous report, whether missing or false. What is the minimum density?",
+          "result": "The exact unrestricted minimum is 4/7.",
+          "remaining": "The formal package is verified; manuscript preparation has not been confirmed.",
+          "verification": "Computer-assisted proof: the lower bound was independently reproductioned and the attaining construction was checked against the original condition.",
+          "scope": "At least three detections and three symmetric-difference witnesses.",
+          "method_steps": [
+            "Triple coverage and separation",
+            "Share compensation on the triangular lattice",
+            "Attaining pattern: 4 of 7 classes"
+          ]
+        },
+        "ru": {
+          "title": "Исправление ошибок в открытых локализующих множествах треугольной решётки",
+          "problem": "На бесконечной треугольной решётке каждый детектор наблюдает шесть соседей, но не себя. Требуется определять положение цели даже при одном ошибочном сообщении: пропуске или ложном сигнале. Какова минимальная плотность детекторов?",
+          "result": "Точный минимум без ограничений на периодичность — 4/7.",
+          "remaining": "Формальный пакет Lean and comparison checks проверен; оформление статьи не подтверждено.",
+          "verification": "Точное вычислительное доказательство: нижняя оценка проверена независимо, достигающая конструкция проверена на исходном условии.",
+          "scope": "Не менее трёх детекторов и трёх различающих элементов.",
+          "method_steps": [
+            "Тройное покрытие и различение",
+            "Компенсация долей на треугольной решётке",
+            "Достигающая конструкция: 4 из 7 классов"
+          ]
+        }
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "4/7 · 57.14%",
+          "ru": "4/7 · 57,14%"
+        },
+        "summary": {
+          "en": "At least three detections and three symmetric-difference witnesses.",
+          "ru": "Не менее трёх детекторов и трёх различающих элементов."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "accepted_package",
+        "children": [],
+        "formal": {
+          "en": "Protected package FULL_VERIFICATION_PASS recorded.",
+          "ru": "Зафиксирован FULL_VERIFICATION_PASS пакета."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "6/11",
+          "4/7"
+        ],
+        "current": [
+          "4/7",
+          "4/7"
+        ]
+      },
+      "editorial": {
+        "background": {
+          "en": "Jean and Seo established bounds 6/11 and 4/7. We proved the upper bound is optimal.",
+          "ru": "В работе Jean и Seo установлены границы 6/11 и 4/7. Мы доказали, что верхняя граница достигает минимума."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Jean & Seo",
+            "url": "https://doi.org/10.61091/cn235-03"
+          }
+        ],
+        "baseline": {
+          "en": "Jean & Seo",
+          "ru": "Jean и Seo"
+        }
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной треугольной решётке каждый детектор наблюдает шесть соседей, но не себя. Требуется определять положение цели даже при одном ошибочном сообщении: пропуске или ложном сигнале. Какова минимальная плотность детекторов?",
+          "meaning": "Точный минимум 4/7 вместо прежнего интервала Jean и Seo [6/11,4/7].",
+          "method": "Локальная компенсация долей и достигающая конструкция четырёх из семи классов.",
+          "next": "Формальный пакет Lean and comparison checks проверен; оформление статьи не подтверждено."
+        },
+        "en": {
+          "question": "On the infinite triangular grid each detector observes its six neighbors, not itself. Locate a target despite one erroneous report, whether missing or false. What is the minimum density?",
+          "meaning": "The minimum is 4/7, closing Jean and Seo’s interval [6/11,4/7].",
+          "method": "Local share compensation and an attaining four-of-seven-class construction.",
+          "next": "The formal package is verified; manuscript preparation has not been confirmed."
+        },
+        "ref": 0,
+        "result_date": "2026-12-05"
+      },
+      "proof_outline": {
+        "ru": [
+          "Для исправления одной ошибки сигнатуры открытых соседей должны содержать минимум три детектора и отличаться минимум в трёх позициях.",
+          "Каждая цель распределяет единицу между своими детекторами. Точная таблица переносов между перекрывающимися окрестностями меняет локальные доли, но не глобальную сумму.",
+          "Независимая проверка 64 367 допустимых масок и 107 520 обратных переносов даёт исправленный заряд не ниже −14 700 000 при масштабе 8 400 000. Отсюда плотность ≥4/7.",
+          "Схема (x−2y) mod 7 в {0,1,2,4} проходит исходные проверки покрытия и различения всех семи типов целей. Нижняя и верхняя оценки равны."
+        ],
+        "en": [
+          "Correcting one error requires open signatures of size at least three and symmetric differences of size at least three.",
+          "Each target distributes one unit among detectors. Exact overlap transfers modify local shares without changing their global sum.",
+          "Independent checks of 64,367 admitted masks and 107,520 reverse transfers give charge at least −14,700,000 at scale 8,400,000, hence density ≥4/7.",
+          "Select (x−2y) mod 7 in {0,1,2,4}. Literal coverage and separation for all seven target types establish the matching upper bound."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "40cc822ef9a70e4f93057bbc2f5cf6f05e434f976ebb3a16479662761290ef28",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/c14-b4-triangular-err-old.md"
+        }
+      ]
+    }
+  ]
+}

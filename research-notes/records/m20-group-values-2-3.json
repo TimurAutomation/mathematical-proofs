@@ -1,0 +1,241 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m20-group-values-2-3",
+  "seed_order": 15,
+  "revisions": [
+    {
+      "id": "m20-group-values-2-3",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Exact group values, order four · rank 2 (3)",
+          "problem": "Consider 4×4 matrices over a finite abelian group with a common row and column sum. Decompose them into permutation matrices with group coefficients. For which groups are ten distinct permutations necessary in the worst case, and for which are fewer sufficient?",
+          "result": "13 exact cases from the pinned r29 join; group-specific values below.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "Matrix order four; finite abelian groups listed in the table only."
+        },
+        "ru": {
+          "title": "Точные значения для групп, порядок 4 · ранг 2 (3)",
+          "problem": "Рассмотрим матрицы 4×4 с элементами конечной абелевой группы и одинаковой суммой всех строк и столбцов. Разрешено складывать матрицы перестановок с групповыми коэффициентами. Для каких групп в худшем случае необходимы десять различных перестановок, а для каких достаточно меньшего числа?",
+          "result": "Точные значения для 13 типов из реестра r29; таблица ниже.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "Порядок матриц 4; только конечные абелевы группы, указанные в таблице."
+        }
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "13 cases",
+          "ru": "13 случаев"
+        },
+        "summary": {
+          "en": "13 exact cases from the pinned r29 join; group-specific values below.",
+          "ru": "Точные значения для 13 типов из реестра r29; таблица ниже."
+        },
+        "ref": 0
+      },
+      "case_table": {
+        "caption": {
+          "en": "Exact support maxima",
+          "ru": "Точные максимумы опоры"
+        },
+        "columns": [
+          {
+            "en": "Group",
+            "ru": "Группа"
+          },
+          {
+            "en": "Maximum",
+            "ru": "Максимум"
+          }
+        ],
+        "rows": [
+          {
+            "cells": [
+              {
+                "en": "C6 × C24",
+                "ru": "C6 × C24"
+              },
+              {
+                "en": "10",
+                "ru": "10"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C12 × C12",
+                "ru": "C12 × C12"
+              },
+              {
+                "en": "10",
+                "ru": "10"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C74",
+                "ru": "C2 × C74"
+              },
+              {
+                "en": "10",
+                "ru": "10"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C5 × C30",
+                "ru": "C5 × C30"
+              },
+              {
+                "en": "10",
+                "ru": "10"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C76",
+                "ru": "C2 × C76"
+              },
+              {
+                "en": "10",
+                "ru": "10"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C78",
+                "ru": "C2 × C78"
+              },
+              {
+                "en": "10",
+                "ru": "10"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C80",
+                "ru": "C2 × C80"
+              },
+              {
+                "en": "10",
+                "ru": "10"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C4 × C40",
+                "ru": "C4 × C40"
+              },
+              {
+                "en": "10",
+                "ru": "10"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C3 × C54",
+                "ru": "C3 × C54"
+              },
+              {
+                "en": "10",
+                "ru": "10"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C9 × C18",
+                "ru": "C9 × C18"
+              },
+              {
+                "en": "10",
+                "ru": "10"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C82",
+                "ru": "C2 × C82"
+              },
+              {
+                "en": "10",
+                "ru": "10"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C2 × C84",
+                "ru": "C2 × C84"
+              },
+              {
+                "en": "10",
+                "ru": "10"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "C13 × C13",
+                "ru": "C13 × C13"
+              },
+              {
+                "en": "9",
+                "ru": "9"
+              }
+            ],
+            "ref": 0
+          }
+        ]
+      },
+      "portfolio_parent": "m20-groups",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "9705129e9bd9b62dc1d2a2ea097e8600f23117561b0a8bcff238e3f45f824aa5",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-groups.md"
+        }
+      ]
+    }
+  ]
+}

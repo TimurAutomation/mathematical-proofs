@@ -1,0 +1,54 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m14-width8",
+  "seed_order": 115,
+  "revisions": [
+    {
+      "id": "m14-width8",
+      "revision": 1,
+      "date": "2026-12-05",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Disjunctive domination: torus of width 8",
+          "problem": "An m×n grid wraps horizontally and vertically. Minimize the selected vertices so every unselected vertex has a selected neighbor or two distinct selected vertices at exactly distance two. Determine the minimum for arbitrary dimensions.",
+          "result": "All n≥8. The 4|n case is previously known.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "All n≥8. The 4|n case is previously known."
+        },
+        "ru": {
+          "title": "Дизъюнктивное доминирование тора ширины 8",
+          "problem": "Сетка m×n замкнута по горизонтали и вертикали. Нужно выбрать минимум вершин так, чтобы любая невыбранная вершина имела выбранного соседа либо две разные выбранные вершины на расстоянии ровно два. Найти минимум для произвольных размеров.",
+          "result": "Все n≥8. Случай 4|n известен ранее.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "Все n≥8. Случай 4|n известен ранее."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "n+[4∤n]+[n≡6 mod 8]",
+          "ru": "n+[4∤n]+[n≡6 mod 8]"
+        },
+        "summary": {
+          "en": "All n≥8. The 4|n case is previously known.",
+          "ru": "Все n≥8. Случай 4|n известен ранее."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m14-torus",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "b9179c48d9f4df363cc3686c4cf49932eeb5f5e0e4b72c7ffdc3715efa0d03cd",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m14-torus.md"
+        }
+      ]
+    }
+  ]
+}

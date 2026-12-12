@@ -1,0 +1,304 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m07-snub",
+  "seed_order": 2,
+  "revisions": [
+    {
+      "id": "m07-snub",
+      "revision": 1,
+      "date": "2026-12-11",
+      "state": "formalizing",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Identifying codes on the snub-square lattice",
+          "problem": "What is the minimum density of marked vertices in the infinite snub-square grid such that every vertex has a nonempty, distinct set of marked vertices in its closed neighborhood (itself and its neighbors)?",
+          "result": "The matching value 9/28 is retained. All four finite mathematical obligations passed computational checks; an unconditional theorem source was assembled.",
+          "remaining": "The mathematical optimum is established; full formal verification of the proof remains.",
+          "verification": "Author proof submitted for review.",
+          "scope": "Infinite lattice; graph-ball limsup."
+        },
+        "ru": {
+          "title": "Идентифицирующие коды на курносой квадратной решётке",
+          "problem": "Какую минимальную долю вершин бесконечной курносой квадратной решётки нужно отметить, чтобы набор отмеченных вершин в замкнутой окрестности (сама вершина и её соседи) был непустым и различным для каждой вершины?",
+          "result": "Совпадающие границы 9/28 сохранены. Все четыре конечных математических обязательства прошли локальную проверку; собран безусловный исходный текст теоремы.",
+          "remaining": "Математический минимум установлен; готовится полная формальная проверка доказательства.",
+          "verification": "Авторское доказательство представлено для проверки.",
+          "scope": "Бесконечная решётка; limsup по шарам графа."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "2/7",
+          "9/28"
+        ],
+        "before": [
+          "9/28",
+          "9/28"
+        ],
+        "current": [
+          "9/28",
+          "9/28"
+        ]
+      },
+      "article": "identifying-codes",
+      "topic": "snub-square-grid",
+      "pilot": {
+        "documented_from": "2026-11-29",
+        "stage_since": "2026-12-09",
+        "text": {
+          "ru": {
+            "prior": "Sampaio получил интервал [2/7, 9/28]. В репозитории Sniper позднее появилась нижняя оценка 17544999/55000000. Наша статья от 29 ноября содержала интервал [0,3183418181817; 9/28].",
+            "contribution": "Совпадающие границы 9/28 сохранены. Все четыре конечных математических обязательства прошли локальную проверку; собран безусловный исходный текст теоремы.",
+            "difficulty": "Остаётся полное воспроизведение формального доказательства и независимая приёмка.",
+            "verification": "Локальная точная проверка конечных обязательств завершена; полный Lean and comparison checks ещё не принят.",
+            "scope": "Обычный идентифицирующий код радиуса 1 на бесконечной решётке 3².4.3.4: каждая вершина имеет отличную от других непустую сигнатуру замкнутой окрестности. Искомая величина — инфимум верхней предельной плотности по шарам графа. Случай непериодических кодов включён.",
+            "summary": "Совпадающие границы 9/28 сохранены. Все четыре конечных математических обязательства прошли локальную проверку; собран безусловный исходный текст теоремы.",
+            "bottleneck": "Остаётся полное воспроизведение формального доказательства и независимая приёмка.",
+            "method": "Сначала заменили условие идентификации конечными ограничениями: выбранные вершины должны пересекать каждую замкнутую окрестность и симметрическую разность каждой пары пересекающихся окрестностей. Это позволяет проверять допустимость фрагмента решётки без предположения о периодичности.",
+            "method_steps": [
+              "Сначала заменили условие идентификации конечными ограничениями: выбранные вершины должны пересекать каждую замкнутую окрестность и симметрическую разность каждой пары пересекающихся окрестностей. Это позволяет проверять допустимость фрагмента решётки без предположения о периодичности.",
+              "Затем построили нижнюю оценку на основе совместного учёта соседних фрагментов. Проверка охватывает и допустимые конфигурации, не вошедшие в первоначальный список; локальные неравенства усредняются по растущим областям решётки, а вклад границы исчезает в пределе.",
+              "Совпадающие границы 9/28 сохранены. Все четыре конечных математических обязательства прошли локальную проверку; собран безусловный исходный текст теоремы."
+            ],
+            "method_titles": [
+              "Локальные условия различимости",
+              "Совместные оценки",
+              "Доказательство 9/28"
+            ],
+            "publication_next": "Локальная точная проверка конечных обязательств завершена; полный Lean and comparison checks ещё не принят."
+          },
+          "en": {
+            "prior": "Sampaio obtained [2/7, 9/28]. The Sniper repository later reported the lower bound 17544999/55000000. Our 29 November paper gave [0.3183418181817, 9/28].",
+            "contribution": "The matching value 9/28 is retained. All four finite mathematical obligations passed computational checks; an unconditional theorem source was assembled.",
+            "difficulty": "Complete end-to-end formal reproduction and independent acceptance.",
+            "verification": "Finite computational checks passed; complete Lean and comparison checks acceptance is still pending.",
+            "scope": "Ordinary radius-one identifying codes on the infinite 3².4.3.4 lattice, with distinct nonempty closed-neighborhood signatures. The objective is the infimum of upper limiting graph-ball density, including aperiodic codes.",
+            "summary": "The matching value 9/28 is retained. All four finite mathematical obligations passed computational checks; an unconditional theorem source was assembled.",
+            "bottleneck": "Complete end-to-end formal reproduction and independent acceptance.",
+            "method": "We first expressed identification as finite hitting constraints: selected vertices must meet every closed neighborhood and the symmetric difference of every pair of intersecting neighborhoods. This tests local configurations without assuming periodicity.",
+            "method_steps": [
+              "We first expressed identification as finite hitting constraints: selected vertices must meet every closed neighborhood and the symmetric difference of every pair of intersecting neighborhoods. This tests local configurations without assuming periodicity.",
+              "We then constructed a lower bound using joint constraints on neighboring patches. The check covers admissible configurations outside the initial list; averaging local inequalities over growing lattice regions makes the boundary contribution vanish in the limit.",
+              "The matching value 9/28 is retained. All four finite mathematical obligations passed computational checks; an unconditional theorem source was assembled."
+            ],
+            "method_titles": [
+              "Local identification constraints",
+              "Joint bounds",
+              "Proof of 9/28"
+            ],
+            "publication_next": "Finite computational checks passed; complete Lean and comparison checks acceptance is still pending."
+          }
+        },
+        "literature": [
+          {
+            "label": "Sampaio — arXiv:2610.32192v4",
+            "url": "https://arxiv.org/abs/2610.32192v4"
+          },
+          {
+            "label": "Sniper — exact partial lower bound",
+            "url": "https://github.com/FlareZ123/sniper/blob/cf8135f76225bfad020b773216a2ae9619a85941/im-results/patch21-certificate-agent30.md"
+          }
+        ],
+        "comparisons": [
+          {
+            "label": {
+              "ru": "Внешние работы",
+              "en": "Prior work"
+            },
+            "before": [
+              "17544999/55000000",
+              "9/28"
+            ],
+            "after": [
+              "9/28",
+              "9/28"
+            ],
+            "ref": 0
+          },
+          {
+            "label": {
+              "ru": "Наша статья · 29.11",
+              "en": "Our paper · 29 Nov"
+            },
+            "before": [
+              "3183418181817/10000000000000",
+              "9/28"
+            ],
+            "after": [
+              "9/28",
+              "9/28"
+            ],
+            "ref": 0
+          }
+        ],
+        "timeline": [
+          {
+            "date": "2026-12-11",
+            "kind": "formalizing",
+            "title": {
+              "ru": "Научное обновление",
+              "en": "Research update"
+            },
+            "body": {
+              "ru": "Совпадающие границы 9/28 сохранены. Все четыре конечных математических обязательства прошли локальную проверку; собран безусловный исходный текст теоремы.",
+              "en": "The matching value 9/28 is retained. All four finite mathematical obligations passed computational checks; an unconditional theorem source was assembled."
+            },
+            "ref": 0
+          }
+        ],
+        "baseline_ref": 0,
+        "current_ref": 0,
+        "stage_ref": 0,
+        "trajectory": [
+          {
+            "label": {
+              "ru": "Плотность",
+              "en": "Density"
+            },
+            "steps": [
+              {
+                "kind": "external",
+                "label": {
+                  "ru": "Внешняя оценка Sniper",
+                  "en": "Sniper lower bound"
+                },
+                "date": null,
+                "value": [
+                  "17544999/55000000",
+                  "9/28"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "own",
+                "label": {
+                  "ru": "Наша статья",
+                  "en": "Our paper"
+                },
+                "date": "2026-11-29",
+                "value": [
+                  "3183418181817/10000000000000",
+                  "9/28"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "latest",
+                "label": {
+                  "ru": "Наше доказательство",
+                  "en": "Our proof"
+                },
+                "date": "2026-12-09",
+                "value": [
+                  "9/28",
+                  "9/28"
+                ],
+                "ref": 0
+              }
+            ]
+          }
+        ]
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "9/28 · 32.14%",
+          "ru": "9/28 · 32,14%"
+        },
+        "summary": {
+          "en": "Matching bounds cover arbitrary identifying codes, not only periodic patterns.",
+          "ru": "Совпадающие границы доказаны для произвольных кодов, не только периодических."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "author_candidate",
+        "children": [],
+        "formal": {
+          "en": "Four computational mathematical obligations PASS; complete unconditional Solution source, end-to-end Lean and V7 acceptance pending.",
+          "ru": "Все четыре математических обязательства computational verification passed; безусловный исходник Solution готов, полная Lean-приёмка и V7 отдельно."
+        }
+      },
+      "editorial": {
+        "background": {
+          "ru": "Сампайо (19 ноября) получил границы 2/7 и 9/28. Наша статья 29 ноября дала более сильную нижнюю оценку; позднее в Sniper появилась ещё более сильная. 9 декабря мы доказали равенство границ.",
+          "en": "Sampaio (19 November) obtained bounds 2/7 and 9/28. Our 29 November paper strengthened the lower bound; a stronger one later appeared in Sniper. On 9 December we established equality."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Сампайо — 19.11.2026 / Sampaio — 19 Nov 2026",
+            "url": "https://arxiv.org/abs/2610.32192v4"
+          },
+          {
+            "label": "Sniper",
+            "url": "https://github.com/FlareZ123/sniper/blob/cf8135f76225bfad020b773216a2ae9619a85941/im-results/patch21-certificate-agent30.md"
+          }
+        ],
+        "baseline": {
+          "en": "Sniper; Sampaio",
+          "ru": "Sniper; Sampaio"
+        }
+      },
+      "release_delta": {
+        "baseline_version": "1.0.0",
+        "baseline_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+        "baseline_ref": 1,
+        "result_ref": 0
+      },
+      "preparation": {
+        "stage": "lean",
+        "state": "paused",
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Какую минимальную долю вершин бесконечной курносой квадратной решётки нужно отметить, чтобы набор отмеченных вершин в замкнутой окрестности (сама вершина и её соседи) был непустым и различным для каждой вершины?",
+          "meaning": "В статье от 29 ноября были две разные границы. 9 декабря получено точное значение 9/28; теперь известен минимальный предел для произвольных кодов.",
+          "method": "Конструкция достигает 9/28. Нижняя оценка следует из совместного учёта локальных конфигураций и глобального суммирования; все четыре конечных обязательства проверены.",
+          "next": "Математический минимум установлен; готовится полная формальная проверка доказательства."
+        },
+        "en": {
+          "question": "What is the minimum density of marked vertices in the infinite snub-square grid such that every vertex has a nonempty, distinct set of marked vertices in its closed neighborhood (itself and its neighbors)?",
+          "meaning": "The November 29 paper had distinct bounds. On December 9 the exact value 9/28 was obtained for arbitrary codes.",
+          "method": "The construction attains 9/28; a joint local accounting and global averaging argument supplies the lower bound. Four finite obligations were checked.",
+          "next": "The mathematical optimum is established; full formal verification of the proof remains."
+        },
+        "ref": 0,
+        "result_date": "2026-12-09"
+      },
+      "proof_outline": {
+        "ru": [
+          "Любой идентифицирующий код обязан попадать в каждую замкнутую окрестность и симметрическую разность пересекающихся окрестностей. На физическом участке из 45 вершин получаются 165 обязательных условий.",
+          "Исходный заряд записан через число выбранных вершин и разности таблиц, связанные автоморфизмами решётки. 27 660 точных рациональных поправок к ценам повышают минимум до нужного порога.",
+          "Независимый проверяющий алгоритм перепроверяет все 122 255 сохранённых слов; для пропущенных слов полный сертификат неблагоприятных ключей гарантирует тот же порог. При суммировании по растущим областям переносы сокращаются.",
+          "Получается универсальная нижняя оценка 9/28; известная достигающая конструкция даёт верхнюю. Результат авторский, включая непериодические коды."
+        ],
+        "en": [
+          "Every identifying code hits closed neighborhoods and intersecting-neighborhood symmetric differences. A physical 45-site chart gives 165 necessary conditions.",
+          "Express base charge through population and differences of tables related by graph automorphisms. 27,660 exact rational price corrections raise the minimum to the required threshold.",
+          "An independent checker verifies all 122,255 retained words. A complete adverse-key certificate covers omitted words. Transfers telescope over growing regions.",
+          "This gives the universal lower bound 9/28, matched by the attaining construction. The author result includes aperiodic codes."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "7106f7cebcd76c1145bc0e67ebc1b643deec35fc6caaa95374269febe04bb3e5",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m07-snub.md"
+        },
+        {
+          "label": "Published paper statements / Утверждения опубликованной статьи",
+          "sha256": "11f69e727265e75ff6d6ad89e7ed678a5ec43b5be4fbb456a65d320badc57b3a",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/a2ad83d234f328880885bc190789633c2f255726/docs/identifying-codes/statements.json"
+        }
+      ]
+    }
+  ]
+}

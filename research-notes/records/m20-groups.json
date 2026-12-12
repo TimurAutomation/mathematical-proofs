@@ -1,0 +1,208 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m20-groups",
+  "seed_order": 8,
+  "revisions": [
+    {
+      "id": "m20-groups",
+      "revision": 1,
+      "date": "2026-12-10",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Semimagic matrices over finite abelian groups",
+          "problem": "Consider 4×4 matrices over a finite abelian group with a common row and column sum. Decompose them into permutation matrices with group coefficients. For which groups are ten distinct permutations necessary in the worst case, and for which are fewer sufficient?",
+          "result": "Exact values are known in 250 of the 324 specified 4×4 cases; 74 remain.",
+          "remaining": "74 types in this census and the general larger-matrix question remain.",
+          "verification": "Local exact checks; general theorem open.",
+          "scope": "Finite enumerated cases, not a measure of general completion."
+        },
+        "ru": {
+          "title": "Полумагические матрицы над конечными абелевыми группами",
+          "problem": "Рассмотрим матрицы 4×4 с элементами конечной абелевой группы и одинаковой суммой всех строк и столбцов. Разрешено складывать матрицы перестановок с групповыми коэффициентами. Для каких групп в худшем случае необходимы десять различных перестановок, а для каких достаточно меньшего числа?",
+          "result": "Для матриц размера 4×4 в 250 из 324 рассмотренных случаев найдены точные значения. Остаются 74 случая.",
+          "remaining": "Остались 74 типа в этой выборке и общая задача для больших порядков матриц.",
+          "verification": "Локальные точные проверки; общая теорема открыта.",
+          "scope": "Конечный набор случаев, не мера завершения общей задачи."
+        }
+      },
+      "case_table": {
+        "caption": {
+          "en": "Finite 4×4 classification; not all-order completion",
+          "ru": "Конечная классификация 4×4; не решение всех порядков"
+        },
+        "columns": [
+          {
+            "en": "Group cases",
+            "ru": "Случаи"
+          },
+          {
+            "en": "Count",
+            "ru": "Количество"
+          }
+        ],
+        "rows": [
+          {
+            "cells": [
+              {
+                "en": "Exact working values",
+                "ru": "Точные рабочие значения"
+              },
+              {
+                "en": "250",
+                "ru": "250"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "Unresolved cyclic",
+                "ru": "Открытые циклические"
+              },
+              {
+                "en": "53",
+                "ru": "53"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "Unresolved two-factor",
+                "ru": "Открытые с двумя множителями"
+              },
+              {
+                "en": "18",
+                "ru": "18"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "Unresolved three-factor",
+                "ru": "Открытые с тремя множителями"
+              },
+              {
+                "en": "3",
+                "ru": "3"
+              }
+            ],
+            "ref": 0
+          },
+          {
+            "cells": [
+              {
+                "en": "Total",
+                "ru": "Всего"
+              },
+              {
+                "en": "324",
+                "ru": "324"
+              }
+            ],
+            "ref": 0
+          }
+        ]
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "en": "250/324 = 77.16%",
+          "ru": "250/324 = 77,16%"
+        },
+        "summary": {
+          "en": "250/324 group types below order 170 evaluated exactly at matrix order 4; exact universal saturation threshold 170. General finite-group theorem open.",
+          "ru": "250/324 типов групп порядка <170 вычислены точно при размере матрицы 4; точный универсальный порог насыщения 170. Общая теорема открыта."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m20-c4-cubed",
+          "m20-f125-four",
+          "m20-group-values-0-1",
+          "m20-group-values-1-1",
+          "m20-group-values-1-2",
+          "m20-group-values-1-3",
+          "m20-group-values-1-4",
+          "m20-group-values-2-1",
+          "m20-group-values-2-2",
+          "m20-group-values-2-3",
+          "m20-group-values-3-1",
+          "m20-group-values-3-2",
+          "m20-group-values-4-1",
+          "m20-group-values-5-1",
+          "m20-group-values-6-1",
+          "m20-group-values-7-1",
+          "m20-saturation170"
+        ],
+        "formal": {
+          "en": "The general original question remains open.",
+          "ru": "Общая исходная задача остаётся открытой."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "This continues our work on minimal permutation-matrix support, extending from F₃ to other fields, groups and integers, or to the classification of extremizers.",
+          "ru": "Продолжение нашей работы о минимальном числе перестановочных матриц в разложении. От поля F₃ переходим к новым полям, группам и целочисленным коэффициентам либо к классификации достигающих матриц."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Leep–Myerson (1999)",
+            "url": "https://doi.org/10.2307/2589146"
+          }
+        ]
+      },
+      "article": "myerson",
+      "reader_brief": {
+        "ru": {
+          "question": "Рассмотрим матрицы 4×4 с элементами конечной абелевой группы и одинаковой суммой всех строк и столбцов. Разрешено складывать матрицы перестановок с групповыми коэффициентами. Для каких групп в худшем случае необходимы десять различных перестановок, а для каких достаточно меньшего числа?",
+          "meaning": "Для 250 из 324 рассмотренных типов групп порядка меньше 170 точное значение установлено. Универсальный порог насыщения 170 доказан отдельно.",
+          "method": "Конструкции разложений и точные конечные сертификаты по типам групп.",
+          "next": "Остались 74 типа в этой выборке и общая задача для больших порядков матриц."
+        },
+        "en": {
+          "question": "Consider 4×4 matrices over a finite abelian group with a common row and column sum. Decompose them into permutation matrices with group coefficients. For which groups are ten distinct permutations necessary in the worst case, and for which are fewer sufficient?",
+          "meaning": "Exact values for 250 of 324 group types of order below 170; the universal saturation threshold 170 is proved separately.",
+          "method": "Construct decompositions and check exact finite certificates by group type.",
+          "next": "74 types in this census and the general larger-matrix question remain."
+        },
+        "ref": 0,
+        "result_date": "2026-12-10"
+      },
+      "proof_outline": {
+        "ru": [
+          "Матрица 4×4 описывается десятью координатами (верхний блок 3×3 и общая сумма). Проверенная система из 7813 целых нормалей характеризует, когда нужны десять перестановок.",
+          "Для конечной абелевой группы общий нуль нормали означает нуль во всех компонентах. Перестановки строк и столбцов и транспонирование позволяют объединять эквивалентные случаи без изменения исходного свойства.",
+          "Проективные блокирующие семейства исключают возможность ненулевых значений всех нормалей; тогда достаточно девяти перестановок. Если найден буквальный вектор без нулей, нужны десять. В документе закрыты 29 случаев; последующие сохранённые результаты довели каталог до 250 из 324.",
+          "74 типа остаются в заданном конечном каталоге. Утверждение о пороге 170 и вопрос для матриц больших размеров имеют собственную область; нельзя считать весь общий вопрос решённым."
+        ],
+        "en": [
+          "A 4×4 matrix is described by ten coordinates (top-left 3×3 block and common sum). A verified bank of 7,813 integral normals characterizes when ten permutations are necessary.",
+          "For a finite abelian group, a common zero means zero in every component. Row/column permutations and transpose group equivalent cases without changing the original property.",
+          "Projective blocking families exclude simultaneous nonzero evaluations of all normals, giving support at most nine. A literal vector avoiding zeros requires ten. This document closes 29 cases; later retained results bring the census to 250 of 324.",
+          "74 types remain in this finite census. The threshold 170 and larger matrix orders have separate scopes; the unrestricted question is not solved."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "9705129e9bd9b62dc1d2a2ea097e8600f23117561b0a8bcff238e3f45f824aa5",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-groups.md"
+        }
+      ]
+    }
+  ]
+}

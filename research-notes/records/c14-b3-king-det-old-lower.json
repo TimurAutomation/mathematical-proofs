@@ -1,0 +1,140 @@
+{
+  "schema": "portal-research/v1",
+  "id": "c14-b3-king-det-old-lower",
+  "seed_order": 121,
+  "revisions": [
+    {
+      "id": "c14-b3-king-det-old-lower",
+      "revision": 1,
+      "date": "2026-12-05",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Error-detecting open-locating domination on the king grid",
+          "problem": "A detector on the infinite king grid observes its eight neighbors, not itself. Even if one target report is lost, the target must be detected and uniquely located. What is the minimum detector density?",
+          "result": "The exact unrestricted minimum is 14/33.",
+          "remaining": "Formal verification is paused.",
+          "verification": "Computer-assisted proof: the lower bound was independently reproductioned and the attaining construction was checked against the original condition.",
+          "scope": "Open-neighborhood signatures, tolerating one false-negative report.",
+          "method_steps": [
+            "One-erasure report model",
+            "Local charge inequalities and global averaging",
+            "Attaining pattern: 28 of 66 classes"
+          ]
+        },
+        "ru": {
+          "title": "Обнаружение ошибок в открытых локализующих множествах королевской решётки",
+          "problem": "Детектор на бесконечной шахматной доске наблюдает восемь соседних клеток, но не свою. Даже если одно сообщение о цели потеряно, цель должна быть обнаружена и её положение однозначно установлено. Какова минимальная доля детекторов?",
+          "result": "Точный минимум без ограничений на периодичность — 14/33.",
+          "remaining": "Формальная проверка приостановлена.",
+          "verification": "Точное вычислительное доказательство: нижняя оценка проверена независимо, достигающая конструкция проверена на исходном условии.",
+          "scope": "Открытые окрестности, допускающие один ложноотрицательный сигнал.",
+          "method_steps": [
+            "Модель сообщений с одним пропущенным детектором",
+            "Совместные локальные оценки и их глобальное суммирование",
+            "Периодическая конструкция: 28 из 66 классов"
+          ]
+        }
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "14/33 · 42.42%",
+          "ru": "14/33 · 42,42%"
+        },
+        "summary": {
+          "en": "Open-neighborhood signatures, tolerating one false-negative report.",
+          "ru": "Открытые окрестности, допускающие один ложноотрицательный сигнал."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "queued",
+        "children": [],
+        "formal": {
+          "en": "Protected Lean / Comparator verification selected by dispatcher.",
+          "ru": "Защищённая проверка Lean / Comparator: выбрано диспетчером."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "790043/1920000",
+          "13/30"
+        ],
+        "current": [
+          "14/33",
+          "14/33"
+        ],
+        "before": [
+          "2160666659/5130000000",
+          "3/7"
+        ]
+      },
+      "editorial": {
+        "background": {
+          "en": "Tsujimura gave [790043/1920000, 13/30]. We improved both endpoints, constructing a sparser code and proving its optimality.",
+          "ru": "Цудзимура получил интервал [790043/1920000, 13/30]. Мы улучшили обе границы: сначала построили код меньшей плотности, затем доказали его оптимальность."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Tsujimura",
+            "url": "https://doi.org/10.5281/zenodo.23978917"
+          }
+        ],
+        "baseline": {
+          "en": "Tsujimura",
+          "ru": "Tsujimura"
+        }
+      },
+      "preparation": {
+        "stage": "lean",
+        "state": "paused",
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Детектор на бесконечной шахматной доске наблюдает восемь соседних клеток, но не свою. Даже если одно сообщение о цели потеряно, цель должна быть обнаружена и её положение однозначно установлено. Какова минимальная доля детекторов?",
+          "meaning": "Минимум 14/33. Наши границы сошлись после улучшения прежнего интервала Цудзимуры; конструкция занимает 28 из 66 классов.",
+          "method": "Совместные локальные ограничения исключают более редкие коды, а глобальное суммирование переносит оценку на бесконечную доску.",
+          "next": "Формальная проверка приостановлена."
+        },
+        "en": {
+          "question": "A detector on the infinite king grid observes its eight neighbors, not itself. Even if one target report is lost, the target must be detected and uniquely located. What is the minimum detector density?",
+          "meaning": "The minimum is 14/33, closing Tsujimura’s interval; a construction uses 28 of 66 classes.",
+          "method": "Joint local constraints exclude sparser codes and global averaging transfers the lower bound to the infinite grid.",
+          "next": "Formal verification is paused."
+        },
+        "ref": 0,
+        "result_date": "2026-12-05"
+      },
+      "proof_outline": {
+        "ru": [
+          "При одном пропущенном сигнале каждый открытый набор соседей должен содержать минимум два детектора; у любой пары направленная разность хотя бы в одну сторону имеет размер ≥2.",
+          "Первый сертификат даёт точный заряд для всех допустимых окон 5×5. Второй объединяет девять таких окон и добавляет разности цен общих полос 6×7.",
+          "Проверяются все потенциально недостаточные окна и все дополнения активных ключей, а не выборка периодов. В глобальной сумме соседние полосы сокращаются, давая нижнюю оценку 14/33.",
+          "Период (66,0),(43,1) с 28 выбранными классами даёт 14/33. Независимая проверка всех 66 целей и 1584 близких пар подтверждает исходное свойство."
+        ],
+        "en": [
+          "With one missing report, each open signature has at least two detectors and at least one directed difference of every pair has size ≥2.",
+          "The first exact certificate prices every admissible 5×5 window. The second joins nine windows and adds differences of prices on overlapping 6×7 strips.",
+          "All potentially deficient windows and completions of active keys are checked, rather than sampled periods. Interior strip terms telescope, giving 14/33.",
+          "A period lattice (66,0),(43,1) with 28 selected classes attains 14/33. Independent literal checks cover 66 targets and 1,584 close pairs."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "020862d87a47835a6955ae9734c685f426dfa939a1e0d938937038a5b9d0a810",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/c14-b3-king-det-old-lower.md"
+        }
+      ]
+    }
+  ]
+}

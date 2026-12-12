@@ -1,0 +1,54 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m18-width4-recurrence",
+  "seed_order": 112,
+  "revisions": [
+    {
+      "id": "m18-width4-recurrence",
+      "revision": 1,
+      "date": "2026-12-05",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Exact counting recurrence for width four",
+          "problem": "In a 3w×3h grid remove the central cell of every 3×3 block. At fixed width, count all distinct minimum dominating sets, including the independent variant, and determine their growth with length h.",
+          "result": "Ordinary recurrence for n≥11; exponential growth rate is the positive root of ρ³−ρ²−1=0. Independent count 4608 for h≥7 was already known.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "Ordinary recurrence for n≥11; exponential growth rate is the positive root of ρ³−ρ²−1=0. Independent count 4608 for h≥7 was already known."
+        },
+        "ru": {
+          "title": "Точная рекурсия подсчёта для ширины 4",
+          "problem": "В сетке 3w×3h удалена центральная клетка каждого блока 3×3. При фиксированной ширине нужно посчитать все различные минимальные доминирующие множества (в том числе независимые) и определить, как их число растёт с длиной h.",
+          "result": "Обычная рекурсия при n≥11; скорость роста — положительный корень ρ³−ρ²−1=0. Стабилизация независимого числа 4608 при h≥7 уже известна.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "Обычная рекурсия при n≥11; скорость роста — положительный корень ρ³−ρ²−1=0. Стабилизация независимого числа 4608 при h≥7 уже известна."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "aₙ₊₄=2aₙ₊₃−aₙ₊₂+aₙ₊₁−aₙ",
+          "ru": "aₙ₊₄=2aₙ₊₃−aₙ₊₂+aₙ₊₁−aₙ"
+        },
+        "summary": {
+          "en": "Ordinary recurrence for n≥11; exponential growth rate is the positive root of ρ³−ρ²−1=0. Independent count 4608 for h≥7 was already known.",
+          "ru": "Обычная рекурсия при n≥11; скорость роста — положительный корень ρ³−ρ²−1=0. Стабилизация независимого числа 4608 при h≥7 уже известна."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m18-enumeration",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "301bff4d7e97f78ea3bd9a128a213e5b3cc97ddffc7473ddb2995d4466a2d1be",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m18-enumeration.md"
+        }
+      ]
+    }
+  ]
+}

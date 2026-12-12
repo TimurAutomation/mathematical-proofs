@@ -1,0 +1,312 @@
+{
+  "schema": "portal-research/v1",
+  "id": "c14-b7",
+  "seed_order": 4,
+  "revisions": [
+    {
+      "id": "c14-b7",
+      "revision": 1,
+      "date": "2026-12-11",
+      "state": "bounds",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Radius-two identifying codes on the triangular lattice",
+          "problem": "On the infinite triangular lattice each vertex must have a unique nonempty set of detectors within two graph edges, including itself. Minimize detector density.",
+          "result": "The lower bound improved. Additionally, 1/6 is exact for codes admitting a period sublattice of index at most 66; this restricted result does not settle the unrestricted problem.",
+          "remaining": "The unrestricted value 1/6 remains to be proved.",
+          "verification": "New certificates and the finite periodic classification were independently reproductioned locally; no general formal acceptance.",
+          "scope": "Radius-two identifying codes on the triangular lattice."
+        },
+        "ru": {
+          "title": "Идентифицирующие коды радиуса 2 на треугольной решётке",
+          "problem": "На бесконечной треугольной решётке у каждой вершины должен быть свой непустой набор детекторов в пределах двух рёбер, включая саму вершину. Какова минимальная доля детекторов?",
+          "result": "Нижняя граница усилена. Дополнительно получено точное значение 1/6 для кодов с периодической подрешёткой индекса не более 66; это ограниченный класс, а не решение общей задачи.",
+          "remaining": "Доказательство 1/6 для произвольных периодов и непериодических кодов ещё не получено.",
+          "verification": "Новые сертификаты и конечная периодическая классификация независимо воспроизведены локально; общая формальная приёмка отсутствует.",
+          "scope": "Идентифицирующие коды радиуса два на треугольной решётке."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "11039607221/67895296000",
+          "1/6"
+        ],
+        "before": [
+          "6115929439709/37478203392000",
+          "1/6"
+        ],
+        "current": [
+          "14250489613/87293952000",
+          "1/6"
+        ]
+      },
+      "pilot": {
+        "documented_from": "2026-12-04",
+        "stage_since": "2026-12-04",
+        "text": {
+          "ru": {
+            "prior": "Исходный интервал [2/15, 1/6] зафиксирован в обзоре от 4 декабря по работам Charon–Hudry–Lobstein и Salo–Törmä.",
+            "contribution": "Нижняя граница усилена. Дополнительно получено точное значение 1/6 для кодов с периодической подрешёткой индекса не более 66; это ограниченный класс, а не решение общей задачи.",
+            "difficulty": "Необходимо исключить меньшую плотность без ограничений на периодичность.",
+            "verification": "Новые сертификаты и конечная периодическая классификация независимо воспроизведены локально; общая формальная приёмка отсутствует.",
+            "scope": "Обычный идентифицирующий код радиуса 2 на полной бесконечной треугольной решётке. У каждой вершины должен быть свой непустой набор выбранных вершин в замкнутом шаре радиуса 2.",
+            "summary": "Нижняя граница усилена. Дополнительно получено точное значение 1/6 для кодов с периодической подрешёткой индекса не более 66; это ограниченный класс, а не решение общей задачи.",
+            "bottleneck": "Необходимо исключить меньшую плотность без ограничений на периодичность.",
+            "method": "Для радиуса 2 код должен различать целые шары из нескольких слоёв вершин. Мы выразили это условие через локальные ограничения и построили нижнюю оценку, учитывающую совместимость таких шаров.",
+            "method_steps": [
+              "Для радиуса 2 код должен различать целые шары из нескольких слоёв вершин. Мы выразили это условие через локальные ограничения и построили нижнюю оценку, учитывающую совместимость таких шаров.",
+              "7 декабря доказали, что слишком разреженные локальные конфигурации не могут сохраняться вдоль протяжённых участков: в каждой достаточно большой области должен возникать дополнительный вклад в плотность. 8 декабря усилили оценку, учитывая совместное действие ограничений на пересечениях областей.",
+              "Нижняя граница усилена. Дополнительно получено точное значение 1/6 для кодов с периодической подрешёткой индекса не более 66; это ограниченный класс, а не решение общей задачи."
+            ],
+            "method_titles": [
+              "Различимость шаров радиуса 2",
+              "Исключение разреженных областей",
+              "Совместные ограничения"
+            ],
+            "publication_next": "Новые сертификаты и конечная периодическая классификация независимо воспроизведены локально; общая формальная приёмка отсутствует."
+          },
+          "en": {
+            "prior": "The original interval [2/15, 1/6] was recorded in the 4 December review of Charon–Hudry–Lobstein and Salo–Törmä.",
+            "contribution": "The lower bound improved. Additionally, 1/6 is exact for codes admitting a period sublattice of index at most 66; this restricted result does not settle the unrestricted problem.",
+            "difficulty": "Exclude smaller densities without periodicity restrictions.",
+            "verification": "New certificates and the finite periodic classification were independently reproductioned locally; no general formal acceptance.",
+            "scope": "Ordinary radius-two identifying codes on the full infinite triangular lattice: every vertex has a distinct nonempty selected-vertex signature in its closed radius-two ball.",
+            "summary": "The lower bound improved. Additionally, 1/6 is exact for codes admitting a period sublattice of index at most 66; this restricted result does not settle the unrestricted problem.",
+            "bottleneck": "Exclude smaller densities without periodicity restrictions.",
+            "method": "At radius two, a code must distinguish balls containing several layers of vertices. We expressed this through local constraints and derived a lower estimate incorporating compatibility of these balls.",
+            "method_steps": [
+              "At radius two, a code must distinguish balls containing several layers of vertices. We expressed this through local constraints and derived a lower estimate incorporating compatibility of these balls.",
+              "On 7 December we proved that overly sparse local configurations cannot persist along extended regions: every sufficiently large region must contribute extra density. On 8 December we strengthened the estimate by accounting for joint restrictions on overlapping regions.",
+              "The lower bound improved. Additionally, 1/6 is exact for codes admitting a period sublattice of index at most 66; this restricted result does not settle the unrestricted problem."
+            ],
+            "method_titles": [
+              "Identification of radius-two balls",
+              "Excluding sparse regions",
+              "Joint constraints"
+            ],
+            "publication_next": "New certificates and the finite periodic classification were independently reproductioned locally; no general formal acceptance."
+          }
+        },
+        "literature": [
+          {
+            "label": "Charon–Hudry–Lobstein — original result",
+            "url": "https://doi.org/10.37236/1628"
+          },
+          {
+            "label": "Salo–Törmä — arXiv:2303.00557v4",
+            "url": "https://arxiv.org/abs/2303.00557v4"
+          }
+        ],
+        "comparisons": [
+          {
+            "label": {
+              "ru": "Исходные работы",
+              "en": "Prior work"
+            },
+            "before": [
+              "2/15",
+              "1/6"
+            ],
+            "after": [
+              "14250489613/87293952000",
+              "1/6"
+            ],
+            "ref": 0
+          },
+          {
+            "label": {
+              "ru": "Наш результат · 08.12",
+              "en": "Our result · 8 Dec"
+            },
+            "before": [
+              "11039607221/67895296000",
+              "1/6"
+            ],
+            "after": [
+              "14250489613/87293952000",
+              "1/6"
+            ],
+            "ref": 0
+          }
+        ],
+        "timeline": [
+          {
+            "date": "2026-12-11",
+            "kind": "bounds",
+            "title": {
+              "ru": "Научное обновление",
+              "en": "Research update"
+            },
+            "body": {
+              "ru": "Нижняя граница усилена. Дополнительно получено точное значение 1/6 для кодов с периодической подрешёткой индекса не более 66; это ограниченный класс, а не решение общей задачи.",
+              "en": "The lower bound improved. Additionally, 1/6 is exact for codes admitting a period sublattice of index at most 66; this restricted result does not settle the unrestricted problem."
+            },
+            "ref": 0
+          }
+        ],
+        "baseline_ref": 0,
+        "current_ref": 0,
+        "stage_ref": 0,
+        "trajectory": [
+          {
+            "label": {
+              "ru": "Плотность",
+              "en": "Density"
+            },
+            "steps": [
+              {
+                "kind": "external",
+                "label": {
+                  "ru": "Исходные работы",
+                  "en": "Prior work"
+                },
+                "date": null,
+                "value": [
+                  "2/15",
+                  "1/6"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "own",
+                "label": {
+                  "ru": "Наш результат",
+                  "en": "Our result"
+                },
+                "date": "2026-12-07",
+                "value": [
+                  "236304124769/1456035840000",
+                  "1/6"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "own",
+                "label": {
+                  "ru": "Наше усиление",
+                  "en": "Our improvement"
+                },
+                "date": "2026-12-08",
+                "value": [
+                  "11039607221/67895296000",
+                  "1/6"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "own",
+                "label": {
+                  "ru": "Наше последнее усиление",
+                  "en": "Our latest improvement"
+                },
+                "date": "2026-12-10",
+                "value": [
+                  "6115929439709/37478203392000",
+                  "1/6"
+                ],
+                "ref": 0
+              },
+              {
+                "kind": "latest",
+                "label": {
+                  "ru": "Новая нижняя оценка",
+                  "en": "New lower bound"
+                },
+                "date": "2026-12-11",
+                "value": [
+                  "14250489613/87293952000",
+                  "1/6"
+                ],
+                "ref": 0
+              }
+            ]
+          }
+        ]
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "en": "16.32–16.67%",
+          "ru": "16,32–16,67%"
+        },
+        "summary": {
+          "en": "For period sublattices of index at most 66, the exact value is 1/6.",
+          "ru": "Для периодических подрешёток индекса до 66 точное значение — 1/6."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "en": "The general original question remains open.",
+          "ru": "Общая исходная задача остаётся открытой."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "The original interval [2/15, 1/6] was recorded in the 4 December review of Charon–Hudry–Lobstein and Salo–Törmä.",
+          "ru": "Исходный интервал [2/15, 1/6] зафиксирован в обзоре от 4 декабря по работам Charon–Hudry–Lobstein и Salo–Törmä."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Charon–Hudry–Lobstein — original result",
+            "url": "https://doi.org/10.37236/1628"
+          },
+          {
+            "label": "Salo–Törmä — arXiv:2303.00557v4",
+            "url": "https://arxiv.org/abs/2303.00557v4"
+          }
+        ],
+        "baseline": {
+          "en": "Charon–Hudry–Lobstein; Salo–Törmä",
+          "ru": "Charon–Hudry–Lobstein; Salo–Törmä"
+        }
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной треугольной решётке у каждой вершины должен быть свой непустой набор детекторов в пределах двух рёбер, включая саму вершину. Какова минимальная доля детекторов?",
+          "meaning": "Общий интервал существенно сужен; отдельно доказана плотность 1/6 для периодических кодов с индексом подрешётки не более 66.",
+          "method": "Совместные локальные бюджеты дают общую нижнюю оценку; точная проверка ограниченных периодов исключает более редкие схемы в этом классе.",
+          "next": "Доказательство 1/6 для произвольных периодов и непериодических кодов ещё не получено."
+        },
+        "en": {
+          "question": "On the infinite triangular lattice each vertex must have a unique nonempty set of detectors within two graph edges, including itself. Minimize detector density.",
+          "meaning": "The general interval is substantially narrower; separately 1/6 is exact for periodic codes of lattice index at most 66.",
+          "method": "Joint local budgets improve the general lower bound; exact checking excludes sparser codes in the restricted period class.",
+          "next": "The unrestricted value 1/6 remains to be proved."
+        },
+        "ref": 0,
+        "result_date": "2026-12-11"
+      },
+      "proof_outline": {
+        "ru": [
+          "Сохранён полный исходный класс кодов. Для всех пропущенных локальных слов ограничиваем совместный отрицательный вклад девяти направлений через общую буквальную область.",
+          "Вместо суммы девяти несовместимых максимумов берём максимум совместной группы. 2594 строгих состояния и 889 групп дают точную глобальную нижнюю оценку 14250489613/87293952000.",
+          "Отдельно для периодической подрешётки индекса ≤66 проверяются все возможные более редкие фазы. Исчерпывающая проверка исключает строго меньшую плотность в этом ограниченном классе.",
+          "Периодическая конструкция 1/6 остаётся верхней оценкой. Ограниченный результат не исключает коды с более длинным периодом или непериодические."
+        ],
+        "en": [
+          "Preserve the unrestricted code class. Bound the joint negative contribution of nine directions on the common literal region.",
+          "Replace nine independent maxima by a compatible group maximum. 2,594 strict states and 889 groups give the global lower bound 14250489613/87293952000.",
+          "Separately, for period sublattices of index at most 66, exhaust the possible sparser phases. This excludes smaller density in that restricted class.",
+          "The period construction at 1/6 remains an upper bound. The restricted theorem excludes neither longer periods nor aperiodic codes."
+        ],
+        "ref": 0
+      },
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "6bab4525eeaeb378f66d68b0a80666af2898e688208c2cf334d57293813f0e59",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/c14-b7.md"
+        }
+      ]
+    }
+  ]
+}

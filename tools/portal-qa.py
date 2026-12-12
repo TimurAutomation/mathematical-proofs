@@ -43,8 +43,9 @@ for path,s in pages.items():
 assert not bad,bad[:10]
 assert sum(x.katex for x in pages.values())==m['math_count']
 assert not m['formula_render_errors'] and not m['unmapped_source_links']
-main=[p for p in pages if '/evidence/' not in p]
+main=[p for p in pages if p in primary]
 assert set(main)==primary
+assert all(p in primary or '/evidence/' in p or re.fullmatch(r'(?:(?:ru|es|ja|zh-Hans|zh-Hant)/)?research/[a-z0-9-]+/index\.html',p) for p in pages)
 work_pages={integrity.site_file(D,base,u).relative_to(D).as_posix():set(w['reader_pages']) for w in json.loads((D/'research-index.json').read_bytes())['works'] for u in w['reader_pages'].values()}
 work_pages.update({t['path']:{'en'} for t in m['topic_pages']})
 for p in main:assert pages[p].alts==(work_pages.get(p,{'en','ru','es','ja','zh-Hans','zh-Hant'})|{'x-default'}),p

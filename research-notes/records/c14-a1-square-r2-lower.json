@@ -1,0 +1,175 @@
+{
+  "schema": "portal-research/v1",
+  "id": "c14-a1-square-r2-lower",
+  "seed_order": 123,
+  "revisions": [
+    {
+      "id": "c14-a1-square-r2-lower",
+      "revision": 1,
+      "date": "2026-12-04",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Radius-two identifying codes on the square lattice",
+          "problem": "On the infinite square grid a detector sees its own cell and cells within two Manhattan steps. Each cell needs a nonempty set of observing detectors distinct from every other cell's set. What is the minimum detector density?",
+          "result": "The exact unrestricted minimum is 5/29.",
+          "remaining": "Successor formal verification is paused.",
+          "verification": "Computer-assisted proof: the lower bound was independently reproductioned and the attaining construction was checked against the original condition.",
+          "scope": "All vertices have distinct nonempty Manhattan radius-two signatures.",
+          "method_steps": [
+            "Unique radius-two ball signatures",
+            "Exact share bound per codeword",
+            "Global averaging and matching construction"
+          ]
+        },
+        "ru": {
+          "title": "Идентифицирующие коды радиуса 2 на квадратной решётке",
+          "problem": "На бесконечной квадратной решётке детектор видит свою клетку и клетки в пределах двух шагов по сторонам. У каждой клетки должен быть непустой набор видящих её детекторов, отличающийся от набора любой другой клетки. Какую минимальную долю клеток нужно занять детекторами?",
+          "result": "Точный минимум без ограничений на периодичность — 5/29.",
+          "remaining": "Повторная формальная проверка приостановлена.",
+          "verification": "Точное вычислительное доказательство: нижняя оценка проверена независимо, достигающая конструкция проверена на исходном условии.",
+          "scope": "У всех вершин непустые и различные сигнатуры в манхэттенских шарах радиуса 2.",
+          "method_steps": [
+            "Уникальность сигнатур в шарах радиуса 2",
+            "Точная оценка доли каждого кодового узла",
+            "Глобальное суммирование и совпадающая конструкция"
+          ]
+        }
+      },
+      "highlight": {
+        "kind": "exact",
+        "value": {
+          "en": "5/29 · 17.24%",
+          "ru": "5/29 · 17,24%"
+        },
+        "summary": {
+          "en": "All vertices have distinct nonempty Manhattan radius-two signatures.",
+          "ru": "У всех вершин непустые и различные сигнатуры в манхэттенских шарах радиуса 2."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "queued_after_pass",
+        "children": [],
+        "formal": {
+          "en": "Prior package PASS; successor queued for protected verification.",
+          "ru": "Предыдущий пакет PASS; новая версия в очереди защищённой проверки."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "6/35",
+          "5/29"
+        ],
+        "current": [
+          "5/29",
+          "5/29"
+        ],
+        "before": [
+          "40/233",
+          "5/29"
+        ]
+      },
+      "editorial": {
+        "background": {
+          "ru": "Юннила доказал нижнюю оценку 6/35, а Хонкала и Лобстейн построили код плотности 5/29. 4 декабря мы доказали, что меньшая плотность невозможна.",
+          "en": "Junnila proved the lower bound 6/35, and Honkala and Lobstein constructed a code of density 5/29. On 4 December we proved that no smaller density is possible."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Юннила (2013) / Junnila (2013)",
+            "url": "https://doi.org/10.1016/j.dam.2013.02.032"
+          },
+          {
+            "label": "Хонкала и Лобстейн (2002) / Honkala–Lobstein (2002)",
+            "url": "https://doi.org/10.1006/jctb.2001.2106"
+          }
+        ],
+        "baseline": {
+          "en": "Junnila; known construction",
+          "ru": "Junnila; известная конструкция"
+        }
+      },
+      "preparation": {
+        "stage": "lean",
+        "state": "paused",
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной квадратной решётке детектор видит свою клетку и клетки в пределах двух шагов по сторонам. У каждой клетки должен быть непустой набор видящих её детекторов, отличающийся от набора любой другой клетки. Какую минимальную долю клеток нужно занять детекторами?",
+          "meaning": "Минимум 5/29: около 17,24% клеток. Нижняя оценка Junnila 6/35 теперь совпала с известной достигающей конструкцией.",
+          "method": "Подсчёт доли каждого детектора и точные локальные неравенства дают нижнюю оценку для произвольного кода.",
+          "next": "Повторная формальная проверка приостановлена."
+        },
+        "en": {
+          "question": "On the infinite square grid a detector sees its own cell and cells within two Manhattan steps. Each cell needs a nonempty set of observing detectors distinct from every other cell's set. What is the minimum detector density?",
+          "meaning": "The minimum is 5/29, about 17.24%; Junnila’s lower bound 6/35 has been raised to the known construction.",
+          "method": "Local share inequalities and global averaging give the unrestricted lower bound.",
+          "next": "Successor formal verification is paused."
+        },
+        "ref": 0,
+        "result_date": "2026-12-04"
+      },
+      "proof_outline": {
+        "ru": [
+          "Каждая вершина распределяет единицу веса между всеми детекторами в своём радиусе 2. Суммарный вес на детекторе называется долей.",
+          "В окрестности из 41 клетки учитываются 91 обязательное условие покрытия и различения. Таблица из 640 ненулевых направленных переносов компенсирует большие доли; перенос между двумя детекторами имеет противоположный знак при обратном направлении.",
+          "Полный независимый перебор с точными дробями подтверждает, что исправленная доля любого детектора не превосходит 29/5 (128 341 узел). Суммирование по квадратам сокращает внутренние переносы; граница исчезает относительно площади.",
+          "Выбрать клетки с (x+12y) mod 29 в {2,11,17,21,25}. Все 29 типов вершин и 1160 близких пар проверены по буквальным сигнатурам. Плотность 5/29 совпадает с нижней оценкой."
+        ],
+        "en": [
+          "Each vertex distributes one unit among its detectors within distance two; each detector receives a share.",
+          "The 41-site neighborhood has 91 necessary covering and separation conditions. A table of 640 nonzero oriented transfers compensates large shares, with opposite signs upon reversal.",
+          "An independent exhaustive rational check (128,341 nodes) bounds each corrected share by 29/5. Summing over expanding squares cancels interior transfers; boundary cost divided by area vanishes.",
+          "Select (x+12y) mod 29 in {2,11,17,21,25}. All 29 vertex types and 1,160 close-pair signatures are checked. Density 5/29 attains the lower bound."
+        ],
+        "ref": 0
+      },
+      "comparison_rows": [
+        {
+          "label": {
+            "en": "Before our work",
+            "ru": "До нашей работы"
+          },
+          "kind": "external",
+          "value": [
+            "6/35",
+            "5/29"
+          ],
+          "ref": 0,
+          "links": [
+            0,
+            1
+          ]
+        },
+        {
+          "label": {
+            "en": "Our exact result",
+            "ru": "Наш точный результат"
+          },
+          "kind": "latest",
+          "date": "2026-12-04",
+          "value": [
+            "5/29",
+            "5/29"
+          ],
+          "ref": 0
+        }
+      ],
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "ad6403a80a182b2e15b55c183eb8cf5232ac85b82b62da1bf665412f16a1e4c5",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/c14-a1-square-r2-lower.md"
+        }
+      ]
+    }
+  ]
+}

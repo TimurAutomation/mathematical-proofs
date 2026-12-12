@@ -1,0 +1,54 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m20-f5-zero-five",
+  "seed_order": 101,
+  "revisions": [
+    {
+      "id": "m20-f5-zero-five",
+      "revision": 1,
+      "date": "2026-12-07",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Exact zero-sum F₅ order five",
+          "problem": "For square matrices of order 5k over the five-element field whose row and column sums are all zero, what is the worst-case minimum number of distinct permutation matrices in a linear decomposition?",
+          "result": "Every 5×5 zero-line-sum matrix over F₅ has a lift with degree two in each nonzero coefficient; the worst-case support is exactly 8.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "Every 5×5 zero-line-sum matrix over F₅ has a lift with degree two in each nonzero coefficient; the worst-case support is exactly 8."
+        },
+        "ru": {
+          "title": "Точный максимум над F₅ при порядке 5 и нулевой сумме",
+          "problem": "Рассмотрим квадратные матрицы порядка 5k над полем из пяти элементов, у которых сумма каждой строки и каждого столбца равна нулю. Какое наибольшее число различных матриц перестановок необходимо для линейного разложения таких матриц?",
+          "result": "Для любой матрицы 5×5 над F₅ с нулевыми суммами линий существует подъём степени 2 для каждого ненулевого коэффициента; точный максимум опоры равен 8.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "Для любой матрицы 5×5 над F₅ с нулевыми суммами линий существует подъём степени 2 для каждого ненулевого коэффициента; точный максимум опоры равен 8."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "8",
+          "ru": "8"
+        },
+        "summary": {
+          "en": "Every 5×5 zero-line-sum matrix over F₅ has a lift with degree two in each nonzero coefficient; the worst-case support is exactly 8.",
+          "ru": "Для любой матрицы 5×5 над F₅ с нулевыми суммами линий существует подъём степени 2 для каждого ненулевого коэффициента; точный максимум опоры равен 8."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m20-f5",
+      "publication_date": "2026-12-12",
+      "owner_approval": "Owner-authorized public research notes, 2026-12-12",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "0b2c8c2a0099c9da1bcb1a949217c51fc7ebc260795cbb4e4547584986c7bdaa",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-f5.md"
+        }
+      ]
+    }
+  ]
+}
