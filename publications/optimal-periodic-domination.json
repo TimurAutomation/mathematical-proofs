@@ -72,7 +72,7 @@
       ]
     ],
     "doi": "10.5281/zenodo.25116636",
-    "topic_definitions": "A retained coarse cell represents the eight vertices of its $3\\times3$ block excluding its center. Edges join fine vertices at Manhattan distance one. Write $\\gamma(G)$ and $i(G)$ for minimum ordinary and independent domination cardinalities. Counts refer to minimum-cardinality sets, not inclusion-minimal sets."
+    "topic_definitions": "A retained coarse cell represents the eight vertices of its $3\\times3$ block excluding its center. Edges join fine vertices at Manhattan distance one. Write $\\gamma(G)$ and $i(G)$ for minimum ordinary and independent domination cardinalities. Counts refer to minimum-cardinality sets, not inclusion-minimal sets.\n\nA framed mask retains every coarse cell on the outer rectangular boundary. The row transfer records the preceding selected mask and the pending undominated vertices; empty initial masks and empty terminal pending mask exclude exterior assistance. Each complete selection corresponds to exactly one accepting word, with weight equal to cardinality. A repeated mask has a fixed coarse width, a fixed finite prefix and suffix, and repetitions of a fixed nonempty motif. See [geometry and definitions](Article.en.pdf#page=1), [optimal-word recognition](Article.en.pdf#page=2), [count-preserving transfer and width-four example](Article.en.pdf#page=3), and [bounded-edit proof](Article.en.pdf#page=4)."
   },
   "catalogue": {
     "id": "optimal-periodic-domination",
@@ -313,7 +313,7 @@
         2
       ],
       "title": "Optimal-word languages and minimum-set enumeration",
-      "context": "Recognize length-specific minimizing edge words in weighted automata, then count minimum dominating and independent dominating sets in fixed-width perforated strips. Theorem 1 begins on physical PDF page 2 and Corollary 2 on page 3.",
+      "context": "Which length-specific minimum-weight accepting edge words exist, and how many minimum-cardinality dominating or independent dominating sets occur in fixed-width perforated strips? Theorem 1 (physical PDF pp. 2–3) gives an effective regular language and exact rational count and residue growth classification; Corollary 2 applies the count-preserving row transfer (p. 3). The ordinary and independent width-four all-length series and recurrence example (pp. 3–4) specialize this same enumeration question. The eventual independent count 4608 is credited to earlier work. No closed width-only classification or arbitrary length-dependent boundary rule is claimed.",
       "source_commit": "e8834dc26e4a5371d6f5fad6c404bff4136a511c",
       "source_tag": "v1",
       "statement_hashes": [
@@ -328,7 +328,7 @@
         3
       ],
       "title": "Periodic masks, affine slopes and equality",
-      "context": "For fixed-width framed masks formed by repeating a motif, characterize both domination defects and the ultimately periodic set of equality lengths. Theorem 3 begins on physical PDF page 4.",
+      "context": "What is the long-length behavior of the two minimum cardinalities and their gap for a fixed repeated framed motif? Theorem 3 (physical PDF pp. 4–5) combines the affine-minimum result of Theorem 1 with a bounded-edit argument, forcing a common slope across residues separately for each number. It gives affine-periodic defects and an effective equality-length set, not closed formulas for the slopes. For fixed-width rectangles of width at least three, earlier constant-defect results give the bounded-gap branch; the cited connected width-eleven repeated example gives slope difference at least 1/2 (p. 5). Fixed motif and fixed boundary words are essential.",
       "source_commit": "e8834dc26e4a5371d6f5fad6c404bff4136a511c",
       "source_tag": "v1",
       "statement_hashes": [
