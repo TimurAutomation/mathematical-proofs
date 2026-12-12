@@ -62,26 +62,27 @@
         "2026-12-12",
         "v1"
       ]
-    ]
+    ],
+    "doi": "10.5281/zenodo.25116636"
   },
   "catalogue": {
     "id": "optimal-periodic-domination",
     "repository": "https://github.com/TimurAutomation/optimal-periodic-domination",
     "release": "v1",
-    "doi": null,
+    "doi": "10.5281/zenodo.25116636",
     "landing_url": "https://timurautomation.github.io/mathematical-proofs/optimal-periodic-domination/",
     "current_publication": {
       "version": "v1",
       "release_tag": "v1",
       "release_url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/tag/v1",
       "source_commit": "e8834dc26e4a5371d6f5fad6c404bff4136a511c",
-      "doi": null,
-      "doi_status": "not_established",
+      "doi": "10.5281/zenodo.25116636",
+      "doi_status": "registered_findable",
       "release_status": "release",
       "first_manuscript_date": "2026-12-12",
       "first_public_article_date": "2026-12-12",
       "revision_date": "2026-12-12",
-      "publication_status": "github_public",
+      "publication_status": "github_and_zenodo_public",
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/optimal-periodic-domination/",
       "peer_review_status": "independent_peer_review_not_established",
       "assets": [
@@ -141,7 +142,13 @@
         }
       ],
       "landing_status": "local_candidate_not_deployed",
-      "release_published_at": "2026-12-12T10:48:44Z"
+      "release_published_at": "2026-12-12T10:48:44Z",
+      "archive_status": "public",
+      "doi_registered_utc": "2026-12-12T16:47:04.000Z",
+      "concept_doi": "10.5281/zenodo.25116635",
+      "doi_url": "https://doi.org/10.5281/zenodo.25116636",
+      "source_archive_sha256": "c4523413cbaa8d76b612e912a7d8e9402a4eafc0d88047aa32004b51b0ae58fe",
+      "source_archive_name": "Proof-Material.zip"
     },
     "historical_catalogue_record": {
       "initial_release": true,
@@ -213,7 +220,74 @@
       ]
     }
   ],
-  "registration": null,
+  "registration": {
+    "doi": "10.5281/zenodo.25116636",
+    "concept_doi": "10.5281/zenodo.25116635",
+    "state": "findable",
+    "registered_utc": "2026-12-12T16:47:04.000Z",
+    "version": "v1",
+    "title": "Optimal Domination in Periodically Perforated Graphs",
+    "release_url": "https://github.com/TimurAutomation/optimal-periodic-domination/releases/tag/v1",
+    "doi_url": "https://doi.org/10.5281/zenodo.25116636",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25116636",
+    "archive_api": "https://zenodo.org/api/records/25116636",
+    "assets": [
+      {
+        "name": "Article.en.pdf",
+        "size": 69521,
+        "sha256": "8eff4d679efe46df60858bbdadc9f775d9e5e4e697beec4eab66025e88d2d18c",
+        "zenodo_checksum": "md5:ce357bde0f88e9cc6559c5c0aa1a3e37"
+      },
+      {
+        "name": "Article.en.tex",
+        "size": 21666,
+        "sha256": "1dd690a798226433ed86f6d6e608f0087a88194760d5cf19e006b9037c8c2937",
+        "zenodo_checksum": "md5:9d11f881ca92da7458c9a04138397db4"
+      },
+      {
+        "name": "citation.bib",
+        "size": 262,
+        "sha256": "dd6caf8539e2e9d1c99214567a333d926937d577c5ca4a004585316d9e2f5802",
+        "zenodo_checksum": "md5:1236c4f8cd2a51ecf9ec8d43a1fe4d64"
+      },
+      {
+        "name": "CITATION.cff",
+        "size": 1196,
+        "sha256": "8b69132df8aeeb6d4ea22e2d4e4a8e019dab214848e7c105b9a2e651566872fc",
+        "zenodo_checksum": "md5:825c006d92e02fdcd0cb6b76b8647687"
+      },
+      {
+        "name": "codemeta.json",
+        "size": 1397,
+        "sha256": "445e8dd66f3224ee16acad7744f694552aa50aaa5f35bfdac04862583be0190e",
+        "zenodo_checksum": "md5:930c147f997837e01b12a6fa480c0b62"
+      },
+      {
+        "name": "LICENSING.md",
+        "size": 751,
+        "sha256": "a1c6447811228669b08daed1b1b52cdb0a998adb56214a0c41bfc39e0d444086",
+        "zenodo_checksum": "md5:b430ce8966d2592d92298e64b6289251"
+      },
+      {
+        "name": "Proof-Material.zip",
+        "size": 89850,
+        "sha256": "c4523413cbaa8d76b612e912a7d8e9402a4eafc0d88047aa32004b51b0ae58fe",
+        "zenodo_checksum": "md5:5a36adec8bed036c0c2c376cc59113c2"
+      },
+      {
+        "name": "README.md",
+        "size": 6920,
+        "sha256": "6ea623115eae5c6ea6724468f709d9873c21ce3b5e140d9795bd7e5f32502dc3",
+        "zenodo_checksum": "md5:08106dcd10d0bd0fdb4ef5f17fdeac69"
+      },
+      {
+        "name": "REPRODUCIBILITY.md",
+        "size": 1039,
+        "sha256": "7d77695c9efa70e9d9e646971252485235ed343a9d1fa810afce64089c40f5fb",
+        "zenodo_checksum": "md5:43585fc838e951429390753790a1123a"
+      }
+    ]
+  },
   "status": {
     "tag": "v1",
     "version": "v1",
