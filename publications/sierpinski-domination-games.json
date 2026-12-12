@@ -47,7 +47,7 @@
       ]
     ],
     "related_text": "The published baseline is the comparison used in the article.",
-    "pdf_note": "This page contains the principal statements and a guide to their scope. The English PDF contains the full mathematical proofs and supporting lemmas; this is not a separate publication.",
+    "pdf_note": "This page contains the seven principal theorems in published order and the additional finite results from the original reader. The five supporting lemmas (4–7, 10) and complete proofs are in the English PDF; this is not a separate publication.",
     "change_text": "Initial article version.",
     "public": "2026-12-12",
     "ref": "352a3b63081eefd9429b5513fb9e8ceb211923fc",
@@ -58,7 +58,8 @@
         "v1"
       ]
     ],
-    "doi": "10.5281/zenodo.25116634"
+    "doi": "10.5281/zenodo.25116634",
+    "topic_definitions": "For $S_p^n$, words in $\\{0,\\ldots,p-1\\}^n$ are adjacent at their first differing coordinate when the subsequent coordinates exchange the differing symbols. Dominator minimizes and Staller maximizes the number of legal moves. Write $g_D,g_S$ for ordinary (closed-neighborhood) game values and $t_D,t_S$ for total (open-neighborhood) game values, with the subscript identifying the starting player. Put $B=p^{n-2}$ and $C=p^{n-3}$ where used."
   },
   "catalogue": {
     "id": "sierpinski-domination-games",
@@ -291,5 +292,68 @@
     "basis": "Seven theorems, including exact values and improved bounds, with five supporting lemmas in the complete PDF. Four finite witnesses checked (502 nodes and 996 obligations); larger computations reuse existing checked evidence. No complete formal machine verification or independent human peer review is claimed.",
     "publication_profile": "SHORT"
   },
-  "topics": null
+  "topics": [
+    {
+      "slug": "level-two-values",
+      "results": [
+        1
+      ],
+      "title": "Exact level-two values and a universal total upper bound",
+      "context": "Determine both start-specific ordinary and total game values at level two and a universal total-game upper bound (Theorem 1, physical PDF page 1).",
+      "source_commit": "352a3b63081eefd9429b5513fb9e8ceb211923fc",
+      "source_tag": "v1",
+      "statement_hashes": [
+        "3a2e615057e0dde3c4d4eb4b162900582b8a83fe3fc94f588661f614959178e6"
+      ],
+      "pdf_page": 1
+    },
+    {
+      "slug": "general-ordinary-bounds",
+      "results": [
+        2,
+        4,
+        5
+      ],
+      "title": "General and sharper ordinary domination game bounds",
+      "context": "Theorems 2, 8 and 9 establish ordinary-game bounds over their respective parameter ranges (physical PDF pages 1, 7 and 9). Lemma 4 controls ordered transfers (page 3); Lemma 7 gives the exact live-clique reduction (page 6). The full exact classification remains open.",
+      "source_commit": "352a3b63081eefd9429b5513fb9e8ceb211923fc",
+      "source_tag": "v1",
+      "statement_hashes": [
+        "8892e580ed0bc6cfc17ec9f8b043f9c3c2f395f08c63a05fa6f9885c554a2041",
+        "f686d1ebfd5d93cee043d114a6767ea7f5860d1a3165cc87aaf53c335ca5d6a1",
+        "58d2a5e55ac5027ea8465bcda38dcb497bf92da11d8558c7c4a4ff457b4c0f90"
+      ],
+      "pdf_page": 1
+    },
+    {
+      "slug": "total-game-lower-bounds",
+      "results": [
+        3,
+        6
+      ],
+      "title": "Total domination game lower bounds and protected-port composition",
+      "context": "Theorems 3 and 11 establish total-game lower bounds (physical PDF pages 2 and 14). The arrival-robust paired strategy and recursive matching (Lemmas 5 and 6, page 5) support Theorem 3; protected-port capacities (Lemma 10, page 12) support Theorem 11.",
+      "source_commit": "352a3b63081eefd9429b5513fb9e8ceb211923fc",
+      "source_tag": "v1",
+      "statement_hashes": [
+        "ccc855d960857f952a24b6a0f4487d4bd96741e95289409cadf9f1338d82c395",
+        "eda87d0cf9d20544ef3aa963dc7a9184bc854b04463da1ddea89609b8ef27482"
+      ],
+      "pdf_page": 2
+    },
+    {
+      "slug": "contextual-total-bounds",
+      "results": [
+        7
+      ],
+      "title": "Contextual total-game upper bounds and finite results",
+      "context": "Theorem 12 (physical PDF page 18) gives contextual total-game bounds. The original reader also records exact finite values and additional intervals, with full arguments in the PDF.",
+      "source_commit": "352a3b63081eefd9429b5513fb9e8ceb211923fc",
+      "source_tag": "v1",
+      "statement_hashes": [
+        "280121b08c9feb600af206d66063f3a9b7afc165a70685cae495887862442353"
+      ],
+      "pdf_page": 18
+    }
+  ]
 }
