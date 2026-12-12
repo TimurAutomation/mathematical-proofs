@@ -94,7 +94,7 @@ for r in index['works']:
   assert sha(raw)==f['sha256']
   assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==f['git_blob']
   src=raw.decode('utf-8-sig');assert sch.abstract_md(src,w,l)==a
-  if l=='en':assert sch.refs(src,counts[slug])==r['references']
+  if l=='en':assert sch.reference_entries(src,short.get(slug,{}),counts[slug])==r['references']
   if w!='M7':
    if slug in short:
     k=re.search(r'\\textbf\{Keywords[.:]\}\s*([^\n\\]+?)\.\s*\\par',src);assert k

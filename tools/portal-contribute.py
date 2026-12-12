@@ -71,13 +71,24 @@ def main():
     sub.add_parser('sync');sub.add_parser('check')
     p=sub.add_parser('import-work');p.add_argument('candidate',type=Path);p.add_argument('--apply',action='store_true')
     p=sub.add_parser('append-note');p.add_argument('input',type=Path);p.add_argument('--apply',action='store_true')
-    p=sub.add_parser('preview');p.add_argument('--output',type=Path,required=True);p.add_argument('--inputs',type=Path,required=True)
+    p=sub.add_parser('preview');p.add_argument('--output',type=Path);p.add_argument('--inputs',type=Path)
+    p.add_argument('--local-record',type=Path,help='actual unreleased scoped publication record, loopback-only preview')
+    p.add_argument('--base-site',type=Path,help='existing native built catalogue docs')
+    p.add_argument('--local-reader',type=Path,help='reviewed native local article/topic directory')
+    p.add_argument('--listen-port',type=int,default=8770)
     p=sub.add_parser('submit');p.add_argument('--approved',action='store_true');p.add_argument('--title',required=True)
     x=a.parse_args()
     if x.cmd=='start':
         b=f'{x.kind}/{x.id}/{x.task}';scope.ownership(b);base=syncbase()
         require(not x.path.exists(),'worktree path already exists');git('worktree','add','-b',b,str(x.path.resolve()),base,capture=False);print(b,base);return
-    if x.cmd=='preview':preview(x.output,x.inputs);return
+    if x.cmd=='preview':
+        if x.local_record:
+            require(x.base_site and x.local_reader and not x.output and not x.inputs,'local catalogue preview requires --local-record, --base-site and --local-reader only')
+            importlib.import_module('portal-local-preview').serve(x.local_record,x.base_site,x.local_reader,x.listen_port)
+        else:
+            require(x.output and x.inputs and not x.base_site and not x.local_reader,'ordinary preview requires --output and --inputs')
+            preview(x.output,x.inputs)
+        return
     if x.cmd=='import-work':import_work(x.candidate,x.apply);return
     if x.cmd=='append-note':append_note(x.input,x.apply);return
     b=branch();scope.ownership(b);clean();base=syncbase()

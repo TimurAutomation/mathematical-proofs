@@ -20,6 +20,48 @@ class Page(HTMLParser):
   if t=='html':self.lang=a.get('lang')
   if t=='meta' and a.get('name')=='robots':self.robots=a.get('content')
   if t=='link' and a.get('rel')=='alternate' and a.get('hreflang'):self.alts.add(a['hreflang'])
+class EditorialPage(HTMLParser):
+ """Collect visible row text and link captions in the actual rendered article."""
+ def __init__(self):
+  super().__init__(convert_charrefs=True);self.stack=[];self.rows=[];self.row=None;self.anchor=None
+ def handle_starttag(self,t,a):
+  a=dict(a);classes=set(a.get('class','').split())
+  if t in ('ol','ul'):
+   kind='references' if 'scholarly-references' in classes else 'materials' if 'material-list' in classes else 'rights' if 'resource-list' in classes and any(k=='rights-section' for k in self.stack) else None
+   self.stack.append(kind)
+  if t=='section':self.stack.append('rights-section' if a.get('id')=='rights' else 'section')
+  if t=='li' and self.stack and self.stack[-1] in ('references','materials','rights'):
+   self.row={'kind':self.stack[-1],'text':'','links':[],'print_only':False}
+  if self.row is not None and t=='a':
+   self.anchor={'href':a.get('href',''),'label':''};self.row['links'].append(self.anchor)
+  if self.row is not None and 'print-reference' in classes:self.row['print_only']=True
+ def handle_data(self,d):
+  if self.row is not None:self.row['text']+=d
+  if self.anchor is not None:self.anchor['label']+=d
+ def handle_endtag(self,t):
+  if t=='a':self.anchor=None
+  if t=='li' and self.row is not None:self.rows.append(self.row);self.row=None
+  if t in ('ol','ul','section') and self.stack:self.stack.pop()
+def editorial_issues(raw,path):
+ q=EditorialPage();q.feed(raw)
+ issues=[]
+ refs=[r for r in q.rows if r['kind']=='references']
+ for r in refs:
+  if not (r['links'] or r['print_only']):issues.append((path,'reference has no source or print-only reason',r['text']))
+  for link in r['links']:
+   if not link['href'] or not link['label'].strip():issues.append((path,'empty reference link'))
+  if re.search(r'\bDOI(?:\s*[.;·])+\s*DOI\b',r['text'],re.I):issues.append((path,'duplicate DOI caption',r['text']))
+ for r in [r for r in q.rows if r['kind']=='materials']:
+  for link in r['links']:
+   label=link['label'].strip();parts=[x.strip() for x in label.split('·')]
+   if len(parts)!=len(set(parts)):issues.append((path,'duplicate material caption',label))
+ if refs and not any(r['links'] for r in q.rows if r['kind']=='rights'):issues.append((path,'missing license/attribution link'))
+ return len(refs),issues
+def editorial_rows(raw,path):
+ count,issues=editorial_issues(raw,path)
+ assert not issues,issues
+ return count
+
 integrity=__import__('importlib').import_module('portal-integrity')
 from xml.etree import ElementTree as ET
 base=json.loads((D/'research-index.json').read_bytes())['site']
@@ -49,6 +91,10 @@ assert all(p in primary or '/evidence/' in p or re.fullmatch(r'(?:(?:ru|es|ja|zh
 work_pages={integrity.site_file(D,base,u).relative_to(D).as_posix():set(w['reader_pages']) for w in json.loads((D/'research-index.json').read_bytes())['works'] for u in w['reader_pages'].values()}
 work_pages.update({t['path']:{'en'} for t in m['topic_pages']})
 for p in main:assert pages[p].alts==(work_pages.get(p,{'en','ru','es','ja','zh-Hans','zh-Hant'})|{'x-default'}),p
+# Mandatory reader-facing checks in the existing static gate, including CI.
+for p in work_pages:
+ if p not in {t['path'] for t in m['topic_pages']}:
+  editorial_rows((D/p).read_text(encoding='utf8'),p)
 # All localized homepages must show newest first by first public article date.
 works=json.loads((D/'research-index.json').read_bytes())['works']
 expected_order=[w['id'] for w in sorted(works,key=lambda w:w['work']['datePublished'],reverse=True)]
