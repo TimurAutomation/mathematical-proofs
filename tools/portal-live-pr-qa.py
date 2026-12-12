@@ -10,8 +10,12 @@ def compare(old,new):
     if new.get('notes')!=old.get('notes'):raise ValueError('legacy notes changed in research-only PR')
     return b[len(a):]
 def check_evidence(entries):
+    checked={}
     for e in entries:
         for s in e['evidence']:
+            if s['url'] in checked:
+                if checked[s['url']]!=s['sha256']:raise ValueError('conflicting public evidence pins')
+                continue
             u=urllib.parse.urlsplit(s['url'])
             owner,repo,_,ref,*path=u.path.strip('/').split('/')
             if any(urllib.parse.unquote(x) in ('.','..') for x in path):raise ValueError('unsafe public evidence path')
@@ -19,6 +23,7 @@ def check_evidence(entries):
             with urllib.request.urlopen(target,timeout=20) as r:
                 if urllib.parse.urlsplit(r.geturl()).hostname!='raw.githubusercontent.com':raise ValueError('unexpected evidence redirect')
                 if hashlib.sha256(r.read()).hexdigest()!=s['sha256']:raise ValueError('public evidence hash mismatch: '+s['label'])
+                checked[s['url']]=s['sha256']
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--base',required=True);p.add_argument('--verify-public-bytes',action='store_true'); a=p.parse_args()
     old=json.loads(subprocess.check_output(['git','show',a.base+':tools/portal-notes.json'],cwd=G))

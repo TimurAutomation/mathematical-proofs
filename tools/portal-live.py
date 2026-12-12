@@ -675,7 +675,7 @@ def proof_explanation(e,lang,expanded=False):
         src=e['evidence'][e['proof_outline']['ref']]
         href=src.get('url') if e['visibility']=='published' else e.get('_private_proof_href')
         if href:
-            label=('Открыть исходный материал' if l=='ru' else 'Read the source record')
+            label=('Текст научной заметки' if l=='ru' else 'Research note text') if e['visibility']=='published' else ('Открыть исходный материал' if l=='ru' else 'Read the source record')
             out+='<p class="resource-links research-proof-source"><a href="'+esc(href)+'">'+label+'</a></p>'
     return out
 def next_explanation(e,lang):
