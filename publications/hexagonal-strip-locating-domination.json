@@ -256,7 +256,45 @@
           "digest": "sha256:d82543f5104e0a8f26fc1fc37a75d8aa91b42c4033a3c00739c216131b446f95",
           "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.0/Hexagonal-Strip-Source-1.0.0.zip"
         }
-      ]
+      ],
+      "registration": {
+        "doi": "10.5281/zenodo.25118745",
+        "concept_doi": "10.5281/zenodo.25118744",
+        "state": "findable",
+        "registered_utc": "2026-12-13T20:16:06.000Z",
+        "version": "1.0.0",
+        "title": "A Joint-State Potential Proof for Locating Domination on Hexagonal Strips",
+        "release_url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/tag/v1.0.0",
+        "doi_url": "https://doi.org/10.5281/zenodo.25118745",
+        "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25118745",
+        "archive_api": "https://zenodo.org/api/records/25118745",
+        "assets": [
+          {
+            "name": "Computational-Evidence.zip",
+            "size": 21448,
+            "sha256": "2038dd1f8a8467848c845d186b37fcc183fc79ae8ec3f06c625092363523b52d",
+            "zenodo_checksum": "md5:3f94e6763a3c700bde3eab77c9315987"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 36559,
+            "sha256": "dbfa46c9fd14e09ff3c23f2d7705f62f4146480576712f77b5d6ef1e036cbb26",
+            "zenodo_checksum": "md5:c1cf03d29a266274a93bcec635593358"
+          },
+          {
+            "name": "Article.en.pdf",
+            "size": 100796,
+            "sha256": "8b68ad596bbe4b004c4b568f61290c3544259bd18a072fab86f3589b3b4e089b",
+            "zenodo_checksum": "md5:7d5095feba478334adae096c6da359ca"
+          },
+          {
+            "name": "Hexagonal-Strip-Source-1.0.0.zip",
+            "size": 122898,
+            "sha256": "d82543f5104e0a8f26fc1fc37a75d8aa91b42c4033a3c00739c216131b446f95",
+            "zenodo_checksum": "md5:87b72118437f08faeef88a44d130cfc6"
+          }
+        ]
+      }
     }
   ],
   "registration": {
