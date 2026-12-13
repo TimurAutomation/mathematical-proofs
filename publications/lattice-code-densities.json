@@ -11,7 +11,7 @@
     "rev": "2026-12-13",
     "version": "1.0.1",
     "tag": null,
-    "ref": "05586cdade106c25fa9316921551df2181d20f25",
+    "ref": "8c12908a7cd098912354c592794cb34719fbe7bd",
     "reader": "Article.en.md",
     "pdfs": {
       "Article.en.pdf": "Article.en.pdf"
@@ -133,7 +133,7 @@
       "version": "1.0.1",
       "release_tag": null,
       "release_url": null,
-      "source_commit": "05586cdade106c25fa9316921551df2181d20f25",
+      "source_commit": "8c12908a7cd098912354c592794cb34719fbe7bd",
       "doi": null,
       "doi_status": "reserved_not_registered",
       "release_status": "draft",
@@ -146,26 +146,26 @@
       "assets": [
         {
           "name": "Article.en-source.zip",
-          "size": 48384,
-          "sha256": "5760564f5ef67cc183df0125bd4b02f60296437a68836102c56d56b2e4a7ced4",
+          "size": 48362,
+          "sha256": "75105201c23cb9b54c2d4fd6ad4e1c222791a27a154f48dc1743475d4f48c891",
           "url": null
         },
         {
           "name": "Article.en.md",
           "size": 23555,
-          "sha256": "ce9a76f18c594d133a7ba58d285b6a2ba46a652e6e14eb714269dad9ab920215",
+          "sha256": "84f486f706053139880e7273dd653ea54dc3e966a255a71e07e01b8edbf5cadf",
           "url": null
         },
         {
           "name": "Article.en.pdf",
-          "size": 140691,
-          "sha256": "c6a6650ee1dbee5c6ccb019d94d551e9f38e5c72168929a0bd761958919871be",
+          "size": 140356,
+          "sha256": "fac20879315e2847672d0420b19e29bfd214cbda2fa59db3010782ce8290b509",
           "url": null
         },
         {
           "name": "Article.en.tex",
-          "size": 62981,
-          "sha256": "02bd69fd747ae2b9aced5805143f8c54b9487ba4c4a0f8ef794e4c6315d862d2",
+          "size": 62924,
+          "sha256": "515a9d7c7b0f32dfc5d23781ebf3a04d14c8fa8890a044d07a7550642d9a44d3",
           "url": null
         },
         {
@@ -337,7 +337,7 @@
       "results": [
         1
       ],
-      "source_commit": "05586cdade106c25fa9316921551df2181d20f25",
+      "source_commit": "8c12908a7cd098912354c592794cb34719fbe7bd",
       "source_tag": null,
       "statement_hashes": [
         "6cb4cd534adaa3ef1da2329fd4265e4c71248ea89b21d0ac50f86a5396c6c2a0"
@@ -352,7 +352,7 @@
       "results": [
         2
       ],
-      "source_commit": "05586cdade106c25fa9316921551df2181d20f25",
+      "source_commit": "8c12908a7cd098912354c592794cb34719fbe7bd",
       "source_tag": null,
       "statement_hashes": [
         "a771ad7a594d7b19679217358e2f5642fd4a0b25c012c27d84c1e7b2db527d87"
@@ -367,7 +367,7 @@
       "results": [
         3
       ],
-      "source_commit": "05586cdade106c25fa9316921551df2181d20f25",
+      "source_commit": "8c12908a7cd098912354c592794cb34719fbe7bd",
       "source_tag": null,
       "statement_hashes": [
         "54272eb7b6c30fb08024b476a3345bcbb67e0f0a05eb56b15c2a563215f31f27"
@@ -382,7 +382,7 @@
       "results": [
         4
       ],
-      "source_commit": "05586cdade106c25fa9316921551df2181d20f25",
+      "source_commit": "8c12908a7cd098912354c592794cb34719fbe7bd",
       "source_tag": null,
       "statement_hashes": [
         "68b2281d75c80e79a7af522988ab7f0e5afc956fe2f9d59baa7f246b19724760"
@@ -397,7 +397,7 @@
       "results": [
         5
       ],
-      "source_commit": "05586cdade106c25fa9316921551df2181d20f25",
+      "source_commit": "8c12908a7cd098912354c592794cb34719fbe7bd",
       "source_tag": null,
       "statement_hashes": [
         "cd0f07206284109f05bc91201be7f30905c1f4788198881e776c01e0698001ac"
@@ -412,7 +412,7 @@
       "results": [
         6
       ],
-      "source_commit": "05586cdade106c25fa9316921551df2181d20f25",
+      "source_commit": "8c12908a7cd098912354c592794cb34719fbe7bd",
       "source_tag": null,
       "statement_hashes": [
         "1c84917c717f61bc6288315a49b6a39a68e29f8186cbdffcb8d291cd12629da1"
@@ -427,7 +427,7 @@
       "results": [
         7
       ],
-      "source_commit": "05586cdade106c25fa9316921551df2181d20f25",
+      "source_commit": "8c12908a7cd098912354c592794cb34719fbe7bd",
       "source_tag": null,
       "statement_hashes": [
         "3a51111ed0d2deb85311ab5adc82faf85ff78b4922b31e2c843d653d7175b9d0"
@@ -442,7 +442,7 @@
       "results": [
         8
       ],
-      "source_commit": "05586cdade106c25fa9316921551df2181d20f25",
+      "source_commit": "8c12908a7cd098912354c592794cb34719fbe7bd",
       "source_tag": null,
       "statement_hashes": [
         "bfca1c45824db751912c87c90a0c5538aa91dd513688d69a1237fe3407e3620d"
@@ -457,7 +457,7 @@
       "results": [
         9
       ],
-      "source_commit": "05586cdade106c25fa9316921551df2181d20f25",
+      "source_commit": "8c12908a7cd098912354c592794cb34719fbe7bd",
       "source_tag": null,
       "statement_hashes": [
         "b83c64c7d4dc45859a6e951f8016f661ffce1bdc9e9ef66073f671c7c2204e4b"
@@ -472,10 +472,10 @@
       "results": [
         10
       ],
-      "source_commit": "05586cdade106c25fa9316921551df2181d20f25",
+      "source_commit": "8c12908a7cd098912354c592794cb34719fbe7bd",
       "source_tag": null,
       "statement_hashes": [
-        "fe5b68f5509731449a32ccacfcf4eab16c9e190db47c7391dddcf6d1c15cf8fa"
+        "ecb10b290a16f77f662fef4892107c0d8b851310793f97e1426e5f4f2482e516"
       ],
       "pdf_page": 10
     }
