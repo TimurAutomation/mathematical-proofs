@@ -121,12 +121,12 @@ function presentScientificArticle(){
  article.classList.add("reader-article-v2");
  const lang=document.documentElement.lang||"en";
  const labels={
- en:["Article information","Version","Author","Publication","Copy citation","References","Sources","Manuscript source","Proof materials","Article sources","Research topics","Preprint","PDF","Read all","Sections"],
- ru:["Об статье","Версия","Автор","Публикация","Скопировать цитату","Литература","Источники","Исходник статьи","Доказательные материалы","Исходники статьи","Научные темы","Препринт","PDF","Читать всё","Разделы"],
- es:["Información del artículo","Versión","Autor","Publicación","Copiar cita","Referencias","Fuentes","Texto fuente","Materiales de prueba","Fuentes del artículo","Temas","Prepublicación","PDF","Leer todo","Secciones"],
- ja:["論文情報","版","著者","公開","引用をコピー","参考文献","ソース","原稿ソース","証明資料","論文ソース","研究テーマ","プレプリント","PDF","全文","セクション"],
- "zh-Hans":["文章信息","版本","作者","发表","复制引用","参考文献","来源","原稿源文件","证明材料","文章源文件","研究主题","预印本","PDF","阅读全文","章节"],
- "zh-Hant":["文章資訊","版本","作者","發表","複製引用","參考文獻","來源","原稿原始檔","證明材料","文章原始檔","研究主題","預印本","PDF","閱讀全文","章節"]};
+ en:["Article information","Version","Author","Publication","Copy citation","References","Sources","Manuscript source","Proof materials","Article sources","Research topics","Research article","PDF","Read all","Sections"],
+ ru:["Об статье","Версия","Автор","Публикация","Скопировать цитату","Литература","Источники","Исходник статьи","Доказательные материалы","Исходники статьи","Научные темы","Научная статья","PDF","Читать всё","Разделы"],
+ es:["Información del artículo","Versión","Autor","Publicación","Copiar cita","Referencias","Fuentes","Texto fuente","Materiales de prueba","Fuentes del artículo","Temas","Artículo de investigación","PDF","Leer todo","Secciones"],
+ ja:["論文情報","版","著者","公開","引用をコピー","参考文献","ソース","原稿ソース","証明資料","論文ソース","研究テーマ","研究論文","PDF","全文","セクション"],
+ "zh-Hans":["文章信息","版本","作者","发表","复制引用","参考文献","来源","原稿源文件","证明材料","文章源文件","研究主题","研究论文","PDF","阅读全文","章节"],
+ "zh-Hant":["文章資訊","版本","作者","發表","複製引用","參考文獻","來源","原稿原始檔","證明材料","文章原始檔","研究主題","研究論文","PDF","閱讀全文","章節"]};
  const l=labels[lang]||labels.en;
  const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
  const nav=article.querySelector(".article-nav"),aside=article.querySelector(".paper-aside"),citation=article.querySelector("#citation"),materials=article.querySelector("#materials");

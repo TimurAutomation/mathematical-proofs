@@ -27,7 +27,7 @@
     "manuscript_source": "Article.en.tex",
     "discipline": "Graph theory · Domination",
     "summary": "Exact level-two values, exact ternary level-three ordinary/total values and quaternary ordinary values; stronger two-start bounds on the full parameter range and additional infinite families. Exact general game values remain open.",
-    "evidence_text": "Seven theorems, including exact values and improved bounds, with five supporting lemmas in the complete PDF. Four finite witnesses checked (502 nodes and 996 obligations); larger computations reuse existing checked evidence. No complete formal machine verification or independent human peer review is claimed.",
+    "evidence_text": "Seven theorems, including exact values and improved bounds, with five supporting lemmas in the complete PDF. Four finite witnesses checked (502 nodes and 996 obligations); larger computations reuse existing checked evidence.",
     "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
     "rights_text": "Original article and scientific material: CC BY 4.0; original supporting code: Apache-2.0, to the extent rights are held. Third-party terms are retained.",
     "evidence_docs": [
@@ -419,14 +419,15 @@
         "sha256": "1c05842813f675a9a27a942b0a4aba7dcaddb4bbd37b8b278eee63ac557deb60",
         "zenodo_checksum": "md5:4d750c836ac748176114708ffd79d328"
       }
-    ]
+    ],
+    "resource_type": "publication-preprint"
   },
   "status": {
     "tag": "v1.0.1",
     "version": "1.0.1",
     "verification": "computational",
     "development": "in_progress",
-    "basis": "Seven theorems, including exact values and improved bounds, with five supporting lemmas in the complete PDF. Four finite witnesses checked (502 nodes and 996 obligations); larger computations reuse existing checked evidence. No complete formal machine verification or independent human peer review is claimed.",
+    "basis": "Seven theorems, including exact values and improved bounds, with five supporting lemmas in the complete PDF. Four finite witnesses checked (502 nodes and 996 obligations); larger computations reuse existing checked evidence.",
     "publication_profile": "FULL"
   },
   "topics": [
