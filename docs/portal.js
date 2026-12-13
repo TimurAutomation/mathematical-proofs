@@ -114,9 +114,162 @@ lineRange();
 
 /* Progressive enhancement: real section anchors and native details are usable
    without scripting. With JS, keep one reading section in view. */
+// Reader presentation: retain original source links, exact metadata and anchor identities.
+function presentScientificArticle(){
+ const article=document.querySelector("article.manuscript:not(.theorem-reader)");
+ if(!article)return;
+ article.classList.add("reader-article-v2");
+ const lang=document.documentElement.lang||"en";
+ const labels={
+ en:["Article information","Version","Author","Publication","Copy citation","References","Sources","Manuscript source","Proof materials","Article sources","Research topics","Preprint","PDF","Read all","Sections"],
+ ru:["Об статье","Версия","Автор","Публикация","Скопировать цитату","Литература","Источники","Исходник статьи","Доказательные материалы","Исходники статьи","Научные темы","Препринт","PDF","Читать всё","Разделы"],
+ es:["Información del artículo","Versión","Autor","Publicación","Copiar cita","Referencias","Fuentes","Texto fuente","Materiales de prueba","Fuentes del artículo","Temas","Prepublicación","PDF","Leer todo","Secciones"],
+ ja:["論文情報","版","著者","公開","引用をコピー","参考文献","ソース","原稿ソース","証明資料","論文ソース","研究テーマ","プレプリント","PDF","全文","セクション"],
+ "zh-Hans":["文章信息","版本","作者","发表","复制引用","参考文献","来源","原稿源文件","证明材料","文章源文件","研究主题","预印本","PDF","阅读全文","章节"],
+ "zh-Hant":["文章資訊","版本","作者","發表","複製引用","參考文獻","來源","原稿原始檔","證明材料","文章原始檔","研究主題","預印本","PDF","閱讀全文","章節"]};
+ const l=labels[lang]||labels.en;
+ const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+ const nav=article.querySelector(".article-nav"),aside=article.querySelector(".paper-aside"),citation=article.querySelector("#citation"),materials=article.querySelector("#materials");
+ const originalAsideLinks=[...aside?.querySelectorAll(".file-list a")||[]];
+ const originalAsidePdf=[...aside?.querySelectorAll(".file-list li")||[]];
+ const localNotes=[...document.querySelectorAll('main>.source-note[role="note"],.paper-header>.source-note[role="status"]')].filter(n=>/Local review|Local preview/i.test(n.textContent));
+ const citationText=citation?.querySelector(":scope > p")?.textContent?.trim()||"";
+ const bibText=citation?.querySelector("#bibtex")?.textContent?.trim()||"";
+ const citationDoi=[...citation?.querySelectorAll(":scope > p a[href^='https://doi.org/']")||[]].map(a=>a.href)[0]||bibText.match(/https:\/\/doi\.org\/[^}\s]+/)?.[0];
+ const ref=citation?.querySelector(".scholarly-references");
+ const citeVersion=citation?.querySelector(":scope > p")?.textContent?.match(/\.\s+(v?\d+(?:\.\d+)*)(?:\s+\(\d{4}\))?\.\s*$/i)?.[1];
+ // Existing citation URL remains a valid reference anchor; bibliography is the visible section.
+ if(ref){
+  const h=citation.querySelector("h2");if(h)h.textContent=l[5];
+  const title=ref.previousElementSibling, note=title?.classList.contains("source-note")?title:null;
+  const repeated=note?.previousElementSibling||title;
+  if(repeated?.tagName==="H3")repeated.remove();
+  for(const node of [...citation.children])if(node!==h&&node!==ref&&node!==note)node.remove();
+  for(const li of ref.querySelectorAll("li"))for(const n of li.childNodes)if(n.nodeType===3)n.nodeValue=n.nodeValue.replace(/([.,;]\s+|\(online\s+)\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})(?=[.,;\s]|$)/g,"$1$2");
+  const a=nav?.querySelector('a[href="#citation"]');if(a)a.textContent=l[5];
+ }
+ // Copy a human-readable citation; machine BibTeX/CFF remain available through their actual URLs.
+ if(aside){
+  const header=article.querySelector(".paper-header"),author=header?.querySelector('.paper-byline a'),date=header?.querySelector('.paper-byline time'),pdfs=[...header?.querySelectorAll('a.primary-pdf')||[]];
+  const history=article.querySelector("#history"),versions=[...history?.querySelectorAll(".version-list>details")||[]];
+  const current=versions.find(x=>x.open)||versions[0];
+  const version=current?.querySelector("summary strong")?.textContent?.split("·").pop().trim();
+  const localDraft=localNotes.some(n=>/unpublished|not published|not registered/i.test(n.textContent))||Boolean(history?.textContent?.match(/candidate is private|release and DOI are not published/i));
+  const ui={
+   en:["Article","Citation","Reserved DOI","Copy citation","Copied","Select and copy the citation.","Topics"],
+   ru:["Об статье","Цитирование","DOI зарезервирован","Копировать цитату","Скопировано","Выделите и скопируйте цитату.","Темы"],
+   es:["Artículo","Cita","DOI reservado","Copiar cita","Copiado","Seleccione y copie la cita.","Temas"],
+   ja:["論文","引用","予約済み DOI","引用をコピー","コピーしました","引用を選択してコピーしてください。","研究テーマ"],
+   "zh-Hans":["文章","引用","预留 DOI","复制引用","已复制","请选择并复制引用。","研究主题"],
+   "zh-Hant":["文章","引用","預留 DOI","複製引用","已複製","請選取並複製引用。","研究主題"]
+  };const u=ui[lang]||ui.en;
+  const card=make("div","aside-block article-facts");card.append(make("h2","",u[0]));const dl=make("dl","article-fact-list");
+  function fact(name,value){if(!value)return;const dt=make("dt","",name),dd=make("dd","");if(typeof value==="string")dd.textContent=value;else dd.append(value);dl.append(dt,dd)}
+  const draftVersion=history?.textContent?.match(/current\s+([0-9.]+)\s+candidate/i)?.[1];
+  fact(l[1],(draftVersion||citeVersion||(!localDraft?version:null))?.replace(/^v/i,""));
+  const doi=header?.querySelector('a[href^="https://doi.org/"]')?.href||citationDoi;
+  card.append(dl);
+  const actions=make("div","article-fact-actions"),actionSource=header?.querySelector(".paper-actions");
+  if(doi){
+   const identifier=doi.replace("https://doi.org/",""),a=make("a","article-fact-link article-doi-link","DOI");
+   a.href=doi;a.title=(localDraft?u[2]+": ":"")+identifier;
+   a.setAttribute("aria-label",a.title);actions.append(a);
+   if(localDraft) a.dataset.reserved="true";
+  }
+  for(const a of actionSource?.querySelectorAll("a")||[]){
+   if(a.href===doi){a.remove();continue}
+   a.classList.add("article-fact-link");actions.append(a)
+  }
+  if(actions.children.length)card.append(actions);
+  if(actionSource&&!actionSource.textContent.trim())actionSource.remove();
+  // Move the existing topic URLs and source order out of the closed wrapper.
+  const topicSource=article.querySelector(":scope > .catalogue-topics"),topicLinks=topicSource?.querySelector(".topic-links");
+  const topicBlock=make("div","aside-block article-topics");
+  if(topicLinks?.querySelector("a.topic-link")){
+   topicBlock.append(make("h2","",u[6]),topicLinks);topicSource.remove()
+  }
+  const cite= citationText||[author?.textContent,header?.querySelector("h1")?.textContent,date?.dateTime?.slice(0,4)].filter(Boolean).join(". ");
+  const citeFull=cite+(doi&&!cite.includes(doi)&&!localDraft?" "+doi:"");
+  const b=make("button","article-cite-copy",u[3]);b.type="button";b.dataset.citation=citeFull;
+  const status=make("span","sr-only");status.setAttribute("role","status");
+  const fallback=make("textarea","article-citation-fallback");fallback.hidden=true;fallback.readOnly=true;
+  fallback.value=citeFull;fallback.setAttribute("aria-label",u[1]);
+  b.addEventListener("click",async()=>{
+   try{
+    await navigator.clipboard.writeText(citeFull);
+    fallback.hidden=true;status.className="sr-only";status.textContent=u[4];b.textContent=u[4];
+    setTimeout(()=>b.textContent=u[3],1600);
+   }catch{
+    fallback.hidden=false;fallback.focus();fallback.select();
+    status.className="citation-fallback";status.textContent=u[5];
+   }
+  });
+  const citeActions=make("div","article-cite-actions");citeActions.append(b,status,fallback);card.append(citeActions);
+  aside.replaceChildren();if(topicBlock.children.length)aside.append(topicBlock);aside.append(card);
+  aside.setAttribute("aria-label",u[0]);
+ }
+ if(materials){
+  const list=materials.querySelector(".material-list"),pdf=materials.querySelector(".file-list");
+  const sources=make("div","reader-source-links"),seen=new Set();
+  const manuscriptLinks=[...materials.querySelectorAll(".machine-files a")];
+  const inlineLinks=[...materials.querySelectorAll(":scope > a")];
+  const links=[...manuscriptLinks,...materials.querySelectorAll(".material-list a"),...inlineLinks,...originalAsideLinks];
+  const directManuscripts=new Set(manuscriptLinks.map(a=>decodeURIComponent(new URL(a.href,location.href).pathname.split("/").pop()||"")).filter(n=>/\.tex$/i.test(n)));
+  const rows=make("ul","reader-file-grid");
+  const push=(a,label,sub)=>{const key=a.href;if(seen.has(key))return;seen.add(key);const li=make("li","reader-file");const link=a.cloneNode(true);link.textContent=label;li.append(link);if(sub)li.append(make("small","",sub));rows.append(li)};
+  const pdfRows=pdf?[...pdf.querySelectorAll("li")]:originalAsidePdf;
+  for(const li of pdfRows){const a=li.querySelector("a.pdf-link");if(a)push(a,a.textContent,li.querySelector("small")?.textContent?.split("·")[0].trim())}
+  if(!pdfRows.some(li=>li.querySelector("a.pdf-link")))for(const a of article.querySelectorAll(".paper-aside .primary-pdf"))push(a,a.textContent,"");
+  for(const a of links){
+   const url=new URL(a.href,location.href),name=decodeURIComponent(url.pathname.split("/").pop()||"");
+   if(/\.zip$/i.test(name)){const proof=/proof|certificate|supplement/i.test(name);const size=a.closest("li")?.querySelector("small")?.textContent?.split("·")[0].trim();const kb=Number(size?.match(/^([0-9]+) KB$/)?.[1]);const display=kb>=1024?Math.round(kb/1024*10)/10+" MB":size;push(a,proof?l[8]:l[9],name+(display?" · "+display:""))}
+   else if(/\.(tex|lean|py|rs)$/i.test(name)){if(/\/releases\/download\//.test(url.pathname)&&directManuscripts.has(name)&&!manuscriptLinks.includes(a))continue;push(a,l[7],name)}
+   else if(/^(?:SOURCE-NOTICE|REPRODUCE|REPRODUCIBILITY|THIRD-PARTY-NOTICES)\.md$/i.test(name)){push(a,l[6],name)}
+  }
+  if(rows.children.length){
+   sources.append(rows);const title=list?.previousElementSibling;if(title?.tagName==="H3")title.remove();
+   if(pdf)pdf.replaceWith(sources);else if(list)list.before(sources);else materials.append(sources);
+   list?.remove();materials.querySelector(".machine-files")?.remove();
+   for(const a of inlineLinks)if(seen.has(a.href))a.remove();
+   for(const n of [...materials.childNodes])if(n.nodeType===3&&/^\s*·\s*$/.test(n.nodeValue))n.remove();
+   for(const n of materials.querySelectorAll(":scope > p"))if(/available in the sidebar\.$/i.test(n.textContent))n.remove();
+  }
+  // Other formats remain in the release/source repository, not a long reader-facing inventory.
+  for(const small of materials.querySelectorAll("small"))if(/SHA-256/.test(small.textContent))small.textContent=small.textContent.split("·")[0].trim();
+ }
+ // Keep the preview status machine-readable and the explicit history status; no intrusive top banner.
+ for(const banner of localNotes)banner.hidden=true;
+ if(nav){
+  const toggle=nav.querySelector(".all-sections");
+  if(toggle){nav.prepend(toggle);toggle.dataset.fullLabel=l[13];toggle.dataset.compactLabel=l[14]}
+ }
+}
+presentScientificArticle();
+// The current article is the reader; historical releases stay in the repository.
+for(const article of document.querySelectorAll("article.manuscript:not(.theorem-reader)")){
+ article.querySelector("#history")?.remove();
+ for(const a of article.querySelectorAll('a[href="#history"]'))a.remove();
+ for(const d of article.querySelectorAll(".result-entry"))d.open=false;
+}
+// Keep comparison with independent prior literature, not a changelog of our releases.
+for(const table of document.querySelectorAll(".manuscript:not(.theorem-reader) .result-body table,.topic-article table")){
+ const rows=[...table.querySelectorAll("tr")],header=[...rows[0]?.querySelectorAll("th")||[]].map(x=>x.textContent.trim());
+ if(header.join("|")!=="Stage|Lower bound|Upper bound")continue;
+ const old=rows.slice(1).filter(r=>/^V\d+(?:\.\d+)*(?:\s+and\s+V\d+(?:\.\d+)*)?$/i.test(r.cells[0]?.textContent.trim()||""));
+ if(!old.length||old.at(-1)!==rows.at(-1))continue;
+ // Existing source tables end with the actual current result. The pinned scientific source retains every historical comparison.
+ for(const row of old.slice(0,-1))row.remove();
+ old.at(-1).cells[0].textContent="This article";
+ rows[0].cells[0].textContent="Work";
+}
+for(const aside of document.querySelectorAll(".topic-aside .aside-block")){
+ if(aside.querySelector('a[href$="#history"]'))aside.remove();
+}
+
+
 const articleSections=[...document.querySelectorAll(".paper-text>section[id]")];
 const isResearchReader=Boolean(document.querySelector(".theorem-reader"));
-const defaultReaderSection=isResearchReader?"all":"abstract";
+const defaultReaderSection="all";
 const navLinks=[...document.querySelectorAll(".article-nav a[href^='#']")];
 if(articleSections.length){
  document.documentElement.classList.add("reader-enhanced");
@@ -127,8 +280,8 @@ const navStart=document.getElementById("reading-nav-start");
 const modeNote=document.querySelector(".reading-mode-note");
 let fullSnapshot=null;
 const storedReturn=history.state?.portalReturn||params.get("readfrom")||"";
-let returnSection=validSection.test(storedReturn)&&storedReturn!=="all"?"#"+storedReturn:isResearchReader?"#results":"#"+defaultReaderSection;
-let allCollapsed=history.state?.portalClosed===true||params.get("closed")==="1";
+let returnSection=validSection.test(storedReturn)&&storedReturn!=="all"?"#"+storedReturn:isResearchReader?"#results":"#abstract";
+let allCollapsed=!isResearchReader||history.state?.portalClosed===true||params.get("closed")==="1";
 function saveReaderState(hash=readerHash(),keepQuery=false){
  try{const u=new URL(location.href);u.hash=keepQuery?"":hash;
   u.searchParams.delete("at");u.searchParams.delete("readfrom");u.searchParams.delete("closed");
@@ -144,7 +297,7 @@ function readingView(scroll=false,override=null,keepQuery=false){
  if(!articleSections.length)return;
  let hash;try{hash=decodeURIComponent((override===null?readerHash():override).slice(1))}catch{hash=""}
  const target=hash?document.getElementById(hash):null;
- if(isResearchReader&&(!hash||(!target&&hash!=="all")))hash="all";
+ if(!hash||(!target&&hash!=="all"))hash="all";
  const full=hash==="all";
  if(!full)returnSection=validSection.test(hash)?"#"+hash:"#"+defaultReaderSection;
  if(readToggle){readToggle.textContent=full?readToggle.dataset.compactLabel:readToggle.dataset.fullLabel;readToggle.href=full?returnSection:"#all";readToggle.classList.toggle("is-full",full)}
@@ -152,15 +305,15 @@ function readingView(scroll=false,override=null,keepQuery=false){
  if(modeNote)modeNote.textContent=full?modeNote.dataset.fullHelp:modeNote.dataset.compactHelp;
  const section=target?.closest(".paper-text>section")||articleSections[0];
  for(const item of articleSections)item.hidden=full?isResearchReader&&["history","materials"].includes(item.id):item!==section;
- if(full&&!fullSnapshot){fullSnapshot=[...document.querySelectorAll(".result-entry")].map(d=>[d,allCollapsed?false:d.open]);for(const [d] of fullSnapshot)d.open=true}
- if(!full&&fullSnapshot){for(const [d,open] of fullSnapshot)d.open=open;fullSnapshot=null}
+ if(isResearchReader&&full&&!fullSnapshot){fullSnapshot=[...document.querySelectorAll(".result-entry")].map(d=>[d,allCollapsed?false:d.open]);for(const [d] of fullSnapshot)d.open=true}
+ if(isResearchReader&&!full&&fullSnapshot){for(const [d,open] of fullSnapshot)d.open=open;fullSnapshot=null}
  for(const a of navLinks){
   if(!a.classList.contains("all-sections")&&!full&&a.hash==="#"+(section.id==="rights"?"materials":section.id))a.setAttribute("aria-current","location");
   else if(a.classList.contains("all-sections")&&full)a.setAttribute("aria-current","location");
   else a.removeAttribute("aria-current");
  }
  const disclosure=target?.closest(".result-entry, .theorem-reader details[id^='subresult-']");
- if(!full&&allCollapsed)for(const d of document.querySelectorAll(".result-entry"))d.open=false;
+ if(isResearchReader&&!full&&allCollapsed)for(const d of document.querySelectorAll(".result-entry"))d.open=false;
  if(disclosure){disclosure.open=true;allCollapsed=false}
  const at=full&&validSection.test(initialAt||"")?document.getElementById(initialAt):null;initialAt=null;
  const scrollTarget=at||target;
@@ -435,3 +588,5 @@ document.addEventListener("keydown",e=>{
   if(menu?.open){menu.open=false;menu.querySelector("summary")?.focus({preventScroll:true})}
  }
 });
+
+ document.documentElement.classList.remove?.("reader-paint-pending");

@@ -168,7 +168,7 @@ def compact_results(s,n,lang):
    assert re.fullmatch(r'(?:Theorem|Corollary|Lemma|Proposition) \d+ — .+',m[2],re.S)
    title=m[2]
   body=s[m.end():headings[i+1].start() if i+1<n else len(s)]
-  parts.append(f'<details class="result-entry" id="result-{m[1]}"'+(' open' if i==0 else '')+f'><summary><h3><span class="result-number">{m[1]}</span><span class="result-title">{title}</span></h3></summary><div class="result-body">'+body+'</div></details>')
+  parts.append(f'<details class="result-entry" id="result-{m[1]}"'+f'><summary><h3><span class="result-number">{m[1]}</span><span class="result-title">{title}</span></h3></summary><div class="result-body">'+body+'</div></details>')
  expand,collapse,label,*_=READING[lang]
  controls=f'<div class="result-toolbar"><span>{n} · {E(label)}</span><div><button type="button" data-results="open">{E(expand)}</button><button type="button" data-results="close">{E(collapse)}</button></div></div>'
  return prefix+controls+'<div class="result-list">'+''.join(parts)+'</div>'
@@ -262,7 +262,7 @@ def header(current,lang,title,slug='',article=False,locales=True):
   meta+=discovery.head(c,lang,site,ORCID,current,relative)
   meta+='<meta property="og:type" content="article"><meta property="og:title" content="'+E(title)+'"><meta property="og:description" content="'+E(c['summary'] if c.get('english_only') else discovery.m7_copy(c,lang,'summary',t[c['w'].lower()]))+'"><meta property="og:url" content="'+E(puburl(current))+'">'
  if locales:meta+='<link rel="describedby" type="application/json" href="'+relative(current,'research-index.json')+'">'
- return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="{integrity.robots_policy(indexing,locales)}"><title>{E(title)} | {brand}</title>{meta}<link rel="stylesheet" href="{relative(current,"vendor/katex/katex.min.css")}"><link rel="stylesheet" href="{portal_asset_url(current,"style.css")}"><link rel="stylesheet" href="{portal_asset_url(current,"portal.css")}"><link rel="stylesheet" href="{portal_asset_url(current,"reading-design.css")}"><script src="{portal_asset_url(current,"theme-init.js")}"></script><script defer src="{portal_asset_url(current,"portal.js")}"></script></head><body><a class="skip" href="#content">{E(t["skip"])}</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="{relative(current,route(lang))}">{brand}</a><nav aria-label="{E(t["search"])}">{link(current,route(lang),t["search"])} <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav>{locale_nav(current,lang,slug) if locales and len(work_langs(slug))>1 else ""}<button class="theme-toggle" type="button" aria-label="{E(MODE_LABELS[lang][2])}" title="{E(MODE_LABELS[lang][2])}" aria-pressed="false"><svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg><svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><main id="content" class="shell">'
+ return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="{integrity.robots_policy(indexing,locales)}"><title>{E(title)} | {brand}</title>{meta}<link rel="stylesheet" href="{relative(current,"vendor/katex/katex.min.css")}"><link rel="stylesheet" href="{portal_asset_url(current,"style.css")}"><link rel="stylesheet" href="{portal_asset_url(current,"portal.css")}"><link rel="stylesheet" href="{portal_asset_url(current,"reading-design.css")}"><script src="{portal_asset_url(current,"theme-init.js")}"></script><script defer src="{portal_asset_url(current,"portal.js")}"></script><script>document.documentElement.classList.add("reader-paint-pending");window.addEventListener("load",()=>document.documentElement.classList.remove("reader-paint-pending"),{{once:true}});</script></head><body><a class="skip" href="#content">{E(t["skip"])}</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="{relative(current,route(lang))}">{brand}</a><nav aria-label="{E(t["search"])}">{link(current,route(lang),t["search"])} <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav>{locale_nav(current,lang,slug) if locales and len(work_langs(slug))>1 else ""}<button class="theme-toggle" type="button" aria-label="{E(MODE_LABELS[lang][2])}" title="{E(MODE_LABELS[lang][2])}" aria-pressed="false"><svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg><svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><main id="content" class="shell">'
 def footer(lang):return '</main><footer class="shell site-footer"><span>'+brand+'</span><a href="https://orcid.org/'+ORCID+'">ORCID</a></footer></body></html>\n'
 def section(key,title,body):return f'<section id="{key}"><h2>{E(title)}</h2>{body}</section>'
 def listlinks(current,items):return '<ul class="resource-list">'+''.join('<li>'+link(current,u,l)+'</li>' for u,l in items)+'</ul>'
@@ -551,7 +551,7 @@ def topic_page(row):
  content+='</section><section id="proof"><h2>Proof</h2>'
  pdf=slug+'/paper.pdf' if c['w']=='M7' else slug+'/Article.en.pdf'
  if row['pdf_page']:pdf+='#page='+str(row['pdf_page'])
- content+='<p class="topic-primary-action">'+link(cur,pdf,'Proof · PDF')+'</p><p class="resource-links">'+link(cur,parent+'#verification','Verification')+' · '+link(cur,parent+'#materials','Sources')+' · '+link(cur,parent+'#citation','References')+'</p></section></div><aside class="topic-aside"><div class="aside-block"><h2>Article</h2><p>'+link(cur,parent,titles[slug]['en'])+'</p><p>'+link(cur,slug+('/paper.pdf' if c['w']=='M7' else '/Article.en.pdf'),'PDF')+' · '+link(cur,c['url'],'GitHub')+(' · '+link(cur,c['registration']['doi_url'],'DOI') if c.get('registration') else '')+'</p></div><div class="aside-block"><h2>Version history</h2><ul class="resource-list">'+''.join('<li>'+link(cur,parent+'#history',v['tag'])+' <small>'+date(v['published_at'][:10],'en')+'</small></li>' for v in H[slug])+'</ul></div><div class="aside-block"><h2>Related topics</h2><div class="topic-links">'+''.join(link(cur,r['path'],r['title'],' class="topic-link"') for r in TOPIC_PAGES if r['work']==slug and r['path']!=cur)+'</div></div></aside></div></article>'
+ content+='<p class="topic-primary-action">'+link(cur,pdf,'Proof · PDF')+'</p><p class="resource-links">'+link(cur,parent+'#verification','Verification')+' · '+link(cur,parent+'#materials','Sources')+' · '+link(cur,parent+'#citation','References')+'</p></section></div><aside class="topic-aside"><div class="aside-block"><h2>Article</h2><p>'+link(cur,parent,titles[slug]['en'])+'</p><p>'+link(cur,slug+('/paper.pdf' if c['w']=='M7' else '/Article.en.pdf'),'PDF')+' · '+link(cur,c['url'],'GitHub')+(' · '+link(cur,c['registration']['doi_url'],'DOI') if c.get('registration') else '')+'</p></div><div class="aside-block"><h2>Related topics</h2><div class="topic-links">'+''.join(link(cur,r['path'],r['title'],' class="topic-link"') for r in TOPIC_PAGES if r['work']==slug and r['path']!=cur)+'</div></div></aside></div></article>'
  return head+content+footer('en')
 
 
@@ -572,7 +572,7 @@ def m7_table(t,c):
 def paper(lang,slug,c):
  t=L[lang];extra=EXTRA[lang];cur=route(lang,slug);i=list(C).index(slug);title=titles[slug][lang]
  out=header(cur,lang,title,slug,True)+'<div class="breadcrumb">'+link(cur,route(lang),t['all'])+'</div>'
- out+='<article class="manuscript"><header class="paper-header"><p class="discipline">'+E(c['discipline'] if c.get('english_only') else t['discipline'][i])+'</p><h1>'+E(title)+'</h1><div class="paper-byline"><a href="https://orcid.org/'+ORCID+'">'+E(author_display(lang))+'</a><span aria-hidden="true">·</span>'+date(c['public'],lang)+'</div><div class="paper-actions">'
+ out+='<article class="manuscript"><header class="paper-header"><p class="discipline">'+E(c['discipline'] if c.get('english_only') else t['discipline'][i])+'</p><h1>'+E(title)+'</h1><div class="paper-byline"><a href="https://orcid.org/'+ORCID+'">'+E(author_display(lang))+'</a><span aria-hidden="true">·</span>'+date(c.get('rev') or c['public'],lang)+'</div><div class="paper-actions">'
  originals=set(scholarly.SOURCE[c['w']])
  for code in sorted(originals,key=lambda x:(x!=lang,x)):
   pdf='paper.pdf' if c['w']=='M7' else 'Article.ru.pdf' if code=='ru' else 'Article.en.pdf'
@@ -582,7 +582,7 @@ def paper(lang,slug,c):
  if lang not in originals:out+='<span class="reader-language" title="'+E(READ_UI[lang]['reader'])+'">PDF: '+', '.join(x.upper() for x in sorted(originals))+'</span>'
  out+='</div></header>'+topic_list(c,lang,cur)+('<p class="resource-links">'+link(cur,route(lang)+'?catalogue=research',live.labels(lang)['heading'])+'</p>' if any(rows[-1].get('article')==slug for rows in LIVE) else '')
 
- nav=[('abstract','abstract'),('results','results'),('verification','verification'),('materials','materials'),('citation','cite'),('history','history')]
+ nav=[('abstract','abstract'),('results','results'),('verification','verification'),('materials','materials'),('citation','cite')]
  out+='<div id="reading-nav-start" aria-hidden="true"></div><nav class="article-nav" aria-label="'+E(t['details'])+'">'+''.join(link(cur,'#'+k,t[l]) for k,l in nav)+link(cur,'#all',READ_UI[lang]['full'],' class="all-sections" data-full-label="'+E(READ_UI[lang]['full'])+'" data-compact-label="'+E(READ_UI[lang]['compact'])+'"')+'</nav><div class="paper-layout" id="all"><div class="paper-text">'
  if c['w']=='M7':
   ab='<p>'+E(discovery.m7_copy(c,lang,'summary',t['m7']))+'</p><p>'+E(discovery.m7_copy(c,lang,'note',t['m7note']))+'</p>';res=m7_table(t,c)+'<p>'+E(discovery.m7_copy(c,lang,'scope',t['m7scope']))+'</p>';n=len(c['density_rows']);name='README.md'
@@ -608,7 +608,7 @@ def paper(lang,slug,c):
   if a['name'].endswith('.pdf'):continue
   label=(t['proof'] if 'Proof-Exports' in a['name'] or 'supplement-public' in a['name'] else t['source'] if a['name'].endswith('.zip') else a['name'])
   u=c['url']+'/releases/download/'+c['tag']+'/'+a['name']
-  downloads.append('<li>'+link(cur,u,label if label==a['name'] else label+' · '+a['name'])+'<small>'+str(round(a['size']/1024))+' KB · SHA-256 <code>'+a['sha256']+'</code></small></li>')
+  downloads.append('<li>'+link(cur,u,label if label==a['name'] else label+' · '+a['name'])+'<small>'+str(round(a['size']/1024))+' KB</small></li>')
  out+=section('materials',t['materials'],'<p>'+E(c['pdf_note'] if c.get('english_only') else discovery.m7_copy(c,lang,'note',t['m7note']) if c['w']=='M7' else t['pdfnote'])+'</p>'+files+'<h3>'+E(READ_UI[lang]['files'])+'</h3><ul class="material-list">'+''.join(downloads)+'</ul><p class="resource-links">'+link(cur,c['url'],t['repository'])+' · '+link(cur,c['release'],t['release'])+' · '+link(cur,'#rights',t['rights'])+'</p><details class="machine-files"><summary>'+E(READ_UI[lang]['sources'])+' · JSON / TeX</summary>'+listlinks(cur,[(slug+'/'+discovery.reader_name(lang),discovery.LABELS[lang][1]+' · Markdown'),(slug+'/metadata.jsonld',discovery.LABELS[lang][3]+' · JSON-LD'),(slug+'/statements.json',t['results']+' · JSON'),(slug+'/linkset.json','Linkset · JSON')]+[(a['url'].removeprefix(site),discovery.LABELS[lang][2]+' · '+a['language']+' · '+a['url'].split('/')[-1]) for a in c['discovery']['assets'] if a['role'].endswith('_source')])+'</details>')
  orig=[(evidence(c,c['ref'],'CITATION.cff'),t['proofs'][6])]
  if c['w']=='M10':orig.append((evidence(c,c['ref'],'CITATION.bib'),t['proofs'][7]))
@@ -625,13 +625,13 @@ def paper(lang,slug,c):
    hist+=' · '+link(cur,old['doi_url'],'DOI')
   hist+='</p></details>'
  hist+='</div>'
- out+=section('history',t['history'],hist)
+ # History is retained in release data, not in the reader.
  license_names=['LICENSE','LICENSING.md','THIRD-PARTY-NOTICES.md'] if c.get('english_only') else ['LICENSE','LICENSE-CC-BY-4.0.txt','NOTICE.md'] if c['w']=='M7' else ['LICENSE','LICENSE-ARTICLE.txt','THIRD-PARTY-NOTICES.md']
  tree=trees[(c['w'],c['ref'])]
  if 'LICENSE' not in tree and 'LICENSE.md' in tree:license_names[0]='LICENSE.md'
  lic=[(evidence(c,c['ref'],name),t['proofs'][8+j]) for j,name in enumerate(license_names) if name in tree]
  assert lic,(slug,'license or attribution link required')
- out+=section('rights',t['rights'],'<p>'+E(c['rights_text'] if c.get('english_only') else extra['rightsText'][i])+'</p>'+listlinks(cur,lic)+'<p class="resource-links">'+link(cur,'#materials',t['materials'])+'</p>')+ '</div><aside class="paper-aside" aria-label="'+E(t['materials'])+'"><div class="aside-block">'+files+'</div><div class="aside-block"><h2>'+E(t['history'])+'</h2><ul class="resource-list">'+''.join('<li>'+link(cur,'#history',v['tag'])+' <small>'+date(v['published_at'][:10],lang)+'</small></li>' for v in H[slug])+'</ul><p class="resource-links">'+link(cur,'#citation',t['cite'])+' · '+link(cur,'#materials',t['materials'])+'</p></div></aside></div></article>'+footer(lang)
+ out+=section('rights',t['rights'],'<p>'+E(c['rights_text'] if c.get('english_only') else extra['rightsText'][i])+'</p>'+listlinks(cur,lic)+'<p class="resource-links">'+link(cur,'#materials',t['materials'])+'</p>')+ '</div><aside class="paper-aside" aria-label="'+E(t['materials'])+'"><div class="aside-block">'+files+'</div></aside></div></article>'+footer(lang)
  return out
 for lang,t in L.items():
  cur=route(lang);out=header(cur,lang,t['home'])+'<header class="home-intro"><h1>'+E(t['home'])+'</h1></header><div class="catalogue-search" hidden><label class="sr-only" for="research-search">'+E(READ_UI[lang]['search_topics'])+'</label><input id="research-search" type="search" placeholder="'+E(READ_UI[lang]['search_hint'])+'" autocomplete="off"><p id="research-empty" role="status" hidden>'+E(READ_UI[lang]['empty_topics'])+'</p></div><nav class="catalogue-views" hidden aria-label="'+E(READ_UI[lang]['topic_catalogue'])+'"><button type="button" data-catalogue-mode="works" aria-pressed="true">'+E(READ_UI[lang]['publications'])+' · '+str(len(C))+'</button><button type="button" data-catalogue-mode="topics" aria-pressed="false">'+E(READ_UI[lang]['topic_catalogue'])+' · '+str(len(TOPIC_PAGES)+sum(s not in TOPIC_SPEC for s in C))+'</button><button type="button" data-catalogue-mode="research" aria-pressed="false">'+E(live.notes_heading(lang))+'</button></nav><section class="works" data-catalogue-view="works" aria-labelledby="works"><h2 class="sr-only" id="works">'+E(t['papers'])+' <span>2026</span></h2><ol class="paper-list">'
@@ -793,13 +793,13 @@ for lang in langs:
   item=ET.SubElement(urlset,'{'+ns+'}url')
   ET.SubElement(item,'{'+ns+'}loc').text=puburl(cur)
   # Explicit reviewed date of substantive discovery-layer update, not rebuild time.
-  ET.SubElement(item,'{'+ns+'}lastmod').text='2026-12-12'
+  ET.SubElement(item,'{'+ns+'}lastmod').text=max([catalogue['updated'],*(v['rev'] for v in C.values())])
   for alternate in [*work_langs(slug),'x-default']:
    ET.SubElement(item,'{'+xhtml+'}link',{'rel':'alternate','hreflang':alternate,'href':puburl(route('en' if alternate=='x-default' else alternate,slug))})
 for row in TOPIC_PAGES:
  item=ET.SubElement(urlset,'{'+ns+'}url')
  ET.SubElement(item,'{'+ns+'}loc').text=row['url']
- ET.SubElement(item,'{'+ns+'}lastmod').text='2026-12-12'
+ ET.SubElement(item,'{'+ns+'}lastmod').text=max([catalogue['updated'],*(v['rev'] for v in C.values())])
  for alternate in ('en','x-default'):ET.SubElement(item,'{'+xhtml+'}link',{'rel':'alternate','hreflang':alternate,'href':row['url']})
 ET.indent(urlset,space='  ')
 put(D/'sitemap.xml',ET.tostring(urlset,encoding='utf-8',xml_declaration=True)+b'\n')

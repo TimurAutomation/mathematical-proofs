@@ -2,7 +2,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 import importlib,json,hashlib,subprocess,re,urllib.parse,functools,http.server,threading,argparse
-parser=argparse.ArgumentParser();parser.add_argument('--static-only',action='store_true',help='No browser; does not satisfy visual QA');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--static-only',action='store_true',help='No browser; does not satisfy visual QA');parser.add_argument('--browser-channel',choices=('chrome','msedge'),help='Use an already installed browser');args=parser.parse_args()
 if not args.static_only:from playwright.sync_api import sync_playwright
 G=Path(__file__).resolve().parents[1];D=G/'docs';V=Path(__import__('os').environ.get('PORTAL_BUILD_INPUTS',G.parent.parent/'portal-build-vendor'));O=Path(__import__('os').environ['PORTAL_QA_OUT'])/'portal-scholarly-qa' if __import__('os').environ.get('PORTAL_QA_OUT') else G.parent.parent/'portal-scholarly-qa';O.mkdir(exist_ok=True)
 sch=importlib.import_module('portal-scholarly')
@@ -97,7 +97,7 @@ for r in index['works']:
   if l=='en':assert sch.reference_entries(src,short.get(slug,{}),counts[slug])==r['references']
   if w!='M7':
    if slug in short:
-    k=re.search(r'\\textbf\{Keywords[.:]\}\s*([^\n\\]+?)\.\s*\\par',src);assert k
+    k=re.search(r'\\textbf\{Keywords[.:]\}\s*([^\n\\]+?)\.\s*(?:\\par|\\\\\s*\\textbf\{MSC2020[.:]\})',src);assert k,(slug,l,'missing source keywords')
     words=[x.strip() for x in re.split(r';|,(?=\s)' if r'\begin{abstract}' in src else r';',k[1])]
     assert r['keywords'][l]==words
    else:assert len(r['keywords'][l])==(6 if w=='M10' else 5)
@@ -143,7 +143,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://1
 checks=[]
 try:
  with sync_playwright() as pw:
-  b=pw.chromium.launch(headless=True)
+  b=pw.chromium.launch(headless=True,**({'channel':args.browser_channel} if args.browser_channel else {}))
   for width in (390,1440):
    ctx=b.new_context(viewport={'width':width,'height':1000});ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(url) else route.abort())
    p=ctx.new_page()

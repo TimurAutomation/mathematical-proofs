@@ -4,16 +4,16 @@ const root=path.resolve(__dirname,".."),code=fs.readFileSync(path.join(root,"doc
 const loc=new URL("https://local.test/myerson/index.html"),handlers=[],windowHandlers={};
 let scrolls=[],prevented=0;
 const window={scrollY:0,addEventListener:(n,f)=>{(windowHandlers[n]??=[]).push(f)},scrollTo:o=>{scrolls.push(["to",o.top,o.behavior]);window.scrollY=o.top},scrollBy:o=>{scrolls.push(["by",o.top,o.behavior]);window.scrollY+=o.top}};
-const classes=new Set(),classList={add:n=>classes.add(n),contains:n=>classes.has(n),toggle:(n,on)=>on?classes.add(n):classes.delete(n)};
+const classes=new Set(),classList={add:n=>classes.add(n),contains:n=>classes.has(n),remove:n=>classes.delete(n),toggle:(n,on)=>on?classes.add(n):classes.delete(n)};
 function element(id,section){
  return {id,hidden:false,open:false,attributes:{},dataset:{},classList:{contains:()=>false,toggle:()=>{}},
   setAttribute(n,v){this.attributes[n]=v},removeAttribute(n){delete this.attributes[n]},
-  closest(s){return s===".paper-text>section"?(section||this):s===".result-entry"&&section?this:null},
+  closest(s){return s===".paper-text>section"?(section||this):(s===".result-entry"||s===".result-entry, .theorem-reader details[id^='subresult-']")&&section?this:null},
   scrollIntoView(o){scrolls.push(["element",id,o.behavior])}
  };
 }
-const sections=["abstract","results","verification","materials","citation","history","rights"].map(id=>element(id)),ids=Object.fromEntries(sections.map(s=>[s.id,s]));
-const results=[element("result-1",ids.results),element("result-2",ids.results)];results[0].open=true;
+const sections=["abstract","results","verification","materials","citation","rights"].map(id=>element(id)),ids=Object.fromEntries(sections.map(s=>[s.id,s]));
+const results=[element("result-1",ids.results),element("result-2",ids.results)];results[0].open=false;
 for(const d of results)ids[d.id]=d;
 ids.all=element("all");ids.all.closest=()=>null;
 ids["reading-nav-start"]={getBoundingClientRect:()=>({top:480-window.scrollY})};
@@ -27,7 +27,7 @@ function anchor(hash,full=false){
   closest(s){return s==="a[href]"||s==="a[href^='#']"?this:null}
  };
 }
-const navLinks=sections.slice(0,6).map(s=>anchor("#"+s.id)),toggle=anchor("#all",true);navLinks.push(toggle);
+const navLinks=sections.slice(0,5).map(s=>anchor("#"+s.id)),toggle=anchor("#all",true);navLinks.push(toggle);
 const modeNote={dataset:{fullHelp:"full help",compactHelp:"section help"}};
 const doc={documentElement:{lang:"en",classList,dataset:{}},activeElement:null,
  addEventListener:(n,f)=>{if(n==="click")handlers.push(f)},
@@ -45,8 +45,8 @@ async function click(target){
 const visible=()=>sections.filter(s=>!s.hidden).map(s=>s.id);
 const cases=[];
 (async()=>{
- assert.deepEqual(visible(),["abstract"]);
- for(const name of ["results","verification","materials","citation","history","abstract"]){
+ assert.deepEqual(visible(),sections.map(s=>s.id));assert(results.every(d=>!d.open));assert(classes.has("reader-full"));cases.push("initial continuous reading");
+ for(const name of ["results","verification","materials","citation","abstract"]){
   window.scrollY=1600;scrolls=[];prevented=0;
   await click(navLinks.find(a=>a.hash==="#"+name));
   assert.equal(prevented,1);
@@ -57,8 +57,8 @@ const cases=[];
  await click(navLinks[1]);assert.deepEqual(scrolls,[]);cases.push("unscrolled header preserved");
  await click(navLinks[0]);scrolls=[];await click(toggle);
  assert.equal(loc.hash,"#all");assert.equal(visible().length,sections.length);
- assert(results.every(d=>d.open));assert(classes.has("reader-full"));assert.equal(modeNote.textContent,"full help");assert.equal(scrolls.length,0);
- cases.push("continuous mode all sections and results");
+ assert(results.every(d=>!d.open));assert(classes.has("reader-full"));assert.equal(modeNote.textContent,"full help");assert.equal(scrolls.length,0);
+ cases.push("continuous mode all sections, collapsed results");
  scrolls=[];await click(toggle);assert.equal(loc.hash,"#abstract");assert.deepEqual(visible(),["abstract"]);assert(!classes.has("reader-full"));assert.equal(scrolls.length,0);cases.push("return from continuous mode");
  loc.hash="#result-2";windowHandlers.hashchange.forEach(f=>f());assert.deepEqual(visible(),["results"]);assert(results[1].open);
  scrolls=[];await click(toggle);await click(toggle);assert.equal(loc.hash,"#result-2");assert.equal(scrolls.at(-1)[0],"element");assert.equal(scrolls.at(-1)[1],"result-2");cases.push("deep result restored");
