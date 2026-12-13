@@ -20,13 +20,15 @@ LABELS={
  'zh-Hant':('原稿摘要','命題指南','參考文獻','原文參考文獻（英語）','研究更新','機器可讀研究索引','研究概述')
 }
 def abstract_md(raw,w,lang):
- if w=='M7' or re.search(r'\\begin\{abstract\}',raw):
+ if re.search(r'\\begin\{abstract\}',raw):
   m=re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}',raw,re.S)
  else:
   marker='Abstract' if lang=='en' else 'Аннотация'
   m=re.search(re.escape(r'\bfseries '+marker+r'}\par\smallskip\noindent')+r'(.*?)\\par(?:\\smallskip(?:\\par)?)?\\endgroup\\smallskip',raw,re.S)
  assert m,(w,lang,'abstract')
  body=m[1].strip()
+ for macro,value in re.findall(r'\\newcommand\{\\([A-Za-z]+)\}\{(\\frac\{\d+\}\{\d+\})\}',raw):
+  body=re.sub(r'\\'+macro+r'(?![A-Za-z])',lambda _:value,body)
  body=re.sub(r'\\par\s*', '\n\n',body)
  body=re.sub(r'\\F(?![A-Za-z])',lambda _:r'\mathbb{F}_3',body)
  body=body.replace(r'\ceil{3n/2}',r'\lceil 3n/2\rceil').replace(r'\ceil{\frac{4n}{3}}',r'\left\lceil\frac{4n}{3}\right\rceil')
@@ -97,14 +99,14 @@ def keywords(raw):
  assert all(0<len(x)<110 and '\\' not in x for x in words)
  return words
 def load(c,text):
- w=c['w'];out={'abstracts':{},'sources':{},'keywords':{},'msc':MSC[w]}
+ w=c['w'];out={'abstracts':{},'sources':{},'keywords':{},'msc':c.get('msc',MSC[w])}
  for lang,n in SOURCE[w].items():
   raw=text(c,c['ref'],n)
   out['sources'][lang]={'path':n,'commit':c['ref']}
   out['abstracts'][lang]=abstract_md(raw,w,lang)
   words=keywords(raw)
   if words:out['keywords'][lang]=words
-  assert bool(words)==(w!='M7'),(w,lang,'keywords')
+  assert bool(words)==(w!='M7' or bool(c.get('m7_reader'))),(w,lang,'keywords')
   if lang=='en':out['references']=reference_entries(raw,c,c.get('reference_count'))
  return out
 def citation_markup(meta,lang,link,cur):

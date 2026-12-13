@@ -100,6 +100,34 @@ source=__import__('importlib').import_module('portal-source')
 catalogue_qa=__import__('importlib').import_module('portal-catalogue-qa')
 _,canonical_works,_,_,_=source.load(source.Disk(G))
 public_index=json.loads((D/'research-index.json').read_bytes())
+# Check the actual versioned density reader and all visible bound cells.
+# This is a source/renderer consistency gate, not a new mathematical verdict.
+for slug,work in canonical_works.items():
+ c=work['config'];st=json.loads((D/slug/'statements.json').read_bytes())
+ rows=[r for r in st['statements'] if r['kind']=='density_bound']
+ if not rows:continue
+ assert st['source_commit']==c['ref'] and st['release_tag']==c['tag']
+ from fractions import Fraction
+ from html import unescape
+ for lang in {r['language'] for r in rows}:
+  page=(D/(('' if lang=='en' else lang+'/')+slug+'/index.html')).read_text(encoding='utf8')
+  selected=sorted((r for r in rows if r['language']==lang),key=lambda r:r['number'])
+  for r in selected:
+   parts=[x.strip() for x in r['source_markdown'].strip('|').split('|')]
+   assert parts[1:3]==[r['lower_bound'],r['upper_bound']],(slug,'exact source row drift')
+   lo,hi=map(Fraction,parts[1:3]);assert 0<lo<=hi<=1 and r['exact']==(lo==hi)
+   match=re.search(r'<tr id="result-'+str(r['number'])+r'"><th>(.*?)</th><td>(.*?)</td><td>(.*?)</td></tr>',page,re.S)
+   assert match and [unescape(x) for x in match.groups()]==[r['title'],r['lower_bound'],r['upper_bound']],(slug,lang,'visible density drift')
+  for topic in (work.get('topics') or []):
+   bynum={r['number']:r for r in selected}
+   assert [hashlib.sha256(bynum[i]['source_markdown'].encode()).hexdigest() for i in topic['results']]==topic['statement_hashes']
+ en={r['number']:r for r in rows if r['language']=='en'}
+ for t in (work.get('topics') or []):
+  raw=(D/slug/t['slug']/'index.html').read_text(encoding='utf8')
+  sec=raw.split('<section id="result">',1)[1].split('</section>',1)[0]
+  pairs=re.findall(r'<tr><td>([^<]+)</td><td>([^<]+)</td></tr>',sec)
+  assert pairs==[(en[i]['lower_bound'],en[i]['upper_bound']) for i in t['results']],(slug,t['slug'],'visible topic bounds drift')
+ print('VERSION_BOUND_DENSITY_PROJECTIONS',slug,c['tag'],len(en),'exact source rows; all locales and topics',flush=True)
 for p in sorted(set(main)-set(work_pages)):
  catalogue_qa.check_home(p,(D/p).read_text(encoding='utf8'),canonical_works,m,public_index)
 print('CUMULATIVE_PUBLICATIONS_AND_TOPICS',len(canonical_works),len(m['topic_pages']),'canonical topic pages; all locales',flush=True)

@@ -260,7 +260,7 @@ def header(current,lang,title,slug='',article=False,locales=True):
    if c['scholarly']['keywords'].get('en'):fields['citation_keywords']='; '.join(c['scholarly']['keywords']['en'])
    meta+='\n'+''.join(f'<meta name="{key}" content="{E(val)}">' for key,val in fields.items())
   meta+=discovery.head(c,lang,site,ORCID,current,relative)
-  meta+='<meta property="og:type" content="article"><meta property="og:title" content="'+E(title)+'"><meta property="og:description" content="'+E(c['summary'] if c.get('english_only') else t[c['w'].lower()])+'"><meta property="og:url" content="'+E(puburl(current))+'">'
+  meta+='<meta property="og:type" content="article"><meta property="og:title" content="'+E(title)+'"><meta property="og:description" content="'+E(c['summary'] if c.get('english_only') else discovery.m7_copy(c,lang,'summary',t[c['w'].lower()]))+'"><meta property="og:url" content="'+E(puburl(current))+'">'
  if locales:meta+='<link rel="describedby" type="application/json" href="'+relative(current,'research-index.json')+'">'
  return f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="{integrity.robots_policy(indexing,locales)}"><title>{E(title)} | {brand}</title>{meta}<link rel="stylesheet" href="{relative(current,"vendor/katex/katex.min.css")}"><link rel="stylesheet" href="{portal_asset_url(current,"style.css")}"><link rel="stylesheet" href="{portal_asset_url(current,"portal.css")}"><link rel="stylesheet" href="{portal_asset_url(current,"reading-design.css")}"><script src="{portal_asset_url(current,"theme-init.js")}"></script><script defer src="{portal_asset_url(current,"portal.js")}"></script></head><body><a class="skip" href="#content">{E(t["skip"])}</a><header class="site-header"><div class="shell masthead"><a class="wordmark" href="{relative(current,route(lang))}">{brand}</a><nav aria-label="{E(t["search"])}">{link(current,route(lang),t["search"])} <a href="https://orcid.org/0009-0009-0068-8582">ORCID</a></nav>{locale_nav(current,lang,slug) if locales and len(work_langs(slug))>1 else ""}<button class="theme-toggle" type="button" aria-label="{E(MODE_LABELS[lang][2])}" title="{E(MODE_LABELS[lang][2])}" aria-pressed="false"><svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg><svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><main id="content" class="shell">'
 def footer(lang):return '</main><footer class="shell site-footer"><span>'+brand+'</span><a href="https://orcid.org/'+ORCID+'">ORCID</a></footer></body></html>\n'
@@ -328,8 +328,12 @@ def render(s,c,ref,name,cur,lang,statement=False):
 titles={};reader={}
 for slug,c in C.items():
  titles[slug]={}
+ if c['w']=='M7':
+  exact_reader=text(c,c['ref'],'README.md');discovery.bind_density_reader(c,exact_reader)
+  exact_title=re.search(r'\\title\{([^{}]+)\}',text(c,c['ref'],'paper.tex'))
+  assert exact_title,(slug,'missing canonical title')
  for lang in work_langs(slug):
-  if c['w']=='M7':titles[slug][lang]=L[lang]['m7title'];continue
+  if c['w']=='M7':titles[slug][lang]=exact_title[1] if c.get('m7_reader') else L[lang]['m7title'];continue
   name=c['reader'].format(lang);s=text(c,c['ref'],name)
   if c.get('english_only'):s=s.replace('\r\n','\n')
   assert s.startswith('# ');titles[slug][lang]=s.splitlines()[0][2:].strip()
@@ -349,9 +353,6 @@ for slug,c in C.items():
 for slug,c in C.items():
  c['scholarly']=scholarly.load(c,text)
  if c.get('registration'):assert c['registration']['title']==titles[slug]['en'],(slug,'registered title mismatch')
-c=C['identifying-codes'];m7=next(v for v in H['identifying-codes'] if v['tag']==c['tag']);pdf=(D/'identifying-codes/paper.pdf').read_bytes() if (D/'identifying-codes/paper.pdf').is_file() else (V/'M7/paper.pdf').read_bytes()
-asset=next(x for x in m7['assets'] if x['name']=='paper.pdf');assert asset['digest']=='sha256:'+sha(pdf)
-put(D/'identifying-codes/paper.pdf',pdf)
 for slug,c in C.items():
  current=next(v for v in H[slug] if v['tag']==c['tag'])
  c['assets']=[{'name':a['name'],'size':a['size'],'sha256':a['digest'].split(':')[1]} for a in current['assets']]
@@ -360,7 +361,13 @@ for slug,c in C.items():
   if version['tag']==c['tag']:continue
   for a in version['assets']:
    if a['name'].endswith('.pdf'):
-    p=D/slug/'history'/version['tag']/a['name'];raw=p.read_bytes();assert len(raw)==a['size'] and 'sha256:'+sha(raw)==a['digest']
+    p=D/slug/'history'/version['tag']/a['name']
+    if not p.is_file():
+     candidates=[r for r,names in c.get('historical_sources',{}).items() if a['name'] in names]
+     for ref in candidates:
+      raw=get(c,ref,a['name'])
+      if len(raw)==a['size'] and 'sha256:'+sha(raw)==a['digest']:put(p,raw);break
+    raw=p.read_bytes();assert len(raw)==a['size'] and 'sha256:'+sha(raw)==a['digest']
  for a in c['assets']:
   if a['name'].endswith('.pdf'):
    p=D/slug/a['name']
@@ -405,6 +412,8 @@ def topic_list(c,lang,cur,*,parent=False):
  body='<div class="topic-links">'+''.join(link(cur,r['path'],r['labels'].get(lang,r['title'])+(' · EN' if lang!='en' else ''),' class="topic-link" lang="'+(lang if lang in r['labels'] else 'en')+'"') for r in rows)+'</div>'
  return catalogue_ui.topic_details(label,body,parent=parent)
 def topic_background(row):
+ topic=next((x for x in TOPIC_SPEC.get(row['work'],[]) if x['slug']==row['path'].split('/')[1]),{})
+ if topic.get('definitions'):return topic['definitions']
  if C[row['work']].get('topic_definitions'):
   return C[row['work']]['topic_definitions']
  # Mathematical definitions transcribed from the exact published source.
@@ -423,7 +432,7 @@ def topic_background(row):
   return r"On the truncated square tiling, a tower at distance $d$ contributes $(t-d)_+$, and reception at each vertex must be at least $r$. Towers form a binary vertex set. The rectangular graph is the induced union of an $m$ by $n$ rectangle of octagonal faces. Infinite density refers to unrestricted broadcasts measured on face windows."
  if row['work']=='recursive-perforated-graphs':return dom+("\n\n"+ring if row['results']==[1] else "")
  assert row['work']=='identifying-codes',(row['work'],'topic definitions required; never inherit unrelated mathematical context')
- return r"An identifying code $C\subset V$ has nonempty and pairwise distinct intersections $N[v]\cap C$ for all vertices of the grid. For the graph-distance ball $B_r(w)$, the published article defines the code density by $\rho(C)=\inf_w\limsup_{r\to\infty}|C\cap B_r(w)|/|B_r(w)|$, and the minimum density is the infimum over identifying codes. The lower estimates in the manuscript also hold for the lower limit at each center. The upper bounds are credited to earlier constructions; the contribution of the archived article concerns the lower estimates."
+ return r"An identifying code $C\subset V$ has nonempty and pairwise distinct intersections $N[v]\cap C$ for all vertices of the grid. For the graph-distance ball $B_r(w)$, the published article defines the code density by $\rho(C)=\inf_w\limsup_{r\to\infty}|C\cap B_r(w)|/|B_r(w)|$, and the minimum density is the infimum over identifying codes. The lower estimates in the manuscript also hold for the lower limit at each center. The bounds and their mathematical scope are taken from the selected version of the article; see the manuscript for attribution."
 def visible_notes():
  from datetime import date as iso_date
  assert NOTES.get('schema')=='research-notes/v1'
@@ -506,8 +515,10 @@ def topic_page(row):
   if rec['kind']=='density_bound':
    content+='<div class="table-scroll"><table><thead><tr><th>Lower bound</th><th>Upper bound</th></tr></thead><tbody><tr><td>'+E(rec['lower_bound'])+'</td><td>'+E(rec['upper_bound'])+'</td></tr></tbody></table></div>'
    content+='<p>'+('The density is exact.' if rec['exact'] else 'The exact density is not determined by these bounds.')+'</p>'
-   prior={1:('1/3','11/30'),2:('2/7','9/28'),3:('1829/4263','45/104'),4:('1427623/3410330','53/126')}[n]
-   content+='<p>Comparison in the original article: previous bounds '+E('['+prior[0]+', '+prior[1]+']')+'; see the original article for attribution.</p>'
+   if rec.get('proof_path'):
+    assert rec['proof_path'] in trees[(c['w'],c['ref'])],(slug,rec['proof_path'])
+    content+='<p class="resource-links">'+link(cur,evidence(c,c['ref'],rec['proof_path']),'Certificate and reproduction instructions')+'</p>'
+   content+='<p>See the versioned manuscript for comparison with earlier bounds and attribution.</p>'
   else:
    body,_=render(rec['source_markdown'],c,c['ref'],rec['source_path'],cur,'en')
    content+=body
@@ -530,9 +541,8 @@ def file_items(c,lang,cur):
   pages=c['page_counts'][n]
   rows.append('<li>'+link(cur,pdf_link(c,n),label,' class="pdf-link"')+'<small>'+str(pages)+' '+PAGE_UNIT[lang]+' · '+link(cur,pdf_link(c,n),t['download'],' download')+'</small></li>')
  return '<ul class="file-list">'+''.join(rows)+'</ul>'
-def m7_table(t):
- vals=[('11/30','11/30'),('3183418181817/10000000000000','9/28'),('3560438128069/8276688000000','45/104'),('41094989009/98155651209','53/126')]
- return '<div class="table-scroll" tabindex="0"><table><thead><tr>'+''.join('<th>'+E(t[x])+'</th>' for x in ('grid','lower','upper'))+'</tr></thead><tbody>'+''.join('<tr id="result-'+str(i+1)+'"><th>'+E(t['grids'][i])+'</th><td>'+a+'</td><td>'+b+'</td></tr>' for i,(a,b) in enumerate(vals))+'</tbody></table></div>'
+def m7_table(t,c):
+ return '<div class="table-scroll" tabindex="0"><table><thead><tr>'+''.join('<th>'+E(t[x])+'</th>' for x in ('grid','lower','upper'))+'</tr></thead><tbody>'+''.join('<tr id="result-'+str(i+1)+'"><th>'+E(discovery.density_label(item,t))+'</th><td>'+E(item['lower'])+'</td><td>'+E(item['upper'])+'</td></tr>' for i,item in enumerate(c['density_rows']))+'</tbody></table></div>'
 def paper(lang,slug,c):
  t=L[lang];extra=EXTRA[lang];cur=route(lang,slug);i=list(C).index(slug);title=titles[slug][lang]
  out=header(cur,lang,title,slug,True)+'<div class="breadcrumb">'+link(cur,route(lang),t['all'])+'</div>'
@@ -549,7 +559,7 @@ def paper(lang,slug,c):
  nav=[('abstract','abstract'),('results','results'),('verification','verification'),('materials','materials'),('citation','cite'),('history','history')]
  out+='<div id="reading-nav-start" aria-hidden="true"></div><nav class="article-nav" aria-label="'+E(t['details'])+'">'+''.join(link(cur,'#'+k,t[l]) for k,l in nav)+link(cur,'#all',READ_UI[lang]['full'],' class="all-sections" data-full-label="'+E(READ_UI[lang]['full'])+'" data-compact-label="'+E(READ_UI[lang]['compact'])+'"')+'</nav><div class="paper-layout" id="all"><div class="paper-text">'
  if c['w']=='M7':
-  ab='<p>'+E(t['m7'])+'</p><p>'+E(t['m7note'])+'</p>';res=m7_table(t)+'<p>'+E(t['m7scope'])+'</p>';n=4;name='README.md'
+  ab='<p>'+E(discovery.m7_copy(c,lang,'summary',t['m7']))+'</p><p>'+E(discovery.m7_copy(c,lang,'note',t['m7note']))+'</p>';res=m7_table(t,c)+'<p>'+E(discovery.m7_copy(c,lang,'scope',t['m7scope']))+'</p>';n=len(c['density_rows']);name='README.md'
  else:
   name,abstract,statements=reader[(slug,lang)]
   abstract=scholarly.remaining_reader_context(abstract,c['scholarly']['abstracts'].get(lang))
@@ -564,18 +574,20 @@ def paper(lang,slug,c):
  reader_stats.append({'page':cur,'statements':n,'source':name})
  docs=[(evidence(c,c['ref'],name),label) for name,label in c['evidence_docs']] if c.get('english_only') else [(evidence(c,c['ref'],name),t['proofs'][k]) for name,k in c['docs']]
  related=c['related'] if c.get('english_only') else [ [('https://mathoverflow.net/a/499014','Myerson'),('https://doi.org/10.2307/2589146','Leep–Myerson (1999)'),('https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf','Öztürk (2026)')], [('https://oeis.org/A291775','OEIS A291775'),('https://github.com/lefttosolve2/open-math-agents/pull/77207','Left to Solve'),('https://isitsolved.com/journal/2611.00403/the-domination-number-of-the-finite-sierpinski-carpet-graph','IIS:2611.00403')], [('https://arxiv.org/abs/2610.32192v4','Sampaio'),('https://doi.org/10.5281/zenodo.24136377','Tsujimura'),('https://doi.org/10.3233/FI-242186','Salo–Törmä')] ][i]
- out+=section('verification',t['verification'],'<p>'+E(c['evidence_text'] if c.get('english_only') else t['evidence'][i])+'</p>'+listlinks(cur,docs)+('<h3>'+E(extra['related'])+'</h3><p>'+E(c['related_text'] if c.get('english_only') else extra['relatedText'][i])+'</p><p class="resource-links">'+' · '.join(link(cur,u,l) for u,l in related)+'</p>' if related or (c['related_text'] if c.get('english_only') else extra['relatedText'][i]) else '')+'<p>'+E(c['ai_text'] if c.get('english_only') else extra['ai'][i])+'</p><p class="source-note">'+E(t['scope'])+'</p>')
+ if c['w']=='M7' and c.get('m7_reader'):
+  related=[(u,r['text']) for r in c['scholarly']['references'] for u in r['urls']]
+ out+=section('verification',t['verification'],'<p>'+E(c['evidence_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'evidence',t['evidence'][i]))+'</p>'+listlinks(cur,docs)+('<h3>'+E(extra['related'])+'</h3><p>'+E(c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i]))+'</p><p class="resource-links">'+' · '.join(link(cur,u,l) for u,l in related)+'</p>' if related or (c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i])) else '')+'<p>'+E(c['ai_text'] if c.get('english_only') else extra['ai'][i])+'</p><p class="source-note">'+E(t['scope'])+'</p>')
  files=file_items(c,lang,cur);downloads=[]
  for a in c['assets']:
   if a['name'].endswith('.pdf'):continue
   label=(t['proof'] if 'Proof-Exports' in a['name'] or 'supplement-public' in a['name'] else t['source'] if a['name'].endswith('.zip') else a['name'])
   u=c['url']+'/releases/download/'+c['tag']+'/'+a['name']
   downloads.append('<li>'+link(cur,u,label if label==a['name'] else label+' · '+a['name'])+'<small>'+str(round(a['size']/1024))+' KB · SHA-256 <code>'+a['sha256']+'</code></small></li>')
- out+=section('materials',t['materials'],'<p>'+E(c['pdf_note'] if c.get('english_only') else t['m7note'] if c['w']=='M7' else t['pdfnote'])+'</p>'+files+'<h3>'+E(READ_UI[lang]['files'])+'</h3><ul class="material-list">'+''.join(downloads)+'</ul><p class="resource-links">'+link(cur,c['url'],t['repository'])+' · '+link(cur,c['release'],t['release'])+' · '+link(cur,'#rights',t['rights'])+'</p><details class="machine-files"><summary>'+E(READ_UI[lang]['sources'])+' · JSON / TeX</summary>'+listlinks(cur,[(slug+'/'+discovery.reader_name(lang),discovery.LABELS[lang][1]+' · Markdown'),(slug+'/metadata.jsonld',discovery.LABELS[lang][3]+' · JSON-LD'),(slug+'/statements.json',t['results']+' · JSON'),(slug+'/linkset.json','Linkset · JSON')]+[(a['url'].removeprefix(site),discovery.LABELS[lang][2]+' · '+a['language']+' · '+a['url'].split('/')[-1]) for a in c['discovery']['assets'] if a['role'].endswith('_source')])+'</details>')
+ out+=section('materials',t['materials'],'<p>'+E(c['pdf_note'] if c.get('english_only') else discovery.m7_copy(c,lang,'note',t['m7note']) if c['w']=='M7' else t['pdfnote'])+'</p>'+files+'<h3>'+E(READ_UI[lang]['files'])+'</h3><ul class="material-list">'+''.join(downloads)+'</ul><p class="resource-links">'+link(cur,c['url'],t['repository'])+' · '+link(cur,c['release'],t['release'])+' · '+link(cur,'#rights',t['rights'])+'</p><details class="machine-files"><summary>'+E(READ_UI[lang]['sources'])+' · JSON / TeX</summary>'+listlinks(cur,[(slug+'/'+discovery.reader_name(lang),discovery.LABELS[lang][1]+' · Markdown'),(slug+'/metadata.jsonld',discovery.LABELS[lang][3]+' · JSON-LD'),(slug+'/statements.json',t['results']+' · JSON'),(slug+'/linkset.json','Linkset · JSON')]+[(a['url'].removeprefix(site),discovery.LABELS[lang][2]+' · '+a['language']+' · '+a['url'].split('/')[-1]) for a in c['discovery']['assets'] if a['role'].endswith('_source')])+'</details>')
  orig=[(evidence(c,c['ref'],'CITATION.cff'),t['proofs'][6])]
  if c['w']=='M10':orig.append((evidence(c,c['ref'],'CITATION.bib'),t['proofs'][7]))
  out+=section('citation',t['cite'],'<p>'+E(author+'. '+titles[slug]['en']+'. '+c['version']+' (2026).')+'</p>'+('<p class="source-note">'+E(t['bibnote'])+' '+link(cur,c['registration']['doi_url'],c['registration']['doi'])+' · '+link(cur,'https://doi.org/'+c['registration']['concept_doi'],t['conceptdoi'])+'</p>' if c.get('registration') else '')+'<div class="citation-box"><div class="citation-actions"><span>BibTeX</span><button type="button" class="copy-bib" data-copied="'+E(t['copied'])+'" data-fail="'+E(t['fail'])+'">'+E(t['copy'])+'</button>'+link(cur,slug+'/citation.bib',t['download'],' download')+'</div><pre><code id="bibtex">'+E(c['bib'])+'</code></pre><span class="copy-status" role="status"></span></div>'+listlinks(cur,orig)+scholarly.citation_markup(c['scholarly'],lang,link,cur))
- hist='<p>'+E(c['change_text'] if c.get('english_only') else extra['changes'][i])+'</p><div class="version-list">'
+ hist='<p>'+E(c['change_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'changes',extra['changes'][i]))+'</p><div class="version-list">'
  for version in H[slug]:
   tag=version['tag'];current=tag==c['tag'];title=extra['current'] if current else extra['previous'];hist+='<details'+(' open' if current else '')+'><summary><strong>'+E(title)+' · '+E(tag)+'</strong> '+date(version.get('calendar_date',version['published_at'][:10]),lang)+'</summary><ul class="resource-list">'
   for a in version['assets']:
@@ -601,7 +613,7 @@ for lang,t in L.items():
  for i,(slug,c) in sorted(enumerate(C.items()),key=lambda row:row[1][1]['public'],reverse=True):
   target_lang=lang if lang in work_langs(slug) else 'en'
   pdf='paper.pdf' if c['w']=='M7' else 'Article.ru.pdf' if target_lang=='ru' else 'Article.en.pdf'
-  out+=catalogue_ui.card(slug,date(c['public'],lang,True)+('<small>'+E(t['revised'])+' '+date(c['rev'],lang,True)+'</small>' if c['rev']!=c['first'] else ''),c['discipline'] if c.get('english_only') else t['discipline'][i],link(cur,route(target_lang,slug),titles[slug][target_lang]+(' · EN' if target_lang!=lang else '')),READ_UI[lang]['recursive_summary'] if c.get('english_only') and slug=='recursive-perforated-graphs' else c['summary'] if c.get('english_only') else t[c['w'].lower()],link(cur,route(target_lang,slug),t['abstract'])+' '+link(cur,route(target_lang,slug)+'#results',t['results'])+' '+link(cur,pdf_link(c,pdf),'PDF · '+('RU' if '.ru.' in pdf else 'EN'))+' '+link(cur,route(target_lang,slug)+'#verification',t['verification']),topic_list(c,lang,cur))
+  out+=catalogue_ui.card(slug,date(c['public'],lang,True)+('<small>'+E(t['revised'])+' '+date(c['rev'],lang,True)+'</small>' if c['rev']!=c['first'] else ''),c['discipline'] if c.get('english_only') else t['discipline'][i],link(cur,route(target_lang,slug),titles[slug][target_lang]+(' · EN' if target_lang!=lang else '')),READ_UI[lang]['recursive_summary'] if c.get('english_only') and slug=='recursive-perforated-graphs' else c['summary'] if c.get('english_only') else discovery.m7_copy(c,lang,'summary',t[c['w'].lower()]),link(cur,route(target_lang,slug),t['abstract'])+' '+link(cur,route(target_lang,slug)+'#results',t['results'])+' '+link(cur,pdf_link(c,pdf),'PDF · '+('RU' if '.ru.' in pdf else 'EN'))+' '+link(cur,route(target_lang,slug)+'#verification',t['verification']),topic_list(c,lang,cur))
  out+='</ol></section>'+topic_catalogue(lang,cur)+notes_catalogue(lang,cur)+footer(lang)
  generated[cur]=out
  for slug,c in C.items():
