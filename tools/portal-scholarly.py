@@ -54,6 +54,7 @@ def refs(raw,expected_count=None):
   for a,b in [(r'\"O','Ö'),(r'\"o','ö'),(r'\"u','ü'),(r'\"a','ä'),(r'\c{c}','ç'),(r"\'e",'é'),(r"\'i",'í'),(r"\'n",'ń'),(r'{\aa}','å'),(r'\aa','å'),(r'\#','#'),(r'\(',' '),(r'\)',' ')]:
    t=t.replace(a,b)
   t=t.replace(r'\H{o}','ő').replace(r'\H{O}','Ő')
+  t=t.replace(r'\le\ell','≤ℓ')
   t=re.sub(r'\s+',' ',t).replace('--','–').strip()
   t=re.sub(r'\s+([,.;])',r'\1',t)
   t=re.sub(r'\.{2,}$','.',t)
@@ -93,7 +94,7 @@ def reference_label(url,i,total):
  return 'Source' if total==1 else 'Source '+str(i+1)
 def keywords(raw):
  """Accept the published semicolon list and the canonical comma-separated SHORT list."""
- k=re.search(r'\\textbf\{(?:Keywords[.:]|Ключевые слова[.:])\}\s*([^\n\\]+?)\.\s*\\par',raw)
+ k=re.search(r'\\textbf\{(?:Keywords[.:]|Ключевые слова[.:])\}\s*([^\n\\]+?)\.\s*(?:\\par|\\\\\s*\\textbf\{MSC2020[.:]\})',raw)
  if not k:return None
  words=[x.strip() for x in re.split(r';|,(?=\s)' if re.search(r'\\begin\{abstract\}',raw) else r';',k[1])]
  assert all(0<len(x)<110 and '\\' not in x for x in words)
