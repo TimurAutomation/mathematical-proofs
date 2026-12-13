@@ -142,7 +142,7 @@ for r in I['works']:
    assert a['reader_url']==rd['reader_url']+'#result-'+str(a['number']) and a['source_sha256']==src['sha256']
   paths.add(rd['reader_url']);paths.add(rd['url']);counts['readers']+=1
  counts['work_records']+=1
-assert dict(counts)=={'exact_tex':7+len(short),'exact_current_pdf':7+sum(len(c['pdfs']) for c in short.values()),'exact_statement_expressions':138+sum(c['statement_count']*len(c['languages']) for c in short.values()),'readers':18+sum(len(c['languages']) for c in short.values()),'work_records':len(WORKS),'exact_bound_expressions':24},counts
+assert dict(counts)=={'exact_tex':7+sum(1+bool(c.get('supplement_source')) for c in short.values()),'exact_current_pdf':7+sum(len(c['pdfs']) for c in short.values()),'exact_statement_expressions':138+sum(c['statement_count']*len(c['languages']) for c in short.values()),'readers':18+sum(len(c['languages']) for c in short.values()),'work_records':len(WORKS),'exact_bound_expressions':24},counts
 assert len(all_ids)==sum(n for w,n in WORKS.values())
 for f in ('llms.txt','llms-full.txt'):
  txt=(D/f).read_text(encoding='utf8');check_local_links(txt)
@@ -150,20 +150,40 @@ for f in ('llms.txt','llms-full.txt'):
 # Preserve all previously delivered scientific and verification bytes.
 baseline=subprocess.check_output(['git','-C',str(G),'ls-tree','-r','--name-only',BASELINE,'--','docs']).decode().splitlines()
 protected=[p for p in baseline if p.endswith(('.pdf','.bib')) or '/evidence/raw/' in p or re.fullmatch(r'docs/google[0-9a-f]+\.html',p)]
-# Exactly two generated citation files change because registration is now real.
-updated_bib={'docs/myerson/citation.bib','docs/domination/citation.bib'}
+# Keep historical bytes even when a current filename advances to a later release.
+# Exact current PDFs and their source-bound digests were verified above.
+history=read(G/'tools/portal-release-history.json')
+updated_bib=set();moved_pdfs={}
 for p in protected:
- if p in updated_bib:
-  r=next(x for x in I['works'] if x['id']==p.split('/')[1])
-  bib=(G/p).read_text(encoding='utf8')
+ original=subprocess.check_output(['git','-C',str(G),'show',BASELINE+':'+p])
+ current=(G/p).read_bytes()
+ if current==original:continue
+ slug=p.split('/')[1]
+ if p==f'docs/{slug}/citation.bib':
+  r=next(x for x in I['works'] if x['id']==slug)
+  assert r['doi'],p
+  bib=current.decode('utf8')
   assert 'doi = {'+r['doi']['value']+'}' in bib and 'url = {'+r['doi']['url']+'}' in bib
- else:assert (G/p).read_bytes()==subprocess.check_output(['git','-C',str(G),'show',BASELINE+':'+p]),p
+  updated_bib.add(p)
+ elif p.endswith('.pdf') and len(p.split('/'))==3:
+  digest='sha256:'+sha(original)
+  candidates=[D/slug/'history'/v['tag']/a['name'] for v in history[slug][1:] for a in v['assets'] if a['digest']==digest and a['name']==Path(p).name]
+  assert candidates and all(q.is_file() and q.read_bytes()==original for q in candidates),(p,'historical PDF not preserved')
+  r=next(x for x in I['works'] if x['id']==slug)
+  expected=[a for a in r['pdfs'] if local(a['url'])==G/p]
+  assert len(expected)==1 and expected[0]['sha256']==sha(current),(p,'unbound current PDF')
+  moved_pdfs[p]=[q.relative_to(G).as_posix() for q in candidates]
+ else:raise AssertionError((p,'protected original changed'))
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'};sm=ET.parse(D/'sitemap.xml').getroot()
 topic_urls={t['url'] for t in json.loads((D/'topics.json').read_bytes())['topics']}
 expected_primary=len(LANGS)+sum(len(short[s]['languages']) if s in short else len(LANGS) for s in WORKS)+len(topic_urls)
 assert len(sm)==expected_primary and len({x.find('s:loc',ns).text for x in sm})==expected_primary
+source_contract=__import__('importlib').import_module('portal-source')
+cat,canonical,_,_,_=source_contract.load(source_contract.Disk(G))
+expected_lastmod=max([cat['catalogue']['updated'],*(w['config']['rev'] for w in canonical.values())])
+assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',expected_lastmod)
 for x in sm:
- u=x.find('s:loc',ns).text;assert local(u).is_file() and x.find('s:lastmod',ns).text=='2026-12-10'
+ u=x.find('s:loc',ns).text;assert local(u).is_file() and x.find('s:lastmod',ns).text==expected_lastmod
  paths.add(u)
 # Anonymous HTTP crawler uses the same published URL paths locally, without executing JS.
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -192,6 +212,6 @@ for field,value in (('@id','https://invalid.example/work'),('identifier',r['doi'
  try:check_identity(r,bad)
  except AssertionError:pass
  else:raise AssertionError('mutant accepted: '+field)
-receipt={'status':'PASS_LOCAL','counts':dict(counts),'version_scoped_result_ids':len(all_ids),'protected_original_files':len(protected)-len(updated_bib),'updated_generated_citations':len(updated_bib),'local_markdown_links':local_link_count,'anonymous_http_resources':len(mime),'local_mime_types':dict(collections.Counter(mime.values())),'sitemap_urls':len(sm),'negative_controls':2,'publication':'local_only','fair_profile':'partial; registered archive DOIs resolve to Zenodo, not this landing; uncontrolled public response headers'}
+receipt={'status':'PASS_LOCAL','counts':dict(counts),'version_scoped_result_ids':len(all_ids),'protected_original_files':len(protected)-len(updated_bib),'updated_generated_citations':len(updated_bib),'historical_pdfs_preserved_at_version_paths':moved_pdfs,'local_markdown_links':local_link_count,'anonymous_http_resources':len(mime),'local_mime_types':dict(collections.Counter(mime.values())),'sitemap_urls':len(sm),'negative_controls':2,'publication':'local_only','fair_profile':'partial; registered archive DOIs resolve to Zenodo, not this landing; uncontrolled public response headers'}
 (O/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 print(json.dumps(receipt,ensure_ascii=False),flush=True)

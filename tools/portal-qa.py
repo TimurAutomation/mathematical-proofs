@@ -252,6 +252,24 @@ try:
      # Analytic/PDF-only results must point to the exact manuscript and valid page;
      # never manufacture a Lean link just to satisfy the browser journey.
      pdf=page.locator('#result-'+str(count)+' a[href*=".pdf#page="]').first
+     if not pdf.count() and slug in {"sierpinski-domination-games","optimal-periodic-domination"}:
+      pinned={'sierpinski-domination-games': ('v1', '352a3b63081eefd9429b5513fb9e8ceb211923fc', 'v1'), 'optimal-periodic-domination': ('v1', 'e8834dc26e4a5371d6f5fad6c404bff4136a511c', 'v1')}
+      current=canonical_works[slug]["catalogue"]["current_publication"]
+      assert (current["version"],current["source_commit"],current["release_tag"])==pinned[slug],(slug,"new FULL reader needs direct proof routes")
+      # Historical reader may link the whole manuscript, while the
+      # source-pinned scientific topic supplies the exact physical page.
+      whole=page.locator('#result-'+str(count)+' a[href$=".pdf"]').first
+      assert whole.count(),(slug,count,'missing manuscript link')
+      target=urllib.parse.urljoin(page.url,whole.get_attribute('href'))
+      rel=urllib.parse.urlsplit(target).path.lstrip('/')
+      expected=next(a for a in work['pdfs'] if urllib.parse.urlsplit(a['url']).path.endswith('/'+rel))
+      response=ctx.request.get(target)
+      assert response.ok and hashlib.sha256(response.body()).hexdigest()==expected['sha256']
+      topic=[t for t in (canonical_works[slug].get('topics') or []) if count in t['results']]
+      assert len(topic)==1 and topic[0].get('pdf_page'),(slug,count,'missing exact reviewed topic page')
+      page.goto(base+slug+'/'+topic[0]['slug']+'/index.html',wait_until='load')
+      pdf=page.locator('#proof a[href$=".pdf#page='+str(topic[0]['pdf_page'])+'"]').first
+      assert pdf.count(),(slug,count,'missing exact topic proof locator')
      assert pdf.count()==1,(slug,count,'missing proof route')
      u=urllib.parse.urljoin(page.url,pdf.get_attribute('href'));v=urllib.parse.urlsplit(u)
      rel=v.path.lstrip('/');expected=next(a for a in work['pdfs'] if urllib.parse.urlsplit(a['url']).path.endswith('/'+rel))

@@ -793,13 +793,13 @@ for lang in langs:
   item=ET.SubElement(urlset,'{'+ns+'}url')
   ET.SubElement(item,'{'+ns+'}loc').text=puburl(cur)
   # Explicit reviewed date of substantive discovery-layer update, not rebuild time.
-  ET.SubElement(item,'{'+ns+'}lastmod').text='2026-12-12'
+  ET.SubElement(item,'{'+ns+'}lastmod').text=max([catalogue['updated'],*(v['rev'] for v in C.values())])
   for alternate in [*work_langs(slug),'x-default']:
    ET.SubElement(item,'{'+xhtml+'}link',{'rel':'alternate','hreflang':alternate,'href':puburl(route('en' if alternate=='x-default' else alternate,slug))})
 for row in TOPIC_PAGES:
  item=ET.SubElement(urlset,'{'+ns+'}url')
  ET.SubElement(item,'{'+ns+'}loc').text=row['url']
- ET.SubElement(item,'{'+ns+'}lastmod').text='2026-12-12'
+ ET.SubElement(item,'{'+ns+'}lastmod').text=max([catalogue['updated'],*(v['rev'] for v in C.values())])
  for alternate in ('en','x-default'):ET.SubElement(item,'{'+xhtml+'}link',{'rel':'alternate','hreflang':alternate,'href':row['url']})
 ET.indent(urlset,space='  ')
 put(D/'sitemap.xml',ET.tostring(urlset,encoding='utf-8',xml_declaration=True)+b'\n')

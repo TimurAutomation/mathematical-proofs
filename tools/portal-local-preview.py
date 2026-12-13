@@ -118,6 +118,15 @@ def prepare(record_path,base_site,reader_dir):
         actual={int(m[1]) for u in page.hrefs if (m:=re.search(r'Article\.en\.pdf#page=(\d+)$',u))}
         require(expected and expected<=actual,'proof anchors mismatch: '+n)
         allowed.add(n+'/index.html')
+    # A local revision must retain previously reviewed topic routes as well.
+    for old,new in c.get('topic_aliases',{}).items():
+        n=old+'/index.html';f=reader/n
+        require(f.is_file(),'missing local historical topic alias: '+old)
+        body=f.read_text(encoding='utf8');page=Page(body)
+        dest='../'+new+'/index.html'
+        require('noindex,nofollow' in body and dest in page.hrefs,'historical alias does not link exact current topic: '+old)
+        require((reader/new/'index.html').is_file(),'historical alias target is missing: '+old)
+        allowed.add(n)
     # Local material links are read directly from the existing preview, never copied.
     # The reviewed candidate already binds exact archive SHA. Verify length and the
     # actual file path; this route does not change or attest a new archive hash.
