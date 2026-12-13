@@ -8,21 +8,21 @@
     "repo": "grid-domination-parameters",
     "first": "2026-12-10",
     "public": "2026-12-10",
-    "rev": "2026-12-10",
-    "version": "v2",
-    "tag": "v2",
-    "ref": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
-    "reader": "README.md",
+    "rev": "2026-12-13",
+    "version": "3.0.1",
+    "tag": "v3.0.1",
+    "ref": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+    "reader": "Article.en.tex",
     "pdfs": {
       "Article.en.pdf": "Article.en.pdf",
-      "Technical-Supplement.en.pdf": "Technical-Supplement.en.pdf"
+      "Supplement.en.pdf": "Supplement.en.pdf"
     },
     "english_only": true,
     "languages": [
       "en"
     ],
-    "statement_count": 15,
-    "reference_count": 10,
+    "statement_count": 25,
+    "reference_count": 18,
     "msc": [
       "05C69",
       "05C12",
@@ -30,26 +30,26 @@
       "05C72"
     ],
     "manuscript_source": "Article.en.tex",
-    "supplement_source": "Technical-Supplement.en.tex",
+    "supplement_source": "Supplement.en.tex",
     "discipline": "Graph theory · Domination",
-    "summary": "Exact unrestricted broadcast densities on the truncated square tiling and integer-demand domination bounds on Cartesian rectangles.",
-    "evidence_text": "The first distribution archive was independently reproduced on Linux: 114 locked mathematical modules built and the six packaged proof comparisons and negative controls passed. All mathematical and replay inputs are unchanged in the current editorial revision. Formal verification does not establish independent human peer review.",
+    "summary": "Exact and bounded broadcast densities, distance-six domination, toroidal disjunctive domination, and integer-demand domination of path rectangles.",
+    "evidence_text": "Earlier machine-checked results retain their independently verified evidence in preceding public versions. The additional results use analytic arguments and exact finite certificates; no new end-to-end formal verification or independent human peer review is asserted.",
     "evidence_docs": [
       [
-        "proof-index.json",
-        "Formal statement index"
+        "Distance-Six-Global-Proof.md",
+        "Distance-six proof"
       ],
       [
-        "source-lock.json",
-        "Locked mathematical source files"
+        "Torus-Seam-Proofs.md",
+        "Toroidal proof"
       ],
       [
-        "DensityFourOneSpec.lean",
-        "Exact strength-four density specification"
+        "Demand-Evaluations-Proofs.md",
+        "Demand evaluations"
       ],
       [
-        "RectSpec.lean",
-        "Integer-demand lower bound specification"
+        "Supplement.en.pdf",
+        "Mathematical supplement"
       ]
     ],
     "related": [
@@ -77,8 +77,8 @@
     "related_text": "The truncated-square broadcast problem and earlier constructions are credited to the cited work. The clipped-capacity technique and fractional packing comparison are attributed to their precise sources. Known witnesses are not presented as new optimality results.",
     "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
     "rights_text": "Original manuscript and supplement: CC BY 4.0; original software and Lean source: Apache-2.0, to the extent rights are held. Third-party terms are retained.",
-    "change_text": "Added citations to Hall and Shen and clarified the general parametric-integer-programming predecessor. Mathematical statements, proofs and formal verification inputs are unchanged.",
-    "pdf_note": "The English article and its technical supplement together contain the full mathematical proof materials. The statement reader is not a separate publication. Both LaTeX sources are in the complete source archive.",
+    "change_text": "Four scientific models grouped consecutively, theorem titles clarified, explicit masks and exact residue/seed tables moved to the companion supplement; mathematical results and proof data unchanged.",
+    "pdf_note": "The English article, mathematical supplement and linked proof companion contain the mathematical arguments and finite evidence. The statement reader is a local projection, not a separate publication.",
     "history": [
       [
         "v1",
@@ -94,61 +94,417 @@
         "v2",
         "2026-12-10",
         "v2"
+      ],
+      [
+        "v3",
+        "2026-12-12",
+        "v3"
+      ],
+      [
+        "v3.0.1",
+        "2026-12-13",
+        "v3.0.1"
       ]
     ],
-    "reserved_doi": "10.5281/zenodo.25020020"
+    "historical_sources": {
+      "d7bb2d0a4897822bf5524d2a11b189bf678505b8": [
+        "CITATION.cff",
+        "DensityFourOneSpec.lean",
+        "LICENSE",
+        "LICENSING.md",
+        "RectSpec.lean",
+        "THIRD-PARTY-NOTICES.md",
+        "proof-index.json",
+        "source-lock.json",
+        "Article.en.pdf",
+        "Technical-Supplement.en.pdf"
+      ],
+      "3677025317878747196dc65fbed89dc920ed99ef": [
+        "Article.en.pdf",
+        "Supplement.en.pdf"
+      ],
+      "061ae6d965266f918448fc1ccf128c8cf46d0765": [
+        "Article.en.pdf",
+        "Technical-Supplement.en.pdf"
+      ],
+      "04ed148188c2d4c13e42d52ad4a86b44b4b8678c": [
+        "Article.en.pdf",
+        "Technical-Supplement.en.pdf"
+      ]
+    },
+    "topic_definitions": "The article considers four different covering models on grid graphs. The object, objective, and domain of each model are given in the individual question below.",
+    "topic_aliases": {
+      "metric-and-radius": "broadcast-densities",
+      "reception-and-feasibility": "broadcast-densities",
+      "finite-rectangular-broadcasts": "broadcast-densities"
+    },
+    "tex_reader": {
+      "environment_count": 22,
+      "pdf": "Article.en.pdf",
+      "untitled": {},
+      "literal_replacements": [
+        [
+          "\\ind",
+          "\\mathbf{1}"
+        ],
+        [
+          "\\ball",
+          "B"
+        ],
+        [
+          "\\capB",
+          "\\cap B"
+        ],
+        [
+          "\\cite[Conjecture 6.2]{CH2026}",
+          "Cervantes and Harris, Conjecture 6.2"
+        ],
+        [
+          "Theorem \\ref{thm:integer-packing}",
+          "the two-axis rational packing theorem"
+        ],
+        [
+          "13--17",
+          "13–17"
+        ],
+        [
+          "~",
+          " "
+        ],
+        [
+          "\\setlength{\\abovedisplayskip}{4pt}\\setlength{\\belowdisplayskip}{4pt}\\setlength{\\abovedisplayshortskip}{2pt}\\setlength{\\belowdisplayshortskip}{3pt}",
+          ""
+        ],
+        [
+          "\\par\\RestoreOpening",
+          ""
+        ],
+        [
+          "\\ref{lem:metric}",
+          "1"
+        ],
+        [
+          "\\ref{lem:retraction}",
+          "2"
+        ],
+        [
+          "\\ref{thm:radius}",
+          "3"
+        ],
+        [
+          "\\ref{lem:ball}",
+          "4"
+        ],
+        [
+          "\\ref{thm:capacity}",
+          "5"
+        ],
+        [
+          "\\ref{thm:finite-feasibility}",
+          "6"
+        ],
+        [
+          "\\ref{thm:infinite-capacity}",
+          "7"
+        ],
+        [
+          "\\ref{thm:figures}",
+          "8"
+        ],
+        [
+          "\\ref{thm:density22}",
+          "9"
+        ],
+        [
+          "\\ref{thm:density31}",
+          "10"
+        ],
+        [
+          "\\ref{thm:density32}",
+          "11"
+        ],
+        [
+          "\\ref{thm:density41}",
+          "12"
+        ],
+        [
+          "\\ref{thm:finite-transfers}",
+          "13"
+        ],
+        [
+          "\\ref{thm:integer-packing}",
+          "18"
+        ],
+        [
+          "\\ref{thm:period}",
+          "19"
+        ],
+        [
+          "\\ref{thm:density33}",
+          "14"
+        ],
+        [
+          "\\ref{thm:distance-six}",
+          "15"
+        ],
+        [
+          "\\ref{thm:torus-residue}",
+          "16"
+        ],
+        [
+          "\\ref{thm:torus-families}",
+          "17"
+        ],
+        [
+          "\\ref{thm:threshold}",
+          "20"
+        ],
+        [
+          "\\ref{thm:rect-two-exact}",
+          "21"
+        ],
+        [
+          "\\ref{thm:signed-bound}",
+          "22"
+        ]
+      ],
+      "math_macros": {
+        "Z": "\\mathbb{Z}",
+        "N": "\\mathbb{N}"
+      },
+      "proof_spans": [
+        {
+          "statement_title": "Exact threshold characterization of integer-demand domination on rectangles",
+          "start": "\\gamma_{r+kd}=",
+          "end": "\\]",
+          "intro": "With the finite compatible pattern set and earliest thresholds defined in the proof, the exact law is",
+          "outro": "See the article for the precise definitions of the gap and threshold."
+        }
+      ],
+      "result_spans": [
+        {
+          "title": "Exact demand-three domination in five residue classes",
+          "start": "For demand three, in the five residue classes",
+          "end": "\\par\\textbf{Twelve exact fixed-width integer-demand families.}",
+          "page": 22,
+          "appendix_page": 12,
+          "replacements": [
+            [
+              "Appendix \\ref{app:demand-table}",
+              "Appendix B"
+            ],
+            [
+              "Appendix~\\ref{app:demand-table}",
+              "Appendix B"
+            ]
+          ],
+          "appendix_pdf": "Supplement.en.pdf"
+        },
+        {
+          "title": "Twelve exact fixed-width integer-demand families",
+          "start": "Fixed widths and fixed demands also admit",
+          "end": "\\textbf{Exact residue laws for 38 fixed rectangles.}",
+          "page": 22,
+          "appendix_page": 12,
+          "replacements": [
+            [
+              "Appendix \\ref{app:demand-table}",
+              "Appendix B"
+            ],
+            [
+              "Appendix~\\ref{app:demand-table}",
+              "Appendix B"
+            ]
+          ],
+          "appendix_pdf": "Supplement.en.pdf"
+        },
+        {
+          "title": "Exact residue laws for 38 fixed rectangles",
+          "start": "For fixed dimensions there are 38",
+          "end": "The general simultaneous dimension-and-demand classification remains open.",
+          "page": 22,
+          "appendix_page": 12,
+          "replacements": [
+            [
+              "Appendix \\ref{app:demand-table}",
+              "Appendix B"
+            ],
+            [
+              "Appendix~\\ref{app:demand-table}",
+              "Appendix B"
+            ]
+          ],
+          "appendix_pdf": "Supplement.en.pdf"
+        }
+      ]
+    },
+    "doi": "10.5281/zenodo.25151798",
+    "docs": [
+      [
+        "README.md",
+        0
+      ]
+    ]
   },
   "catalogue": {
     "id": "grid-domination-parameters",
     "repository": "https://github.com/TimurAutomation/grid-domination-parameters",
-    "release": "v2",
-    "doi": null,
+    "release": "v3.0.1",
+    "doi": "10.5281/zenodo.25151798",
     "landing_url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
     "current_publication": {
-      "version": "v2",
-      "release_tag": "v2",
-      "release_url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v2",
-      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
-      "doi": null,
-      "doi_status": "not_established",
+      "version": "3.0.1",
+      "release_tag": "v3.0.1",
+      "release_url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v3.0.1",
+      "source_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+      "doi": "10.5281/zenodo.25151798",
+      "doi_status": "registered_findable",
       "release_status": "prerelease",
       "first_manuscript_date": "2026-12-10",
       "first_public_article_date": "2026-12-10",
-      "revision_date": "2026-12-10",
-      "publication_status": "github_public",
+      "revision_date": "2026-12-13",
+      "publication_status": "github_and_zenodo_public",
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
       "peer_review_status": "independent_peer_review_not_established",
       "assets": [
         {
           "name": "Article.en.pdf",
-          "size": 133974,
-          "sha256": "dc7ca6d4d0eb7b6963d9e53868c61d85f1df036cad1be1d4460c255fdd71fb76",
-          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v2/Article.en.pdf"
+          "size": 182863,
+          "sha256": "b10647a6f9beb92769dcf8d85a26d3330b661137e3964a1190ae808c7386d8cd",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Article.en.pdf"
         },
         {
-          "name": "Grid-Domination-Parameters-Source-v2.zip",
-          "size": 84501933,
-          "sha256": "90b6ba37cdd2096b1dec4a612788da19152fbfb571837941de9013633ca2d99d",
-          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v2/Grid-Domination-Parameters-Source-v2.zip"
+          "name": "Article.en.tex",
+          "size": 81178,
+          "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Article.en.tex"
         },
         {
-          "name": "Technical-Supplement.en.pdf",
-          "size": 92479,
-          "sha256": "75a84040932047d19d4c3a53ffbda70d0a7d6459ed0488973fa3a41ef08f5f82",
-          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v2/Technical-Supplement.en.pdf"
+          "name": "Grid-Domination-Parameters-Source-3.0.1.zip",
+          "size": 42819172,
+          "sha256": "e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Grid-Domination-Parameters-Source-3.0.1.zip"
+        },
+        {
+          "name": "Supplement.en.pdf",
+          "size": 105905,
+          "sha256": "695cbffc96de8d5914387bc9274a10267e8d8f8c522f50e9b7bbcca69ead986a",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Supplement.en.pdf"
+        },
+        {
+          "name": "Supplement.en.tex",
+          "size": 37696,
+          "sha256": "67f63dad795ba7d3a663bfbf726354edf15611564debc04dd9df9a1c3b5e71cc",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Supplement.en.tex"
         }
       ],
       "landing_status": "local_candidate_not_deployed",
-      "release_published_at": "2026-12-10T08:33:51Z",
-      "archive_status": "github_public",
-      "source_archive_sha256": "90b6ba37cdd2096b1dec4a612788da19152fbfb571837941de9013633ca2d99d",
-      "source_archive_name": "Grid-Domination-Parameters-Source-v2.zip"
+      "release_published_at": "2026-12-13T20:56:22Z",
+      "doi_url": "https://doi.org/10.5281/zenodo.25151798",
+      "concept_doi": "10.5281/zenodo.25020019",
+      "doi_registered_utc": "2026-12-13T20:51:11.000Z",
+      "archive_status": "public",
+      "source_archive_sha256": "e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
+      "source_archive_name": "Grid-Domination-Parameters-Source-3.0.1.zip"
     },
     "historical_catalogue_record": {
       "initial_release": true,
       "release_scope": "Initial GitHub release; complete article and formal source archive."
     },
     "previous_publications": [
+      {
+        "version": "v3",
+        "release_tag": "v3",
+        "release_url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v3",
+        "source_commit": "3677025317878747196dc65fbed89dc920ed99ef",
+        "doi": "10.5281/zenodo.25020020",
+        "doi_status": "registered_findable",
+        "release_status": "prerelease",
+        "first_manuscript_date": "2026-12-10",
+        "first_public_article_date": "2026-12-10",
+        "revision_date": "2026-12-12",
+        "publication_status": "github_and_zenodo_public",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+        "peer_review_status": "independent_peer_review_not_established",
+        "assets": [
+          {
+            "name": "Article.en.pdf",
+            "size": 183446,
+            "sha256": "ff9ebd2c0f5d5cc259a971ed23a46ad0c3d933ffa4ef1f07ba98b63fd46f1d36",
+            "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3/Article.en.pdf"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 84395,
+            "sha256": "169db5f2a7ba38e9b14892ccba7ebfdda988657dcd4541a5d00141ce731ac568",
+            "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3/Article.en.tex"
+          },
+          {
+            "name": "Supplement.en.pdf",
+            "size": 91923,
+            "sha256": "69d50bc17465bef250674c3f325620c06640502624edf6ee31d7522e9b192022",
+            "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3/Supplement.en.pdf"
+          },
+          {
+            "name": "Supplement.en.tex",
+            "size": 30095,
+            "sha256": "02e698cf16d8d3ab9bb4fe1de13f0b75b3a9c00ebb34e08e664cdf55828d4b6c",
+            "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3/Supplement.en.tex"
+          },
+          {
+            "name": "Grid-Domination-Parameters-Source-v3.zip",
+            "size": 42804189,
+            "sha256": "0d8bfece5c4e3eb5bcef88ebfb784d2faa29ae1f6f887e8eefe2ab99db8d13a5",
+            "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3/Grid-Domination-Parameters-Source-v3.zip"
+          }
+        ],
+        "landing_status": "local_candidate_not_deployed",
+        "release_published_at": "2026-12-12T17:23:25Z",
+        "archive_status": "public",
+        "source_archive_sha256": "0d8bfece5c4e3eb5bcef88ebfb784d2faa29ae1f6f887e8eefe2ab99db8d13a5",
+        "source_archive_name": "Grid-Domination-Parameters-Source-v3.zip",
+        "doi_url": "https://doi.org/10.5281/zenodo.25020020"
+      },
+      {
+        "version": "v2",
+        "release_tag": "v2",
+        "release_url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v2",
+        "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
+        "doi": null,
+        "doi_status": "not_established",
+        "release_status": "prerelease",
+        "first_manuscript_date": "2026-12-10",
+        "first_public_article_date": "2026-12-10",
+        "revision_date": "2026-12-10",
+        "publication_status": "github_public",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+        "peer_review_status": "independent_peer_review_not_established",
+        "assets": [
+          {
+            "name": "Article.en.pdf",
+            "size": 133974,
+            "sha256": "dc7ca6d4d0eb7b6963d9e53868c61d85f1df036cad1be1d4460c255fdd71fb76",
+            "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v2/Article.en.pdf"
+          },
+          {
+            "name": "Grid-Domination-Parameters-Source-v2.zip",
+            "size": 84501933,
+            "sha256": "90b6ba37cdd2096b1dec4a612788da19152fbfb571837941de9013633ca2d99d",
+            "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v2/Grid-Domination-Parameters-Source-v2.zip"
+          },
+          {
+            "name": "Technical-Supplement.en.pdf",
+            "size": 92479,
+            "sha256": "75a84040932047d19d4c3a53ffbda70d0a7d6459ed0488973fa3a41ef08f5f82",
+            "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v2/Technical-Supplement.en.pdf"
+          }
+        ],
+        "landing_status": "local_candidate_not_deployed",
+        "release_published_at": "2026-12-10T08:33:51Z",
+        "archive_status": "github_public",
+        "source_archive_sha256": "90b6ba37cdd2096b1dec4a612788da19152fbfb571837941de9013633ca2d99d",
+        "source_archive_name": "Grid-Domination-Parameters-Source-v2.zip"
+      },
       {
         "version": "v1.1",
         "release_tag": "v1.1",
@@ -245,6 +601,126 @@
   },
   "history": [
     {
+      "tag": "v3.0.1",
+      "published_at": "2026-12-13T20:56:22Z",
+      "prerelease": true,
+      "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v3.0.1",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 182863,
+          "digest": "sha256:b10647a6f9beb92769dcf8d85a26d3330b661137e3964a1190ae808c7386d8cd",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 81178,
+          "digest": "sha256:37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Article.en.tex"
+        },
+        {
+          "name": "Grid-Domination-Parameters-Source-3.0.1.zip",
+          "size": 42819172,
+          "digest": "sha256:e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Grid-Domination-Parameters-Source-3.0.1.zip"
+        },
+        {
+          "name": "Supplement.en.pdf",
+          "size": 105905,
+          "digest": "sha256:695cbffc96de8d5914387bc9274a10267e8d8f8c522f50e9b7bbcca69ead986a",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Supplement.en.pdf"
+        },
+        {
+          "name": "Supplement.en.tex",
+          "size": 37696,
+          "digest": "sha256:67f63dad795ba7d3a663bfbf726354edf15611564debc04dd9df9a1c3b5e71cc",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Supplement.en.tex"
+        }
+      ]
+    },
+    {
+      "tag": "v3",
+      "published_at": "2026-12-12T17:23:25Z",
+      "prerelease": true,
+      "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v3",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 183446,
+          "digest": "sha256:ff9ebd2c0f5d5cc259a971ed23a46ad0c3d933ffa4ef1f07ba98b63fd46f1d36",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 84395,
+          "digest": "sha256:169db5f2a7ba38e9b14892ccba7ebfdda988657dcd4541a5d00141ce731ac568",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3/Article.en.tex"
+        },
+        {
+          "name": "Supplement.en.pdf",
+          "size": 91923,
+          "digest": "sha256:69d50bc17465bef250674c3f325620c06640502624edf6ee31d7522e9b192022",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3/Supplement.en.pdf"
+        },
+        {
+          "name": "Supplement.en.tex",
+          "size": 30095,
+          "digest": "sha256:02e698cf16d8d3ab9bb4fe1de13f0b75b3a9c00ebb34e08e664cdf55828d4b6c",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3/Supplement.en.tex"
+        },
+        {
+          "name": "Grid-Domination-Parameters-Source-v3.zip",
+          "size": 42804189,
+          "digest": "sha256:0d8bfece5c4e3eb5bcef88ebfb784d2faa29ae1f6f887e8eefe2ab99db8d13a5",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3/Grid-Domination-Parameters-Source-v3.zip"
+        }
+      ],
+      "registration": {
+        "doi": "10.5281/zenodo.25020020",
+        "concept_doi": "10.5281/zenodo.25020019",
+        "state": "findable",
+        "registered_utc": "2026-12-13T11:07:52.000Z",
+        "version": "v3",
+        "title": "Exact Densities and Domination Numbers on Grid Graphs",
+        "release_url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v3",
+        "doi_url": "https://doi.org/10.5281/zenodo.25020020",
+        "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25020020",
+        "archive_api": "https://zenodo.org/api/records/25020020",
+        "assets": [
+          {
+            "name": "Article.en.pdf",
+            "size": 183446,
+            "sha256": "ff9ebd2c0f5d5cc259a971ed23a46ad0c3d933ffa4ef1f07ba98b63fd46f1d36",
+            "zenodo_checksum": "md5:30cd9ac9a66528ace8090c2e1751b038"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 84395,
+            "sha256": "169db5f2a7ba38e9b14892ccba7ebfdda988657dcd4541a5d00141ce731ac568",
+            "zenodo_checksum": "md5:63233ff3bfc927b7d8fedf56c2134e25"
+          },
+          {
+            "name": "Supplement.en.pdf",
+            "size": 91923,
+            "sha256": "69d50bc17465bef250674c3f325620c06640502624edf6ee31d7522e9b192022",
+            "zenodo_checksum": "md5:46552a9144e773fd0e299db43125d1a8"
+          },
+          {
+            "name": "Supplement.en.tex",
+            "size": 30095,
+            "sha256": "02e698cf16d8d3ab9bb4fe1de13f0b75b3a9c00ebb34e08e664cdf55828d4b6c",
+            "zenodo_checksum": "md5:a3b922b2a91ea3512ad12db15db09102"
+          },
+          {
+            "name": "Grid-Domination-Parameters-Source-v3.zip",
+            "size": 42804189,
+            "sha256": "0d8bfece5c4e3eb5bcef88ebfb784d2faa29ae1f6f887e8eefe2ab99db8d13a5",
+            "zenodo_checksum": "md5:452a27acd3192f1a1e98010f732a9525"
+          }
+        ]
+      }
+    },
+    {
       "tag": "v2",
       "published_at": "2026-12-10T08:33:51Z",
       "prerelease": true,
@@ -335,100 +811,160 @@
       ]
     }
   ],
-  "registration": null,
+  "registration": {
+    "doi": "10.5281/zenodo.25151798",
+    "concept_doi": "10.5281/zenodo.25020019",
+    "state": "findable",
+    "registered_utc": "2026-12-13T20:51:11.000Z",
+    "version": "3.0.1",
+    "title": "Exact Densities and Domination Numbers on Grid Graphs",
+    "release_url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v3.0.1",
+    "doi_url": "https://doi.org/10.5281/zenodo.25151798",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25151798",
+    "archive_api": "https://zenodo.org/api/records/25151798",
+    "assets": [
+      {
+        "name": "Article.en.pdf",
+        "size": 182863,
+        "sha256": "b10647a6f9beb92769dcf8d85a26d3330b661137e3964a1190ae808c7386d8cd",
+        "zenodo_checksum": "md5:4b910e909b69963e83f675e90324e37a"
+      },
+      {
+        "name": "Article.en.tex",
+        "size": 81178,
+        "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd",
+        "zenodo_checksum": "md5:75be40132867855c4adf4571a9d305b8"
+      },
+      {
+        "name": "Grid-Domination-Parameters-Source-3.0.1.zip",
+        "size": 42819172,
+        "sha256": "e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
+        "zenodo_checksum": "md5:da8d7aef15895535b3a7ca7569d982cd"
+      },
+      {
+        "name": "Supplement.en.pdf",
+        "size": 105905,
+        "sha256": "695cbffc96de8d5914387bc9274a10267e8d8f8c522f50e9b7bbcca69ead986a",
+        "zenodo_checksum": "md5:a5fe9c71e4e3736a4e5b8973919ea11c"
+      },
+      {
+        "name": "Supplement.en.tex",
+        "size": 37696,
+        "sha256": "67f63dad795ba7d3a663bfbf726354edf15611564debc04dd9df9a1c3b5e71cc",
+        "zenodo_checksum": "md5:b7950b7fdd93cb6ddf8f87e709541019"
+      }
+    ]
+  },
   "status": {
-    "tag": "v2",
-    "version": "v2",
-    "verification": "lean",
-    "development": "verified_scope",
-    "basis": "Exact first distribution Linux reproduction PASS; all mathematical and replay inputs are byte-identical in this editorial revision.",
-    "publication_profile": "SHORT"
+    "tag": "v3.0.1",
+    "version": "3.0.1",
+    "verification": "computational",
+    "development": "in_progress",
+    "basis": "Retained verified earlier proof results; additional analytical proofs and exact finite certificates. No new end-to-end formal verification or independent peer review is asserted.",
+    "publication_profile": "FULL"
   },
   "topics": [
     {
-      "slug": "metric-and-radius",
-      "results": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "title": "Metric, radius and balls of the truncated square tiling",
-      "context": "Exact intrinsic distances, rectangular retractions, radius and ball cardinality in the port graph.",
-      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
-      "source_tag": "v2",
-      "statement_hashes": [
-        "a8d914cd0f3baca6573627b97201091a1b3eaa154b7a8b17f09ff80411f0b132",
-        "363be7caea712ea016e15b331345bb2a8d3d159af55972b1ab883f6c2f7df475",
-        "c552e00a491e5033e30c9590962ce9026f5d437892f4a3b7f7efacad617ca2a6",
-        "67933938bf9b116fdd3852aa386a51fbb706582135f50f7906464c201a4106dc"
-      ]
-    },
-    {
-      "slug": "reception-and-feasibility",
-      "results": [
-        5,
-        6,
-        7
-      ],
-      "title": "Broadcast reception, capacity and feasibility",
-      "context": "Clipped received signal, finite feasibility and upper/lower bounds, and unrestricted infinite capacity.",
-      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
-      "source_tag": "v2",
-      "statement_hashes": [
-        "6c173c6f375f18c120a8706a75724218659085f5e75613a1d76a295005e435b2",
-        "a635708aad688fa18d73a72cc0676fea02c01f114882752ed19de71b74529cde",
-        "1f0598094fd55a445a93b57dae850d642829d8202929ed9063ea4d609d3b86f7"
-      ]
-    },
-    {
       "slug": "broadcast-densities",
+      "title": "Broadcast domination on the truncated square tiling",
       "results": [
-        8,
         9,
         10,
         11,
-        12
+        12,
+        14,
+        8,
+        7,
+        3,
+        13,
+        5,
+        6,
+        1,
+        2,
+        4
       ],
-      "title": "Exact broadcast densities on the truncated square tiling",
-      "context": "Four unrestricted exact optimal densities; three attributed periodic upper witnesses are not optimality claims.",
-      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
-      "source_tag": "v2",
+      "context": "What are the minimum broadcast densities and finite rectangular domination bounds on the 4.8.8 tiling? Four exact unrestricted densities are 1/2, 1/8, 1/6 and 1/16 for (2,2), (3,1), (3,2) and (4,1), respectively. The (3,3) construction gives the upper bound 11/45, not an exact value. The same topic contains the general feasibility, radius and capacity results supporting these conclusions.",
+      "pdf_page": 7,
+      "source_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+      "source_tag": "v3.0.1",
       "statement_hashes": [
-        "2dce4a7eec8325bde1a9a3afe85ce6664d98a3f0be17aa2d9689792bbcab779c",
-        "3fd2b515ef5db60b14374fc122043dc49827561643f5ad7a32ce85b6c6c07655",
-        "1b2361a13dae606a31960bd0fd44e60cb6cf9dc1d0105275c3888dc6668bdb31",
-        "0674f23f854318fed59ccfc59e1bce12c46b157ea32309884ccb2e156220d604",
-        "400b4d8a44ea69572fc770d502e06fb078f0b6951441d1e5fea5a9a398c10a09"
-      ]
+        "044e6edb11f393d0a079d06cef237a800f145f44a5d32f2ed0560d54bba3ce21",
+        "a21a79f4f406e78152169640ccb9fc0668f8d9e93d3889d4385676b01ac3144d",
+        "c8a1f4ac9daef4638537a7d63e9d935d5098c563ab1aff9f4e25ca8311ad98e5",
+        "89535e34ba335e8256d0654d9b18c8207e8c1ce56b52c1cef92027902e606703",
+        "9249084706701713f6661c97b47b875d2774e2de1122dd3a25b5b13a26f094dd",
+        "276d0d328033867d1fa2f0f7dd8ee48bd7eac97087eb8b7d159dd823f9a6ca2d",
+        "4205fda3c1de9b032bff1800c63777663caad26d3bdb0f60f9768277751e7b77",
+        "da891157de13cd716e5f87d9e0bfd695674785d8eb4cf81f932c885a7a571993",
+        "daa078fe9f8ef0e3b1ca4795c8554fa923a9d89d8087bd4f49ce131b8f475c5c",
+        "2229045350ce232953c9b9d8e407388bedfb529a923733cd3bfd0c2214cc9875",
+        "6d5b8a63c30f492a0d035d72552d8271cd2bc265bdf24aae913435269d2e7bbf",
+        "fc23d940a36b214a7b1d269b44ff44068a1a4d785e1a13b89ed42aaf0d20fed6",
+        "dbd06ae1ddb2f28fcc0d78edee329f6934c43b911ce606a08eecbcbf3553251c",
+        "d174e93d468ce8c0ff0184aaa098179a046a2e9490a7608991c8349e0cd4ebe6"
+      ],
+      "definitions": "On the port graph of the truncated square tiling, a tower at graph distance $d$ contributes $(t-d)_+$, and reception at each vertex must be at least $r$. Towers are a binary set. The minimum cardinality is $\\gamma_{t,r}(G)$. Unrestricted density is measured on face windows, not only periodic sets. Rectangular subgraphs are induced unions of octagonal faces."
     },
     {
-      "slug": "finite-rectangular-broadcasts",
+      "slug": "distance-six",
+      "title": "Exact-distance six domination on the square grid",
       "results": [
-        13
+        15
       ],
-      "title": "Finite rectangular broadcast domination bounds",
-      "context": "Boundary-sensitive upper bounds on the induced rectangular octagonal-face graphs; not an exact classification of finite minima.",
-      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
-      "source_tag": "v2",
+      "context": "What is the minimum unrestricted density of a set covering every vertex by itself or by a center at Manhattan distance exactly six? The exact value is 5/101. Upper and lower arguments belong to this single result.",
+      "pdf_page": 14,
+      "source_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+      "source_tag": "v3.0.1",
       "statement_hashes": [
-        "fc27678321ef1358d121dad0019105410daa81f298dd80fd4c9351c1729edcb1"
-      ]
+        "063cc4dd0518f8ba62917353f89c6647cb632b9ce942675031e2a26336be85ee"
+      ],
+      "definitions": "On the ordinary square grid $\\mathbb Z^2$ with Manhattan distance, a selected center covers itself and vertices at distance exactly six. The density is the infimum of lower asymptotic square densities of all such covers, without a periodicity restriction. This is not a radius-six ball."
+    },
+    {
+      "slug": "toroidal-domination",
+      "title": "Disjunctive domination on Cartesian tori",
+      "results": [
+        17,
+        16
+      ],
+      "context": "What is the minimum disjunctive domination number of a Cartesian torus? The paper gives a finite exact affine-residue formula and explicit values for widths five through ten and the stated infinite square and affine families. These are one covering problem, with exact evaluations and their structural law.",
+      "pdf_page": 17,
+      "source_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+      "source_tag": "v3.0.1",
+      "statement_hashes": [
+        "a2ac62aa8c53c97a5f7c25f1f3a38ed2f55b29eef661df948c7de05a08da1af6",
+        "c07e37e156617a1cb5c981ab7f1bd72152d10d8b610f6cd07b6a0bce94af814b"
+      ],
+      "definitions": "Let $g(m,n)$ be the minimum size of a subset of $C_m\\times C_n$, $m,n\\ge5$, such that each vertex is selected, has a selected neighbor, or has at least two distinct selected vertices at distance two. Each evaluated family has its own stated range."
     },
     {
       "slug": "integer-demand-domination",
+      "title": "Integer-demand domination on path rectangles",
       "results": [
-        14,
-        15
+        21,
+        23,
+        24,
+        25,
+        19,
+        20,
+        18,
+        22
       ],
-      "title": "Integer-demand domination on Cartesian rectangles",
-      "context": "A two-axis rational lower packing and an eventual affine scaling law for every fixed rectangle. The exact all-rectangle optimum is not asserted.",
-      "source_commit": "d7bb2d0a4897822bf5524d2a11b189bf678505b8",
-      "source_tag": "v2",
+      "context": "What is the minimum total nonnegative integer vertex weight meeting a prescribed closed-neighborhood demand on a path rectangle? The paper classifies demand two for both dimensions at least eleven, gives exact compatible demand-three families, 38 fixed-rectangle residue laws and twelve all-length evaluations, together with the general scaling, threshold and packing results. The unrestricted joint classification remains open.",
+      "pdf_page": 22,
+      "source_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+      "source_tag": "v3.0.1",
       "statement_hashes": [
-        "56d9eca93711c94cd95a52a4c3be5277c9501d075a3d1f9443238a02d2ed4979",
-        "b14375848ba52bd5b320a0bf6b1b8e03904e1da274b8819f8a62e47c58e0a2da"
-      ]
+        "3ea6d3480ee033fd0e30ffcb61f8009c3c32080a00af576315cebdfda9cd234a",
+        "6aa756d2240e7ed9231f0207f7a3a1cf76ab762366cbd12e2b0a9377671cbdce",
+        "1e4af60d0a66ec523eb4486e3f86dc4e74fe317d19fce8c28d046ad366429a76",
+        "15e917e52f2537e45791130e5e77de86018b1c46de66c611bd603ea4f8148864",
+        "7a50bb2d0bc767d1998299188e0756c20f06e9754e7a8088bf16bd64beccbcf6",
+        "45321c6b3fc0cebed3218c36e325cbe7421804243cd78468be3984df7c0a2141",
+        "a28ab1f4c0db5086590a0b4bbaf95f0c92520977b354353cfda209a91a3a6ecf",
+        "e9d069535c09572922ba01aeca08ab81f8d98977a6001ec7b9b7be1c79e1011b"
+      ],
+      "definitions": "On $G=P_m\\times P_n$, integer vertex weights are nonnegative, and their sum on each closed neighborhood is at least the integer demand $q$. The objective is the minimum total weight $\\Gamma_q(G)$. Each evaluated law is restricted to its own dimensions, demands and residue classes."
     }
   ]
 }
