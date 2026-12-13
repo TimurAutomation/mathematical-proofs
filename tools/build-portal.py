@@ -48,6 +48,8 @@ for slug,c in C.items():
  if c.get('english_only'):
   assert c['languages']==['en']
   scholarly.SOURCE[c['w']]={'en':c['manuscript_source']};scholarly.MSC[c['w']]=c['msc']
+ elif c.get('reader_format')=='theorem-markdown':
+  scholarly.SOURCE[c['w']]={'en':c['manuscript_source']};scholarly.MSC[c['w']]=c['msc']
 def work_langs(slug):return C[slug].get('languages',langs) if slug else langs
 for slug,c in C.items():c['slug']=slug;c['url']='https://github.com/TimurAutomation/'+c['repo'];c['release']=c['url']+'/releases/tag/'+c['tag']
 assert catalogue['schema']=='research-portfolio/2'
@@ -324,7 +326,7 @@ def render(s,c,ref,name,cur,lang,statement=False):
   key='PORTALSAFEANCHOR'+str(len(anchors)).zfill(6)+'TOKEN';assert key not in s
   anchors[key]=name;return '\n\n'+key+'\n\n'
  s=re.sub(r'(?m)^<a id="([A-Za-z0-9][A-Za-z0-9_.:-]*)"></a>[ \t]*$',anchor,s)
- tokens=md.parse(protect(s));n=0;heading_ids=set(anchors.values())
+ tokens=md.parse(protect(discovery.reader_links(s,c)));n=0;heading_ids=set(anchors.values())
  def walk(ts):
   nonlocal n
   for i,t in enumerate(ts):
@@ -344,21 +346,21 @@ def render(s,c,ref,name,cur,lang,statement=False):
 titles={};reader={}
 for slug,c in C.items():
  titles[slug]={}
- if c['w']=='M7':
+ if discovery.legacy_density(c):
   exact_reader=text(c,c['ref'],'README.md');discovery.bind_density_reader(c,exact_reader)
   exact_title=re.search(r'\\title\{([^{}]+)\}',text(c,c['ref'],'paper.tex'))
   assert exact_title,(slug,'missing canonical title')
  for lang in work_langs(slug):
-  if c['w']=='M7':titles[slug][lang]=exact_title[1] if c.get('m7_reader') else L[lang]['m7title'];continue
+  if discovery.legacy_density(c):titles[slug][lang]=exact_title[1] if c.get('m7_reader') else L[lang]['m7title'];continue
   name=c['reader'].format(lang);s=text(c,c['ref'],name)
   if c.get('tex_reader'):
    assert c.get('english_only') and lang=='en' and name==c['manuscript_source']
    s=importlib.import_module('portal-tex-reader').project(s,get(c,c['ref'],c['tex_reader']['pdf']),c,lambda name:get(c,c['ref'],name))
-  if c.get('english_only'):s=s.replace('\r\n','\n')
+  if discovery.theorem_reader(c):s=s.replace('\r\n','\n')
   assert s.startswith('# ');titles[slug][lang]=s.splitlines()[0][2:].strip()
-  headings=list(re.finditer(r'^## (.+)$',s,re.M));assert (len(headings)>=2 if c.get('english_only') else len(headings)==2),(slug,lang)
+  headings=list(re.finditer(r'^## (.+)$',s,re.M));assert (len(headings)>=2 if discovery.theorem_reader(c) else len(headings)==2),(slug,lang)
   result_index=1
-  if c.get('english_only'):
+  if discovery.theorem_reader(c):
    assert headings[0][1].strip()=='Abstract'
    if c.get('reader_section'):
     matches=[i for i,m in enumerate(headings) if m[1].strip()==c['reader_section']]
@@ -375,7 +377,7 @@ for slug,c in C.items():
    for old,new in mapping:assert old in abstract,(slug,lang,old)
    lookup=dict(mapping)
    abstract=re.sub('|'.join(re.escape(old) for old,new in mapping),lambda m:lookup[m[0]],abstract)
-  reader[(slug,lang)]=(name,'' if c.get('english_only') else abstract,s[headings[result_index].end():headings[result_index+1].start() if c.get('english_only') and len(headings)>result_index+1 else len(s)].strip())
+  reader[(slug,lang)]=(name,'' if discovery.theorem_reader(c) else abstract,s[headings[result_index].end():headings[result_index+1].start() if discovery.theorem_reader(c) and len(headings)>result_index+1 else len(s)].strip())
 for slug,c in C.items():
  c['scholarly']=scholarly.load(c,text)
  if c.get('registration'):assert c['registration']['title']==titles[slug]['en'],(slug,'registered title mismatch')
@@ -549,9 +551,9 @@ def topic_page(row):
    body,_=render(rec['source_markdown'],c,c['ref'],rec['source_path'],cur,'en')
    content+=body
  content+='</section><section id="proof"><h2>Proof</h2>'
- pdf=slug+'/paper.pdf' if c['w']=='M7' else slug+'/Article.en.pdf'
+ pdf=pdf_link(c,discovery.article_pdf(c))
  if row['pdf_page']:pdf+='#page='+str(row['pdf_page'])
- content+='<p class="topic-primary-action">'+link(cur,pdf,'Proof · PDF')+'</p><p class="resource-links">'+link(cur,parent+'#verification','Verification')+' · '+link(cur,parent+'#materials','Sources')+' · '+link(cur,parent+'#citation','References')+'</p></section></div><aside class="topic-aside"><div class="aside-block"><h2>Article</h2><p>'+link(cur,parent,titles[slug]['en'])+'</p><p>'+link(cur,slug+('/paper.pdf' if c['w']=='M7' else '/Article.en.pdf'),'PDF')+' · '+link(cur,c['url'],'GitHub')+(' · '+link(cur,c['registration']['doi_url'],'DOI') if c.get('registration') else '')+'</p></div><div class="aside-block"><h2>Related topics</h2><div class="topic-links">'+''.join(link(cur,r['path'],r['title'],' class="topic-link"') for r in TOPIC_PAGES if r['work']==slug and r['path']!=cur)+'</div></div></aside></div></article>'
+ content+='<p class="topic-primary-action">'+link(cur,pdf,'Proof · PDF')+'</p><p class="resource-links">'+link(cur,parent+'#verification','Verification')+' · '+link(cur,parent+'#materials','Sources')+' · '+link(cur,parent+'#citation','References')+'</p></section></div><aside class="topic-aside"><div class="aside-block"><h2>Article</h2><p>'+link(cur,parent,titles[slug]['en'])+'</p><p>'+link(cur,pdf_link(c,discovery.article_pdf(c)),'PDF')+' · '+link(cur,c['url'],'GitHub')+(' · '+link(cur,c['registration']['doi_url'],'DOI') if c.get('registration') else '')+'</p></div><div class="aside-block"><h2>Related topics</h2><div class="topic-links">'+''.join(link(cur,r['path'],r['title'],' class="topic-link"') for r in TOPIC_PAGES if r['work']==slug and r['path']!=cur)+'</div></div></aside></div></article>'
  return head+content+footer('en')
 
 
@@ -575,7 +577,7 @@ def paper(lang,slug,c):
  out+='<article class="manuscript"><header class="paper-header"><p class="discipline">'+E(c['discipline'] if c.get('english_only') else t['discipline'][i])+'</p><h1>'+E(title)+'</h1><div class="paper-byline"><a href="https://orcid.org/'+ORCID+'">'+E(author_display(lang))+'</a><span aria-hidden="true">·</span>'+date(c.get('rev') or c['public'],lang)+'</div><div class="paper-actions">'
  originals=set(scholarly.SOURCE[c['w']])
  for code in sorted(originals,key=lambda x:(x!=lang,x)):
-  pdf='paper.pdf' if c['w']=='M7' else 'Article.ru.pdf' if code=='ru' else 'Article.en.pdf'
+  pdf=discovery.article_pdf(c,code)
   out+=link(cur,pdf_link(c,pdf),'PDF '+code.upper(),' class="primary-pdf" lang="'+code+'"')
  if c.get('registration'):out+=link(cur,c['registration']['doi_url'],'DOI',' title="'+E(c['registration']['doi'])+'"')
  out+=link(cur,c['url'],'GitHub')
@@ -584,14 +586,15 @@ def paper(lang,slug,c):
 
  nav=[('abstract','abstract'),('results','results'),('verification','verification'),('materials','materials'),('citation','cite')]
  out+='<div id="reading-nav-start" aria-hidden="true"></div><nav class="article-nav" aria-label="'+E(t['details'])+'">'+''.join(link(cur,'#'+k,t[l]) for k,l in nav)+link(cur,'#all',READ_UI[lang]['full'],' class="all-sections" data-full-label="'+E(READ_UI[lang]['full'])+'" data-compact-label="'+E(READ_UI[lang]['compact'])+'"')+'</nav><div class="paper-layout" id="all"><div class="paper-text">'
- if c['w']=='M7':
+ if discovery.legacy_density(c):
   ab='<p>'+E(discovery.m7_copy(c,lang,'summary',t['m7']))+'</p><p>'+E(discovery.m7_copy(c,lang,'note',t['m7note']))+'</p>';res=m7_table(t,c)+'<p>'+E(discovery.m7_copy(c,lang,'scope',t['m7scope']))+'</p>';n=len(c['density_rows']);name='README.md'
  else:
   name,abstract,statements=reader[(slug,lang)]
   abstract=scholarly.remaining_reader_context(abstract,c['scholarly']['abstracts'].get(lang))
+  if c.get('reader_format')=='theorem-markdown' and lang!='en':abstract=discovery.m7_copy(c,lang,'summary',t['m7'])+'\n\n'+discovery.m7_copy(c,lang,'note',t['m7note'])+'\n\n'+discovery.reader_language_note(lang)
   ab,_=render(abstract,c,c['ref'],name,cur,lang);res,n=render(statements,c,c['ref'],name,cur,lang,True)
   assert n==c.get('statement_count',12 if c['w']=='M10' else 11)
- if c['w']!='M7':res=compact_results(res,n,lang)
+ if not discovery.legacy_density(c):res=compact_results(res,n,lang)
  original=c['scholarly']['abstracts'].get(lang)
  if original:
   original_html,_=render(original,c,c['ref'],scholarly.SOURCE[c['w']][lang],cur,lang)
@@ -606,7 +609,7 @@ def paper(lang,slug,c):
  files=file_items(c,lang,cur);downloads=[]
  for a in c['assets']:
   if a['name'].endswith('.pdf'):continue
-  label=(t['proof'] if 'Proof-Exports' in a['name'] or 'supplement-public' in a['name'] else t['source'] if a['name'].endswith('.zip') else a['name'])
+  label=(t['proof'] if 'Proof-Exports' in a['name'] or 'supplement-public' in a['name'] or a['name']=='Proof-Material.zip' else t['source'] if a['name'].endswith('.zip') else a['name'])
   u=c['url']+'/releases/download/'+c['tag']+'/'+a['name']
   downloads.append('<li>'+link(cur,u,label if label==a['name'] else label+' · '+a['name'])+'<small>'+str(round(a['size']/1024))+' KB</small></li>')
  out+=section('materials',t['materials'],'<p>'+E(c['pdf_note'] if c.get('english_only') else discovery.m7_copy(c,lang,'note',t['m7note']) if c['w']=='M7' else t['pdfnote'])+'</p>'+files+'<h3>'+E(READ_UI[lang]['files'])+'</h3><ul class="material-list">'+''.join(downloads)+'</ul><p class="resource-links">'+link(cur,c['url'],t['repository'])+' · '+link(cur,c['release'],t['release'])+' · '+link(cur,'#rights',t['rights'])+'</p><details class="machine-files"><summary>'+E(READ_UI[lang]['sources'])+' · JSON / TeX</summary>'+listlinks(cur,[(slug+'/'+discovery.reader_name(lang),discovery.LABELS[lang][1]+' · Markdown'),(slug+'/metadata.jsonld',discovery.LABELS[lang][3]+' · JSON-LD'),(slug+'/statements.json',t['results']+' · JSON'),(slug+'/linkset.json','Linkset · JSON')]+[(a['url'].removeprefix(site),discovery.LABELS[lang][2]+' · '+a['language']+' · '+a['url'].split('/')[-1]) for a in c['discovery']['assets'] if a['role'].endswith('_source')])+'</details>')
@@ -626,7 +629,7 @@ def paper(lang,slug,c):
   hist+='</p></details>'
  hist+='</div>'
  # History is retained in release data, not in the reader.
- license_names=['LICENSE','LICENSING.md','THIRD-PARTY-NOTICES.md'] if c.get('english_only') else ['LICENSE','LICENSE-CC-BY-4.0.txt','NOTICE.md'] if c['w']=='M7' else ['LICENSE','LICENSE-ARTICLE.txt','THIRD-PARTY-NOTICES.md']
+ license_names=['LICENSE','LICENSING.md','THIRD-PARTY-NOTICES.md'] if discovery.theorem_reader(c) else ['LICENSE','LICENSE-CC-BY-4.0.txt','NOTICE.md'] if c['w']=='M7' else ['LICENSE','LICENSE-ARTICLE.txt','THIRD-PARTY-NOTICES.md']
  tree=trees[(c['w'],c['ref'])]
  if 'LICENSE' not in tree and 'LICENSE.md' in tree:license_names[0]='LICENSE.md'
  lic=[(evidence(c,c['ref'],name),t['proofs'][8+j]) for j,name in enumerate(license_names) if name in tree]
@@ -638,7 +641,7 @@ for lang,t in L.items():
  # New research first; keep original locale-array indices and stable ties.
  for i,(slug,c) in sorted(enumerate(C.items()),key=lambda row:row[1][1]['public'],reverse=True):
   target_lang=lang if lang in work_langs(slug) else 'en'
-  pdf='paper.pdf' if c['w']=='M7' else 'Article.ru.pdf' if target_lang=='ru' else 'Article.en.pdf'
+  pdf=discovery.article_pdf(c,target_lang)
   out+=catalogue_ui.card(slug,date(c['public'],lang,True)+('<small>'+E(t['revised'])+' '+date(c['rev'],lang,True)+'</small>' if c['rev']!=c['first'] else ''),c['discipline'] if c.get('english_only') else t['discipline'][i],link(cur,route(target_lang,slug),titles[slug][target_lang]+(' · EN' if target_lang!=lang else '')),READ_UI[lang]['recursive_summary'] if c.get('english_only') and slug=='recursive-perforated-graphs' else c['summary'] if c.get('english_only') else discovery.m7_copy(c,lang,'summary',t[c['w'].lower()]),link(cur,route(target_lang,slug),t['abstract'])+' '+link(cur,route(target_lang,slug)+'#results',t['results'])+' '+link(cur,pdf_link(c,pdf),'PDF · '+('RU' if '.ru.' in pdf else 'EN'))+' '+link(cur,route(target_lang,slug)+'#verification',t['verification']),topic_list(c,lang,cur))
  out+='</ol></section>'+topic_catalogue(lang,cur)+notes_catalogue(lang,cur)+footer(lang)
  generated[cur]=out

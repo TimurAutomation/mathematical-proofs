@@ -8,16 +8,16 @@
     "repo": "identifying-codes-archimedean",
     "first": "2026-11-29",
     "public": "2026-11-29",
-    "rev": "2026-11-29",
-    "version": "1.0.0",
-    "tag": "v1.0.0",
-    "ref": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+    "rev": "2026-12-13",
+    "version": "3.0.0",
+    "tag": "v3",
+    "ref": "f3315daf7e599bd6a782be5d96826b4b70894039",
     "pdfs": {
-      "paper.pdf": "paper.pdf"
+      "Article.en.pdf": "Article.en.pdf"
     },
     "docs": [
       [
-        "supplement/README.md",
+        "REPRODUCIBILITY.md",
         0
       ],
       [
@@ -30,27 +30,126 @@
         "1.0.0",
         "2026-11-29",
         "v1.0.0"
+      ],
+      [
+        "2.0.0",
+        "2026-12-12",
+        "v2"
+      ],
+      [
+        "3.0.0",
+        "2026-12-13",
+        "v3"
       ]
-    ]
+    ],
+    "reader": "README.md",
+    "manuscript_source": "Article.en.tex",
+    "statement_count": 4,
+    "doi": "10.5281/zenodo.24652309",
+    "discipline": "Graph theory · Identifying codes",
+    "summary": "Exact densities 11/30 and 9/28; improved lower bounds for the truncated trihexagonal and hexagonal grids, with scoped hexagonal structural results.",
+    "topic_definitions": "An identifying code meets and distinguishes every closed radius-one neighborhood. The minimum density is the infimum over identifying codes and centers of the upper limit of code density in graph-distance balls; the lower bounds proved here hold even for the lower limit at every center.",
+    "reference_count": 7,
+    "msc": [
+      "05C69",
+      "05C70",
+      "05C85"
+    ],
+    "historical_sources": {
+      "4370bc698c59000cd1cff3e6e5c3daaeb4c094a4": [
+        "paper.pdf"
+      ],
+      "75ccc55117fc8edbf7bc1134e9d9f6e0182466f7": [
+        "paper.pdf"
+      ],
+      "2f358e09c24d79ef5107532e25eb300a4276f45a": [
+        "paper.pdf",
+        "CITATION.cff",
+        "LICENSE-CC-BY-4.0.txt",
+        "LICENSE",
+        "NOTICE.md",
+        "README.md",
+        "paper.tex",
+        "supplement/README.md"
+      ]
+    },
+    "reader_format": "theorem-markdown",
+    "m7_reader": {
+      "en": {
+        "summary": "Exact densities 11/30 and 9/28 for the rhombitrihexagonal and snub-square grids; improved lower bounds for the truncated trihexagonal and hexagonal grids.",
+        "note": "The full manuscript is in English. This overview is not a separate publication or a full translation.",
+        "scope": "The truncated trihexagonal and hexagonal exact densities remain open; the additional hexagonal estimate is conditional.",
+        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results are author-side computer-assisted arguments; no complete formal acceptance is claimed for them.",
+        "related": "The seven scientific references are reproduced from the exact selected manuscript.",
+        "changes": "V3 clarifies comparison sources and scientific scope; the earlier public releases remain unchanged."
+      },
+      "ru": {
+        "summary": "Точные плотности 11/30 и 9/28 для ромботригексагональной решётки и плосконосой квадратной решётки; улучшенные нижние оценки для усечённой тригексагональной и шестиугольной решёток.",
+        "note": "Полная статья доступна на английском. Этот обзор не является отдельной публикацией или полным переводом.",
+        "scope": "Точные плотности усечённой тригексагональной и шестиугольной решёток остаются открытыми; дополнительная оценка для шестиугольной решётки условна.",
+        "evidence": "Равенство для координатного графа ромботригексагональной решётки ранее принято Lean и Comparator. Остальные результаты опираются на вычислительные аргументы автора; полная формальная верификация не заявляется.",
+        "related": "Семь научных источников извлечены из точной версии рукописи.",
+        "changes": "В V3 уточнены сравнение с литературой и границы научных утверждений; предыдущие выпуски сохранены."
+      },
+      "es": {
+        "summary": "Densidades exactas 11/30 y 9/28 para las teselaciones rombitrihexagonal y cuadrada roma; cotas inferiores mejoradas para las teselaciones trihexagonal truncada y hexagonal.",
+        "note": "El manuscrito completo está en inglés. Este resumen no es una publicación independiente ni una traducción íntegra.",
+        "scope": "Las densidades exactas de las teselaciones trihexagonal truncada y hexagonal siguen abiertas; la cota hexagonal adicional es condicional.",
+        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results are author-side computer-assisted arguments; no complete formal acceptance is claimed for them.",
+        "related": "The seven scientific references are reproduced from the exact selected manuscript.",
+        "changes": "V3 clarifies comparison sources and scientific scope; the earlier public releases remain unchanged."
+      },
+      "ja": {
+        "summary": "斜方三六角形格子と変形正方形格子の厳密な密度は 11/30 と 9/28。切頂三六角形格子と六角形格子の下界を改善した。",
+        "note": "原論文は英語で公開されています。この概要は独立した論文でも全文翻訳でもありません。",
+        "scope": "切頂三六角形格子と六角形格子の厳密な密度は未解決であり、六角形格子の追加の下界は条件付きです。",
+        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results are author-side computer-assisted arguments; no complete formal acceptance is claimed for them.",
+        "related": "The seven scientific references are reproduced from the exact selected manuscript.",
+        "changes": "V3 clarifies comparison sources and scientific scope; the earlier public releases remain unchanged."
+      },
+      "zh-Hans": {
+        "summary": "小斜方截半六边形格和扭棱正方形格的精确密度分别为 11/30 和 9/28；改进了截角三六边形格和六边形格的下界。",
+        "note": "完整论文为英文。本概述不是独立出版物，也不是全文翻译。",
+        "scope": "截角三六边形格和六边形格的精确密度仍未确定；六边形格的附加下界有条件限制。",
+        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results are author-side computer-assisted arguments; no complete formal acceptance is claimed for them.",
+        "related": "The seven scientific references are reproduced from the exact selected manuscript.",
+        "changes": "V3 clarifies comparison sources and scientific scope; the earlier public releases remain unchanged."
+      },
+      "zh-Hant": {
+        "summary": "小斜方截半六邊形格和扭稜正方形格的精確密度分別為 11/30 和 9/28；改進了截角三六邊形格和六邊形格的下界。",
+        "note": "完整論文為英文。本概述不是獨立出版物，也不是全文翻譯。",
+        "scope": "截角三六邊形格和六邊形格的精確密度仍未確定；六邊形格的附加下界有條件限制。",
+        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results are author-side computer-assisted arguments; no complete formal acceptance is claimed for them.",
+        "related": "The seven scientific references are reproduced from the exact selected manuscript.",
+        "changes": "V3 clarifies comparison sources and scientific scope; the earlier public releases remain unchanged."
+      }
+    },
+    "reader_reference_links": {
+      "Sampaio": "https://arxiv.org/abs/2610.32192v4",
+      "Sniper": "https://github.com/FlareZ123/sniper/tree/8096023abb9c4a16cdd8285f475efa9d9d013691/problems/snub-square-identifying-density",
+      "Kawakami": "https://doi.org/10.5281/zenodo.24712762",
+      "Tsujimura": "https://doi.org/10.5281/zenodo.24136377",
+      "Salo–Törmä": "https://doi.org/10.3233/FI-242186"
+    }
   },
   "catalogue": {
     "id": "identifying-codes-archimedean",
     "repository": "https://github.com/TimurAutomation/identifying-codes-archimedean",
-    "release": "v1.0.0",
-    "doi": null,
+    "release": "v3",
+    "doi": "10.5281/zenodo.24652309",
     "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
     "current_publication": {
-      "version": "1.0.0",
-      "release_tag": "v1.0.0",
-      "release_url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0",
-      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
-      "doi": null,
-      "doi_status": "not_established",
+      "version": "3.0.0",
+      "release_tag": "v3",
+      "release_url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v3",
+      "source_commit": "f3315daf7e599bd6a782be5d96826b4b70894039",
+      "doi": "10.5281/zenodo.24652309",
+      "doi_status": "registered_findable",
       "release_status": "stable",
       "first_manuscript_date": "2026-11-29",
       "first_public_article_date": "2026-11-29",
-      "revision_date": "2026-11-29",
-      "publication_status": "github_public",
+      "revision_date": "2026-12-13",
+      "publication_status": "github_and_zenodo_public",
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
       "peer_review_status": "independent_peer_review_not_established",
       "prior_landing_evidence": {
@@ -59,26 +158,38 @@
       },
       "assets": [
         {
-          "name": "identifying-codes-supplement-public.zip",
-          "size": 12481680,
-          "sha256": "a9b12d85a49f2c0c3e1a7caeb31b6b686e1d6fd16bf05d83fc7fc6e56a827d19",
-          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-supplement-public.zip"
+          "name": "Article-Source.zip",
+          "size": 41754,
+          "sha256": "a96fcb64e6c7e269cf88fc0463334c6b4539070c164a3a844bfa97b433fc372e",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v3/Article-Source.zip"
         },
         {
-          "name": "identifying-codes-tex-public.zip",
-          "size": 18823,
-          "sha256": "9d78e5e611ed0395426f28889a0b9e0d45450ca59acdfc5c4d18cf056e765928",
-          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-tex-public.zip"
+          "name": "Article.en.pdf",
+          "size": 143816,
+          "sha256": "da0bf4ce64daab96e1e4605751583bfe190ac4a4fb0abf3161cc92af19fc605d",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v3/Article.en.pdf"
         },
         {
-          "name": "paper.pdf",
-          "size": 102037,
-          "sha256": "70ac21e8f2a8389c66c2803f34145f57105acdc937c354986e342bf5e3da5a03",
-          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/paper.pdf"
+          "name": "Article.en.tex",
+          "size": 58697,
+          "sha256": "9196cc24529e021de86516a32e14ef02f5630da123cd36770c891133d3d1baf2",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v3/Article.en.tex"
+        },
+        {
+          "name": "Proof-Material.zip",
+          "size": 166707699,
+          "sha256": "271c6786ad53be6f6554bb8ebb96f48e5ace8dc1c71f83ab6c5219d3cba9bec2",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v3/Proof-Material.zip"
         }
       ],
       "landing_status": "local_candidate_not_deployed",
-      "release_published_at": "2026-11-29T12:26:28Z"
+      "release_published_at": "2026-12-13T20:04:59Z",
+      "concept_doi": "10.5281/zenodo.24652308",
+      "doi_url": "https://doi.org/10.5281/zenodo.24652309",
+      "doi_registered_utc": "2026-12-13T20:53:42.000Z",
+      "archive_status": "public",
+      "source_archive_name": "Article-Source.zip",
+      "source_archive_sha256": "a96fcb64e6c7e269cf88fc0463334c6b4539070c164a3a844bfa97b433fc372e"
     },
     "historical_catalogue_record": {
       "id": "identifying-codes-archimedean",
@@ -103,7 +214,114 @@
       "latest_public_release": "v1.0.0",
       "latest_public_doi": null,
       "release_scope": "published snapshot; no registered DOI established"
-    }
+    },
+    "previous_publications": [
+      {
+        "version": "1.0.0",
+        "release_tag": "v1.0.0",
+        "release_url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0",
+        "source_commit": "4370bc698c59000cd1cff3e6e5c3daaeb4c094a4",
+        "doi": null,
+        "release_status": "stable",
+        "assets": [
+          {
+            "name": "identifying-codes-supplement-public.zip",
+            "size": 12481680,
+            "sha256": "a9b12d85a49f2c0c3e1a7caeb31b6b686e1d6fd16bf05d83fc7fc6e56a827d19",
+            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-supplement-public.zip"
+          },
+          {
+            "name": "identifying-codes-tex-public.zip",
+            "size": 18823,
+            "sha256": "9d78e5e611ed0395426f28889a0b9e0d45450ca59acdfc5c4d18cf056e765928",
+            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-tex-public.zip"
+          },
+          {
+            "name": "paper.pdf",
+            "size": 102037,
+            "sha256": "70ac21e8f2a8389c66c2803f34145f57105acdc937c354986e342bf5e3da5a03",
+            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/paper.pdf"
+          }
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "release_tag": "v1.0.0",
+        "release_url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v1.0.0",
+        "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
+        "doi": null,
+        "doi_status": "not_established",
+        "release_status": "stable",
+        "first_manuscript_date": "2026-11-29",
+        "first_public_article_date": "2026-11-29",
+        "revision_date": "2026-11-29",
+        "publication_status": "github_public",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+        "peer_review_status": "independent_peer_review_not_established",
+        "prior_landing_evidence": {
+          "landing_status": "deployed",
+          "landing_verified_commit": "6be5117914d7eb0250fc86eb9aaa575f72e32955"
+        },
+        "assets": [
+          {
+            "name": "identifying-codes-supplement-public.zip",
+            "size": 12481680,
+            "sha256": "a9b12d85a49f2c0c3e1a7caeb31b6b686e1d6fd16bf05d83fc7fc6e56a827d19",
+            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-supplement-public.zip"
+          },
+          {
+            "name": "identifying-codes-tex-public.zip",
+            "size": 18823,
+            "sha256": "9d78e5e611ed0395426f28889a0b9e0d45450ca59acdfc5c4d18cf056e765928",
+            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/identifying-codes-tex-public.zip"
+          },
+          {
+            "name": "paper.pdf",
+            "size": 102037,
+            "sha256": "70ac21e8f2a8389c66c2803f34145f57105acdc937c354986e342bf5e3da5a03",
+            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/paper.pdf"
+          }
+        ],
+        "landing_status": "local_candidate_not_deployed",
+        "release_published_at": "2026-11-29T12:26:28Z"
+      },
+      {
+        "version": "2.0.0",
+        "release_tag": "v2",
+        "release_url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v2",
+        "source_commit": "75ccc55117fc8edbf7bc1134e9d9f6e0182466f7",
+        "doi": null,
+        "doi_status": "not_established",
+        "release_status": "stable",
+        "first_manuscript_date": "2026-11-29",
+        "first_public_article_date": "2026-11-29",
+        "revision_date": "2026-12-12",
+        "publication_status": "github_public",
+        "release_published_at": "2026-12-12T17:27:35Z",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/identifying-codes/",
+        "peer_review_status": "independent_peer_review_not_established",
+        "assets": [
+          {
+            "name": "identifying-codes-supplement-public.zip",
+            "size": 166703758,
+            "sha256": "2678ab0b0408a8517d922b59420637d2daa8d6e300843acc4698e88461f3b6f4",
+            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v2/identifying-codes-supplement-public.zip"
+          },
+          {
+            "name": "identifying-codes-tex-public.zip",
+            "size": 31270,
+            "sha256": "098ea734f4601266261a65009dfa866707f1979a6a6af2e034f45836996ebaf3",
+            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v2/identifying-codes-tex-public.zip"
+          },
+          {
+            "name": "paper.pdf",
+            "size": 121819,
+            "sha256": "b5bd1f7c92ef6b8476da9b183a205b636b40f13e314cba71706f8ce7a433ed91",
+            "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v2/paper.pdf"
+          }
+        ]
+      }
+    ]
   },
   "history": [
     {
@@ -131,16 +349,111 @@
           "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v1.0.0/paper.pdf"
         }
       ]
+    },
+    {
+      "tag": "v2",
+      "published_at": "2026-12-12T17:27:35Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v2",
+      "assets": [
+        {
+          "name": "identifying-codes-supplement-public.zip",
+          "size": 166703758,
+          "digest": "sha256:2678ab0b0408a8517d922b59420637d2daa8d6e300843acc4698e88461f3b6f4",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v2/identifying-codes-supplement-public.zip"
+        },
+        {
+          "name": "identifying-codes-tex-public.zip",
+          "size": 31270,
+          "digest": "sha256:098ea734f4601266261a65009dfa866707f1979a6a6af2e034f45836996ebaf3",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v2/identifying-codes-tex-public.zip"
+        },
+        {
+          "name": "paper.pdf",
+          "size": 121819,
+          "digest": "sha256:b5bd1f7c92ef6b8476da9b183a205b636b40f13e314cba71706f8ce7a433ed91",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v2/paper.pdf"
+        }
+      ]
+    },
+    {
+      "tag": "v3",
+      "published_at": "2026-12-13T20:04:59Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v3",
+      "assets": [
+        {
+          "name": "Article-Source.zip",
+          "size": 41754,
+          "digest": "sha256:a96fcb64e6c7e269cf88fc0463334c6b4539070c164a3a844bfa97b433fc372e",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v3/Article-Source.zip"
+        },
+        {
+          "name": "Article.en.pdf",
+          "size": 143816,
+          "digest": "sha256:da0bf4ce64daab96e1e4605751583bfe190ac4a4fb0abf3161cc92af19fc605d",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v3/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 58697,
+          "digest": "sha256:9196cc24529e021de86516a32e14ef02f5630da123cd36770c891133d3d1baf2",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v3/Article.en.tex"
+        },
+        {
+          "name": "Proof-Material.zip",
+          "size": 166707699,
+          "digest": "sha256:271c6786ad53be6f6554bb8ebb96f48e5ace8dc1c71f83ab6c5219d3cba9bec2",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/download/v3/Proof-Material.zip"
+        }
+      ]
     }
   ],
-  "registration": null,
+  "registration": {
+    "doi": "10.5281/zenodo.24652309",
+    "concept_doi": "10.5281/zenodo.24652308",
+    "state": "findable",
+    "registered_utc": "2026-12-13T20:53:42.000Z",
+    "version": "3.0.0",
+    "title": "Identifying codes in Archimedean grids: exact densities, bounds and structure",
+    "release_url": "https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v3",
+    "doi_url": "https://doi.org/10.5281/zenodo.24652309",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.24652309",
+    "archive_api": "https://zenodo.org/api/records/24652309",
+    "assets": [
+      {
+        "name": "Article-Source.zip",
+        "size": 41754,
+        "sha256": "a96fcb64e6c7e269cf88fc0463334c6b4539070c164a3a844bfa97b433fc372e",
+        "zenodo_checksum": "md5:e597a77a63fbfc9e47131044d80d760e"
+      },
+      {
+        "name": "Article.en.pdf",
+        "size": 143816,
+        "sha256": "da0bf4ce64daab96e1e4605751583bfe190ac4a4fb0abf3161cc92af19fc605d",
+        "zenodo_checksum": "md5:5ac3ee3c469480a5e7daf8f9d1e6c8a2"
+      },
+      {
+        "name": "Article.en.tex",
+        "size": 58697,
+        "sha256": "9196cc24529e021de86516a32e14ef02f5630da123cd36770c891133d3d1baf2",
+        "zenodo_checksum": "md5:bd313cf56afef35cbc593a9d78bd67c9"
+      },
+      {
+        "name": "Proof-Material.zip",
+        "size": 166707699,
+        "sha256": "271c6786ad53be6f6554bb8ebb96f48e5ace8dc1c71f83ab6c5219d3cba9bec2",
+        "zenodo_checksum": "md5:9bd8344ea7c9f91fdfffb696e99e6cb3"
+      }
+    ]
+  },
   "status": {
-    "tag": "v1.0.0",
-    "version": "1.0.0",
+    "tag": "v3",
+    "version": "3.0.0",
     "verification": "computational",
     "development": "in_progress",
-    "basis": "23 accepted Windows certificate replay checks in this historical release; no full Lean formalization claimed. Owner identifies remaining formalization and extensions as ongoing.",
-    "publication_profile": "LEGACY"
+    "basis": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance; other results are author-side computer-assisted arguments. Exact densities for two grids; the truncated trihexagonal and hexagonal exact densities remain open.",
+    "publication_profile": "FULL"
   },
   "topics": [
     {
@@ -149,12 +462,12 @@
         1
       ],
       "title": "Identifying codes in the rhombitrihexagonal grid",
-      "context": "The published construction represents vertices as triangle/corner incidences in a triangular lattice. The exact density is obtained by matching lower and upper bounds. The shared local constraints and averaging section is part of the proof.",
-      "pdf_page": 3,
-      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
-      "source_tag": "v1.0.0",
+      "context": "What is the minimum density of a radius-one identifying code on the rhombitrihexagonal grid? The proof uses a triangular-lattice incidence model and applies to arbitrary codes, without assuming periodicity.",
+      "pdf_page": 4,
+      "source_commit": "f3315daf7e599bd6a782be5d96826b4b70894039",
+      "source_tag": "v3",
       "statement_hashes": [
-        "e74b72aec3f6a58f67e3da6a3cac531322a8e743b85452e2b1e6018621773589"
+        "15afd828eefe40e0130ef6550aa137f89c1522433ac4fc4f8c3b97cc9fac943e"
       ]
     },
     {
@@ -163,12 +476,12 @@
         2
       ],
       "title": "Identifying codes in the snub-square grid",
-      "context": "The published grid uses axial edges and alternating diagonals in selected unit squares, with a periodic regular embedding. The archived article proves a density interval. Its lower and upper endpoints are not equal in this published version.",
-      "pdf_page": 4,
-      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
-      "source_tag": "v1.0.0",
+      "context": "What is the minimum density of a radius-one identifying code on the snub-square grid? The lower-bound argument uses averaging over eight affine frames.",
+      "pdf_page": 7,
+      "source_commit": "f3315daf7e599bd6a782be5d96826b4b70894039",
+      "source_tag": "v3",
       "statement_hashes": [
-        "d278ceb8f0427fb7e0b90cd898c39fde017c3f8fa4e3ed4c36d5147d4738605c"
+        "c6f40be167280de7f6975c0be2267e6892124a0f73288d34ed2615f4c36e653b"
       ]
     },
     {
@@ -177,12 +490,12 @@
         3
       ],
       "title": "Identifying codes in the truncated trihexagonal grid",
-      "context": "The published combinatorial model represents edge/triangle/endpoint incidences with square and bridge edges. The archived article gives certified density bounds, not an exact optimal density.",
-      "pdf_page": 5,
-      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
-      "source_tag": "v1.0.0",
+      "context": "How far can the known lower bound for radius-one identifying codes on the truncated trihexagonal grid be improved without assuming periodicity?",
+      "pdf_page": 9,
+      "source_commit": "f3315daf7e599bd6a782be5d96826b4b70894039",
+      "source_tag": "v3",
       "statement_hashes": [
-        "2fb101bd35f85b6a56ee83928ccf4c142b1f105bdecfe0742cea2a8fc3339f07"
+        "d185501a64220aa98faaca0530cce27356c69a35eb3aed79b67bf41d3dcf45ca"
       ]
     },
     {
@@ -191,12 +504,12 @@
         4
       ],
       "title": "Identifying codes in the hexagonal grid",
-      "context": "The brick-coordinate model uses two horizontal neighbors and one parity-dependent vertical neighbor. The lower-bound argument reconstructs local discharging and overlap payments, and the published upper construction gives the other endpoint of the interval.",
-      "pdf_page": 6,
-      "source_commit": "2f358e09c24d79ef5107532e25eb300a4276f45a",
-      "source_tag": "v1.0.0",
+      "context": "How far can the known lower bound for radius-one identifying codes on the hexagonal grid be improved? The article also examines a restricted class of codes and the effect of finite edits.",
+      "pdf_page": 13,
+      "source_commit": "f3315daf7e599bd6a782be5d96826b4b70894039",
+      "source_tag": "v3",
       "statement_hashes": [
-        "66c76bd21a714eb0c20d8ebde2d658bc40f9ebdd10a6e5305da7cd5ab11c342c"
+        "ba441ed41e9f721f5f74e3e83f1275ba56019ef740b8d110f13aff4992b4dabd"
       ]
     }
   ]
