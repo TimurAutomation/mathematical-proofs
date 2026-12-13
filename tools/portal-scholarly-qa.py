@@ -85,7 +85,7 @@ for r in index['works']:
  assert work['@type']=='ScholarlyArticle' and work['author']['name']=='Timur Bakhodirkhodzhaev'
  assert work['author']['@id']=='https://orcid.org/0009-0009-0068-8582'
  assert work['inLanguage']=='en' and work['abstract']==r['abstracts']['en']
- assert r['status']=='preprint'
+ assert r['status']==sch.publication_kind({'registration':registered.get(slug)})
  if r['doi']:assert r['doi']['status']=='registered_findable' and work['identifier']['value']==r['doi']['value'] and r['doi']['url'] in work['sameAs']
  else:assert 'identifier' not in work
  assert len(r['references'])==counts[slug];ref_count+=len(r['references'])

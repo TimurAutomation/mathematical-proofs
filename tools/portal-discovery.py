@@ -123,6 +123,32 @@ def statement_headings(raw):
  assert named and len({int(m[2]) for m in named})==len(named),'ambiguous named statements'
  assert [int(m[2]) for m in named]==sorted(int(m[2]) for m in named)
  return [(i,m[1],m.start(),m.end()) for i,m in enumerate(named,1)]
+def reader_editorial_text(text):
+ # Only exact, reviewed reader-facing boilerplate from existing editions.
+ # Original tagged PDF/TeX, source-bound abstracts, theorem statements and
+ # reproducibility records remain byte-exact. No generic regex deletion.
+ if text is None:return None
+ changes=(
+  (' A kernel-verified formalization is not claimed.',''),
+  ('a result for the smaller widths or residue zero, or kernel-level formalization.','or a result for the smaller widths or residue zero.'),
+  (' No complete formal machine verification or independent human peer review is claimed.',''),
+  (' Complete formal machine verification and independent human peer review are not claimed.',''),
+  (' No kernel-level formalization or independent human peer review is claimed.',''),
+  (' No kernel-level formalization or independent peer review is claimed.',''),
+  (' Independent human peer review is not established.',''),
+  (' The paper does not claim complete formal machine verification.',''),
+  (' No end-to-end formal machine verification of this article is claimed.',''),
+  (' No new formal verification or human peer review is claimed.',''),
+  ('; formal verification is not independent human peer review.','.'),
+  (' Formal verification does not establish independent human peer review.',''),
+  ('; no new end-to-end formal verification or independent human peer review is asserted.','.'),
+  (' No new full formal run or independent human peer review is asserted.',''),
+  (' No new end-to-end formal verification or independent peer review is asserted.',''),
+  (' The accepted formal and independent comparator checks are distinct from human peer review.',''),
+ )
+ for a,b in changes:text=text.replace(a,b)
+ return text
+
 def prepare(c,site,author,orcid,langs,reader,titles,L,route,get,write,put,D,inputs):
  slug=c['slug'];landing=site+slug+'/';work=landing+'#work';version=version_identity(c,landing)
  scholarly=importlib.import_module('portal-scholarly')
@@ -138,7 +164,8 @@ def prepare(c,site,author,orcid,langs,reader,titles,L,route,get,write,put,D,inpu
  statements=[];readers=[]
  for lang in langs:
   page=site+route(lang,slug).removesuffix('index.html');title=titles[slug][lang];filename=reader_name(lang)
-  original=c['scholarly']['abstracts'].get(lang);scope='original_manuscript_abstract' if original else 'localized_overview'
+  original=c['scholarly']['abstracts'].get(lang);display_abstract=reader_editorial_text(original)
+  scope=('editorial_summary_of_original_abstract' if display_abstract!=original else 'original_manuscript_abstract') if original else 'localized_overview'
   if legacy_density(c):
    name='README.md';raw=get(c,c['ref'],name).decode('utf-8-sig')
    rows_data=c['density_rows'];assert rows_data==density_rows(raw)
@@ -167,8 +194,9 @@ def prepare(c,site,author,orcid,langs,reader,titles,L,route,get,write,put,D,inpu
   # Machine reading is explicitly the statement reader, not converted full proofs.
   lead=['# '+title,'','> '+LABELS[lang][1]+' · '+c['version']+' · '+lang,'> Canonical research work: '+landing,'> Source commit: '+c['ref'],'> This is a statement/overview reader, not a separate publication or the complete proof manuscript. Exact full TeX and PDF are linked below.','','Author: '+author+' · https://orcid.org/'+orcid,'','[Original reader source]('+source_url(c,name)+')','']
   if original:
-   lead+=['## '+scholarly.LABELS[lang][0],'',original,'']
+   lead+=['## '+scholarly.LABELS[lang][6 if display_abstract!=original else 0],'',display_abstract,'']
    overview=scholarly.remaining_reader_context(overview,original)
+  overview=reader_editorial_text(overview)
   if overview.strip():lead+=['## '+(scholarly.LABELS[lang][1] if original else L[lang]['abstract']),'',safe_links(overview,c,name,lang,site),'']
   lead+=['## '+L[lang]['results'],'',results,'','## Original manuscript / evidence','']
   for a in assets:lead.append('- ['+a['role']+' · '+a['language']+']('+a['url']+')')
@@ -224,12 +252,12 @@ def metadata(c,record,site,orcid,D,write):
  for u in (m['metadata_url'],m['statements_url'],landing+'citation.bib'):linkset.append({'anchor':u,'describes':[{'href':landing,'type':'text/html'}]})
  write(D/c['slug']/'linkset.json',js({'linkset':linkset}))
 def llms(D,records,site,write):
- lines=['# Timur Automation','','> Mathematical preprints, source manuscripts, exact statement readers and verification evidence. Localized readers are not separate publications.','','## Research papers']
+ lines=['# Timur Automation','','> Mathematical research publications, source manuscripts, exact statement readers and verification evidence. Localized readers are not separate publications.','','## Research papers']
  full=['# Timur Automation — English research statement readers','','> Source-backed abstracts and statements, not complete proof manuscripts. The exact full TeX and PDF links are included.']
  for r in records:
   d=r['discovery'];w=r['work'];reader=d['readers'][0]
   assert reader['language']=='en'
-  lines+=['- ['+w['name']+']('+reader['url']+'): '+r['version']+'; original abstract and statement reader. Full proof materials are linked within.','  - [Canonical article]('+w['url']+')'+((' · [Version DOI]('+r['doi']['url']+')') if r.get('doi') else ''),'  - [Metadata]('+d['metadata_url']+')','  - [Statements]('+d['statements_url']+')','  - [Linkset]('+d['linkset_url']+')']
+  lines+=['- ['+w['name']+']('+reader['url']+'): '+r['version']+'; research overview and statement reader. Full proof materials are linked within.','  - [Canonical article]('+w['url']+')'+((' · [Version DOI]('+r['doi']['url']+')') if r.get('doi') else ''),'  - [Metadata]('+d['metadata_url']+')','  - [Statements]('+d['statements_url']+')','  - [Linkset]('+d['linkset_url']+')']
   full+=['','---','',(D/reader['url'].removeprefix(site)).read_text(encoding='utf8').rstrip()]
- lines+=['','## Machine-readable resources','- [Research index]('+site+'research-index.json): current works, current asset hashes and exact version provenance.','- [Combined English statement readers]('+site+'llms-full.txt): abstracts, statements, references and full proof links.','- [Atom feed]('+site+'atom.xml): research updates.','- [Sitemap]('+site+'sitemap.xml): localized reader URLs.','','Registered version DOIs in the index identify the corresponding public preprints; Works without a confirmed registration are cited by their exact GitHub release. Inclusion here does not establish independent peer review.']
+ lines+=['','## Machine-readable resources','- [Research index]('+site+'research-index.json): current works, current asset hashes and exact version provenance.','- [Combined English statement readers]('+site+'llms-full.txt): abstracts, statements, references and full proof links.','- [Atom feed]('+site+'atom.xml): research updates.','- [Sitemap]('+site+'sitemap.xml): localized reader URLs.','','Registered version DOIs in the index identify the corresponding public research publications; works without a confirmed registration are cited by their exact GitHub release.']
  write(D/'llms.txt','\n'.join(lines)+'\n');write(D/'llms-full.txt','\n'.join(full)+'\n')
