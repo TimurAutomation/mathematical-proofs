@@ -1,0 +1,483 @@
+{
+  "schema": "portal-publication/v1",
+  "slug": "lattice-code-densities",
+  "order": 100,
+  "catalogue_order": 100,
+  "config": {
+    "w": "lattice-code-densities",
+    "repo": "lattice-code-densities",
+    "first": "2026-12-12",
+    "public": "2026-12-12",
+    "rev": "2026-12-13",
+    "version": "1.0.1",
+    "tag": null,
+    "ref": "d4b96d244b8cd6cb7a3b927e196cb9db108e759c",
+    "reader": "Article.en.md",
+    "pdfs": {
+      "Article.en.pdf": "Article.en.pdf"
+    },
+    "english_only": true,
+    "languages": [
+      "en"
+    ],
+    "statement_count": 10,
+    "reference_count": 15,
+    "msc": [
+      "05C69",
+      "05C12"
+    ],
+    "manuscript_source": "Article.en.tex",
+    "discipline": "Graph theory · Identification and location",
+    "summary": "Eight exact optima and three improved unrestricted density intervals, organized into ten independent scientific questions.",
+    "evidence_text": "Analytic arguments and exact finite certificates; the numerical certificate bytes are unchanged. The revised proof package contains 266 entries and 45 recorded checking recipes. Complete formal machine verification and independent human peer review are not claimed.",
+    "evidence_docs": [
+      [
+        "Article.en.tex",
+        "Manuscript source"
+      ],
+      [
+        "Article.en.md",
+        "Scientific question guide"
+      ],
+      [
+        "SOURCE-NOTICE.md",
+        "Source retrieval and reproducibility"
+      ],
+      [
+        "PROOF-ASSET.json",
+        "Proof archive identity"
+      ]
+    ],
+    "related": [
+      [
+        "https://doi.org/10.1016/j.dam.2013.02.032",
+        "Junnila — square radius-two identification"
+      ],
+      [
+        "https://doi.org/10.1109/TIT.2005.862097",
+        "Honkala, Karpovsky and Levitin — dynamic identification"
+      ],
+      [
+        "https://doi.org/10.5281/zenodo.23978867",
+        "Tsujimura — dynamic identifying codes"
+      ],
+      [
+        "https://doi.org/10.5281/zenodo.23978919",
+        "Tsujimura — square detection"
+      ],
+      [
+        "https://doi.org/10.5281/zenodo.23978917",
+        "Tsujimura — king detection"
+      ],
+      [
+        "https://doi.org/10.61091/cn235-03",
+        "Jean and Seo — error-correcting open location"
+      ],
+      [
+        "https://doi.org/10.61091/jcmcc128-24",
+        "Jean and Seo — fault-tolerant detection"
+      ],
+      [
+        "https://doi.org/10.3233/FI-242186",
+        "Salo and Törmä — automatic grid codes"
+      ],
+      [
+        "https://doi.org/10.1016/j.disc.2026.115311",
+        "Das et al. — two-object location"
+      ]
+    ],
+    "related_text": "The manuscript credits earlier models, bounds, constructions and source charge tables to their actual authors. The eight exact values reflect matching unrestricted lower bounds and upper constructions (including the attributed walk construction).",
+    "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
+    "rights_text": "Original manuscript and original mathematical data where rights are held: CC BY 4.0; original supporting code: Apache-2.0. Third-party terms retained. See LICENSING.md and SOURCE-NOTICE.md.",
+    "pdf_note": "Exact 20-page English draft, with ten scientific questions and links to the corresponding proofs. The new revision is not published.",
+    "change_text": "The current 1.0.1 candidate is private and its DOI is reserved, not registered. GitHub v1.0.0 was published on 12 December 2026 and remains immutable. The new draft adds source attribution, groups scientific questions, improves page flow and cleans distribution identifiers.",
+    "history": [
+      {
+        "tag": "v1.0.0",
+        "published_at": "2026-12-12T17:22:51Z",
+        "prerelease": false,
+        "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/tag/v1.0.0",
+        "assets": [
+          {
+            "name": "Article.en-source.zip",
+            "size": 25916,
+            "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.0/Article.en-source.zip",
+            "digest": "sha256:0e051dae59fadaf5397162ff433c3e4c6f2abdfc1174602ee7f1c506ed8c02ba"
+          },
+          {
+            "name": "Article.en.pdf",
+            "size": 129020,
+            "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.0/Article.en.pdf",
+            "digest": "sha256:35e7eeeeb20830a2687e4bbead272c43f943288ad7bd195dcf2926584b1499f2"
+          },
+          {
+            "name": "Proof-materials.zip",
+            "size": 130567829,
+            "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.0/Proof-materials.zip",
+            "digest": "sha256:5affa9a7fbbc4665c34f634e33f04f434df84233a48b05a87f18fe352aab70b9"
+          }
+        ]
+      }
+    ],
+    "topic_definitions": "Density bounds are lower limits on growing square boxes; periodic constructions have genuine limiting densities. The square lattice uses Manhattan adjacency, the king lattice Chebyshev adjacency, and the triangular lattice the offsets $(1,0),(0,1),(1,-1)$ and their negatives.",
+    "doi": null,
+    "reserved_doi": "10.5281/zenodo.25118664"
+  },
+  "catalogue": {
+    "id": "lattice-code-densities",
+    "repository": "https://github.com/TimurAutomation/lattice-code-densities",
+    "release": null,
+    "doi": null,
+    "landing_url": "https://timurautomation.github.io/mathematical-proofs/lattice-code-densities/",
+    "current_publication": {
+      "version": "1.0.1",
+      "release_tag": null,
+      "release_url": null,
+      "source_commit": "d4b96d244b8cd6cb7a3b927e196cb9db108e759c",
+      "doi": null,
+      "doi_status": "reserved_not_registered",
+      "release_status": "draft",
+      "first_manuscript_date": "2026-12-12",
+      "first_public_article_date": "2026-12-12",
+      "revision_date": "2026-12-13",
+      "publication_status": "private_revision_of_public_release",
+      "landing_url": "https://timurautomation.github.io/mathematical-proofs/lattice-code-densities/",
+      "peer_review_status": "independent_peer_review_not_established",
+      "assets": [
+        {
+          "name": "Article.en-source.zip",
+          "size": 43910,
+          "sha256": "42adf340f677936badb526bcd13ad0fd4c684c7921bc23539f3312eefbdcde6d",
+          "url": null
+        },
+        {
+          "name": "Article.en.md",
+          "size": 11313,
+          "sha256": "56c450f14dfb685de014e21d44edc0e39a9deee53f61119a6cdef9571bdf3d08",
+          "url": null
+        },
+        {
+          "name": "Article.en.pdf",
+          "size": 140776,
+          "sha256": "c1a40ed5562bba784b378cab956b9c53c288ff65bc443c336064715d31bffe5f",
+          "url": null
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 62960,
+          "sha256": "2b946b14e2347a1d2d5f7db27ed10c9102a7b531691b4b9a180086bdb1fe8d7c",
+          "url": null
+        },
+        {
+          "name": "CITATION.cff",
+          "size": 682,
+          "sha256": "c9764e8e9de3f209024ba501db019a0fbce27dce30d97ad29ab630b4f589b9de",
+          "url": null
+        },
+        {
+          "name": "LICENSE",
+          "size": 9160,
+          "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+          "url": null
+        },
+        {
+          "name": "LICENSE-CC-BY-4.0.txt",
+          "size": 17023,
+          "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+          "url": null
+        },
+        {
+          "name": "LICENSING.md",
+          "size": 661,
+          "sha256": "1cde49cba9fb918a4fe04022cd8cc50a47f8fb0b0a8949b753f1aad49ccd3f32",
+          "url": null
+        },
+        {
+          "name": "PROOF-ASSET.json",
+          "size": 337,
+          "sha256": "3a7abb6511e7070eb68c54e76a745f9439107ee4c29b3d7c81fb2cda57a4d2ae",
+          "url": null
+        },
+        {
+          "name": "README.md",
+          "size": 3490,
+          "sha256": "6b27598b7d6f1a9001d2bd5e69221ff85476262a6d444773e7731caf26a0a6de",
+          "url": null
+        },
+        {
+          "name": "RELEASE-NOTES.md",
+          "size": 1119,
+          "sha256": "8e19c7aaa0a627adbf882eff3f7c9ee44bf91c4925a32b356ca44abce28f358f",
+          "url": null
+        },
+        {
+          "name": "SOURCE-NOTICE.md",
+          "size": 2344,
+          "sha256": "3d22b12e8bda03b3e4ad8be9d415f732fc016f2ae95ad14057d3f00405f1403a",
+          "url": null
+        },
+        {
+          "name": "article-metadata.json",
+          "size": 4337,
+          "sha256": "6ef5b8675313a0bba9754f36b6fcbe69d47a75599c7c6414e87aec347bb0a00a",
+          "url": null
+        },
+        {
+          "name": "citation.bib",
+          "size": 334,
+          "sha256": "eebf6373c66f2e18c02ea70f33251245f979da540ab55666a6d8e9d109cef973",
+          "url": null
+        },
+        {
+          "name": "codemeta.json",
+          "size": 1539,
+          "sha256": "58c1d645ba3a6cf798a46609a0ccc980717cae4fdb6ac1c59a314a2dadee4ee8",
+          "url": null
+        },
+        {
+          "name": "Proof-materials.zip",
+          "size": 130454920,
+          "sha256": "01084936ca346b0630f8f7a4f98f168c89a96bfe64af5f563af754d92d0f8ffe",
+          "url": null
+        }
+      ],
+      "landing_status": "local_candidate_not_deployed",
+      "release_published_at": null,
+      "archive_status": "draft",
+      "source_archive_name": "Proof-materials.zip",
+      "source_archive_sha256": "01084936ca346b0630f8f7a4f98f168c89a96bfe64af5f563af754d92d0f8ffe"
+    },
+    "historical_catalogue_record": {
+      "initial_release": false,
+      "release_scope": "Unpublished editorial successor of immutable GitHub v1.0.0."
+    },
+    "previous_publications": [
+      {
+        "version": "1.0.0",
+        "release_tag": "v1.0.0",
+        "release_url": "https://github.com/TimurAutomation/lattice-code-densities/releases/tag/v1.0.0",
+        "source_commit": "5daf229f08631911c0c9b873e56f3e63e2aec0d5",
+        "doi": null,
+        "doi_status": "not_established",
+        "release_status": "stable",
+        "first_manuscript_date": "2026-12-12",
+        "first_public_article_date": "2026-12-12",
+        "revision_date": "2026-12-12",
+        "publication_status": "github_public",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/lattice-code-densities/",
+        "peer_review_status": "independent_peer_review_not_established",
+        "assets": [
+          {
+            "name": "Article.en-source.zip",
+            "size": 25916,
+            "sha256": "0e051dae59fadaf5397162ff433c3e4c6f2abdfc1174602ee7f1c506ed8c02ba",
+            "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.0/Article.en-source.zip"
+          },
+          {
+            "name": "Article.en.pdf",
+            "size": 129020,
+            "sha256": "35e7eeeeb20830a2687e4bbead272c43f943288ad7bd195dcf2926584b1499f2",
+            "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.0/Article.en.pdf"
+          },
+          {
+            "name": "Proof-materials.zip",
+            "size": 130567829,
+            "sha256": "5affa9a7fbbc4665c34f634e33f04f434df84233a48b05a87f18fe352aab70b9",
+            "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.0/Proof-materials.zip"
+          }
+        ],
+        "landing_status": "local_candidate_not_deployed",
+        "release_published_at": "2026-12-12T17:22:51Z"
+      }
+    ]
+  },
+  "history": [
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-12T17:22:51Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/tag/v1.0.0",
+      "assets": [
+        {
+          "name": "Article.en-source.zip",
+          "size": 25916,
+          "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.0/Article.en-source.zip",
+          "digest": "sha256:0e051dae59fadaf5397162ff433c3e4c6f2abdfc1174602ee7f1c506ed8c02ba"
+        },
+        {
+          "name": "Article.en.pdf",
+          "size": 129020,
+          "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.0/Article.en.pdf",
+          "digest": "sha256:35e7eeeeb20830a2687e4bbead272c43f943288ad7bd195dcf2926584b1499f2"
+        },
+        {
+          "name": "Proof-materials.zip",
+          "size": 130567829,
+          "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.0/Proof-materials.zip",
+          "digest": "sha256:5affa9a7fbbc4665c34f634e33f04f434df84233a48b05a87f18fe352aab70b9"
+        }
+      ]
+    }
+  ],
+  "registration": null,
+  "status": {
+    "tag": null,
+    "version": "1.0.1",
+    "verification": "computational",
+    "development": "in_progress",
+    "basis": "Analytic arguments and exact finite certificates; the numerical certificate bytes are unchanged. The revised proof package contains 266 entries and 45 recorded checking recipes. Complete formal machine verification and independent human peer review are not claimed.",
+    "publication_profile": "FULL"
+  },
+  "topics": [
+    {
+      "slug": "square-radius-two-identification",
+      "title": "Radius-two identifying codes on the square lattice",
+      "context": "Determine the optimal density or normalized cost in this model; exact answers and remaining restrictions are given below.",
+      "definitions": "Density bounds are lower limits on growing square boxes; periodic constructions have genuine limiting densities. The square lattice uses Manhattan adjacency, the king lattice Chebyshev adjacency, and the triangular lattice the offsets $(1,0),(0,1),(1,-1)$ and their negatives. An identifying code has distinct nonempty closed-ball signatures for every vertex; the square radius is two.",
+      "results": [
+        1
+      ],
+      "source_commit": "d4b96d244b8cd6cb7a3b927e196cb9db108e759c",
+      "source_tag": null,
+      "statement_hashes": [
+        "02ecca84db897eee01274760af442d2df74cb256a5077fb83a02f12f1fc53075"
+      ],
+      "pdf_page": 3
+    },
+    {
+      "slug": "square-ternary-erasure-detection",
+      "title": "Ternary single-erasure detection on the square lattice",
+      "context": "Determine the optimal density or normalized cost in this model; exact answers and remaining restrictions are given below.",
+      "definitions": "Density bounds are lower limits on growing square boxes; periodic constructions have genuine limiting densities. The square lattice uses Manhattan adjacency, the king lattice Chebyshev adjacency, and the triangular lattice the offsets $(1,0),(0,1),(1,-1)$ and their negatives. A selected detector reports value two at its own site, one at an axial neighbor and zero otherwise. The families obtained by deleting at most one nonzero entry must be nonempty and pairwise disjoint.",
+      "results": [
+        2
+      ],
+      "source_commit": "d4b96d244b8cd6cb7a3b927e196cb9db108e759c",
+      "source_tag": null,
+      "statement_hashes": [
+        "51488194263774bcad68a565221bded3ad865e4d28321b76149296d954e34a04"
+      ],
+      "pdf_page": 3
+    },
+    {
+      "slug": "king-binary-erasure-detection",
+      "title": "Binary single-erasure detection on the king lattice",
+      "context": "Determine the optimal density or normalized cost in this model; exact answers and remaining restrictions are given below.",
+      "definitions": "Density bounds are lower limits on growing square boxes; periodic constructions have genuine limiting densities. The square lattice uses Manhattan adjacency, the king lattice Chebyshev adjacency, and the triangular lattice the offsets $(1,0),(0,1),(1,-1)$ and their negatives. Open binary signatures are intersections with open king neighborhoods. One-erasure detection requires at least two detectors and at least one of the directed differences to have size at least two.",
+      "results": [
+        3
+      ],
+      "source_commit": "d4b96d244b8cd6cb7a3b927e196cb9db108e759c",
+      "source_tag": null,
+      "statement_hashes": [
+        "40c33198fd586d35026444e058156449476ab44fa8f7b7da452a7a9dca9402db"
+      ],
+      "pdf_page": 3
+    },
+    {
+      "slug": "error-correcting-open-location",
+      "title": "Error-correcting open-location codes",
+      "context": "Determine the optimal density or normalized cost in this model; exact answers and remaining restrictions are given below.",
+      "definitions": "Density bounds are lower limits on growing square boxes; periodic constructions have genuine limiting densities. The square lattice uses Manhattan adjacency, the king lattice Chebyshev adjacency, and the triangular lattice the offsets $(1,0),(0,1),(1,-1)$ and their negatives. Open signatures must have coverage and pairwise symmetric difference at least three, to correct one insertion or deletion. The triangular and king lattice cases use their respective open neighborhoods.",
+      "results": [
+        4
+      ],
+      "source_commit": "d4b96d244b8cd6cb7a3b927e196cb9db108e759c",
+      "source_tag": null,
+      "statement_hashes": [
+        "fc839de407da952000338d3ff1a95d4860c81456e42a0fe38eb7edc6609e8aa6"
+      ],
+      "pdf_page": 5
+    },
+    {
+      "slug": "king-redundant-open-location",
+      "title": "Redundant open-location codes on the king lattice",
+      "context": "Determine the optimal density or normalized cost in this model; exact answers and remaining restrictions are given below.",
+      "definitions": "Density bounds are lower limits on growing square boxes; periodic constructions have genuine limiting densities. The square lattice uses Manhattan adjacency, the king lattice Chebyshev adjacency, and the triangular lattice the offsets $(1,0),(0,1),(1,-1)$ and their negatives. Open signatures must have coverage and pairwise symmetric difference at least two, so that one detector loss preserves identification.",
+      "results": [
+        5
+      ],
+      "source_commit": "d4b96d244b8cd6cb7a3b927e196cb9db108e759c",
+      "source_tag": null,
+      "statement_hashes": [
+        "43ba8161514e29e3e0b03fda5f6103e411bae3e4418db0cc87bceb308c69807c"
+      ],
+      "pdf_page": 5
+    },
+    {
+      "slug": "square-two-object-location",
+      "title": "Conditional two-object location on the square lattice",
+      "context": "Determine the optimal density or normalized cost in this model; exact answers and remaining restrictions are given below.",
+      "definitions": "Density bounds are lower limits on growing square boxes; periodic constructions have genuine limiting densities. The square lattice uses Manhattan adjacency, the king lattice Chebyshev adjacency, and the triangular lattice the offsets $(1,0),(0,1),(1,-1)$ and their negatives. Only noncode targets are considered; their union signatures must distinguish sets of at most two targets, including the empty set.",
+      "results": [
+        6
+      ],
+      "source_commit": "d4b96d244b8cd6cb7a3b927e196cb9db108e759c",
+      "source_tag": null,
+      "statement_hashes": [
+        "21b75c0a3a3dcb768280554dac3469e0eaa63ca300afb79adc36245ed2d40f9a"
+      ],
+      "pdf_page": 6
+    },
+    {
+      "slug": "dynamic-identifying-walks",
+      "title": "Dynamic identifying walks on the king lattice",
+      "context": "Determine the optimal density or normalized cost in this model; exact answers and remaining restrictions are given below.",
+      "definitions": "Density bounds are lower limits on growing square boxes; periodic constructions have genuine limiting densities. The square lattice uses Manhattan adjacency, the king lattice Chebyshev adjacency, and the triangular lattice the offsets $(1,0),(0,1),(1,-1)$ and their negatives. The cost is the number of visits of a finite-grid walk, including repeated visits. Its visited set must identify every vertex.",
+      "results": [
+        7
+      ],
+      "source_commit": "d4b96d244b8cd6cb7a3b927e196cb9db108e759c",
+      "source_tag": null,
+      "statement_hashes": [
+        "7053c3756fda3d7d74226544bcb625f942f46086d634b231050ecef4bd55be93"
+      ],
+      "pdf_page": 6
+    },
+    {
+      "slug": "king-open-location",
+      "title": "King open locating domination",
+      "context": "Determine the optimal density or normalized cost in this model; exact answers and remaining restrictions are given below.",
+      "definitions": "Density bounds are lower limits on growing square boxes; periodic constructions have genuine limiting densities. The square lattice uses Manhattan adjacency, the king lattice Chebyshev adjacency, and the triangular lattice the offsets $(1,0),(0,1),(1,-1)$ and their negatives. Open locating domination requires nonempty distinct open-neighborhood signatures for all vertices. The restricted phase pool and original adjacency component theorems do not determine the unrestricted optimum.",
+      "results": [
+        8
+      ],
+      "source_commit": "d4b96d244b8cd6cb7a3b927e196cb9db108e759c",
+      "source_tag": null,
+      "statement_hashes": [
+        "bfca1c45824db751912c87c90a0c5538aa91dd513688d69a1237fe3407e3620d"
+      ],
+      "pdf_page": 7
+    },
+    {
+      "slug": "triangular-radius-two-identification",
+      "title": "Triangular radius-two identification",
+      "context": "Determine the optimal density or normalized cost in this model; exact answers and remaining restrictions are given below.",
+      "definitions": "Density bounds are lower limits on growing square boxes; periodic constructions have genuine limiting densities. The square lattice uses Manhattan adjacency, the king lattice Chebyshev adjacency, and the triangular lattice the offsets $(1,0),(0,1),(1,-1)$ and their negatives. An identifying code requires nonempty pairwise distinct closed radius-two signatures for every vertex on the triangular lattice. The finite-period result is not unrestricted.",
+      "results": [
+        9
+      ],
+      "source_commit": "d4b96d244b8cd6cb7a3b927e196cb9db108e759c",
+      "source_tag": null,
+      "statement_hashes": [
+        "b83c64c7d4dc45859a6e951f8016f661ffce1bdc9e9ef66073f671c7c2204e4b"
+      ],
+      "pdf_page": 9
+    },
+    {
+      "slug": "king-radius-two-location",
+      "title": "King radius-two locating domination",
+      "context": "Determine the optimal density or normalized cost in this model; exact answers and remaining restrictions are given below.",
+      "definitions": "Density bounds are lower limits on growing square boxes; periodic constructions have genuine limiting densities. The square lattice uses Manhattan adjacency, the king lattice Chebyshev adjacency, and the triangular lattice the offsets $(1,0),(0,1),(1,-1)$ and their negatives. Locating domination requires distinct nonempty closed radius-two signatures on noncode vertices. The reference code has density $5/42$; the exact unrestricted minimum remains open.",
+      "results": [
+        10
+      ],
+      "source_commit": "d4b96d244b8cd6cb7a3b927e196cb9db108e759c",
+      "source_tag": null,
+      "statement_hashes": [
+        "fe5b68f5509731449a32ccacfcf4eab16c9e190db47c7391dddcf6d1c15cf8fa"
+      ],
+      "pdf_page": 10
+    }
+  ]
+}
