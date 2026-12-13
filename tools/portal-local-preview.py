@@ -88,7 +88,7 @@ def prepare(record_path,base_site,reader_dir):
     article=(reader/'index.html').read_text(encoding='utf-8')
     require('class="manuscript"' in article and 'class="article-nav"' in article and 'noindex,nofollow' in article,'native local reader required')
     article_page=Page(article)
-    require({'results','verification','citation','materials','history','rights'}<=article_page.ids,'missing native article sections')
+    require({'results','verification','citation','materials','rights'}<=article_page.ids,'missing native article sections')
     require(article.count('class="result-entry"')==c['statement_count'],'rendered result count mismatch')
     refs=scholarly.reference_entries((reader/c['manuscript_source']).read_text(encoding='utf-8').replace(r'\le\ell','≤ℓ'),c,c['reference_count'])
     require(all(u in article_page.hrefs for r in refs for u in r['urls']),'missing reader-facing bibliography source')
@@ -104,9 +104,10 @@ def prepare(record_path,base_site,reader_dir):
             for a in h['assets']:
                 if a['name'].endswith('.pdf'):
                     n='history/'+h['tag']+'/'+a['name'];f=reader/n
-                    require(f.is_file() and f.stat().st_size==a['size'] and 'sha256:'+sha(f)==a['digest'],'historical PDF mismatch: '+n)
-                    require(n in article_page.hrefs,'historical PDF link missing')
-                    allowed.add(n)
+                    if f.exists():
+                        require(f.is_file() and f.stat().st_size==a['size'] and 'sha256:'+sha(f)==a['digest'],'historical PDF mismatch: '+n)
+                        allowed.add(n)
+                    require(n not in article_page.hrefs or f.is_file(),'dangling legacy historical PDF link')
 
     for t in record['topics']:
         n=t['slug'];f=reader/n/'index.html';body=f.read_text(encoding='utf-8');page=Page(body)
@@ -135,7 +136,7 @@ def prepare(record_path,base_site,reader_dir):
         require(f.is_file() and sha(f)==digest,'localized overview bytes changed: '+lang)
         text=f.read_text(encoding='utf8');p=Page(text)
         require('noindex,nofollow' in text and 'class="manuscript"' in text and text.count('class="result-entry"')==c['statement_count'],'localized overview not native or incomplete')
-        require({'results','verification','citation','materials','history','rights'}<=p.ids,'localized overview sections missing')
+        require({'results','verification','citation','materials','rights'}<=p.ids,'localized overview sections missing')
         require(any(u.endswith('/Article.en.pdf') for u in p.hrefs),'localized overview must link exact English manuscript')
         require((base/lang/slug/'index.html').is_file(),'do not create a new locale route as a retained overview')
     homes={}

@@ -66,7 +66,7 @@ try:
       assert len(nums)==work['discovery']['statement_count']
       xs=entries.locator('.result-number').evaluate_all("(xs)=>xs.map(x=>Math.round(x.getBoundingClientRect().left))")
       assert len(set(xs))==1,(path,xs)
-      assert p.locator('.result-entry[open]').count()==1
+      assert p.locator('.result-entry[open]').count()==0
       assert not p.evaluate('document.documentElement.scrollWidth>innerWidth')
      checks.append({'path':path,'width':width,'dates':times,'result_numbers_aligned':True})
    for path in ('ru/myerson/index.html','domination/index.html'):
@@ -77,7 +77,7 @@ try:
     full=p.evaluate('document.documentElement.scrollHeight')
     assert full>compact*1.5,(path,width,compact,full)
     p.locator('.article-nav a[href="#results"]').click();wait_section(p,'results')
-    assert p.locator('.result-entry[open]').count()==1
+    assert p.locator('.result-entry[open]').count()==0
     p.locator('[data-results="close"]').click();assert p.locator('.result-entry[open]').count()==0
     p.locator('#result-7>summary').click();p.wait_for_function("location.hash==='#result-7'")
     assert p.locator('#result-7').get_attribute('open') is not None

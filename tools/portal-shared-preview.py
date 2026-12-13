@@ -357,6 +357,14 @@ def make_server(registry,port,presentation_ref=None,title_review_root=None):
         for n in ('portal.js','reading-design.css'):
             presentation[n]=subprocess.check_output(['git','-C',str(G),'show',presentation_id+':docs/'+n])
 
+    def present_html(html):
+        if not presentation_id:return html
+        # Apply the same cache key to composed homepages and all article/topic routes.
+        html=re.sub(r'((?:src|href)="[^"]*(?:portal\.js|reading-design\.css))(?:\?[^"]*)?"',lambda m:m[1]+'?v='+presentation_id[:12]+'"',html)
+        # Native details start closed before script execution. No old article body flash.
+        html=re.sub(r'(<details\b[^>]*class="result-entry"[^>]*?)\sopen(?:=""|="open")?(?=[\s>])',r'\1',html)
+        if 'classList.add("reader-paint-pending")' not in html:html=html.replace('</head>','<script>document.documentElement.classList.add("reader-paint-pending");window.addEventListener("load",()=>document.documentElement.classList.remove("reader-paint-pending"),{once:true});</script></head>',1)
+        return html
     cache_lock=threading.Lock();cached={}
     def snapshot():
         s=state(registry)
@@ -411,14 +419,12 @@ def make_server(registry,port,presentation_ref=None,title_review_root=None):
                     if name not in files and name+'/index.html' in files:
                         self.send_response(308);self.send_header('Location',raw+'/');self.send_header('Content-Length','0');self.end_headers();return None
                     if name in homes:
-                        data=local_html(homes[name],s['epoch']);f=io.BytesIO(data);mime='text/html; charset=utf-8';length=len(data)
+                        data=local_html(present_html(homes[name]),s['epoch']);f=io.BytesIO(data);mime='text/html; charset=utf-8';length=len(data)
                     elif name in files:
                         p=files[name]
                         if name.endswith('.html'):
                             html=bytes_pin(registry,p).decode('utf8')
-                            if presentation_id:
-                                html=re.sub(r'((?:src|href)="[^"]*(?:portal\.js|reading-design\.css))(?:\?[^"]*)?"',lambda m:m[1]+'?v='+presentation_id[:12]+'"',html)
-                            data=local_html(html);f=io.BytesIO(data);mime='text/html; charset=utf-8';length=len(data)
+                            data=local_html(present_html(html));f=io.BytesIO(data);mime='text/html; charset=utf-8';length=len(data)
                         else:f=open_pin(registry,p);length=p['size'];mime=self.guess_type(name)
                     else:self.send_error(404);return None
                 self.send_response(200);self.send_header('Content-type',mime);self.send_header('Content-Length',str(length));self.send_header('X-Robots-Tag','noindex, nofollow');self.send_header('Cache-Control','no-store');self.end_headers();return f

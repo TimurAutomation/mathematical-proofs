@@ -291,3 +291,12 @@ main>.source-note[hidden]{display:none!important}
 .reader-article-v2 .paper-aside{align-self:start;max-height:calc(100vh - 90px);overflow-y:auto;scrollbar-width:thin}
 }
 @media screen and (max-width:1000px){.reader-article-v2 .paper-aside{max-height:none;overflow:visible}}
+
+/* Current scientific work only: prevent history/expanded-state flash before JS. */
+.manuscript:not(.theorem-reader) #history,
+.manuscript:not(.theorem-reader) .article-nav a[href="#history"],
+.manuscript:not(.theorem-reader) .paper-aside a[href="#history"],
+.topic-aside .aside-block:has(a[href$="#history"]){display:none!important}
+.reader-paint-pending .manuscript:not(.theorem-reader) .paper-layout,
+.reader-paint-pending .manuscript:not(.theorem-reader) .article-nav{visibility:hidden}
+.reader-paint-pending .works,.reader-paint-pending .catalogue-views{visibility:hidden}

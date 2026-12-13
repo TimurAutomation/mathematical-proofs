@@ -178,7 +178,7 @@ function presentScientificArticle(){
   card.append(dl);
   const actions=make("div","article-fact-actions");
   for(const a of header?.querySelectorAll(".paper-actions a")||[]){const x=a.cloneNode(true);x.className="article-fact-link";actions.append(x)}
-  const historyLink=make("a","article-fact-link",u[6]);historyLink.href="#history";actions.append(historyLink);
+  
   const sourceLink=make("a","article-fact-link",u[7]);sourceLink.href="#materials";actions.append(sourceLink);card.append(actions);
   const citeBlock=make("div","aside-block article-citation");citeBlock.append(make("h2","",u[1]));
   const cite=citationText||[author?.textContent,header?.querySelector("h1")?.textContent,date?.dateTime?.slice(0,4)].filter(Boolean).join(". ");
@@ -225,6 +225,16 @@ function presentScientificArticle(){
  }
 }
 presentScientificArticle();
+// The current article is the reader; historical releases stay in the repository.
+for(const article of document.querySelectorAll("article.manuscript:not(.theorem-reader)")){
+ article.querySelector("#history")?.remove();
+ for(const a of article.querySelectorAll('a[href="#history"]'))a.remove();
+ for(const d of article.querySelectorAll(".result-entry"))d.open=false;
+}
+for(const aside of document.querySelectorAll(".topic-aside .aside-block")){
+ if(aside.querySelector('a[href$="#history"]'))aside.remove();
+}
+
 
 const articleSections=[...document.querySelectorAll(".paper-text>section[id]")];
 const isResearchReader=Boolean(document.querySelector(".theorem-reader"));
@@ -240,7 +250,7 @@ const modeNote=document.querySelector(".reading-mode-note");
 let fullSnapshot=null;
 const storedReturn=history.state?.portalReturn||params.get("readfrom")||"";
 let returnSection=validSection.test(storedReturn)&&storedReturn!=="all"?"#"+storedReturn:isResearchReader?"#results":"#abstract";
-let allCollapsed=history.state?.portalClosed===true||params.get("closed")==="1";
+let allCollapsed=!isResearchReader||history.state?.portalClosed===true||params.get("closed")==="1";
 function saveReaderState(hash=readerHash(),keepQuery=false){
  try{const u=new URL(location.href);u.hash=keepQuery?"":hash;
   u.searchParams.delete("at");u.searchParams.delete("readfrom");u.searchParams.delete("closed");
@@ -264,15 +274,15 @@ function readingView(scroll=false,override=null,keepQuery=false){
  if(modeNote)modeNote.textContent=full?modeNote.dataset.fullHelp:modeNote.dataset.compactHelp;
  const section=target?.closest(".paper-text>section")||articleSections[0];
  for(const item of articleSections)item.hidden=full?isResearchReader&&["history","materials"].includes(item.id):item!==section;
- if(full&&!fullSnapshot){fullSnapshot=[...document.querySelectorAll(".result-entry")].map(d=>[d,allCollapsed?false:d.open]);for(const [d] of fullSnapshot)d.open=true}
- if(!full&&fullSnapshot){for(const [d,open] of fullSnapshot)d.open=open;fullSnapshot=null}
+ if(isResearchReader&&full&&!fullSnapshot){fullSnapshot=[...document.querySelectorAll(".result-entry")].map(d=>[d,allCollapsed?false:d.open]);for(const [d] of fullSnapshot)d.open=true}
+ if(isResearchReader&&!full&&fullSnapshot){for(const [d,open] of fullSnapshot)d.open=open;fullSnapshot=null}
  for(const a of navLinks){
   if(!a.classList.contains("all-sections")&&!full&&a.hash==="#"+(section.id==="rights"?"materials":section.id))a.setAttribute("aria-current","location");
   else if(a.classList.contains("all-sections")&&full)a.setAttribute("aria-current","location");
   else a.removeAttribute("aria-current");
  }
  const disclosure=target?.closest(".result-entry, .theorem-reader details[id^='subresult-']");
- if(!full&&allCollapsed)for(const d of document.querySelectorAll(".result-entry"))d.open=false;
+ if(isResearchReader&&!full&&allCollapsed)for(const d of document.querySelectorAll(".result-entry"))d.open=false;
  if(disclosure){disclosure.open=true;allCollapsed=false}
  const at=full&&validSection.test(initialAt||"")?document.getElementById(initialAt):null;initialAt=null;
  const scrollTarget=at||target;
@@ -547,3 +557,5 @@ document.addEventListener("keydown",e=>{
   if(menu?.open){menu.open=false;menu.querySelector("summary")?.focus({preventScroll:true})}
  }
 });
+
+ document.documentElement.classList.remove?.("reader-paint-pending");
