@@ -80,7 +80,12 @@
         0
       ]
     ],
-    "reader_section": "Main results"
+    "reader_section": "Main results",
+    "historical_sources": {
+      "e8834dc26e4a5371d6f5fad6c404bff4136a511c": [
+        "Article.en.pdf"
+      ]
+    }
   },
   "catalogue": {
     "id": "optimal-periodic-domination",
