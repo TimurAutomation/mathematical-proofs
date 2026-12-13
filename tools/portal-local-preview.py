@@ -40,11 +40,36 @@ def prepare(record_path,base_site,reader_dir):
     branch=subprocess.check_output(['git','-C',str(path.parent.parent),'branch','--show-current'],text=True).strip()
     require(scope.ownership(branch)==('work',slug),'record must belong to its own publication worktree')
     scope.check_article_topics(record,released=False)
-    require(c.get('english_only') and c.get('tag') is None and not record['history'] and not record['registration'],'local first-version draft only; use ordinary native preview for a released version')
+    require(c.get('english_only') and c.get('tag') is None and not record['registration'],'local unreleased English draft required; use ordinary native preview for a released version')
+    successor=bool(record['history'])
+    if successor:
+        # A local successor retains real immutable GitHub releases. No synthetic tag or DOI.
+        history=record['history'];previous=record['catalogue'].get('previous_publications',[])
+        require(len({x['tag'] for x in history})==len(history),'duplicate historical release')
+        repo=record['catalogue']['repository'].removeprefix('https://github.com/')
+        require(re.fullmatch(r'TimurAutomation/[a-z0-9][a-z0-9-]*',repo),'unexpected repository identity')
+        for h in history:
+            tag=h['tag'];require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*',tag),'unsafe historical tag')
+            native_release=json.loads(subprocess.check_output(['gh','api','repos/'+repo+'/releases/tags/'+tag]))
+            require(not native_release['draft'] and native_release['tag_name']==tag and native_release['html_url']==h['url'] and native_release['published_at']==h['published_at'],'historical release identity differs from GitHub')
+            rows={v['name']:v for v in native_release['assets']}
+            require(set(rows)=={v['name'] for v in h['assets']},'historical asset population changed')
+            for v in h['assets']:
+                a=rows[v['name']]
+                require((a['size'],a['browser_download_url'],a.get('digest'))==(v['size'],v['url'],v['digest']),'historical asset identity mismatch')
+            prior=next((v for v in previous if v.get('release_tag')==tag),None)
+            require(prior is not None and prior.get('release_url')==h['url'],'missing exact historical publication record')
+            ref=json.loads(subprocess.check_output(['gh','api','repos/'+repo+'/git/ref/tags/'+tag]))['object']
+            for _ in range(8):
+                if ref['type']!='tag':break
+                ref=json.loads(subprocess.check_output(['gh','api','repos/'+repo+'/git/tags/'+ref['sha']]))['object']
+            require(ref['type']=='commit' and ref['sha']==prior['source_commit'],'historical source commit mismatch')
+        require(record['catalogue']['current_publication'].get('release_tag') is None and record['catalogue']['current_publication'].get('release_url') is None,'draft successor must not invent a current public release')
     require(record['catalogue']['current_publication'].get('release_status')=='draft','explicit draft state required')
     require(reader.name==slug and base.is_dir(),'reader directory must match publication slug')
     published=read(base/'research-index.json')
-    require(slug not in {x['id'] for x in published['works']},'draft is already in published base')
+    in_base=slug in {x['id'] for x in published['works']}
+    require(not in_base or successor,'first-version draft is already in published base')
     assets={a['name']:a for a in record['catalogue']['current_publication']['assets']}
     licenses=[n for n in ('LICENSE','LICENSE.md','LICENSING.md','THIRD-PARTY-NOTICES.md') if n in assets]
     require(bool(licenses),'local candidate requires actual license/attribution asset')
@@ -63,12 +88,27 @@ def prepare(record_path,base_site,reader_dir):
     article=(reader/'index.html').read_text(encoding='utf-8')
     require('class="manuscript"' in article and 'class="article-nav"' in article and 'noindex,nofollow' in article,'native local reader required')
     article_page=Page(article)
-    require({'results','verification','citation','materials','history','rights'}<=article_page.ids,'missing native article sections')
+    require({'results','verification','citation','materials','rights'}<=article_page.ids,'missing native article sections')
     require(article.count('class="result-entry"')==c['statement_count'],'rendered result count mismatch')
-    refs=scholarly.reference_entries((reader/c['manuscript_source']).read_text(encoding='utf-8'),c,c['reference_count'])
+    refs=scholarly.reference_entries((reader/c['manuscript_source']).read_text(encoding='utf-8').replace(r'\le\ell','≤ℓ'),c,c['reference_count'])
     require(all(u in article_page.hrefs for r in refs for u in r['urls']),'missing reader-facing bibliography source')
     require(any(n in article_page.hrefs for n in licenses),'native local license link missing')
     allowed={'index.html',*required,'article.md','statements.json','citation.bib','metadata.jsonld','linkset.json'}
+    if successor:
+        for n,a in assets.items():
+            require(PurePosixPath(n).name==n and not any(x in n for x in ('/',':','\\')),'unsafe draft asset name')
+            f=reader/n
+            require(f.is_file() and f.stat().st_size==a['size'] and sha(f)==a['sha256'],'draft asset mismatch: '+n)
+            allowed.add(n)
+        for h in record['history']:
+            for a in h['assets']:
+                if a['name'].endswith('.pdf'):
+                    n='history/'+h['tag']+'/'+a['name'];f=reader/n
+                    if f.exists():
+                        require(f.is_file() and f.stat().st_size==a['size'] and 'sha256:'+sha(f)==a['digest'],'historical PDF mismatch: '+n)
+                        allowed.add(n)
+                    require(n not in article_page.hrefs or f.is_file(),'dangling legacy historical PDF link')
+
     for t in record['topics']:
         n=t['slug'];f=reader/n/'index.html';body=f.read_text(encoding='utf-8');page=Page(body)
         require('class="topic-article"' in body and 'class="topic-layout"' in body and {'context','definitions','result','proof'}<=page.ids,'native topic sections missing: '+n)
@@ -88,29 +128,34 @@ def prepare(record_path,base_site,reader_dir):
             allowed.add(n)
     require(all((reader/n).is_file() for n in allowed),'local preview file missing')
     locales=read(G/'tools/portal-locales.json');labels=read(G/'tools/portal-reading-labels.json')
+    overviews=c.get('local_preview_overviews',{})
+    require(not overviews or successor,'localized overview replacement is only for a successor')
+    for lang,digest in overviews.items():
+        require(lang in locales and lang!='en','unknown preview overview locale')
+        f=reader.parent/lang/slug/'index.html'
+        require(f.is_file() and sha(f)==digest,'localized overview bytes changed: '+lang)
+        text=f.read_text(encoding='utf8');p=Page(text)
+        require('noindex,nofollow' in text and 'class="manuscript"' in text and text.count('class="result-entry"')==c['statement_count'],'localized overview not native or incomplete')
+        require({'results','verification','citation','materials','rights'}<=p.ids,'localized overview sections missing')
+        require(any(u.endswith('/Article.en.pdf') for u in p.hrefs),'localized overview must link exact English manuscript')
+        require((base/lang/slug/'index.html').is_file(),'do not create a new locale route as a retained overview')
     homes={}
     for lang,t in locales.items():
         cur=('' if lang=='en' else lang+'/')+'index.html'
         native=(base/cur).read_text(encoding='utf-8')
-        require('<li data-work="'+slug+'">' not in native,'duplicate work card')
+        require(successor or '<li data-work="'+slug+'">' not in native,'duplicate work card')
         nw=len(re.findall(r'<li data-work="[^"]+">',native));nt=len(re.findall(r'data-topic-work="[^"]+"',native))
         require(nw==len(published['works']) and nt>0,'native catalogue counts mismatch')
-        parent=slug+'/index.html'
+        parent=(lang+'/' if lang in overviews else '')+slug+'/index.html'
         rows=[(v['title'],link(cur,slug+'/'+v['slug']+'/index.html',v['title']+(' · EN' if lang!='en' else ''))) for v in record['topics']]
         topic_links='<div class="topic-links">'+''.join(link(cur,slug+'/'+v['slug']+'/index.html',v['title']+(' · EN' if lang!='en' else ''),' class="topic-link" lang="en"') for v in record['topics'])+'</div>'
         card=ui.card(slug,'<small>Local preview</small>',c['discipline'],link(cur,parent,title+(' · EN' if lang!='en' else '')),c['summary'],' '.join([link(cur,parent,t['abstract']),link(cur,parent+'#results',t['results']),link(cur,slug+'/Article.en.pdf','PDF · EN'),link(cur,parent+'#verification',t['verification'])]),ui.topic_details(labels[lang]['topics']+' · '+str(len(rows)),topic_links))
         group=ui.topic_group(slug,link(cur,parent,title),title+' '+title,rows)
-        native=one(native,'<ol class="paper-list">','<ol class="paper-list">'+card)
-        pattern=r'(<h2 class="sr-only" id="research-topics">.*?<span>)'+str(nt)+r'(</span></h2>)'
-        native,n=re.subn(pattern,lambda m:m[1]+str(nt+len(rows))+m[2]+group,native,count=1)
-        require(n==1,'native topic heading count mismatch')
-        for mode,old,new in [('works',nw,nw+1),('topics',nt,nt+len(rows))]:
-            pattern=r'(<button[^>]*data-catalogue-mode="'+mode+r'"[^>]*>[^<]*? · )'+str(old)+r'(</button>)'
-            native,n=re.subn(pattern,lambda m:m[1]+str(new)+m[2],native,count=1)
-            require(n==1,'native navigation count mismatch: '+mode)
+        shared=importlib.import_module('portal-shared-preview')
+        native,_,_=shared.compose_home(native,cur,{slug:{'fragments':{cur:{'card':card,'group':group}}}})
         require(native.count('<li data-work="'+slug+'">')==1 and native.count('data-topic-work="'+slug+'"')==len(rows),'draft catalogue mapping failed')
         homes[cur]=native
-    return slug,base,reader,allowed,homes,{'public_works':len(published['works']),'local_works':len(published['works'])+1,'draft_topics':len(record['topics']),'statements':len(statements),'source_commit':c['ref'],'release':None}
+    return slug,base,reader,allowed,homes,{'public_works':len(published['works']),'local_works':len(published['works'])+(not in_base),'draft_topics':len(record['topics']),'statements':len(statements),'source_commit':c['ref'],'release':None}
 def serve(record_path,base_site,reader_dir,port):
     slug,base,reader,allowed,homes,receipt=prepare(record_path,base_site,reader_dir)
     require(1024<=port<=65535,'invalid local preview port')
