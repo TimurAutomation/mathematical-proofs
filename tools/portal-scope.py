@@ -41,6 +41,29 @@ def check_history(old,new):
     for e in old:old_rows.setdefault(e['id'],[]).append(e)
     for e in new:new_rows.setdefault(e['id'],[]).append(e)
     for k,rows in old_rows.items():require(new_rows.get(k,[])[:len(rows)]==rows,'published history rewritten: '+k)
+def preserves_release_history(previous,work):
+    """Allow only exact relocation of the already verified current registration
+    into the predecessor's history row when changing current release."""
+    hist={r['tag']:r for r in work['history']}
+    for row in previous['history']:
+        got=hist.get(row['tag'])
+        expected=dict(row)
+        reg=previous.get('registration')
+        if reg and row['tag']==previous['config'].get('tag') and work['config'].get('tag')!=row['tag']:
+            if 'registration' in expected and expected['registration']!=reg:return False
+            expected['registration']=reg
+        if got!=expected:return False
+    return True
+def check_topic_aliases(work,previous=None):
+    k=work['slug'];topics={t['slug'] for t in (work.get('topics') or [])}
+    aliases=work['config'].get('topic_aliases',{})
+    require(isinstance(aliases,dict),k+': invalid topic aliases')
+    for old,new in aliases.items():
+        require(re.fullmatch(SLUG,old) and old not in topics and new in topics,k+': alias must directly target current topic')
+    if previous:
+        routes={t['slug'] for t in (previous.get('topics') or [])}|set(previous['config'].get('topic_aliases',{}))
+        require(routes<=topics|set(aliases),k+': previously published topic route removed')
+    return aliases
 def check_article_topics(work,*,released=True):
     """Check the actual article contribution, not a local HTML screenshot.
     Scientific grouping and PDF correspondence remain a substantive review.
@@ -66,6 +89,7 @@ def check_article_topics(work,*,released=True):
         require(isinstance(hashes,list) and len(hashes)==len(nums) and all(isinstance(h,str) and re.fullmatch(r'[a-f0-9]{64}',h) for h in hashes),k+'/'+s+': statement hashes required')
         seen.extend(nums)
     require(sorted(seen)==list(range(1,count+1)),k+': every primary statement must occur in exactly one topic')
+    check_topic_aliases(work)
     return len(topics),count
 def check(base,head,branch):
     before=source.Revision(G,base);after=source.Revision(G,head)
@@ -86,8 +110,8 @@ def check(base,head,branch):
             require(k in works,'removed publication '+k)
             require((works[k]['order'],works[k]['catalogue_order'])==(w['order'],w['catalogue_order']),'published order changed '+k)
             require(works[k]['config']['repo']==w['config']['repo'] and works[k]['config']['w']==w['config']['w'],'publication identity changed '+k)
-            hist={r['tag']:r for r in works[k]['history']}
-            require(all(hist.get(r['tag'])==r for r in w['history']),'historical release rewritten '+k)
+            require(preserves_release_history(w,works[k]),'historical release rewritten '+k)
+            if works[k]!=w:check_topic_aliases(works[k],w)
         for k in set(works)-set(ow):
             require(works[k]['order']>=100 and works[k]['catalogue_order']>=100,'new work order must be >=100')
             check_article_topics(works[k])

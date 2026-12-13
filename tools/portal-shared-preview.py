@@ -18,7 +18,7 @@ native=importlib.import_module('portal-local-preview')
 qa=importlib.import_module('portal-catalogue-qa')
 integrity=importlib.import_module('portal-integrity')
 ASSETS=('style.css','portal.css','reading-design.css','theme-init.js','portal.js')
-TEMPLATES=('build-portal.py','portal-catalogue.py','portal-locales.json','portal-reading-labels.json','portal-scholarly.py')
+TEMPLATES=('build-portal.py','portal-catalogue.py','portal-locales.json','portal-reading-labels.json','portal-scholarly.py','portal-discovery.py','portal-tex-reader.py')
 BLOB_LIMIT=8*1024*1024
 def require(ok,msg):
     if not ok:raise ValueError(msg)
@@ -246,8 +246,8 @@ def scoped_record(worktree,base):
         previous=source.Revision(w,base['commit']).get('publications/'+slug+'.json')
         require(digest(previous)==base['records'][slug],'previous article identity mismatch')
         require((previous['order'],previous['catalogue_order'],previous['config']['repo'],previous['config']['w'])==(record['order'],record['catalogue_order'],record['config']['repo'],record['config']['w']),'local review must preserve publication identity')
-        history={x['tag']:x for x in record['history']}
-        require(all(history.get(x['tag'])==x for x in previous['history']),'local review cannot rewrite published release history')
+        require(scope.preserves_release_history(previous,record),'local review cannot rewrite published release history')
+        scope.check_topic_aliases(record,previous)
     return slug,record,p
 
 def active(s):

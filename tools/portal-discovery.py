@@ -133,6 +133,7 @@ def prepare(c,site,author,orcid,langs,reader,titles,L,route,get,write,put,D,inpu
   source_hash=inputs['/'.join((c['w'],c['ref'],name))]['sha256']
   for b in body:
    n=b['number'];b.update(id=version+'-result-'+str(n),reader_url=page+'#result-'+str(n),language=lang,source_commit=c['ref'],source_path=name,source_sha256=source_hash)
+   if c.get('tex_reader'):b['projection']='Deterministic statement projection from the exact published LaTeX; original manuscript is authoritative.'
    b['markdown']=safe_links(b.get('localized_markdown',b['source_markdown']),c,name,lang,site)
    statements.append(b)
   # Machine reading is explicitly the statement reader, not converted full proofs.

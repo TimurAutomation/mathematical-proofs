@@ -87,7 +87,7 @@ assert sum(x.katex for x in pages.values())==m['math_count']
 assert not m['formula_render_errors'] and not m['unmapped_source_links']
 main=[p for p in pages if p in primary]
 assert set(main)==primary
-assert all(p in primary or '/evidence/' in p or re.fullmatch(r'(?:(?:ru|es|ja|zh-Hans|zh-Hant)/)?research/[a-z0-9-]+/index\.html',p) for p in pages)
+assert all(p in primary or p in m.get('topic_alias_paths',[]) or '/evidence/' in p or re.fullmatch(r'(?:(?:ru|es|ja|zh-Hans|zh-Hant)/)?research/[a-z0-9-]+/index\.html',p) for p in pages)
 work_pages={integrity.site_file(D,base,u).relative_to(D).as_posix():set(w['reader_pages']) for w in json.loads((D/'research-index.json').read_bytes())['works'] for u in w['reader_pages'].values()}
 work_pages.update({t['path']:{'en'} for t in m['topic_pages']})
 for p in main:assert pages[p].alts==(work_pages.get(p,{'en','ru','es','ja','zh-Hans','zh-Hant'})|{'x-default'}),p
@@ -138,6 +138,15 @@ repo_integrity=__import__('importlib').import_module('portal-integrity')
 assert (D/'repository-index.md').read_text(encoding='utf8')=='# Publications and mathematical results\n\n'+repo_integrity.catalogue_table(root_catalogue,public_index)+'\n\n'+repo_integrity.repository_summaries(public_index)+'\n'
 assert (D/'repository-references.md').read_text(encoding='utf8')=='# Current publication citations\n\n'+repo_integrity.reference_table(root_catalogue,public_index)+'\n'
 assert (D/'research-overview.svg').read_bytes()==(G/'assets/research-overview.svg').read_bytes()
+# Historical aliases do not enter the primary scientific catalogue.
+aliases={}
+for slug,w in canonical_works.items():
+ for old,new in w['config'].get('topic_aliases',{}).items():
+  aliases[slug+'/'+old+'/index.html']=slug+'/'+new+'/index.html'
+assert sorted(aliases)==m.get('topic_alias_paths',[])
+for path,target in aliases.items():
+ assert path not in primary and target in primary and pages[path].robots=='noindex,nofollow'
+ assert any(((D/path).parent/urllib.parse.unquote(urllib.parse.urlsplit(u).path)).resolve()==(D/target).resolve() for u in pages[path].links if not urllib.parse.urlsplit(u).scheme)
 print('REPOSITORY_CATALOGUE_PROJECTIONS PASS',flush=True)
 # Exercise concurrent local review on the actual native build, never on fake science.
 if m['discovery']['indexing']=='release_primary_indexable' and (G/'.git').exists():
