@@ -118,6 +118,18 @@
         "source-lock.json",
         "Article.en.pdf",
         "Technical-Supplement.en.pdf"
+      ],
+      "3677025317878747196dc65fbed89dc920ed99ef": [
+        "Article.en.pdf",
+        "Supplement.en.pdf"
+      ],
+      "061ae6d965266f918448fc1ccf128c8cf46d0765": [
+        "Article.en.pdf",
+        "Technical-Supplement.en.pdf"
+      ],
+      "04ed148188c2d4c13e42d52ad4a86b44b4b8678c": [
+        "Article.en.pdf",
+        "Technical-Supplement.en.pdf"
       ]
     },
     "topic_definitions": "The article considers four different covering models on grid graphs. The object, objective, and domain of each model are given in the individual question below.",
