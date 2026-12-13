@@ -28,7 +28,7 @@
     "manuscript_source": "Article.en.tex",
     "discipline": "Graph theory · Locating domination",
     "summary": "Alternative proof of the known exact locating-dominating densities of infinite hexagonal strips, for both nonzero residue classes with n ≥ 4, and a separate facial tiling for the second family.",
-    "evidence_text": "The analytical argument extends exact finite-state and integer-potential checks to arbitrary infinite configurations. The companion archive is necessary to reproduce the finite components. No kernel-level formalization or independent human peer review is claimed.",
+    "evidence_text": "The analytical argument extends exact finite-state and integer-potential checks to arbitrary infinite configurations. The companion archive is necessary to reproduce the finite components.",
     "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
     "rights_text": "Original manuscript and LaTeX source: CC BY 4.0. Original code and witness data: Apache-2.0 to the extent rights are held. Third-party rights retained.",
     "evidence_docs": [
@@ -345,7 +345,7 @@
     "version": "1.0.1",
     "verification": "computational",
     "development": "in_progress",
-    "basis": "The analytical argument extends exact finite-state and integer-potential checks to arbitrary infinite configurations. The companion archive is necessary to reproduce the finite components. No kernel-level formalization or independent human peer review is claimed.",
+    "basis": "The analytical argument extends exact finite-state and integer-potential checks to arbitrary infinite configurations. The companion archive is necessary to reproduce the finite components.",
     "publication_profile": "FULL"
   },
   "topics": [

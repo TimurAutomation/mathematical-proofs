@@ -29,7 +29,7 @@
     "manuscript_source": "Article.en.tex",
     "discipline": "Graph theory · Identification and location",
     "summary": "Eight exact optima and three improved unrestricted density intervals, organized into ten independent scientific questions.",
-    "evidence_text": "Analytic arguments and exact finite certificates; the numerical certificate bytes are unchanged. The revised proof package contains 266 entries and 45 recorded checking recipes. Complete formal machine verification and independent human peer review are not claimed.",
+    "evidence_text": "Analytic arguments and exact finite certificates; the numerical certificate bytes are unchanged. The revised proof package contains 266 entries and 45 recorded checking recipes.",
     "evidence_docs": [
       [
         "Article.en.tex",
@@ -523,7 +523,7 @@
     "version": "1.0.2",
     "verification": "computational",
     "development": "in_progress",
-    "basis": "Analytic arguments and exact finite certificates; the numerical certificate bytes are unchanged. The revised proof package contains 266 entries and 45 recorded checking recipes. Complete formal machine verification and independent human peer review are not claimed.",
+    "basis": "Analytic arguments and exact finite certificates; the numerical certificate bytes are unchanged. The revised proof package contains 266 entries and 45 recorded checking recipes.",
     "publication_profile": "FULL"
   },
   "topics": [

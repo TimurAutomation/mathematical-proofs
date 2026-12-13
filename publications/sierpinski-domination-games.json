@@ -27,7 +27,7 @@
     "manuscript_source": "Article.en.tex",
     "discipline": "Graph theory · Domination",
     "summary": "Exact level-two values, exact ternary level-three ordinary/total values and quaternary ordinary values; stronger two-start bounds on the full parameter range and additional infinite families. Exact general game values remain open.",
-    "evidence_text": "Seven theorems, including exact values and improved bounds, with five supporting lemmas in the complete PDF. Four finite witnesses checked (502 nodes and 996 obligations); larger computations reuse existing checked evidence. No complete formal machine verification or independent human peer review is claimed.",
+    "evidence_text": "Seven theorems, including exact values and improved bounds, with five supporting lemmas in the complete PDF. Four finite witnesses checked (502 nodes and 996 obligations); larger computations reuse existing checked evidence.",
     "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
     "rights_text": "Original article and scientific material: CC BY 4.0; original supporting code: Apache-2.0, to the extent rights are held. Third-party terms are retained.",
     "evidence_docs": [
@@ -289,7 +289,7 @@
     "version": "v1",
     "verification": "computational",
     "development": "in_progress",
-    "basis": "Seven theorems, including exact values and improved bounds, with five supporting lemmas in the complete PDF. Four finite witnesses checked (502 nodes and 996 obligations); larger computations reuse existing checked evidence. No complete formal machine verification or independent human peer review is claimed.",
+    "basis": "Seven theorems, including exact values and improved bounds, with five supporting lemmas in the complete PDF. Four finite witnesses checked (502 nodes and 996 obligations); larger computations reuse existing checked evidence.",
     "publication_profile": "SHORT"
   },
   "topics": [
