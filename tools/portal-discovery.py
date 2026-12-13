@@ -4,7 +4,48 @@ from html import escape
 from pathlib import PurePosixPath
 from urllib.parse import urlsplit,unquote,quote
 CC='https://creativecommons.org/licenses/by/4.0/'
-M7_BOUNDS=[('11/30','11/30'),('3183418181817/10000000000000','9/28'),('3560438128069/8276688000000','45/104'),('41094989009/98155651209','53/126')]
+def density_rows(raw):
+ """Exact, ordered mathematical rows from a pinned README; validate rather than guess."""
+ from fractions import Fraction
+ lines=raw.splitlines()
+ headers=[i for i,line in enumerate(lines) if re.fullmatch(r'\|\s*Grid\s*\|\s*Lower bound\s*\|\s*Upper bound\s*\|(?:\s*Mathematical conclusion\s*\|)?',line)]
+ assert len(headers)==1,'missing or ambiguous density table'
+ start=headers[0];cols=len(lines[start].split('|'))-2
+ assert re.fullmatch(r'\|(?:\s*:?-+:?\s*\|){'+str(cols)+r'}',lines[start+1]),'invalid table divider'
+ out=[]
+ for row in lines[start+2:]:
+  if not row.startswith('|'):break
+  parts=[x.strip() for x in row.strip('|').split('|')]
+  assert len(parts)==cols and re.fullmatch(r'\d+/[1-9]\d*',parts[1]) and re.fullmatch(r'\d+/[1-9]\d*',parts[2]),('bad exact bound row',row)
+  lo,hi=map(Fraction,parts[1:3]);assert 0<lo<=hi<=1,('invalid density interval',row)
+  label=parts[0];m=re.fullmatch(r'\[([^\]]+)\]\(([^)]+)\)',label)
+  name=m[1] if m else label;proof=m[2] if m else None
+  if proof:assert not urlsplit(proof).scheme and not proof.startswith('/') and '..' not in PurePosixPath(proof).parts
+  if cols==4:
+   assert parts[3] in ('Exact density','Improved interval') and (parts[3]=='Exact density')==(lo==hi),('inconsistent conclusion',row)
+  out.append({'name':name,'lower':parts[1],'upper':parts[2],'exact':lo==hi,'proof':proof,'source_markdown':row})
+ assert out and len({x['name'] for x in out})==len(out),'missing or duplicated density result'
+ return out
+def density_label(item,t):
+ # Localized labels are presentation data, never positional scientific values.
+ # Bind recognized geometry names to their established translations; an
+ # unrecognized new source label remains in its exact original language.
+ keys=('rhombitrihexagonal','snub-square','truncated trihexagonal','hexagonal')
+ key=re.sub(r'\s+\([^)]*\)$','',item['name']).casefold()
+ return t['grids'][keys.index(key)] if key in keys else item['name']
+def bind_density_reader(c,raw):
+ rows=density_rows(raw)
+ expected=c.get('m7_density_bounds')
+ if expected is not None:assert [list((x['lower'],x['upper'])) for x in rows]==[list(x) for x in expected],'reviewed density pins differ from source'
+ assert len(rows)==c.get('statement_count',4),'density row count changed'
+ c['density_rows']=rows
+ return rows
+def m7_copy(c,lang,key,legacy):
+ # Legacy editorial text is valid only for the historical release. Any new
+ # density-table edition requires explicit reviewed version-specific copy.
+ if c['w']!='M7' or c['tag']=='v1.0.0' and not c.get('m7_reader'):return legacy
+ v=c['m7_reader'];return v.get(lang,v['en'])[key]
+
 LABELS={
  'en':('Machine-readable materials','Research summaries and statements','Original manuscript source','Metadata'),
  'ru':('Машиночитаемые материалы','Аннотации и утверждения','Оригинальный исходник рукописи','Метаданные'),
@@ -73,15 +114,14 @@ def prepare(c,site,author,orcid,langs,reader,titles,L,route,get,write,put,D,inpu
   original=c['scholarly']['abstracts'].get(lang);scope='original_manuscript_abstract' if original else 'localized_overview'
   if c['w']=='M7':
    name='README.md';raw=get(c,c['ref'],name).decode('utf-8-sig')
-   assert all('| '+a+' | '+b+' |' in raw for a,b in M7_BOUNDS)
-   overview=L[lang]['m7']+'\n\n'+L[lang]['m7note']
+   rows_data=c['density_rows'];assert rows_data==density_rows(raw)
+   overview=m7_copy(c,lang,'summary',L[lang]['m7'])+'\n\n'+m7_copy(c,lang,'note',L[lang]['m7note'])
    header='| '+L[lang]['grid']+' | '+L[lang]['lower']+' | '+L[lang]['upper']+' |\n|---|---:|---:|'
    rows=[];body=[]
-   for i,(lo,hi) in enumerate(M7_BOUNDS,1):
-    label=L[lang]['grids'][i-1];row='| '+label+' | '+lo+' | '+hi+' |';rows.append(row)
-    original_row=next(line for line in raw.splitlines() if line.endswith('| '+lo+' | '+hi+' |'))
-    body.append({'number':i,'kind':'density_bound','title':label,'lower_bound':lo,'upper_bound':hi,'exact':lo==hi,'source_markdown':original_row,'localized_markdown':row,'localization_source':'portal-locales.json'})
-   results=header+'\n'+'\n'.join(rows)+'\n\n'+L[lang]['m7scope']
+   for i,item in enumerate(rows_data,1):
+    lo,hi=item['lower'],item['upper'];label=density_label(item,L[lang]);row='| '+label+' | '+lo+' | '+hi+' |';rows.append(row)
+    body.append({'number':i,'kind':'density_bound','title':label,'lower_bound':lo,'upper_bound':hi,'exact':item['exact'],'source_markdown':item['source_markdown'],'localized_markdown':row,'localization_source':'portal-locales.json',**({'proof_path':item['proof']} if item['proof'] else {})})
+   results=header+'\n'+'\n'.join(rows)+'\n\n'+m7_copy(c,lang,'scope',L[lang]['m7scope'])
   else:
    name,overview,raw=reader[(slug,lang)]
    matches=statement_headings(raw);assert len(matches)==c.get('statement_count',12 if c['w']=='M10' else 11)
