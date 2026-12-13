@@ -58,6 +58,7 @@ def refs(raw,expected_count=None):
   # Render TeX acute-accented Latin letters without altering source citations.
   import unicodedata
   t=re.sub(r"\\'(?:\{([A-Za-z])\}|([A-Za-z]))",lambda m:unicodedata.normalize('NFC',(m[1] or m[2])+'\u0301'),t)
+  t=re.sub(r'\\v\s*\{([A-Za-z])\}',lambda m:unicodedata.normalize('NFC',m[1]+'\u030c'),t)
   t=re.sub(r'\s+',' ',t).replace('--','–').strip()
   t=re.sub(r'\s+([,.;])',r'\1',t)
   t=re.sub(r'\.{2,}$','.',t)
