@@ -608,7 +608,7 @@ def paper(lang,slug,c):
   if a['name'].endswith('.pdf'):continue
   label=(t['proof'] if 'Proof-Exports' in a['name'] or 'supplement-public' in a['name'] else t['source'] if a['name'].endswith('.zip') else a['name'])
   u=c['url']+'/releases/download/'+c['tag']+'/'+a['name']
-  downloads.append('<li>'+link(cur,u,label if label==a['name'] else label+' · '+a['name'])+'<small>'+str(round(a['size']/1024))+' KB · SHA-256 <code>'+a['sha256']+'</code></small></li>')
+  downloads.append('<li>'+link(cur,u,label if label==a['name'] else label+' · '+a['name'])+'<small>'+str(round(a['size']/1024))+' KB</small></li>')
  out+=section('materials',t['materials'],'<p>'+E(c['pdf_note'] if c.get('english_only') else discovery.m7_copy(c,lang,'note',t['m7note']) if c['w']=='M7' else t['pdfnote'])+'</p>'+files+'<h3>'+E(READ_UI[lang]['files'])+'</h3><ul class="material-list">'+''.join(downloads)+'</ul><p class="resource-links">'+link(cur,c['url'],t['repository'])+' · '+link(cur,c['release'],t['release'])+' · '+link(cur,'#rights',t['rights'])+'</p><details class="machine-files"><summary>'+E(READ_UI[lang]['sources'])+' · JSON / TeX</summary>'+listlinks(cur,[(slug+'/'+discovery.reader_name(lang),discovery.LABELS[lang][1]+' · Markdown'),(slug+'/metadata.jsonld',discovery.LABELS[lang][3]+' · JSON-LD'),(slug+'/statements.json',t['results']+' · JSON'),(slug+'/linkset.json','Linkset · JSON')]+[(a['url'].removeprefix(site),discovery.LABELS[lang][2]+' · '+a['language']+' · '+a['url'].split('/')[-1]) for a in c['discovery']['assets'] if a['role'].endswith('_source')])+'</details>')
  orig=[(evidence(c,c['ref'],'CITATION.cff'),t['proofs'][6])]
  if c['w']=='M10':orig.append((evidence(c,c['ref'],'CITATION.bib'),t['proofs'][7]))

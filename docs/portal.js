@@ -116,8 +116,9 @@ lineRange();
    without scripting. With JS, keep one reading section in view. */
 // Reader presentation: retain original source links, exact metadata and anchor identities.
 function presentScientificArticle(){
- const article=document.querySelector("article.manuscript");
+ const article=document.querySelector("article.manuscript:not(.theorem-reader)");
  if(!article)return;
+ article.classList.add("reader-article-v2");
  const lang=document.documentElement.lang||"en";
  const labels={
  en:["Article information","Version","Author","Publication","Copy citation","References","Sources","Manuscript source","Proof materials","Article sources","Research topics","Preprint","PDF","Read all","Sections"],
@@ -130,6 +131,7 @@ function presentScientificArticle(){
  const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
  const nav=article.querySelector(".article-nav"),aside=article.querySelector(".paper-aside"),citation=article.querySelector("#citation"),materials=article.querySelector("#materials");
  const ref=citation?.querySelector(".scholarly-references");
+ const citeVersion=citation?.querySelector(":scope > p")?.textContent?.match(/\.\s+(v?\d+(?:\.\d+)*)(?:\s+\(\d{4}\))?\.\s*$/i)?.[1];
  // Existing citation URL remains a valid reference anchor; bibliography is the visible section.
  if(ref){
   const h=citation.querySelector("h2");if(h)h.textContent=l[5];
@@ -137,7 +139,7 @@ function presentScientificArticle(){
   const repeated=note?.previousElementSibling||title;
   if(repeated?.tagName==="H3")repeated.remove();
   for(const node of [...citation.children])if(node!==h&&node!==ref&&node!==note)node.remove();
-  for(const li of ref.querySelectorAll("li"))for(const n of li.childNodes)if(n.nodeType===3)n.nodeValue=n.nodeValue.replace(/([.,;]\s+)\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})(?=[.,;\s]|$)/g,"$1$2");
+  for(const li of ref.querySelectorAll("li"))for(const n of li.childNodes)if(n.nodeType===3)n.nodeValue=n.nodeValue.replace(/([.,;]\s+|\(online\s+)\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})(?=[.,;\s]|$)/g,"$1$2");
   const a=nav?.querySelector('a[href="#citation"]');if(a)a.textContent=l[5];
  }
  // Copy a human-readable citation; machine BibTeX/CFF remain available through their actual URLs.
@@ -153,7 +155,7 @@ function presentScientificArticle(){
   const topic=article.querySelector(".catalogue-topics summary")?.textContent?.match(/\d+/)?.[0];
   if(topic)fact(l[10],topic);
   const draftVersion=history?.textContent?.match(/current\s+([0-9.]+)\s+candidate/i)?.[1];
-  if(draftVersion)fact(l[1],draftVersion);else if(!localDraft&&version)fact(l[1],version);
+  if(draftVersion||citeVersion)fact(l[1],draftVersion||citeVersion);else if(!localDraft&&version)fact(l[1],version);
   
   card.append(dl);
   const actions=make("div","article-fact-actions");
@@ -166,14 +168,16 @@ function presentScientificArticle(){
  if(materials){
   const list=materials.querySelector(".material-list"),pdf=materials.querySelector(".file-list");
   const sources=make("div","reader-source-links"),seen=new Set();
-  const links=[...materials.querySelectorAll(".machine-files a,.material-list a")];
+  const manuscriptLinks=[...materials.querySelectorAll(".machine-files a")];
+  const links=[...manuscriptLinks,...materials.querySelectorAll(".material-list a")];
+  const directManuscripts=new Set(manuscriptLinks.map(a=>decodeURIComponent(new URL(a.href,location.href).pathname.split("/").pop()||"")).filter(n=>/\.tex$/i.test(n)));
   const rows=make("ul","reader-file-grid");
   const push=(a,label,sub)=>{const key=a.href;if(seen.has(key))return;seen.add(key);const li=make("li","reader-file");const link=a.cloneNode(true);link.textContent=label;li.append(link);if(sub)li.append(make("small","",sub));rows.append(li)};
   if(pdf){for(const li of pdf.querySelectorAll("li")){const a=li.querySelector("a.pdf-link");if(a)push(a,a.textContent,li.querySelector("small")?.textContent?.split("·")[0].trim())}}
   for(const a of links){
    const url=new URL(a.href,location.href),name=decodeURIComponent(url.pathname.split("/").pop()||"");
-   if(/\.zip$/i.test(name)){const proof=/proof|certificate|supplement/i.test(name);push(a,proof?l[8]:l[9],name)}
-   else if(/\.(tex|lean|py|rs)$/i.test(name)){push(a,l[7],name)}
+   if(/\.zip$/i.test(name)){const proof=/proof|certificate|supplement/i.test(name);const size=a.closest("li")?.querySelector("small")?.textContent?.split("·")[0].trim();const kb=Number(size?.match(/^([0-9]+) KB$/)?.[1]);const display=kb>=1024?Math.round(kb/1024*10)/10+" MB":size;push(a,proof?l[8]:l[9],name+(display?" · "+display:""))}
+   else if(/\.(tex|lean|py|rs)$/i.test(name)){if(/\/releases\/download\//.test(url.pathname)&&directManuscripts.has(name)&&!manuscriptLinks.includes(a))continue;push(a,l[7],name)}
    else if(/^(?:SOURCE-NOTICE|REPRODUCE|THIRD-PARTY-NOTICES)\.md$/i.test(name)){push(a,l[6],name)}
   }
   if(rows.children.length){

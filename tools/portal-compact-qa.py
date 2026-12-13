@@ -50,9 +50,10 @@ try:
     assert times and all(re.fullmatch(r'2026-\d\d-\d\d',d) and d!=label and not re.fullmatch(r'\d+-\d+-\d+',label) for d,label in times),(path,times)
     if path in reader_paths:
      work=reader_paths[path]
-     wait_section(p,'abstract')
+     p.wait_for_function("document.documentElement.classList.contains('reader-full')")
      assert p.locator('.article-nav a[aria-current=location]').get_attribute('href')=='#abstract'
-     assert p.locator('.paper-aside .file-list .pdf-link').first.is_visible()
+     assert p.locator('.paper-aside .article-facts').is_visible()
+     p.locator('.article-nav a[href=\"#abstract\"]:not(.all-sections)').click();wait_section(p,'abstract')
      if work['doi']:
       assert p.locator('.article-doi a').count()==1
       assert p.locator('.article-doi a').get_attribute('href')==work['doi']['url']
@@ -69,7 +70,7 @@ try:
       assert not p.evaluate('document.documentElement.scrollWidth>innerWidth')
      checks.append({'path':path,'width':width,'dates':times,'result_numbers_aligned':True})
    for path in ('ru/myerson/index.html','domination/index.html'):
-    p.goto(base+path,wait_until='load');wait_section(p,'abstract')
+    p.goto(base+path,wait_until='load');p.locator('.article-nav a[href=\"#abstract\"]:not(.all-sections)').click();wait_section(p,'abstract')
     compact=p.evaluate('document.documentElement.scrollHeight')
     p.locator('.all-sections[href="#all"]').click()
     p.wait_for_function("document.querySelectorAll('.paper-text>section[hidden]').length===0")

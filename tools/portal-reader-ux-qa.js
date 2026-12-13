@@ -8,7 +8,7 @@ const classes=new Set(),classList={add:n=>classes.add(n),contains:n=>classes.has
 function element(id,section){
  return {id,hidden:false,open:false,attributes:{},dataset:{},classList:{contains:()=>false,toggle:()=>{}},
   setAttribute(n,v){this.attributes[n]=v},removeAttribute(n){delete this.attributes[n]},
-  closest(s){return s===".paper-text>section"?(section||this):s===".result-entry"&&section?this:null},
+  closest(s){return s===".paper-text>section"?(section||this):(s===".result-entry"||s===".result-entry, .theorem-reader details[id^='subresult-']")&&section?this:null},
   scrollIntoView(o){scrolls.push(["element",id,o.behavior])}
  };
 }
@@ -45,7 +45,7 @@ async function click(target){
 const visible=()=>sections.filter(s=>!s.hidden).map(s=>s.id);
 const cases=[];
 (async()=>{
- assert.deepEqual(visible(),["abstract"]);
+ assert.deepEqual(visible(),sections.map(s=>s.id));assert(results.every(d=>d.open));assert(classes.has("reader-full"));cases.push("initial continuous reading");
  for(const name of ["results","verification","materials","citation","history","abstract"]){
   window.scrollY=1600;scrolls=[];prevented=0;
   await click(navLinks.find(a=>a.hash==="#"+name));
