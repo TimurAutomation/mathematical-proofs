@@ -133,6 +133,9 @@ function presentScientificArticle(){
  const originalAsideLinks=[...aside?.querySelectorAll(".file-list a")||[]];
  const originalAsidePdf=[...aside?.querySelectorAll(".file-list li")||[]];
  const localNotes=[...document.querySelectorAll('main>.source-note[role="note"],.paper-header>.source-note[role="status"]')].filter(n=>/Local review|Local preview/i.test(n.textContent));
+ const citationText=citation?.querySelector(":scope > p")?.textContent?.trim()||"";
+ const bibText=citation?.querySelector("#bibtex")?.textContent?.trim()||"";
+ const citationDoi=[...citation?.querySelectorAll(":scope > p a[href^='https://doi.org/']")||[]].map(a=>a.href)[0]||bibText.match(/https:\/\/doi\.org\/[^}\s]+/)?.[0];
  const ref=citation?.querySelector(".scholarly-references");
  const citeVersion=citation?.querySelector(":scope > p")?.textContent?.match(/\.\s+(v?\d+(?:\.\d+)*)(?:\s+\(\d{4}\))?\.\s*$/i)?.[1];
  // Existing citation URL remains a valid reference anchor; bibliography is the visible section.
@@ -152,21 +155,38 @@ function presentScientificArticle(){
   const current=versions.find(x=>x.open)||versions[0];
   const version=current?.querySelector("summary strong")?.textContent?.split("·").pop().trim();
   const localDraft=localNotes.some(n=>/unpublished|not published|not registered/i.test(n.textContent))||Boolean(history?.textContent?.match(/candidate is private|release and DOI are not published/i));
-  const card=make("div","aside-block article-facts");card.append(make("h2","",l[0]));const dl=make("dl","article-fact-list");
+  const ui={
+   en:["Publication details","Citation","First published","Current manuscript","Research field","Pages","Version history","Sources","Reserved DOI","Copy citation","Copied","Select and copy the citation.","GitHub","Zenodo"],
+   ru:["Об статье","Цитирование","Первая публикация","Текущая рукопись","Область исследования","Страницы","История версий","Материалы","Зарезервированный DOI","Копировать цитату","Скопировано","Выделите и скопируйте цитату.","GitHub","Zenodo"],
+   es:["Detalles del artículo","Cita","Primera publicación","Manuscrito actual","Área de investigación","Páginas","Historial de versiones","Materiales","DOI reservado","Copiar cita","Copiado","Seleccione y copie la cita.","GitHub","Zenodo"],
+   ja:["論文情報","引用","初版公開","現在の原稿","研究分野","ページ","版の履歴","資料","予約済み DOI","引用をコピー","コピーしました","引用を選択してコピーしてください。","GitHub","Zenodo"],
+   "zh-Hans":["文章信息","引用","首次发表","当前稿件","研究领域","页数","版本历史","资料","预留 DOI","复制引用","已复制","请选择并复制引用。","GitHub","Zenodo"],
+   "zh-Hant":["文章資訊","引用","首次發表","目前稿件","研究領域","頁數","版本歷史","資料","預留 DOI","複製引用","已複製","請選取並複製引用。","GitHub","Zenodo"]
+  };const u=ui[lang]||ui.en;
+  const card=make("div","aside-block article-facts");card.append(make("h2","",u[0]));const dl=make("dl","article-fact-list");
   function fact(name,value){if(!value)return;const dt=make("dt","",name),dd=make("dd","");if(typeof value==="string")dd.textContent=value;else dd.append(value);dl.append(dt,dd)}
-  fact(l[2],author?.cloneNode(true));fact(l[3],date?.cloneNode(true));
-  const topic=article.querySelector(".catalogue-topics summary")?.textContent?.match(/\d+/)?.[0];
-  if(topic)fact(l[10],topic);
   const draftVersion=history?.textContent?.match(/current\s+([0-9.]+)\s+candidate/i)?.[1];
-  if(draftVersion||citeVersion)fact(l[1],draftVersion||citeVersion);else if(!localDraft&&version)fact(l[1],version);
-  
+  fact(l[1],draftVersion||citeVersion||(!localDraft?version:null));
+  fact(l[2],author?.cloneNode(true));
+  fact(localDraft?l[3]:u[2],date?.cloneNode(true));
+  fact(u[4],header?.querySelector(".discipline")?.textContent);
+  const primary=originalAsidePdf.find(li=>li.querySelector("a.pdf-link"));const pages=primary?.querySelector("small")?.textContent?.split("·")[0].trim();
+  if(pages)fact(u[5],pages);
+  const topic=article.querySelector(".catalogue-topics summary")?.textContent?.match(/\d+/)?.[0];if(topic)fact(l[10],topic);
+  const doi=header?.querySelector('a[href^="https://doi.org/"]')?.href||citationDoi;
+  if(doi){const a=make("a","",doi.replace("https://doi.org/",""));a.href=doi;fact(localDraft?u[8]:"DOI",a)}
   card.append(dl);
   const actions=make("div","article-fact-actions");
-  for(const a of pdfs){const x=a.cloneNode(true);x.className="article-fact-link";actions.append(x)}
-  const doi=header?.querySelector('a[href^="https://doi.org/"]');if(doi){const a=doi.cloneNode(true);a.className="article-fact-link";actions.append(a)}
-  const b=make("button","article-cite-copy",l[4]);b.type="button";const status=make("span","sr-only");status.setAttribute("role","status");
-  const cite=[author?.textContent,header?.querySelector("h1")?.textContent, date?.dateTime?.slice(0,4),doi?.href].filter(Boolean).join(". ");
-  b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(cite);status.textContent="✓";b.textContent="✓ "+l[4];setTimeout(()=>b.textContent=l[4],1600)}catch{status.className="citation-fallback";status.textContent=cite}});actions.append(b,status);card.append(actions);aside.replaceChildren(card);aside.setAttribute("aria-label",l[0]);
+  for(const a of header?.querySelectorAll(".paper-actions a")||[]){const x=a.cloneNode(true);x.className="article-fact-link";actions.append(x)}
+  const historyLink=make("a","article-fact-link",u[6]);historyLink.href="#history";actions.append(historyLink);
+  const sourceLink=make("a","article-fact-link",u[7]);sourceLink.href="#materials";actions.append(sourceLink);card.append(actions);
+  const citeBlock=make("div","aside-block article-citation");citeBlock.append(make("h2","",u[1]));
+  const cite=citationText||[author?.textContent,header?.querySelector("h1")?.textContent,date?.dateTime?.slice(0,4)].filter(Boolean).join(". ");
+  const citeFull=cite+(doi&&!cite.includes(doi)&&!localDraft?" "+doi:"");
+  citeBlock.append(make("p","article-citation-text",citeFull));
+  const b=make("button","article-cite-copy",u[9]);b.type="button";const status=make("span","sr-only");status.setAttribute("role","status");
+  b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(citeFull);status.textContent=u[10];b.textContent=u[10];setTimeout(()=>b.textContent=u[9],1600)}catch{status.className="citation-fallback";status.textContent=u[11];const range=document.createRange();range.selectNodeContents(citeBlock.querySelector(".article-citation-text"));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}});
+  citeBlock.append(b,status);aside.replaceChildren(card,citeBlock);aside.setAttribute("aria-label",u[0]);
  }
  if(materials){
   const list=materials.querySelector(".material-list"),pdf=materials.querySelector(".file-list");

@@ -376,7 +376,17 @@ def make_server(registry,port,presentation_ref=None,title_review_root=None):
                 if title_review and (name=='__layout' or name.startswith('__layout/')):
                     # Only the explicitly configured loopback page may trigger a controlled compilation.
                     if self.headers.get('Sec-Fetch-Site') not in (None,'none','same-origin','same-site'):
-                        self.send_error(403);return None
+                        # Deliberate external top-level navigation to the editor or fixed presets is safe;
+                        # cross-site iframe/fetch/custom compilation remains disallowed.
+                        top_level=self.headers.get('Sec-Fetch-Mode')=='navigate' and self.headers.get('Sec-Fetch-Dest')=='document'
+                        preset=False
+                        if top_level and name in ('__layout/first.pdf','__layout/full.pdf'):
+                            try:
+                                q=title_review.settings(title_review.urllib.parse.parse_qs(urlsplit(self.path).query,strict_parsing=True))
+                                preset=q in title_review.PRESETS.values()
+                            except ValueError:pass
+                        if not (top_level and (name in ('__layout','__layout/','__layout/index.html') or preset)):
+                            self.send_error(403);return None
                     try:data,mime=title_review.response(title_review_root,name,urlsplit(self.path).query)
                     except (ValueError,OSError,RuntimeError,AssertionError,subprocess.TimeoutExpired) as e:
                         self.send_error(400,str(e)[:300]);return None

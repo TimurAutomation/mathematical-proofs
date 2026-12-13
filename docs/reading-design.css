@@ -276,3 +276,18 @@ html{scroll-behavior:auto;scrollbar-gutter:stable}
 main>.source-note[hidden]{display:none!important}
 
 .reader-article-v2 .paper-header>.source-note[hidden]{display:none!important}
+
+/* Shared publication facts and readable citation: override obsolete last-child hiding. */
+@media screen{
+.reader-article-v2 .paper-aside .aside-block.article-facts,
+.reader-article-v2 .paper-aside .aside-block.article-citation{display:block;min-width:0}
+.reader-article-v2 .paper-aside .article-facts{padding:0 0 16px;border-top:0}
+.reader-article-v2 .paper-aside .article-fact-list{display:grid;grid-template-columns:1fr;gap:3px;margin:12px 0 16px}
+.reader-article-v2 .paper-aside .article-fact-list dt{margin:8px 0 0;font:12px/1.35 var(--sans);color:var(--muted)}
+.reader-article-v2 .paper-aside .article-fact-list dd{margin:0;font:13px/1.5 var(--sans)}
+.reader-article-v2 .paper-aside .article-citation{border-top:1px solid var(--line);padding:16px 0 0}
+.reader-article-v2 .article-citation-text{font:13px/1.55 var(--sans);margin:0 0 12px;color:var(--ink);overflow-wrap:anywhere;user-select:text}
+.reader-article-v2 .article-citation .article-cite-copy{width:100%;text-align:left}
+.reader-article-v2 .paper-aside{align-self:start;max-height:calc(100vh - 90px);overflow-y:auto;scrollbar-width:thin}
+}
+@media screen and (max-width:1000px){.reader-article-v2 .paper-aside{max-height:none;overflow:visible}}
