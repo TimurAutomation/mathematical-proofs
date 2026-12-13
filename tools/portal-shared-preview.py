@@ -393,7 +393,7 @@ def make_server(registry,port,presentation_ref=None,title_review_root=None):
                                 q=title_review.settings(title_review.urllib.parse.parse_qs(urlsplit(self.path).query,strict_parsing=True))
                                 preset=q in title_review.PRESETS.values()
                             except ValueError:pass
-                        if not (top_level and (name in ('__layout','__layout/','__layout/index.html') or preset)):
+                        if not (top_level and (name in ('__layout','__layout/','__layout/index.html','__layout/visual','__layout/visual/','__layout/visual.html') or preset)):
                             self.send_error(403);return None
                     try:data,mime=title_review.response(title_review_root,name,urlsplit(self.path).query)
                     except (ValueError,OSError,RuntimeError,AssertionError,subprocess.TimeoutExpired) as e:
