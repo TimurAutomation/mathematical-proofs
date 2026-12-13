@@ -114,9 +114,89 @@ lineRange();
 
 /* Progressive enhancement: real section anchors and native details are usable
    without scripting. With JS, keep one reading section in view. */
+// Reader presentation: retain original source links, exact metadata and anchor identities.
+function presentScientificArticle(){
+ const article=document.querySelector("article.manuscript");
+ if(!article)return;
+ const lang=document.documentElement.lang||"en";
+ const labels={
+ en:["Article information","Version","Author","Publication","Copy citation","References","Sources","Manuscript source","Proof materials","Article sources","Research topics","Preprint","PDF","Read all","Sections"],
+ ru:["Об статье","Версия","Автор","Публикация","Скопировать цитату","Литература","Источники","Исходник статьи","Доказательные материалы","Исходники статьи","Научные темы","Препринт","PDF","Читать всё","Разделы"],
+ es:["Información del artículo","Versión","Autor","Publicación","Copiar cita","Referencias","Fuentes","Texto fuente","Materiales de prueba","Fuentes del artículo","Temas","Prepublicación","PDF","Leer todo","Secciones"],
+ ja:["論文情報","版","著者","公開","引用をコピー","参考文献","ソース","原稿ソース","証明資料","論文ソース","研究テーマ","プレプリント","PDF","全文","セクション"],
+ "zh-Hans":["文章信息","版本","作者","发表","复制引用","参考文献","来源","原稿源文件","证明材料","文章源文件","研究主题","预印本","PDF","阅读全文","章节"],
+ "zh-Hant":["文章資訊","版本","作者","發表","複製引用","參考文獻","來源","原稿原始檔","證明材料","文章原始檔","研究主題","預印本","PDF","閱讀全文","章節"]};
+ const l=labels[lang]||labels.en;
+ const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+ const nav=article.querySelector(".article-nav"),aside=article.querySelector(".paper-aside"),citation=article.querySelector("#citation"),materials=article.querySelector("#materials");
+ const ref=citation?.querySelector(".scholarly-references");
+ // Existing citation URL remains a valid reference anchor; bibliography is the visible section.
+ if(ref){
+  const h=citation.querySelector("h2");if(h)h.textContent=l[5];
+  const title=ref.previousElementSibling, note=title?.classList.contains("source-note")?title:null;
+  const repeated=note?.previousElementSibling||title;
+  if(repeated?.tagName==="H3")repeated.remove();
+  for(const node of [...citation.children])if(node!==h&&node!==ref&&node!==note)node.remove();
+  for(const li of ref.querySelectorAll("li"))for(const n of li.childNodes)if(n.nodeType===3)n.nodeValue=n.nodeValue.replace(/([.,;]\s+)\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})(?=[.,;\s]|$)/g,"$1$2");
+  const a=nav?.querySelector('a[href="#citation"]');if(a)a.textContent=l[5];
+ }
+ // Copy a human-readable citation; machine BibTeX/CFF remain available through their actual URLs.
+ if(aside){
+  const header=article.querySelector(".paper-header"),author=header?.querySelector('.paper-byline a'),date=header?.querySelector('.paper-byline time'),pdfs=[...header?.querySelectorAll('a.primary-pdf')||[]];
+  const history=article.querySelector("#history"),versions=[...history?.querySelectorAll(".version-list>details")||[]];
+  const current=versions.find(x=>x.open)||versions[0];
+  const version=current?.querySelector("summary strong")?.textContent?.split("·").pop().trim();
+  const localDraft=Boolean(document.querySelector('main > .source-note[role="note"]')?.textContent?.match(/unpublished revision/i))||Boolean(history?.textContent?.match(/candidate is private|release and DOI are not published/i));
+  const card=make("div","aside-block article-facts");card.append(make("h2","",l[0]));const dl=make("dl","article-fact-list");
+  function fact(name,value){if(!value)return;const dt=make("dt","",name),dd=make("dd","");if(typeof value==="string")dd.textContent=value;else dd.append(value);dl.append(dt,dd)}
+  fact(l[2],author?.cloneNode(true));fact(l[3],date?.cloneNode(true));
+  const topic=article.querySelector(".catalogue-topics summary")?.textContent?.match(/\d+/)?.[0];
+  if(topic)fact(l[10],topic);
+  const draftVersion=history?.textContent?.match(/current\s+([0-9.]+)\s+candidate/i)?.[1];
+  if(draftVersion)fact(l[1],draftVersion);else if(!localDraft&&version)fact(l[1],version);
+  
+  card.append(dl);
+  const actions=make("div","article-fact-actions");
+  for(const a of pdfs){const x=a.cloneNode(true);x.className="article-fact-link";actions.append(x)}
+  const doi=header?.querySelector('a[href^="https://doi.org/"]');if(doi){const a=doi.cloneNode(true);a.className="article-fact-link";actions.append(a)}
+  const b=make("button","article-cite-copy",l[4]);b.type="button";const status=make("span","sr-only");status.setAttribute("role","status");
+  const cite=[author?.textContent,header?.querySelector("h1")?.textContent, date?.dateTime?.slice(0,4),doi?.href].filter(Boolean).join(". ");
+  b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(cite);status.textContent="✓";b.textContent="✓ "+l[4];setTimeout(()=>b.textContent=l[4],1600)}catch{status.className="citation-fallback";status.textContent=cite}});actions.append(b,status);card.append(actions);aside.replaceChildren(card);aside.setAttribute("aria-label",l[0]);
+ }
+ if(materials){
+  const list=materials.querySelector(".material-list"),pdf=materials.querySelector(".file-list");
+  const sources=make("div","reader-source-links"),seen=new Set();
+  const links=[...materials.querySelectorAll(".machine-files a,.material-list a")];
+  const rows=make("ul","reader-file-grid");
+  const push=(a,label,sub)=>{const key=a.href;if(seen.has(key))return;seen.add(key);const li=make("li","reader-file");const link=a.cloneNode(true);link.textContent=label;li.append(link);if(sub)li.append(make("small","",sub));rows.append(li)};
+  if(pdf){for(const li of pdf.querySelectorAll("li")){const a=li.querySelector("a.pdf-link");if(a)push(a,a.textContent,li.querySelector("small")?.textContent?.split("·")[0].trim())}}
+  for(const a of links){
+   const url=new URL(a.href,location.href),name=decodeURIComponent(url.pathname.split("/").pop()||"");
+   if(/\.zip$/i.test(name)){const proof=/proof|certificate|supplement/i.test(name);push(a,proof?l[8]:l[9],name)}
+   else if(/\.(tex|lean|py|rs)$/i.test(name)){push(a,l[7],name)}
+   else if(/^(?:SOURCE-NOTICE|REPRODUCE|THIRD-PARTY-NOTICES)\.md$/i.test(name)){push(a,l[6],name)}
+  }
+  if(rows.children.length){
+   sources.append(rows);const title=list?.previousElementSibling;if(title?.tagName==="H3")title.remove();
+   if(pdf)pdf.replaceWith(sources);else if(list)list.before(sources);else materials.append(sources);
+   list?.remove();materials.querySelector(".machine-files")?.remove();
+  }
+  // Other formats remain in the release/source repository, not a long reader-facing inventory.
+  for(const small of materials.querySelectorAll("small"))if(/SHA-256/.test(small.textContent))small.textContent=small.textContent.split("·")[0].trim();
+ }
+ // Keep the preview status machine-readable and the explicit history status; no intrusive top banner.
+ const banner=document.querySelector('main > .source-note[role="note"]');
+ if(banner&&/Local review of unpublished revision|Local preview using/i.test(banner.textContent))banner.hidden=true;
+ if(nav){
+  const toggle=nav.querySelector(".all-sections");
+  if(toggle){nav.prepend(toggle);toggle.dataset.fullLabel=l[13];toggle.dataset.compactLabel=l[14]}
+ }
+}
+presentScientificArticle();
+
 const articleSections=[...document.querySelectorAll(".paper-text>section[id]")];
 const isResearchReader=Boolean(document.querySelector(".theorem-reader"));
-const defaultReaderSection=isResearchReader?"all":"abstract";
+const defaultReaderSection="all";
 const navLinks=[...document.querySelectorAll(".article-nav a[href^='#']")];
 if(articleSections.length){
  document.documentElement.classList.add("reader-enhanced");
@@ -127,7 +207,7 @@ const navStart=document.getElementById("reading-nav-start");
 const modeNote=document.querySelector(".reading-mode-note");
 let fullSnapshot=null;
 const storedReturn=history.state?.portalReturn||params.get("readfrom")||"";
-let returnSection=validSection.test(storedReturn)&&storedReturn!=="all"?"#"+storedReturn:isResearchReader?"#results":"#"+defaultReaderSection;
+let returnSection=validSection.test(storedReturn)&&storedReturn!=="all"?"#"+storedReturn:isResearchReader?"#results":"#abstract";
 let allCollapsed=history.state?.portalClosed===true||params.get("closed")==="1";
 function saveReaderState(hash=readerHash(),keepQuery=false){
  try{const u=new URL(location.href);u.hash=keepQuery?"":hash;
@@ -144,7 +224,7 @@ function readingView(scroll=false,override=null,keepQuery=false){
  if(!articleSections.length)return;
  let hash;try{hash=decodeURIComponent((override===null?readerHash():override).slice(1))}catch{hash=""}
  const target=hash?document.getElementById(hash):null;
- if(isResearchReader&&(!hash||(!target&&hash!=="all")))hash="all";
+ if(!hash||(!target&&hash!=="all"))hash="all";
  const full=hash==="all";
  if(!full)returnSection=validSection.test(hash)?"#"+hash:"#"+defaultReaderSection;
  if(readToggle){readToggle.textContent=full?readToggle.dataset.compactLabel:readToggle.dataset.fullLabel;readToggle.href=full?returnSection:"#all";readToggle.classList.toggle("is-full",full)}

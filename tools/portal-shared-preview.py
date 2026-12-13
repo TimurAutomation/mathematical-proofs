@@ -334,8 +334,19 @@ def local_html(body,epoch=None):
         script='<script>setInterval(async()=>{try{const r=await fetch("/__preview/status.json",{cache:"no-store"});const s=await r.json();if(r.ok&&s.epoch!=='+str(epoch)+')location.reload()}catch(_){}},2500)</script>'
         body=replace_once(body,'</body>',script+'</body>')
     return body.encode('utf8')
-def make_server(registry,port):
+def make_server(registry,port,presentation_ref=None):
     registry=Path(registry).resolve()
+    # Optional review-only display revision. Scientific registry, source pins,
+    # base interface, entry tokens and all binary payloads are unchanged.
+    presentation={}
+    presentation_id=None
+    if presentation_ref:
+        presentation_id=git(G,'rev-parse',presentation_ref+'^{commit}')
+        original=state(registry)['base']['commit']
+        require(subprocess.run(['git','-C',str(G),'merge-base','--is-ancestor',original,presentation_id]).returncode==0,'presentation must descend from current base')
+        for n in ('portal.js','reading-design.css'):
+            presentation[n]=subprocess.check_output(['git','-C',str(G),'show',presentation_id+':docs/'+n])
+
     cache_lock=threading.Lock();cached={}
     def snapshot():
         s=state(registry)
@@ -349,9 +360,12 @@ def make_server(registry,port):
         def send_head(self):
             try:
                 s,homes,entries,status=snapshot()
+                if presentation_id:status={**status,'presentation_commit':presentation_id}
                 raw=unquote(urlsplit(self.path).path);name=raw.lstrip('/')
                 if name and not safe_relative(name):self.send_error(404);return None
-                if name=='__preview/status.json':
+                if name in presentation:
+                    data=presentation[name];mime=self.guess_type(name);f=io.BytesIO(data);length=len(data)
+                elif name=='__preview/status.json':
                     data=json.dumps(status,ensure_ascii=False).encode();mime='application/json';f=io.BytesIO(data);length=len(data)
                 elif name=='__preview/README.md' or re.fullmatch(r'__preview/publications/[a-z0-9][a-z0-9-]{0,100}\.json',name):
                     files,records=effective_source(registry,s,entries)
@@ -373,7 +387,10 @@ def make_server(registry,port):
                     elif name in files:
                         p=files[name]
                         if name.endswith('.html'):
-                            data=local_html(bytes_pin(registry,p).decode('utf8'));f=io.BytesIO(data);mime='text/html; charset=utf-8';length=len(data)
+                            html=bytes_pin(registry,p).decode('utf8')
+                            if presentation_id:
+                                html=re.sub(r'((?:src|href)="[^"]*(?:portal\.js|reading-design\.css))(?:\?[^"]*)?"',lambda m:m[1]+'?v='+presentation_id[:12]+'"',html)
+                            data=local_html(html);f=io.BytesIO(data);mime='text/html; charset=utf-8';length=len(data)
                         else:f=open_pin(registry,p);length=p['size'];mime=self.guess_type(name)
                     else:self.send_error(404);return None
                 self.send_response(200);self.send_header('Content-type',mime);self.send_header('Content-Length',str(length));self.send_header('X-Robots-Tag','noindex, nofollow');self.send_header('Cache-Control','no-store');self.end_headers();return f
@@ -384,7 +401,7 @@ def main(argv=None):
     a=argparse.ArgumentParser(description=__doc__);a.add_argument('--registry',type=Path,required=True);sub=a.add_subparsers(dest='cmd',required=True)
     p=sub.add_parser('base');p.add_argument('--native-root',type=Path,required=True);p.add_argument('--expected')
     p=sub.add_parser('register');p.add_argument('--worktree',type=Path,required=True);p.add_argument('--native-root',type=Path);p.add_argument('--reader',type=Path);p.add_argument('--base-root',type=Path);p.add_argument('--expected')
-    p=sub.add_parser('serve');p.add_argument('--port',type=int,default=8780)
+    p=sub.add_parser('serve');p.add_argument('--port',type=int,default=8780);p.add_argument('--presentation-ref',help='Explicit local-only Git commit for shared reader CSS/JS review')
     sub.add_parser('status')
     x=a.parse_args(argv);r=x.registry.resolve()
     require(not r.is_relative_to(G),'local registry must be outside portal source checkout')
@@ -394,7 +411,7 @@ def main(argv=None):
     elif x.cmd=='register':s=register(r,x.worktree,reader=x.reader,native_root=x.native_root,base_root=x.base_root,expected=x.expected)
     elif x.cmd=='serve':
         require(1024<=x.port<=65535,'invalid local preview port')
-        server=make_server(r,x.port);print('Shared local review http://127.0.0.1:'+str(x.port)+'/',flush=True)
+        server=make_server(r,x.port,x.presentation_ref);print('Shared local review http://127.0.0.1:'+str(x.port)+'/',flush=True)
         try:server.serve_forever()
         finally:server.server_close()
         return
