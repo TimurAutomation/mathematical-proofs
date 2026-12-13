@@ -55,6 +55,9 @@ def refs(raw,expected_count=None):
    t=t.replace(a,b)
   t=t.replace(r'\H{o}','ő').replace(r'\H{O}','Ő')
   t=t.replace(r'\le\ell','≤ℓ')
+  # Render TeX acute-accented Latin letters without altering source citations.
+  import unicodedata
+  t=re.sub(r"\\'(?:\{([A-Za-z])\}|([A-Za-z]))",lambda m:unicodedata.normalize('NFC',(m[1] or m[2])+'\u0301'),t)
   t=re.sub(r'\s+',' ',t).replace('--','–').strip()
   t=re.sub(r'\s+([,.;])',r'\1',t)
   t=re.sub(r'\.{2,}$','.',t)
