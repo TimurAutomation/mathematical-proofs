@@ -169,6 +169,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(D)))
 threading.Thread(target=server.serve_forever,daemon=True).start();base='http://127.0.0.1:'+str(server.server_port)+'/'
 checks=[];journeys=[];pdfs=[]
+def expect_result(page,path,n):
+ u=urllib.parse.urlsplit(page.url)
+ assert u.path.endswith(path),(page.url,path)
+ selected=u.fragment or urllib.parse.parse_qs(u.query).get('reader',[''])[0]
+ assert selected=='result-'+str(n),(page.url,selected,n)
+ assert page.locator('#result-'+str(n)+'[open]').is_visible(),page.url
+ assert page.locator('#result-'+str(n)+' .result-body').is_visible(),page.url
+
 try:
  with sync_playwright() as pw:
   browser=pw.chromium.launch(headless=True,**({'channel':args.browser_channel} if args.browser_channel else {}))
@@ -197,15 +205,15 @@ try:
      page.screenshot(path=str(out/(path.replace('/','-')+'-'+str(width)+'.png')))
    # A concrete end-to-end researcher journey.
    page.goto(base+'myerson/index.html#result-2',wait_until='load')
-   page.locator('a[data-language="ru"]').click();page.wait_for_load_state('load');assert page.url.endswith('/ru/myerson/index.html#result-2'),page.url
-   page.locator('.other-langs summary').click();page.locator('a[data-language="es"]').click();page.wait_for_load_state('load');assert page.url.endswith('/es/myerson/index.html#result-2'),page.url
+   page.locator('a[data-language="ru"]').click();page.wait_for_load_state('load');expect_result(page,'/ru/myerson/index.html',2)
+   page.locator('.other-langs summary').click();page.locator('a[data-language="es"]').click();page.wait_for_load_state('load');expect_result(page,'/es/myerson/index.html',2)
    page.locator('a[data-language="ru"]').click();page.wait_for_load_state('load')
-   a=page.locator('#results a[href*="/evidence/"], #results a[href*="evidence/"]').first
-   a.click();page.wait_for_load_state('load');assert '/evidence/' in page.url and 'lang=ru' in page.url and 'from=result-1' in page.url,page.url
+   a=page.locator('#result-2 a[href*="evidence/"]').first
+   a.click();page.wait_for_load_state('load');assert '/evidence/' in page.url and 'lang=ru' in page.url and 'from=result-2' in page.url,page.url
    assert page.locator('.code-line.highlight').count()>0,page.url
    assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),page.url
    page.screenshot(path=str(out/f'proof-reader-{width}.png'))
-   page.locator('[data-portal-back]').click();page.wait_for_load_state('load');assert page.url.endswith('/ru/myerson/index.html#result-1'),page.url
+   page.locator('[data-portal-back]').click();page.wait_for_load_state('load');expect_result(page,'/ru/myerson/index.html',2)
    citation=page.locator('.article-cite-copy');expected=citation.get_attribute('data-citation')
    citation.click()
    page.wait_for_function('document.querySelector(".article-cite-copy").nextElementSibling.textContent.length>0')
@@ -234,7 +242,7 @@ try:
      proof.first.click();page.wait_for_load_state('load')
      assert '/evidence/' in page.url and 'from=result-'+str(count) in page.url
      page.locator('[data-portal-back]').click();page.wait_for_load_state('load')
-     assert page.url.endswith('/'+slug+'/index.html#result-'+str(count))
+     expect_result(page,'/'+slug+'/index.html',count)
      proof_route='local_evidence_and_return'
     else:
      # Analytic/PDF-only results must point to the exact manuscript and valid page;
@@ -255,11 +263,11 @@ try:
    if 'domination' in m.get('publication_preview',{}) or any(v['tag']=='v4' for v in H['domination']):
     page.goto(base+'ru/domination/index.html#result-4',wait_until='load')
     page.locator('.other-langs summary').click();page.locator('a[data-language="es"]').click();page.wait_for_load_state('load')
-    assert page.url.endswith('/es/domination/index.html#result-4'),page.url
+    expect_result(page,'/es/domination/index.html',4)
     page.locator('#result-4 a[href*="evidence/"]').first.click();page.wait_for_load_state('load')
     assert '/evidence/' in page.url and 'from=result-4' in page.url and page.locator('.code-line.highlight').count()>0,page.url
     page.locator('[data-portal-back]').click();page.wait_for_load_state('load')
-    assert page.url.endswith('/es/domination/index.html#result-4') and not errors
+    expect_result(page,'/es/domination/index.html',4);assert not errors
     journeys.append({'width':width,'work':'domination','language_same_result':True,'proof_local_and_return':True})
    ctx.close()
   # Every original PDF is served from the same local origin and matches release SHA-256.
