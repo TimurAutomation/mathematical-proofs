@@ -101,8 +101,12 @@ for r in I['works']:
   rd=next(a for a in d['readers'] if a['language']==lang);md=local(rd['url']).read_bytes()
   assert sha(md)==rd['sha256'] and len(md)==rd['bytes']
   txt=md.decode('utf8');assert 'not a separate publication or the complete proof manuscript' in txt
-  assert rd['scope']==('original_manuscript_abstract' if lang in r['abstracts'] else 'localized_overview')
-  if lang in r['abstracts']:assert txt.count(r['abstracts'][lang])==1
+  original_abstract=r['abstracts'].get(lang)
+  display_abstract=__import__('importlib').import_module('portal-discovery').reader_editorial_text(original_abstract)
+  assert rd['scope']==(('editorial_summary_of_original_abstract' if display_abstract!=original_abstract else 'original_manuscript_abstract') if original_abstract else 'localized_overview')
+  if original_abstract:
+   assert txt.count(display_abstract)==1
+   if display_abstract!=original_abstract:assert original_abstract not in txt
   assert anchors[rd['url']]['collection']==[{'href':landing,'type':'text/html'}]
   check_local_links(txt)
   orig,src=source(w,rd['source_commit'],rd['source_path']);original=orig.decode('utf-8-sig').replace('\r\n','\n')
