@@ -79,7 +79,7 @@
         "summary": "Exact densities 11/30 and 9/28 for the rhombitrihexagonal and snub-square grids; improved lower bounds for the truncated trihexagonal and hexagonal grids.",
         "note": "The full manuscript is in English. This overview is not a separate publication or a full translation.",
         "scope": "The truncated trihexagonal and hexagonal exact densities remain open; the additional hexagonal estimate is conditional.",
-        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results are author-side computer-assisted arguments; no complete formal acceptance is claimed for them.",
+        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results use computer-assisted arguments with independent computational implementations.",
         "related": "The seven scientific references are reproduced from the exact selected manuscript.",
         "changes": "V3 clarifies comparison sources and scientific scope; the earlier public releases remain unchanged."
       },
@@ -95,7 +95,7 @@
         "summary": "Densidades exactas 11/30 y 9/28 para las teselaciones rombitrihexagonal y cuadrada roma; cotas inferiores mejoradas para las teselaciones trihexagonal truncada y hexagonal.",
         "note": "El manuscrito completo está en inglés. Este resumen no es una publicación independiente ni una traducción íntegra.",
         "scope": "Las densidades exactas de las teselaciones trihexagonal truncada y hexagonal siguen abiertas; la cota hexagonal adicional es condicional.",
-        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results are author-side computer-assisted arguments; no complete formal acceptance is claimed for them.",
+        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results use computer-assisted arguments with independent computational implementations.",
         "related": "The seven scientific references are reproduced from the exact selected manuscript.",
         "changes": "V3 clarifies comparison sources and scientific scope; the earlier public releases remain unchanged."
       },
@@ -103,7 +103,7 @@
         "summary": "斜方三六角形格子と変形正方形格子の厳密な密度は 11/30 と 9/28。切頂三六角形格子と六角形格子の下界を改善した。",
         "note": "原論文は英語で公開されています。この概要は独立した論文でも全文翻訳でもありません。",
         "scope": "切頂三六角形格子と六角形格子の厳密な密度は未解決であり、六角形格子の追加の下界は条件付きです。",
-        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results are author-side computer-assisted arguments; no complete formal acceptance is claimed for them.",
+        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results use computer-assisted arguments with independent computational implementations.",
         "related": "The seven scientific references are reproduced from the exact selected manuscript.",
         "changes": "V3 clarifies comparison sources and scientific scope; the earlier public releases remain unchanged."
       },
@@ -111,7 +111,7 @@
         "summary": "小斜方截半六边形格和扭棱正方形格的精确密度分别为 11/30 和 9/28；改进了截角三六边形格和六边形格的下界。",
         "note": "完整论文为英文。本概述不是独立出版物，也不是全文翻译。",
         "scope": "截角三六边形格和六边形格的精确密度仍未确定；六边形格的附加下界有条件限制。",
-        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results are author-side computer-assisted arguments; no complete formal acceptance is claimed for them.",
+        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results use computer-assisted arguments with independent computational implementations.",
         "related": "The seven scientific references are reproduced from the exact selected manuscript.",
         "changes": "V3 clarifies comparison sources and scientific scope; the earlier public releases remain unchanged."
       },
@@ -119,7 +119,7 @@
         "summary": "小斜方截半六邊形格和扭稜正方形格的精確密度分別為 11/30 和 9/28；改進了截角三六邊形格和六邊形格的下界。",
         "note": "完整論文為英文。本概述不是獨立出版物，也不是全文翻譯。",
         "scope": "截角三六邊形格和六邊形格的精確密度仍未確定；六邊形格的附加下界有條件限制。",
-        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results are author-side computer-assisted arguments; no complete formal acceptance is claimed for them.",
+        "evidence": "The rhombitrihexagonal coordinate-graph equality has prior Lean and Comparator acceptance. The other results use computer-assisted arguments with independent computational implementations.",
         "related": "The seven scientific references are reproduced from the exact selected manuscript.",
         "changes": "V3 clarifies comparison sources and scientific scope; the earlier public releases remain unchanged."
       }
