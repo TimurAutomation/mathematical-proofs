@@ -106,7 +106,7 @@ def overview_svg(site):
         f'<rect width="900" height="{h}" rx="14" fill="#ffffff"/>',
         '<g font-family="Arial, Helvetica, sans-serif" fill="#17283c">',
         '<text x="28" y="38" font-size="26" font-weight="700">Mathematical research</text>',
-        f'<text x="28" y="65" font-size="16" fill="#475569">{len(rows)} versioned research works · preprints and evidence</text>',
+        f'<text x="28" y="65" font-size="16" fill="#475569">{len(rows)} versioned research works · articles and evidence</text>',
         *body,'</g></svg>',''])
 
 def catalogue_table(index,site):
@@ -164,7 +164,9 @@ def validate_site(root,index,history,registered,site,manifest,readme):
     require(replace_table(readme,catalogue_table(index,site))==readme,"root README current table drift")
     require(replace_block(readme,"current-summaries",repository_summaries(site))==readme,"root README summary drift")
     for w in site["works"]:
-        require(w["status"]=="preprint" and w["work"]["abstract"]==w["abstracts"]["en"],"unsupported site work status or abstract")
+        resource=(registered.get(w["id"]) or {}).get("resource_type","publication-preprint")
+        require(resource in ("publication-preprint","publication"),"unsupported native publication type")
+        require(w["status"]==("publication" if resource=="publication" else "preprint") and w["work"]["abstract"]==w["abstracts"]["en"],"unsupported site work status or abstract")
     reference=(Path(root)/"RESEARCH-INDEX.md").read_text(encoding="utf8")
     require(replace_table(reference,reference_table(index,site))==reference,"root reference index drift")
     primary=set()
