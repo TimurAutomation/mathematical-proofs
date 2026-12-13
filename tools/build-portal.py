@@ -224,7 +224,7 @@ def scientific_status(c,lang,cur,*,catalogue=False):
  if re.fullmatch(r'V\d+',version):display=version
  elif not catalogue:display=c['version']
  else:display=''
- pieces=[('<span class="research-version">'+E(display)+'</span>') if display else '','<span class="scientific-kind" data-scientific-status="preprint">'+E(ui['preprint'])+'</span>']
+ pieces=[('<span class="research-version">'+E(display)+'</span>') if display else '','<span class="scientific-kind" data-scientific-status="'+E(scholarly.publication_kind(c))+'">'+E(ui['research_article'])+'</span>']
  return '<div class="research-status" data-status-version="'+E(c['tag'])+'">'+ ' <span aria-hidden="true">·</span> '.join(x for x in pieces if x)+'</div>'
 def language_note(c,lang,cur,*,catalogue=False):
  ui=READ_UI[lang];originals=set(scholarly.SOURCE[c['w']])
@@ -406,7 +406,7 @@ for slug,c in C.items():
    assert p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256']
  c['page_counts']={n:len(PdfReader(D/slug/n).pages) for n in c['pdfs'].values()}
  title=titles[slug]['en'];key='bakhodirkhodzhaev2026'+slug.replace('-','')
- bib='@misc{'+key+',\n  author = {Bakhodirkhodzhaev, Timur},\n  title = {'+title+'},\n  year = {2026},\n  howpublished = {Preprint},\n  note = {Version '+c['version']+'; manuscript dated '+c['first']+('; revised '+c['rev'] if c['rev']!=c['first'] else '')+'},\n'+('  doi = {'+c['registration']['doi']+'},\n' if c.get('registration') else '')+'  url = {'+(c['registration']['doi_url'] if c.get('registration') else c['release'])+'}\n}\n'
+ bib='@misc{'+key+',\n  author = {Bakhodirkhodzhaev, Timur},\n  title = {'+title+'},\n  year = {2026},\n  howpublished = {'+scholarly.publication_kind(c).capitalize()+'},\n  note = {Version '+c['version']+'; manuscript dated '+c['first']+('; revised '+c['rev'] if c['rev']!=c['first'] else '')+'},\n'+('  doi = {'+c['registration']['doi']+'},\n' if c.get('registration') else '')+'  url = {'+(c['registration']['doi_url'] if c.get('registration') else c['release'])+'}\n}\n'
  write(D/slug/'citation.bib',bib);c['bib']=bib
 
 for c in C.values():c['discovery']=discovery.prepare(c,site,author,ORCID,work_langs(c['slug']),reader,titles,L,route,get,write,put,D,inputs)
@@ -602,7 +602,7 @@ def paper(lang,slug,c):
  related=c['related'] if c.get('english_only') else [ [('https://mathoverflow.net/a/499014','Myerson'),('https://doi.org/10.2307/2589146','Leep–Myerson (1999)'),('https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf','Öztürk (2026)')], [('https://oeis.org/A291775','OEIS A291775'),('https://github.com/lefttosolve2/open-math-agents/pull/77207','Left to Solve'),('https://isitsolved.com/journal/2611.00403/the-domination-number-of-the-finite-sierpinski-carpet-graph','IIS:2611.00403')], [('https://arxiv.org/abs/2610.32192v4','Sampaio'),('https://doi.org/10.5281/zenodo.24136377','Tsujimura'),('https://doi.org/10.3233/FI-242186','Salo–Törmä')] ][i]
  if c['w']=='M7' and c.get('m7_reader'):
   related=[(u,r['text']) for r in c['scholarly']['references'] for u in r['urls']]
- out+=section('verification',t['verification'],'<p>'+E(c['evidence_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'evidence',t['evidence'][i]))+'</p>'+listlinks(cur,docs)+('<h3>'+E(extra['related'])+'</h3><p>'+E(c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i]))+'</p><p class="resource-links">'+' · '.join(link(cur,u,l) for u,l in related)+'</p>' if related or (c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i])) else '')+'<p>'+E(c['ai_text'] if c.get('english_only') else extra['ai'][i])+'</p><p class="source-note">'+E(t['scope'])+'</p>')
+ out+=section('verification',t['verification'],'<p>'+E(c['evidence_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'evidence',t['evidence'][i]))+'</p>'+listlinks(cur,docs)+('<h3>'+E(extra['related'])+'</h3><p>'+E(c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i]))+'</p><p class="resource-links">'+' · '.join(link(cur,u,l) for u,l in related)+'</p>' if related or (c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i])) else '')+'<p>'+E(c['ai_text'] if c.get('english_only') else extra['ai'][i])+'</p>')
  files=file_items(c,lang,cur);downloads=[]
  for a in c['assets']:
   if a['name'].endswith('.pdf'):continue

@@ -196,12 +196,12 @@ def metadata(c,record,site,orcid,D,write):
  for u in (m['metadata_url'],m['statements_url'],landing+'citation.bib'):linkset.append({'anchor':u,'describes':[{'href':landing,'type':'text/html'}]})
  write(D/c['slug']/'linkset.json',js({'linkset':linkset}))
 def llms(D,records,site,write):
- lines=['# Timur Automation','','> Mathematical preprints, source manuscripts, exact statement readers and verification evidence. Localized readers are not separate publications.','','## Research papers']
+ lines=['# Timur Automation','','> Mathematical research publications, source manuscripts, exact statement readers and verification evidence. Localized readers are not separate publications.','','## Research papers']
  full=['# Timur Automation — English research statement readers','','> Source-backed abstracts and statements, not complete proof manuscripts. The exact full TeX and PDF links are included.']
  for r in records:
   d=r['discovery'];w=r['work'];reader=d['readers'][0]
   assert reader['language']=='en'
   lines+=['- ['+w['name']+']('+reader['url']+'): '+r['version']+'; original abstract and statement reader. Full proof materials are linked within.','  - [Canonical article]('+w['url']+')'+((' · [Version DOI]('+r['doi']['url']+')') if r.get('doi') else ''),'  - [Metadata]('+d['metadata_url']+')','  - [Statements]('+d['statements_url']+')','  - [Linkset]('+d['linkset_url']+')']
   full+=['','---','',(D/reader['url'].removeprefix(site)).read_text(encoding='utf8').rstrip()]
- lines+=['','## Machine-readable resources','- [Research index]('+site+'research-index.json): current works, current asset hashes and exact version provenance.','- [Combined English statement readers]('+site+'llms-full.txt): abstracts, statements, references and full proof links.','- [Atom feed]('+site+'atom.xml): research updates.','- [Sitemap]('+site+'sitemap.xml): localized reader URLs.','','Registered version DOIs in the index identify the corresponding public preprints; Works without a confirmed registration are cited by their exact GitHub release. Inclusion here does not establish independent peer review.']
+ lines+=['','## Machine-readable resources','- [Research index]('+site+'research-index.json): current works, current asset hashes and exact version provenance.','- [Combined English statement readers]('+site+'llms-full.txt): abstracts, statements, references and full proof links.','- [Atom feed]('+site+'atom.xml): research updates.','- [Sitemap]('+site+'sitemap.xml): localized reader URLs.','','Registered version DOIs in the index identify the corresponding public research publications; works without a confirmed registration are cited by their exact GitHub release.']
  write(D/'llms.txt','\n'.join(lines)+'\n');write(D/'llms-full.txt','\n'.join(full)+'\n')
