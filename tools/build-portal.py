@@ -308,22 +308,38 @@ def resolve(c,ref,name,cur,url,lang):
    link_notes.append((cur,path,'historical pdf'));return c['url']+'/blob/'+ref+'/'+path+('#'+u.fragment if u.fragment else '')
   return relative(cur,dst)+('#'+u.fragment if u.fragment else '')
  tree=trees[(c['w'],ref)]
+ if path not in tree and not path.endswith('/') and any(x.startswith(path+'/') for x in tree):
+  return c['url']+'/tree/'+ref+'/'+path+('#'+u.fragment if u.fragment else '')
  if path in tree or (path.endswith('/') and any(x.startswith(path) for x in tree)):
   dst=evidence(c,ref,path);return relative(cur,dst)+('#'+u.fragment if u.fragment else '')
  # A stale link in source cannot silently become a broken local route.
  link_notes.append((cur,path,'unmapped original source link'));return c['url']+'/blob/'+ref+'/'+path+('#'+u.fragment if u.fragment else '')
 def render(s,c,ref,name,cur,lang,statement=False):
- tokens=md.parse(protect(s));n=0
+ s=re.sub(r'(?<!\$)\[([A-Za-z0-9_]+[<>]=?[A-Za-z0-9_]+)\]\(([A-Za-z0-9_+\-]+)\)_\+',lambda m:'$['+m[1]+']('+m[2]+')_+$',s)
+ # Preserve only explicit standalone inert anchors; arbitrary source HTML
+ # remains disabled in Markdown. Never allow tags, attributes or scripts.
+ anchors={}
+ def anchor(m):
+  name=m[1];assert name not in anchors.values(),(slug if 'slug' in locals() else name,'duplicate explicit anchor')
+  key='PORTALSAFEANCHOR'+str(len(anchors)).zfill(6)+'TOKEN';assert key not in s
+  anchors[key]=name;return '\n\n'+key+'\n\n'
+ s=re.sub(r'(?m)^<a id="([A-Za-z0-9][A-Za-z0-9_.:-]*)"></a>[ \t]*$',anchor,s)
+ tokens=md.parse(protect(s));n=0;heading_ids=set(anchors.values())
  def walk(ts):
   nonlocal n
   for i,t in enumerate(ts):
    if t.type=='link_open':t.attrSet('href',resolve(c,ref,name,cur,t.attrGet('href'),lang))
    elif t.type=='heading_open':
     if statement and t.tag=='h3':n+=1;t.attrSet('id','result-'+str(n))
-    elif i+1<len(ts):t.attrSet('id',re.sub(r'[^\w\- ]','',ts[i+1].content.lower()).replace(' ','-'))
+    elif i+1<len(ts):
+     base=re.sub(r'[^\w\- ]','',ts[i+1].content.lower()).replace(' ','-');heading_id=base;k=2
+     while heading_id in heading_ids:heading_id=base+'-'+str(k);k+=1
+     heading_ids.add(heading_id);t.attrSet('id',heading_id)
    if t.children:walk(t.children)
  walk(tokens)
  result=md.renderer.render(tokens,md.options,{})
+ for key,name in anchors.items():
+  marker='<p>'+key+'</p>';assert result.count(marker)==1,(name,'inert source anchor lost');result=result.replace(marker,'<a id="'+E(name)+'"></a>')
  return result.replace('<table>','<div class="table-scroll" tabindex="0"><table>').replace('</table>','</table></div>'),n
 titles={};reader={}
 for slug,c in C.items():
@@ -335,11 +351,21 @@ for slug,c in C.items():
  for lang in work_langs(slug):
   if c['w']=='M7':titles[slug][lang]=exact_title[1] if c.get('m7_reader') else L[lang]['m7title'];continue
   name=c['reader'].format(lang);s=text(c,c['ref'],name)
+  if c.get('tex_reader'):
+   assert c.get('english_only') and lang=='en' and name==c['manuscript_source']
+   s=importlib.import_module('portal-tex-reader').project(s,get(c,c['ref'],c['tex_reader']['pdf']),c)
   if c.get('english_only'):s=s.replace('\r\n','\n')
   assert s.startswith('# ');titles[slug][lang]=s.splitlines()[0][2:].strip()
   headings=list(re.finditer(r'^## (.+)$',s,re.M));assert (len(headings)>=2 if c.get('english_only') else len(headings)==2),(slug,lang)
-  if c.get('english_only'):assert [m[1].strip() for m in headings[:2]] in (['Abstract','Main results'],['Abstract','Statements and scope'])
-  abstract=s[headings[0].end():headings[1].start()].strip()
+  result_index=1
+  if c.get('english_only'):
+   assert headings[0][1].strip()=='Abstract'
+   if c.get('reader_section'):
+    matches=[i for i,m in enumerate(headings) if m[1].strip()==c['reader_section']]
+    assert len(matches)==1 and matches[0]>0,(slug,'ambiguous scientific reader section')
+    result_index=matches[0]
+   else:assert headings[1][1].strip() in ('Main results','Statements and scope')
+  abstract=s[headings[0].end():headings[result_index].start()].strip()
   # Only duplicate navigation lines; scientific definitions and paragraphs retained.
   abstract='\n'.join(x for x in abstract.splitlines() if not (x.lstrip().startswith(('[','- [')) and (re.search(r'README\.[^.]+\.md',x) or '.pdf)' in x or 'FORMAL-STATEMENT-INDEX' in x or '/releases/tag/' in x or 'PUBLIC-CITATION-INDEX.md)' in x)))
   if c['w']=='M10':
@@ -349,7 +375,7 @@ for slug,c in C.items():
    for old,new in mapping:assert old in abstract,(slug,lang,old)
    lookup=dict(mapping)
    abstract=re.sub('|'.join(re.escape(old) for old,new in mapping),lambda m:lookup[m[0]],abstract)
-  reader[(slug,lang)]=(name,'' if c.get('english_only') else abstract,s[headings[1].end():headings[2].start() if c.get('english_only') and len(headings)>2 else len(s)].strip())
+  reader[(slug,lang)]=(name,'' if c.get('english_only') else abstract,s[headings[result_index].end():headings[result_index+1].start() if c.get('english_only') and len(headings)>result_index+1 else len(s)].strip())
 for slug,c in C.items():
  c['scholarly']=scholarly.load(c,text)
  if c.get('registration'):assert c['registration']['title']==titles[slug]['en'],(slug,'registered title mismatch')
@@ -671,6 +697,18 @@ for lang in langs:
 for c in C.values():
  for historic_ref,names in c.get('historical_sources',{}).items():
   for name in names:evidence(c,historic_ref,name)
+# Stable former topic routes: keep the original address as a navigation-only
+# page; all scientific statements and canonical metadata belong to the target.
+topic_alias_paths=[]
+for slug,c in C.items():
+ targets={r['path'].split('/')[1]:r for r in TOPIC_PAGES if r['work']==slug}
+ for old,new in c.get('topic_aliases',{}).items():
+  assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',old) and old not in targets and new in targets,(slug,old,new)
+  cur=slug+'/'+old+'/index.html';target=targets[new];assert cur not in generated
+  head=header(cur,'en',target['title'],slug,locales=False)
+  head=head.replace('</head>','<link rel="canonical" href="'+E(target['url'])+'"></head>',1)
+  generated[cur]=head+'<article class="manuscript"><div class="breadcrumb">'+link(cur,route('en',slug),titles[slug]['en'])+'</div><h1>'+E(target['title'])+'</h1><p>This former topic is now part of the current research question.</p><p>'+link(cur,target['path'],'Read the current result and proof')+'</p></article>'+footer('en')
+  topic_alias_paths.append(cur)
 write(D/'topics.json',json.dumps({'schema':'timur-automation/topic-index/v1','topics':TOPIC_PAGES},ensure_ascii=False,indent=2)+'\n')
 done=set()
 while True:
@@ -767,7 +805,7 @@ ET.indent(urlset,space='  ')
 put(D/'sitemap.xml',ET.tostring(urlset,encoding='utf-8',xml_declaration=True)+b'\n')
 write(D/'404.html',(G/'tools/portal-404.html').read_text(encoding='utf8'))
 scholarly.artifacts(D,C,H,titles,site,author,ORCID,langs,route,write,put)
-write(G/'portal-build-manifest.json',json.dumps({'schema':'academic-portal/1','sources':inputs,'reader_pages':reader_stats,'topic_pages':TOPIC_PAGES,'generated_pages':sorted(generated),'math_count':len(math),'formula_render_errors':0,'pdf_pages':pdf_counts,'pdf_references':pdf_refs,'pdf_page_anchors':pdf_fragments,'unmapped_source_links':link_notes,'renderer':{'markdown_it':'4.0.0','katex':'0.16.22'},'discovery':{'sitemap_urls':len(urlset),'error_page':'404.html','indexing':indexing},'publication':'local_candidate'},ensure_ascii=False,indent=2)+'\n')
+write(G/'portal-build-manifest.json',json.dumps({'schema':'academic-portal/1','sources':inputs,'reader_pages':reader_stats,'topic_pages':TOPIC_PAGES,'topic_alias_paths':sorted(topic_alias_paths),'generated_pages':sorted(generated),'math_count':len(math),'formula_render_errors':0,'pdf_pages':pdf_counts,'pdf_references':pdf_refs,'pdf_page_anchors':pdf_fragments,'unmapped_source_links':link_notes,'renderer':{'markdown_it':'4.0.0','katex':'0.16.22'},'discovery':{'sitemap_urls':len(urlset),'error_page':'404.html','indexing':indexing},'publication':'local_candidate'},ensure_ascii=False,indent=2)+'\n')
 # The root README table is a projection of the same version identity, not a
 # fourth manually maintained catalogue. Validate the real generated consumer.
 site_index=rd(D/'research-index.json')
