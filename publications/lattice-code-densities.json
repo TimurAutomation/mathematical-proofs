@@ -104,7 +104,7 @@
       ]
     ],
     "topic_definitions": "Density bounds are lower limits on growing square boxes; periodic constructions have genuine limiting densities. The square lattice uses Manhattan adjacency, the king lattice Chebyshev adjacency, and the triangular lattice the offsets $(1,0),(0,1),(1,-1)$ and their negatives.",
-    "doi": null,
+    "doi": "10.5281/zenodo.25118664",
     "historical_sources": {
       "5daf229f08631911c0c9b873e56f3e63e2aec0d5": [
         "Article.en.pdf"
@@ -115,20 +115,20 @@
     "id": "lattice-code-densities",
     "repository": "https://github.com/TimurAutomation/lattice-code-densities",
     "release": "v1.0.1",
-    "doi": null,
+    "doi": "10.5281/zenodo.25118664",
     "landing_url": "https://timurautomation.github.io/mathematical-proofs/lattice-code-densities/",
     "current_publication": {
       "version": "1.0.1",
       "release_tag": "v1.0.1",
       "release_url": "https://github.com/TimurAutomation/lattice-code-densities/releases/tag/v1.0.1",
       "source_commit": "d4eb668ec2958a5bc5a849a07016c975e3e225a2",
-      "doi": null,
-      "doi_status": "not_established",
+      "doi": "10.5281/zenodo.25118664",
+      "doi_status": "registered_findable",
       "release_status": "stable",
       "first_manuscript_date": "2026-12-12",
       "first_public_article_date": "2026-12-12",
       "revision_date": "2026-12-13",
-      "publication_status": "github_public",
+      "publication_status": "github_and_zenodo_public",
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/lattice-code-densities/",
       "peer_review_status": "independent_peer_review_not_established",
       "assets": [
@@ -153,9 +153,12 @@
       ],
       "landing_status": "local_candidate_not_deployed",
       "release_published_at": "2026-12-13T10:31:46Z",
-      "archive_status": "github_public",
+      "archive_status": "public",
       "source_archive_name": "Proof-materials.zip",
-      "source_archive_sha256": "01084936ca346b0630f8f7a4f98f168c89a96bfe64af5f563af754d92d0f8ffe"
+      "source_archive_sha256": "01084936ca346b0630f8f7a4f98f168c89a96bfe64af5f563af754d92d0f8ffe",
+      "concept_doi": "10.5281/zenodo.25118663",
+      "doi_registered_utc": "2026-12-13T10:44:31.000Z",
+      "doi_url": "https://doi.org/10.5281/zenodo.25118664"
     },
     "previous_publications": [
       {
@@ -255,7 +258,38 @@
       ]
     }
   ],
-  "registration": null,
+  "registration": {
+    "doi": "10.5281/zenodo.25118664",
+    "concept_doi": "10.5281/zenodo.25118663",
+    "state": "findable",
+    "registered_utc": "2026-12-13T10:44:31.000Z",
+    "version": "1.0.1",
+    "title": "Optimal densities and bounds for identifying, locating, and fault-tolerant codes on lattices",
+    "release_url": "https://github.com/TimurAutomation/lattice-code-densities/releases/tag/v1.0.1",
+    "doi_url": "https://doi.org/10.5281/zenodo.25118664",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25118664",
+    "archive_api": "https://zenodo.org/api/records/25118664",
+    "assets": [
+      {
+        "name": "Article.en-source.zip",
+        "size": 48362,
+        "sha256": "fcb1db7514e2ef17b0c3ee42ccab5858bbbcf0a22b941e16196b90bee2230f79",
+        "zenodo_checksum": "md5:2d5e6b445abdf08e331d831bf36adc4a"
+      },
+      {
+        "name": "Article.en.pdf",
+        "size": 140356,
+        "sha256": "fac20879315e2847672d0420b19e29bfd214cbda2fa59db3010782ce8290b509",
+        "zenodo_checksum": "md5:1500a512dffa7ceb3f55cebf6bb35d53"
+      },
+      {
+        "name": "Proof-materials.zip",
+        "size": 130454920,
+        "sha256": "01084936ca346b0630f8f7a4f98f168c89a96bfe64af5f563af754d92d0f8ffe",
+        "zenodo_checksum": "md5:a6890ca38c9a15ab6f6d2b47f7160d1c"
+      }
+    ]
+  },
   "status": {
     "tag": "v1.0.1",
     "version": "1.0.1",
