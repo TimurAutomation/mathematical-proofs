@@ -195,7 +195,11 @@
         "landing_status": "local_candidate_not_deployed",
         "release_published_at": "2026-12-12T17:22:51Z"
       }
-    ]
+    ],
+    "historical_catalogue_record": {
+      "initial_release": false,
+      "release_scope": "Editorial successor of immutable GitHub v1.0.0; current v1.0.1 published."
+    }
   },
   "history": [
     {
