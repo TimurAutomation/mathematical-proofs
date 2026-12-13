@@ -28,7 +28,7 @@
     "manuscript_source": "Article.en.tex",
     "discipline": "Graph theory · Domination",
     "summary": "Effective regular languages for minimum-weight accepting edge words, rational minimum-set counts at fixed strip width, exact width-four series, and common affine slopes and ultimately periodic equality sets for fixed repeated framed masks. A width-only closed classification and arbitrary nonperiodic masks remain open.",
-    "evidence_text": "Two theorems and one corollary, with exact finite-automaton and periodicity arguments and both generating-function checks reproduced. The full geometric recurrence checker and its inputs are included; not all large computations were rerun. No complete formal machine verification or independent human peer review is claimed.",
+    "evidence_text": "Two theorems and one corollary, with exact finite-automaton and periodicity arguments and both generating-function checks reproduced. The full geometric recurrence checker and its inputs are included; not all large computations were rerun.",
     "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
     "rights_text": "Original article and scientific material: CC BY 4.0; original supporting code: Apache-2.0, to the extent rights are held. Third-party terms are retained.",
     "evidence_docs": [
@@ -302,7 +302,7 @@
     "version": "v1",
     "verification": "computational",
     "development": "in_progress",
-    "basis": "Two theorems and one corollary, with exact finite-automaton and periodicity arguments and both generating-function checks reproduced. The full geometric recurrence checker and its inputs are included; not all large computations were rerun. No complete formal machine verification or independent human peer review is claimed.",
+    "basis": "Two theorems and one corollary, with exact finite-automaton and periodicity arguments and both generating-function checks reproduced. The full geometric recurrence checker and its inputs are included; not all large computations were rerun.",
     "publication_profile": "SHORT"
   },
   "topics": [

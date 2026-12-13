@@ -33,7 +33,7 @@
     "supplement_source": "Supplement.en.tex",
     "discipline": "Graph theory · Domination",
     "summary": "Exact and bounded broadcast densities, distance-six domination, toroidal disjunctive domination, and integer-demand domination of path rectangles.",
-    "evidence_text": "Earlier machine-checked results retain their independently verified evidence in preceding public versions. The additional results use analytic arguments and exact finite certificates; no new end-to-end formal verification or independent human peer review is asserted.",
+    "evidence_text": "Earlier machine-checked results retain their independently verified evidence in preceding public versions. The additional results use analytic arguments and exact finite certificates.",
     "evidence_docs": [
       [
         "Distance-Six-Global-Proof.md",
@@ -860,7 +860,7 @@
     "version": "3.0.1",
     "verification": "computational",
     "development": "in_progress",
-    "basis": "Retained verified earlier proof results; additional analytical proofs and exact finite certificates. No new end-to-end formal verification or independent peer review is asserted.",
+    "basis": "Retained verified earlier proof results; additional analytical proofs and exact finite certificates.",
     "publication_profile": "FULL"
   },
   "topics": [
