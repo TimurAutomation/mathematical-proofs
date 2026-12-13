@@ -80,7 +80,12 @@
       ]
     ],
     "doi": "10.5281/zenodo.25166098",
-    "topic_definitions": "The brick-wall strip $H_k$ has vertices $(x,y)\\in\\mathbb Z\\times\\{0,\\ldots,k-1\\}$, horizontal edges to $(x\\pm1,y)$ and a vertical edge to $(x,y+(-1)^{x+y})$ when that vertex lies in the strip. A locating-dominating set has nonempty, pairwise distinct open-neighborhood signatures for all unselected vertices. Its density is the graph-ball $\\limsup$ of the selected fraction. The minimum over all such sets is $\\rho_k$."
+    "topic_definitions": "The brick-wall strip $H_k$ has vertices $(x,y)\\in\\mathbb Z\\times\\{0,\\ldots,k-1\\}$, horizontal edges to $(x\\pm1,y)$ and a vertical edge to $(x,y+(-1)^{x+y})$ when that vertex lies in the strip. A locating-dominating set has nonempty, pairwise distinct open-neighborhood signatures for all unselected vertices. Its density is the graph-ball $\\limsup$ of the selected fraction. The minimum over all such sets is $\\rho_k$.",
+    "historical_sources": {
+      "23a6933225ae8a10f4beb2192cb9a125931dd618": [
+        "Article.en.pdf"
+      ]
+    }
   },
   "catalogue": {
     "id": "hexagonal-strip-locating-domination",
