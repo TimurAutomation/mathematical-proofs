@@ -184,6 +184,14 @@ try:
     assert not data['overflow'] and not data['missingFonts'] and data['h1']==1,(path,width,data)
     assert data['math']==pages[path].katex,(path,width,data)
     assert not errors,(path,errors)
+    if page.locator('article.manuscript.reader-article-v2').count():
+     sidebar=page.evaluate((G/'tools/portal-sidebar-qa.js').read_text(encoding='utf8'))
+     assert not sidebar['errors'],(path,width,sidebar['errors'])
+     source_html=(D/path).read_text(encoding='utf8')
+     topic_markup=re.search(r'<details class="catalogue-topics".*?</details>',source_html,re.S)
+     expected=[urllib.parse.urljoin(base+path,re.search(r'href="([^"]+)"',a)[1]) for a in re.findall(r'<a[^>]*class="topic-link"[^>]*>',topic_markup[0])] if topic_markup else []
+     assert [x['href'] for x in sidebar['topics']]==expected,(path,width,'topic identity/order')
+     data['sidebar_checked']=True
     checks.append({'page':path,'width':width,**data})
     if path in ('index.html','ru/index.html','ru/myerson/index.html','es/domination/index.html','ja/identifying-codes/index.html','zh-Hant/myerson/index.html'):
      page.screenshot(path=str(out/(path.replace('/','-')+'-'+str(width)+'.png')))
@@ -198,18 +206,14 @@ try:
    assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),page.url
    page.screenshot(path=str(out/f'proof-reader-{width}.png'))
    page.locator('[data-portal-back]').click();page.wait_for_load_state('load');assert page.url.endswith('/ru/myerson/index.html#result-1'),page.url
-   page.locator('.article-nav a[href="#citation"]').click()
-   page.locator('.copy-bib').click()
-   page.wait_for_function('document.querySelector(".copy-status").textContent.length>0')
-   assert page.evaluate('navigator.clipboard.readText()').replace('\r\n','\n')==page.locator('#bibtex').text_content(), 'clipboard content mismatch beyond Windows line endings'
-   with page.expect_download() as info:page.locator('.citation-actions a[download]').click()
-   assert Path(info.value.path()).read_bytes()==(D/'myerson/citation.bib').read_bytes()
-   page.locator('.article-nav a[href="#history"]').click()
-   page.locator('#history details').nth(1).locator('summary').click()
-   assert page.locator('#history details').nth(1).locator('a[href$=".pdf"]').first.is_visible()
-   page.screenshot(path=str(out/f'history-{width}.png'))
+   citation=page.locator('.article-cite-copy');expected=citation.get_attribute('data-citation')
+   citation.click()
+   page.wait_for_function('document.querySelector(".article-cite-copy").nextElementSibling.textContent.length>0')
+   assert page.evaluate('navigator.clipboard.readText()').replace('\r\n','\n')==expected
+   assert page.locator('.article-nav a[href="#history"],.manuscript #history').count()==0
+   page.screenshot(path=str(out/f'current-reader-{width}.png'))
    assert not errors,errors
-   journeys.append({'width':width,'language_same_result':True,'proof_local_and_return':True,'bibtex_exact_clipboard':True,'bibtex_exact_download':True,'history_local_pdf':True})
+   journeys.append({'width':width,'language_same_result':True,'proof_local_and_return':True,'citation_exact_clipboard':True,'history_ui_absent':True})
    print('BROWSER',width,str(len(main))+' pages and researcher journey passed',flush=True)
    # English-only releases remain reachable from localized catalogues without
    # manufacturing a translated scholarly identity. Test the actual new route.
@@ -242,11 +246,12 @@ try:
      response=ctx.request.get(u);raw=response.body()
      assert response.ok and hashlib.sha256(raw).hexdigest()==expected['sha256'] and 1<=int(v.fragment.split('=')[1])<=m['pdf_pages'][rel]
      proof_route='exact_manuscript_page'
-    page.locator('.article-nav a[href="#citation"]').click();page.locator('.copy-bib').click()
-    page.wait_for_function('document.querySelector(".copy-status").textContent.length>0')
-    assert page.evaluate('navigator.clipboard.readText()').replace('\r\n','\n')==page.locator('#bibtex').text_content()
+    citation=page.locator('.article-cite-copy');expected=citation.get_attribute('data-citation')
+    citation.click()
+    page.wait_for_function('document.querySelector(".article-cite-copy").nextElementSibling.textContent.length>0')
+    assert page.evaluate('navigator.clipboard.readText()').replace('\r\n','\n')==expected
     assert not errors,errors
-    journeys.append({'width':width,'english_only_work':slug,'catalogue_fallback':True,'proof_route':proof_route,'bibtex_exact_clipboard':True})
+    journeys.append({'width':width,'english_only_work':slug,'catalogue_fallback':True,'proof_route':proof_route,'citation_exact_clipboard':True})
    if 'domination' in m.get('publication_preview',{}) or any(v['tag']=='v4' for v in H['domination']):
     page.goto(base+'ru/domination/index.html#result-4',wait_until='load')
     page.locator('.other-langs summary').click();page.locator('a[data-language="es"]').click();page.wait_for_load_state('load')
