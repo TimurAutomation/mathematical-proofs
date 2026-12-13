@@ -592,20 +592,20 @@ def paper(lang,slug,c):
   name,abstract,statements=reader[(slug,lang)]
   abstract=scholarly.remaining_reader_context(abstract,c['scholarly']['abstracts'].get(lang))
   if c.get('reader_format')=='theorem-markdown' and lang!='en':abstract=discovery.m7_copy(c,lang,'summary',t['m7'])+'\n\n'+discovery.m7_copy(c,lang,'note',t['m7note'])+'\n\n'+discovery.reader_language_note(lang)
-  ab,_=render(abstract,c,c['ref'],name,cur,lang);res,n=render(statements,c,c['ref'],name,cur,lang,True)
+  ab,_=render(discovery.reader_editorial_text(abstract),c,c['ref'],name,cur,lang);res,n=render(statements,c,c['ref'],name,cur,lang,True)
   assert n==c.get('statement_count',12 if c['w']=='M10' else 11)
  if not discovery.legacy_density(c):res=compact_results(res,n,lang)
- original=c['scholarly']['abstracts'].get(lang)
+ original=c['scholarly']['abstracts'].get(lang);display_abstract=discovery.reader_editorial_text(original)
  if original:
-  original_html,_=render(original,c,c['ref'],scholarly.SOURCE[c['w']][lang],cur,lang)
+  original_html,_=render(display_abstract,c,c['ref'],scholarly.SOURCE[c['w']][lang],cur,lang)
   ab='<div class="manuscript-abstract">'+original_html+'</div>'+('<details class="reader-guide"><summary>'+E(scholarly.LABELS[lang][1])+'</summary>'+ab+'</details>' if ab.strip() else '')
- out+=section('abstract',t['abstract'] if original else scholarly.LABELS[lang][6],ab)+section('results',t['results'],res)
+ out+=section('abstract',t['abstract'] if original and display_abstract==original else scholarly.LABELS[lang][6],ab)+section('results',t['results'],res)
  reader_stats.append({'page':cur,'statements':n,'source':name})
  docs=[(evidence(c,c['ref'],name),label) for name,label in c['evidence_docs']] if c.get('english_only') else [(evidence(c,c['ref'],name),t['proofs'][k]) for name,k in c['docs']]
  related=c['related'] if c.get('english_only') else [ [('https://mathoverflow.net/a/499014','Myerson'),('https://doi.org/10.2307/2589146','Leep–Myerson (1999)'),('https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf','Öztürk (2026)')], [('https://oeis.org/A291775','OEIS A291775'),('https://github.com/lefttosolve2/open-math-agents/pull/77207','Left to Solve'),('https://isitsolved.com/journal/2611.00403/the-domination-number-of-the-finite-sierpinski-carpet-graph','IIS:2611.00403')], [('https://arxiv.org/abs/2610.32192v4','Sampaio'),('https://doi.org/10.5281/zenodo.24136377','Tsujimura'),('https://doi.org/10.3233/FI-242186','Salo–Törmä')] ][i]
  if c['w']=='M7' and c.get('m7_reader'):
   related=[(u,r['text']) for r in c['scholarly']['references'] for u in r['urls']]
- out+=section('verification',t['verification'],'<p>'+E(c['evidence_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'evidence',t['evidence'][i]))+'</p>'+listlinks(cur,docs)+('<h3>'+E(extra['related'])+'</h3><p>'+E(c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i]))+'</p><p class="resource-links">'+' · '.join(link(cur,u,l) for u,l in related)+'</p>' if related or (c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i])) else '')+'<p>'+E(c['ai_text'] if c.get('english_only') else extra['ai'][i])+'</p>')
+ out+=section('verification',t['verification'],'<p>'+E(discovery.reader_editorial_text(c['evidence_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'evidence',t['evidence'][i])))+'</p>'+listlinks(cur,docs)+('<h3>'+E(extra['related'])+'</h3><p>'+E(c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i]))+'</p><p class="resource-links">'+' · '.join(link(cur,u,l) for u,l in related)+'</p>' if related or (c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i])) else '')+'<p>'+E(c['ai_text'] if c.get('english_only') else extra['ai'][i])+'</p>')
  files=file_items(c,lang,cur);downloads=[]
  for a in c['assets']:
   if a['name'].endswith('.pdf'):continue
