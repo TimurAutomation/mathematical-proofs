@@ -28,7 +28,7 @@
     "manuscript_source": "Article.en.tex",
     "discipline": "Combinatorics · Matrix representations",
     "summary": "Exact support distributions, diameter bounds, coefficient-group inclusion, and finite abelian saturation. Six unrestricted odd-order cases over the four-element field, the general five-element optimum, and the integer height problem remain open.",
-    "evidence_text": "Analytic proofs and exhaustive computations over the stated finite domains. Supplementary certificates and reproduction instructions accompany the manuscript. No complete formal machine verification or independent human peer review is claimed.",
+    "evidence_text": "Analytic proofs and exhaustive computations over the stated finite domains. Supplementary certificates and reproduction instructions accompany the manuscript.",
     "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
     "rights_text": "Original manuscript and research materials: CC BY 4.0. Third-party rights are retained.",
     "evidence_docs": [
@@ -200,7 +200,7 @@
     "version": "1",
     "verification": "computational",
     "development": "in_progress",
-    "basis": "Analytic proofs and exhaustive computations over the stated finite domains. Supplementary certificates and reproduction instructions accompany the manuscript. No complete formal machine verification or independent human peer review is claimed.",
+    "basis": "Analytic proofs and exhaustive computations over the stated finite domains. Supplementary certificates and reproduction instructions accompany the manuscript.",
     "publication_profile": "FULL"
   },
   "topics": [
