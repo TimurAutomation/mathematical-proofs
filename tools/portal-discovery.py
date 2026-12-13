@@ -4,6 +4,16 @@ from html import escape
 from pathlib import PurePosixPath
 from urllib.parse import urlsplit,unquote,quote
 CC='https://creativecommons.org/licenses/by/4.0/'
+def legacy_density(c):
+ return c['w']=='M7' and c.get('reader_format','density-table')=='density-table'
+def theorem_reader(c):
+ return bool(c.get('english_only') or c.get('reader_format')=='theorem-markdown')
+def article_pdf(c,lang='en'):
+ names=list(c['pdfs'].values());localized='Article.'+lang+'.pdf'
+ if localized in names:return localized
+ for name in ('Article.en.pdf','paper.pdf'):
+  if name in names:return name
+ raise ValueError('Missing canonical article PDF: '+str(names))
 def density_rows(raw):
  """Exact, ordered mathematical rows from a pinned README; validate rather than guess."""
  from fractions import Fraction
@@ -57,9 +67,26 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def js(v):return json.dumps(v,ensure_ascii=False,indent=2)+'\n'
 def reader_name(lang):return 'article.md' if lang=='en' else 'reader.'+lang+'.md'
 def full_source_names(c):
- rows=[('en','article',c['manuscript_source'])] if c.get('english_only') else [('en','article','paper.tex')] if c['w']=='M7' else [('en','article','article.tex'),('ru','article','translations/article.ru.tex'),('en','supplement','supplement.tex'),('ru','supplement','translations/supplement.ru.tex')] if c['w']=='M10' else [('en','article','publication/unified/article.tex'),('ru','article','publication/ru/article.ru.tex')]
+ rows=[('en','article',c['manuscript_source'])] if theorem_reader(c) else [('en','article','paper.tex')] if legacy_density(c) else [('en','article','article.tex'),('ru','article','translations/article.ru.tex'),('en','supplement','supplement.tex'),('ru','supplement','translations/supplement.ru.tex')] if c['w']=='M10' else [('en','article','publication/unified/article.tex'),('ru','article','publication/ru/article.ru.tex')]
  if c.get('supplement_source'):rows.append(('en','supplement',c['supplement_source']))
- return [(l,k,n,(c['supplement_source'] if k=='supplement' and c.get('supplement_source') else 'paper.tex' if c['w']=='M7' else ('Supplement' if k=='supplement' else 'Article')+'.'+l+'.tex')) for l,k,n in rows]
+ return [(l,k,n,(c['supplement_source'] if k=='supplement' and c.get('supplement_source') else 'paper.tex' if legacy_density(c) else ('Supplement' if k=='supplement' else 'Article')+'.'+l+'.tex')) for l,k,n in rows]
+def reader_links(s,c):
+ # Presentation-only enrichment of exact prior-source phrases. Raw statement
+ # hashes remain pinned to the immutable release. Destinations must be in the
+ # selected manuscript bibliography, not arbitrary catalogue links.
+ mapping=c.get('reader_reference_links',{})
+ if not mapping:return s
+ known={u for r in c['scholarly']['references'] for u in r['urls']}
+ for text,link in mapping.items():
+  assert text and link in known,(c['slug'],text,link)
+ def line(m):
+  body=m[0]
+  for text,link in sorted(mapping.items(),key=lambda x:-len(x[0])):
+   body=re.sub(r'(?<![\w\[])'+re.escape(text)+r'(?![\w\]])',lambda _: '['+text+']('+link+')',body)
+  return body
+ return re.sub(r'(?m)^\*\*Earlier bounds\.\*\*[^\n]*',line,s)
+def reader_language_note(lang):
+ return {'en':'Statements below are in English.','ru':'Ниже приведены утверждения на английском языке.','es':'Los enunciados siguientes están en inglés.','ja':'以下の命題は英語です。','zh-Hans':'以下定理以英语呈现。','zh-Hant':'以下定理以英語呈現。'}[lang]
 def safe_links(s,c,name,lang,site):
  # Only link destinations change; preserve all mathematical prose and formulas.
  def repl(m):
@@ -112,7 +139,7 @@ def prepare(c,site,author,orcid,langs,reader,titles,L,route,get,write,put,D,inpu
  for lang in langs:
   page=site+route(lang,slug).removesuffix('index.html');title=titles[slug][lang];filename=reader_name(lang)
   original=c['scholarly']['abstracts'].get(lang);scope='original_manuscript_abstract' if original else 'localized_overview'
-  if c['w']=='M7':
+  if legacy_density(c):
    name='README.md';raw=get(c,c['ref'],name).decode('utf-8-sig')
    rows_data=c['density_rows'];assert rows_data==density_rows(raw)
    overview=m7_copy(c,lang,'summary',L[lang]['m7'])+'\n\n'+m7_copy(c,lang,'note',L[lang]['m7note'])
@@ -124,6 +151,7 @@ def prepare(c,site,author,orcid,langs,reader,titles,L,route,get,write,put,D,inpu
    results=header+'\n'+'\n'.join(rows)+'\n\n'+m7_copy(c,lang,'scope',L[lang]['m7scope'])
   else:
    name,overview,raw=reader[(slug,lang)]
+   if c.get('reader_format')=='theorem-markdown' and lang!='en':overview=m7_copy(c,lang,'summary',L[lang]['m7'])+'\n\n'+m7_copy(c,lang,'note',L[lang]['m7note'])+'\n\n'+reader_language_note(lang)
    matches=statement_headings(raw);assert len(matches)==c.get('statement_count',12 if c['w']=='M10' else 11)
    body=[]
    for i,(number,title,start,end) in enumerate(matches):

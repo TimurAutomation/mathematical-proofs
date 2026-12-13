@@ -117,9 +117,13 @@ for r in I['works']:
    assert h.meta['citation_pdf_url']==work['encoding']['contentUrl'] and h.meta.get('citation_doi')==(r['doi']['value'] if r['doi'] else None)
    assert {urljoin(landing,a['href']) for a in h.links if a.get('rel')=='item'}=={a['url'] for a in d['assets']}
   else:assert h.ld[0]['@type']=='WebPage' and h.ld[0]['about']['@id']==work['@id'] and not any(k.startswith('citation_') for k in h.meta)
-  if w!='M7':
-   if slug in short:
-    section=re.search(r'(?ms)^## Main results\s*\n(.*?)(?=^## |\Z)',original);assert section;original=section[1]
+  if rows[0]['kind']=='statement':
+   cfg=read(G/'publications'/f'{slug}.json')['config']
+   if cfg.get('tex_reader'):
+    def pdf(name):return source(w,rd['source_commit'],name)[0]
+    original=__import__('importlib').import_module('portal-tex-reader').project(original,pdf(cfg['tex_reader']['pdf']),cfg,pdf)
+   if slug in short or slug=='identifying-codes':
+    section=re.search(r'(?ms)^## '+re.escape(cfg.get('reader_section','Main results'))+r'\s*\n(.*?)(?=^## |\Z)',original);assert section,(slug,lang);original=section[1]
    # Independent source extraction for either supported heading convention.
    headings=list(re.finditer(r'^### (\d+)\.\s+(.+)$',original,re.M))
    named=not headings
@@ -142,7 +146,8 @@ for r in I['works']:
    assert a['reader_url']==rd['reader_url']+'#result-'+str(a['number']) and a['source_sha256']==src['sha256']
   paths.add(rd['reader_url']);paths.add(rd['url']);counts['readers']+=1
  counts['work_records']+=1
-assert dict(counts)=={'exact_tex':7+sum(1+bool(c.get('supplement_source')) for c in short.values()),'exact_current_pdf':7+sum(len(c['pdfs']) for c in short.values()),'exact_statement_expressions':138+sum(c['statement_count']*len(c['languages']) for c in short.values()),'readers':18+sum(len(c['languages']) for c in short.values()),'work_records':len(WORKS),'exact_bound_expressions':24},counts
+m7_theorem=any(r['kind']=='statement' for r in read(D/'identifying-codes/statements.json')['statements'])
+assert dict(counts)=={'exact_tex':7+sum(1+bool(c.get('supplement_source')) for c in short.values()),'exact_current_pdf':7+sum(len(c['pdfs']) for c in short.values()),'exact_statement_expressions':138+(24 if m7_theorem else 0)+sum(c['statement_count']*len(c['languages']) for c in short.values()),'readers':18+sum(len(c['languages']) for c in short.values()),'work_records':len(WORKS),**({} if m7_theorem else {'exact_bound_expressions':24})},counts
 assert len(all_ids)==sum(n for w,n in WORKS.values())
 for f in ('llms.txt','llms-full.txt'):
  txt=(D/f).read_text(encoding='utf8');check_local_links(txt)
@@ -169,7 +174,11 @@ for p in protected:
    return dict(re.findall(r'(?m)^  ([a-z]+) = \{([^\n]*)\},?$',text))
   before=fields(original.decode('utf8'));after=fields(bib)
   assert set(after)==({'author','title','year','howpublished','note','url'}|({'doi'} if r['doi'] else set())),p
-  assert all(after[k]==before[k] for k in ('author','title','year','howpublished')),p
+  assert all(after[k]==before[k] for k in ('author','year','howpublished')),p
+  if after['title']!=before['title']:
+   # A successor title must match the verified registered edition.
+   assert cfg.get('reader_format')=='theorem-markdown' and rec.get('registration') and after['title']==rec['registration']['title'],p
+   assert cfg['version']!=before['note'].split(';')[0].removeprefix('Version '),p
   assert after['note']=='Version '+cfg['version']+'; manuscript dated '+cfg['first']+('; revised '+cfg['rev'] if cfg['rev']!=cfg['first'] else ''),p
   assert after['url']==(r['doi']['url'] if r['doi'] else edition['release_url']),p
   if r['doi']:assert after['doi']==r['doi']['value']==edition['doi'],p

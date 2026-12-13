@@ -110,7 +110,7 @@ def load(c,text):
   out['abstracts'][lang]=abstract_md(raw,w,lang)
   words=keywords(raw)
   if words:out['keywords'][lang]=words
-  assert bool(words)==(w!='M7' or bool(c.get('m7_reader'))),(w,lang,'keywords')
+  assert bool(words)==(not discovery.legacy_density(c) or bool(c.get('m7_reader'))),(w,lang,'keywords')
   if lang=='en':out['references']=reference_entries(raw,c,c.get('reference_count'))
  return out
 def citation_markup(meta,lang,link,cur):
@@ -139,7 +139,7 @@ def remaining_reader_context(overview,original):
  return overview[m.end():].lstrip() if m else overview
 
 def work_record(c,titles,site,author,orcid):
- m=c['scholarly'];slug=c['slug'];url=site+slug+'/';pdf=site+slug+'/'+('paper.pdf' if c['w']=='M7' else 'Article.en.pdf')
+ m=c['scholarly'];slug=c['slug'];url=site+slug+'/';pdf=site+slug+'/'+discovery.article_pdf(c)
  # A reserved DOI is never emitted as a registered citation identifier.
  a={'@id':url+'#work','@type':'ScholarlyArticle','name':titles[slug]['en'],'headline':titles[slug]['en'],'author':{'@id':'https://orcid.org/'+orcid,'@type':'Person','name':author,'sameAs':'https://orcid.org/'+orcid},'url':url,'datePublished':c['public'],'dateModified':c['rev'],'version':c['version'],'abstract':m['abstracts']['en'],'inLanguage':'en','isAccessibleForFree':True,'license':discovery.CC,'usageInfo':url+'#rights','encoding':{'@type':'MediaObject','contentUrl':pdf,'encodingFormat':'application/pdf'},'citation':[{'@type':'CreativeWork','name':x['text'],**({'url':x['urls'][0]} if x['urls'] else {})} for x in m['references']]}
  if c.get('registration'):

@@ -8,6 +8,8 @@ G=Path(__file__).resolve().parents[1];D=G/'docs';V=Path(__import__('os').environ
 sch=importlib.import_module('portal-scholarly')
 m=json.loads((G/'portal-build-manifest.json').read_text(encoding='utf8'));index=json.loads((D/'research-index.json').read_text(encoding='utf8'))
 base=index['site'];short=json.loads((G/'tools/portal-english-works.json').read_bytes());slugs=('myerson','domination','identifying-codes',*short);langs=('en','ru','es','ja','zh-Hans','zh-Hant');counts={'myerson':9,'domination':9,'identifying-codes':5,**{s:c['reference_count'] for s,c in short.items()}}
+canonical=__import__('importlib').import_module('portal-source');_,works,_,_,_=canonical.load(canonical.Disk(G))
+counts['identifying-codes']=works['identifying-codes']['config'].get('reference_count',5)
 expected_langs=lambda s:tuple(short[s]['languages']) if s in short else langs
 def sha(b):return hashlib.sha256(b).hexdigest()
 def route(l,s=''):return (l+'/' if l!='en' else '')+(s+'/' if s else '')+'index.html'
@@ -94,9 +96,9 @@ for r in index['works']:
   assert sha(raw)==f['sha256']
   assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==f['git_blob']
   src=raw.decode('utf-8-sig');assert sch.abstract_md(src,w,l)==a
-  if l=='en':assert sch.reference_entries(src,short.get(slug,{}),counts[slug])==r['references']
-  if w!='M7':
-   if slug in short:
+  if l=='en':assert sch.reference_entries(src,works[slug]['config'],counts[slug])==r['references']
+  if w!='M7' or works[slug]['config'].get('reader_format')=='theorem-markdown':
+   if slug in short or w=='M7':
     k=re.search(r'\\textbf\{Keywords[.:]\}\s*([^\n\\]+?)\.\s*(?:\\par|\\\\\s*\\textbf\{MSC2020[.:]\})',src);assert k,(slug,l,'missing source keywords')
     words=[x.strip() for x in re.split(r';|,(?=\s)' if r'\begin{abstract}' in src else r';',k[1])]
     assert r['keywords'][l]==words
@@ -122,7 +124,7 @@ for r in index['works']:
   assert {x.get('hreflang') for x in q.links if x.get('hreflang')}==set(expected_langs(slug))|{'x-default'}
   assert not any(x.get('type') in ('application/atom+xml','application/rss+xml') for x in q.links)
   assert any(x.get('rel')=='describedby' and x.get('type')=='application/json' for x in q.links)
-assert (pdf_count,abstract_count,ref_count)==(7+sum(len(c['pdfs']) for c in short.values()),5+len(short),23+sum(c['reference_count'] for c in short.values()))
+assert (pdf_count,abstract_count,ref_count)==(7+sum(len(c['pdfs']) for c in short.values()),5+len(short),18+counts['identifying-codes']+sum(c['reference_count'] for c in short.values()))
 ns={'a':'http://www.w3.org/2005/Atom'};feed=ET.parse(D/'atom.xml').getroot();entries=feed.findall('a:entry',ns)
 assert len(entries)==len(slugs) and {e.find('a:id',ns).text for e in entries}==ids
 for e in entries:
