@@ -10,7 +10,7 @@
     "public": "2026-12-12",
     "rev": "2026-12-13",
     "version": "1.0.1",
-    "tag": null,
+    "tag": "v1.0.1",
     "ref": "d4eb668ec2958a5bc5a849a07016c975e3e225a2",
     "reader": "Article.en.md",
     "pdfs": {
@@ -89,58 +89,46 @@
     "related_text": "The manuscript credits earlier models, bounds, constructions and source charge tables to their actual authors. The eight exact values reflect matching unrestricted lower bounds and upper constructions (including the attributed walk construction).",
     "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
     "rights_text": "Original manuscript and original mathematical data where rights are held: CC BY 4.0; original supporting code: Apache-2.0. Third-party terms retained. See LICENSING.md and SOURCE-NOTICE.md.",
-    "pdf_note": "Exact 20-page English draft, with ten scientific questions and links to the corresponding proofs. The new revision is not published.",
-    "change_text": "The current 1.0.1 candidate is private and its DOI is reserved, not registered. GitHub v1.0.0 was published on 12 December 2026 and remains immutable. The new draft adds source attribution, groups scientific questions, improves page flow and cleans distribution identifiers.",
+    "pdf_note": "The 19-page English article contains the full proofs. The reader groups ten independent scientific questions and links to the corresponding manuscript pages.",
+    "change_text": "The revision adds source attribution, groups scientific questions, improves page flow and clarifies distribution metadata. Mathematical statements and numerical certificate data are unchanged.",
     "history": [
-      {
-        "tag": "v1.0.0",
-        "published_at": "2026-12-12T17:22:51Z",
-        "prerelease": false,
-        "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/tag/v1.0.0",
-        "assets": [
-          {
-            "name": "Article.en-source.zip",
-            "size": 25916,
-            "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.0/Article.en-source.zip",
-            "digest": "sha256:0e051dae59fadaf5397162ff433c3e4c6f2abdfc1174602ee7f1c506ed8c02ba"
-          },
-          {
-            "name": "Article.en.pdf",
-            "size": 129020,
-            "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.0/Article.en.pdf",
-            "digest": "sha256:35e7eeeeb20830a2687e4bbead272c43f943288ad7bd195dcf2926584b1499f2"
-          },
-          {
-            "name": "Proof-materials.zip",
-            "size": 130567829,
-            "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.0/Proof-materials.zip",
-            "digest": "sha256:5affa9a7fbbc4665c34f634e33f04f434df84233a48b05a87f18fe352aab70b9"
-          }
-        ]
-      }
+      [
+        "1.0.0",
+        "2026-12-12",
+        "v1.0.0"
+      ],
+      [
+        "1.0.1",
+        "2026-12-13",
+        "v1.0.1"
+      ]
     ],
     "topic_definitions": "Density bounds are lower limits on growing square boxes; periodic constructions have genuine limiting densities. The square lattice uses Manhattan adjacency, the king lattice Chebyshev adjacency, and the triangular lattice the offsets $(1,0),(0,1),(1,-1)$ and their negatives.",
     "doi": null,
-    "reserved_doi": "10.5281/zenodo.25118664"
+    "historical_sources": {
+      "5daf229f08631911c0c9b873e56f3e63e2aec0d5": [
+        "Article.en.pdf"
+      ]
+    }
   },
   "catalogue": {
     "id": "lattice-code-densities",
     "repository": "https://github.com/TimurAutomation/lattice-code-densities",
-    "release": null,
+    "release": "v1.0.1",
     "doi": null,
     "landing_url": "https://timurautomation.github.io/mathematical-proofs/lattice-code-densities/",
     "current_publication": {
       "version": "1.0.1",
-      "release_tag": null,
-      "release_url": null,
+      "release_tag": "v1.0.1",
+      "release_url": "https://github.com/TimurAutomation/lattice-code-densities/releases/tag/v1.0.1",
       "source_commit": "d4eb668ec2958a5bc5a849a07016c975e3e225a2",
       "doi": null,
       "doi_status": "reserved_not_registered",
-      "release_status": "draft",
+      "release_status": "stable",
       "first_manuscript_date": "2026-12-12",
       "first_public_article_date": "2026-12-12",
       "revision_date": "2026-12-13",
-      "publication_status": "private_revision_of_public_release",
+      "publication_status": "github_public",
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/lattice-code-densities/",
       "peer_review_status": "independent_peer_review_not_established",
       "assets": [
@@ -148,108 +136,26 @@
           "name": "Article.en-source.zip",
           "size": 48362,
           "sha256": "fcb1db7514e2ef17b0c3ee42ccab5858bbbcf0a22b941e16196b90bee2230f79",
-          "url": null
-        },
-        {
-          "name": "Article.en.md",
-          "size": 23555,
-          "sha256": "84f486f706053139880e7273dd653ea54dc3e966a255a71e07e01b8edbf5cadf",
-          "url": null
+          "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.1/Article.en-source.zip"
         },
         {
           "name": "Article.en.pdf",
           "size": 140356,
           "sha256": "fac20879315e2847672d0420b19e29bfd214cbda2fa59db3010782ce8290b509",
-          "url": null
-        },
-        {
-          "name": "Article.en.tex",
-          "size": 62924,
-          "sha256": "515a9d7c7b0f32dfc5d23781ebf3a04d14c8fa8890a044d07a7550642d9a44d3",
-          "url": null
-        },
-        {
-          "name": "CITATION.cff",
-          "size": 682,
-          "sha256": "c9764e8e9de3f209024ba501db019a0fbce27dce30d97ad29ab630b4f589b9de",
-          "url": null
-        },
-        {
-          "name": "LICENSE",
-          "size": 9160,
-          "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
-          "url": null
-        },
-        {
-          "name": "LICENSE-CC-BY-4.0.txt",
-          "size": 17023,
-          "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
-          "url": null
-        },
-        {
-          "name": "LICENSING.md",
-          "size": 661,
-          "sha256": "1cde49cba9fb918a4fe04022cd8cc50a47f8fb0b0a8949b753f1aad49ccd3f32",
-          "url": null
-        },
-        {
-          "name": "PROOF-ASSET.json",
-          "size": 337,
-          "sha256": "3a7abb6511e7070eb68c54e76a745f9439107ee4c29b3d7c81fb2cda57a4d2ae",
-          "url": null
-        },
-        {
-          "name": "README.md",
-          "size": 3490,
-          "sha256": "6b27598b7d6f1a9001d2bd5e69221ff85476262a6d444773e7731caf26a0a6de",
-          "url": null
-        },
-        {
-          "name": "RELEASE-NOTES.md",
-          "size": 1119,
-          "sha256": "8e19c7aaa0a627adbf882eff3f7c9ee44bf91c4925a32b356ca44abce28f358f",
-          "url": null
-        },
-        {
-          "name": "SOURCE-NOTICE.md",
-          "size": 2344,
-          "sha256": "3d22b12e8bda03b3e4ad8be9d415f732fc016f2ae95ad14057d3f00405f1403a",
-          "url": null
-        },
-        {
-          "name": "article-metadata.json",
-          "size": 4337,
-          "sha256": "d3b807a0a81e3864387a5d745565e01b539a962cded44e7bd225df4f695d60e0",
-          "url": null
-        },
-        {
-          "name": "citation.bib",
-          "size": 334,
-          "sha256": "eebf6373c66f2e18c02ea70f33251245f979da540ab55666a6d8e9d109cef973",
-          "url": null
-        },
-        {
-          "name": "codemeta.json",
-          "size": 1539,
-          "sha256": "58c1d645ba3a6cf798a46609a0ccc980717cae4fdb6ac1c59a314a2dadee4ee8",
-          "url": null
+          "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.1/Article.en.pdf"
         },
         {
           "name": "Proof-materials.zip",
           "size": 130454920,
           "sha256": "01084936ca346b0630f8f7a4f98f168c89a96bfe64af5f563af754d92d0f8ffe",
-          "url": null
+          "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.1/Proof-materials.zip"
         }
       ],
       "landing_status": "local_candidate_not_deployed",
-      "release_published_at": null,
-      "archive_status": "draft",
+      "release_published_at": "2026-12-13T10:31:46Z",
+      "archive_status": "github_public",
       "source_archive_name": "Proof-materials.zip",
       "source_archive_sha256": "01084936ca346b0630f8f7a4f98f168c89a96bfe64af5f563af754d92d0f8ffe"
-    },
-    "historical_catalogue_record": {
-      "initial_release": false,
-      "release_scope": "Unpublished editorial successor of immutable GitHub v1.0.0."
     },
     "previous_publications": [
       {
@@ -293,6 +199,32 @@
   },
   "history": [
     {
+      "tag": "v1.0.1",
+      "published_at": "2026-12-13T10:31:46Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/tag/v1.0.1",
+      "assets": [
+        {
+          "name": "Article.en-source.zip",
+          "size": 48362,
+          "digest": "sha256:fcb1db7514e2ef17b0c3ee42ccab5858bbbcf0a22b941e16196b90bee2230f79",
+          "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.1/Article.en-source.zip"
+        },
+        {
+          "name": "Article.en.pdf",
+          "size": 140356,
+          "digest": "sha256:fac20879315e2847672d0420b19e29bfd214cbda2fa59db3010782ce8290b509",
+          "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.1/Article.en.pdf"
+        },
+        {
+          "name": "Proof-materials.zip",
+          "size": 130454920,
+          "digest": "sha256:01084936ca346b0630f8f7a4f98f168c89a96bfe64af5f563af754d92d0f8ffe",
+          "url": "https://github.com/TimurAutomation/lattice-code-densities/releases/download/v1.0.1/Proof-materials.zip"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.0",
       "published_at": "2026-12-12T17:22:51Z",
       "prerelease": false,
@@ -321,7 +253,7 @@
   ],
   "registration": null,
   "status": {
-    "tag": null,
+    "tag": "v1.0.1",
     "version": "1.0.1",
     "verification": "computational",
     "development": "in_progress",
@@ -338,7 +270,7 @@
         1
       ],
       "source_commit": "d4eb668ec2958a5bc5a849a07016c975e3e225a2",
-      "source_tag": null,
+      "source_tag": "v1.0.1",
       "statement_hashes": [
         "6cb4cd534adaa3ef1da2329fd4265e4c71248ea89b21d0ac50f86a5396c6c2a0"
       ],
@@ -353,7 +285,7 @@
         2
       ],
       "source_commit": "d4eb668ec2958a5bc5a849a07016c975e3e225a2",
-      "source_tag": null,
+      "source_tag": "v1.0.1",
       "statement_hashes": [
         "a771ad7a594d7b19679217358e2f5642fd4a0b25c012c27d84c1e7b2db527d87"
       ],
@@ -368,7 +300,7 @@
         3
       ],
       "source_commit": "d4eb668ec2958a5bc5a849a07016c975e3e225a2",
-      "source_tag": null,
+      "source_tag": "v1.0.1",
       "statement_hashes": [
         "54272eb7b6c30fb08024b476a3345bcbb67e0f0a05eb56b15c2a563215f31f27"
       ],
@@ -383,7 +315,7 @@
         4
       ],
       "source_commit": "d4eb668ec2958a5bc5a849a07016c975e3e225a2",
-      "source_tag": null,
+      "source_tag": "v1.0.1",
       "statement_hashes": [
         "68b2281d75c80e79a7af522988ab7f0e5afc956fe2f9d59baa7f246b19724760"
       ],
@@ -398,7 +330,7 @@
         5
       ],
       "source_commit": "d4eb668ec2958a5bc5a849a07016c975e3e225a2",
-      "source_tag": null,
+      "source_tag": "v1.0.1",
       "statement_hashes": [
         "cd0f07206284109f05bc91201be7f30905c1f4788198881e776c01e0698001ac"
       ],
@@ -413,7 +345,7 @@
         6
       ],
       "source_commit": "d4eb668ec2958a5bc5a849a07016c975e3e225a2",
-      "source_tag": null,
+      "source_tag": "v1.0.1",
       "statement_hashes": [
         "1c84917c717f61bc6288315a49b6a39a68e29f8186cbdffcb8d291cd12629da1"
       ],
@@ -428,7 +360,7 @@
         7
       ],
       "source_commit": "d4eb668ec2958a5bc5a849a07016c975e3e225a2",
-      "source_tag": null,
+      "source_tag": "v1.0.1",
       "statement_hashes": [
         "3a51111ed0d2deb85311ab5adc82faf85ff78b4922b31e2c843d653d7175b9d0"
       ],
@@ -443,7 +375,7 @@
         8
       ],
       "source_commit": "d4eb668ec2958a5bc5a849a07016c975e3e225a2",
-      "source_tag": null,
+      "source_tag": "v1.0.1",
       "statement_hashes": [
         "bfca1c45824db751912c87c90a0c5538aa91dd513688d69a1237fe3407e3620d"
       ],
@@ -458,7 +390,7 @@
         9
       ],
       "source_commit": "d4eb668ec2958a5bc5a849a07016c975e3e225a2",
-      "source_tag": null,
+      "source_tag": "v1.0.1",
       "statement_hashes": [
         "b83c64c7d4dc45859a6e951f8016f661ffce1bdc9e9ef66073f671c7c2204e4b"
       ],
@@ -473,7 +405,7 @@
         10
       ],
       "source_commit": "d4eb668ec2958a5bc5a849a07016c975e3e225a2",
-      "source_tag": null,
+      "source_tag": "v1.0.1",
       "statement_hashes": [
         "ecb10b290a16f77f662fef4892107c0d8b851310793f97e1426e5f4f2482e516"
       ],
