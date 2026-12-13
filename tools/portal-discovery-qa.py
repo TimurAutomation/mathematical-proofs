@@ -118,8 +118,12 @@ for r in I['works']:
    assert {urljoin(landing,a['href']) for a in h.links if a.get('rel')=='item'}=={a['url'] for a in d['assets']}
   else:assert h.ld[0]['@type']=='WebPage' and h.ld[0]['about']['@id']==work['@id'] and not any(k.startswith('citation_') for k in h.meta)
   if rows[0]['kind']=='statement':
+   cfg=read(G/'publications'/f'{slug}.json')['config']
+   if cfg.get('tex_reader'):
+    def pdf(name):return source(w,rd['source_commit'],name)[0]
+    original=__import__('importlib').import_module('portal-tex-reader').project(original,pdf(cfg['tex_reader']['pdf']),cfg,pdf)
    if slug in short or slug=='identifying-codes':
-    section=re.search(r'(?ms)^## Main results\s*\n(.*?)(?=^## |\Z)',original);assert section;original=section[1]
+    section=re.search(r'(?ms)^## '+re.escape(cfg.get('reader_section','Main results'))+r'\s*\n(.*?)(?=^## |\Z)',original);assert section,(slug,lang);original=section[1]
    # Independent source extraction for either supported heading convention.
    headings=list(re.finditer(r'^### (\d+)\.\s+(.+)$',original,re.M))
    named=not headings
