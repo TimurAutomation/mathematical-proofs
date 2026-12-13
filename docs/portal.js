@@ -130,6 +130,9 @@ function presentScientificArticle(){
  const l=labels[lang]||labels.en;
  const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
  const nav=article.querySelector(".article-nav"),aside=article.querySelector(".paper-aside"),citation=article.querySelector("#citation"),materials=article.querySelector("#materials");
+ const originalAsideLinks=[...aside?.querySelectorAll(".file-list a")||[]];
+ const originalAsidePdf=[...aside?.querySelectorAll(".file-list li")||[]];
+ const localNotes=[...document.querySelectorAll('main>.source-note[role="note"],.paper-header>.source-note[role="status"]')].filter(n=>/Local review|Local preview/i.test(n.textContent));
  const ref=citation?.querySelector(".scholarly-references");
  const citeVersion=citation?.querySelector(":scope > p")?.textContent?.match(/\.\s+(v?\d+(?:\.\d+)*)(?:\s+\(\d{4}\))?\.\s*$/i)?.[1];
  // Existing citation URL remains a valid reference anchor; bibliography is the visible section.
@@ -148,7 +151,7 @@ function presentScientificArticle(){
   const history=article.querySelector("#history"),versions=[...history?.querySelectorAll(".version-list>details")||[]];
   const current=versions.find(x=>x.open)||versions[0];
   const version=current?.querySelector("summary strong")?.textContent?.split("·").pop().trim();
-  const localDraft=Boolean(document.querySelector('main > .source-note[role="note"]')?.textContent?.match(/unpublished revision/i))||Boolean(history?.textContent?.match(/candidate is private|release and DOI are not published/i));
+  const localDraft=localNotes.some(n=>/unpublished|not published|not registered/i.test(n.textContent))||Boolean(history?.textContent?.match(/candidate is private|release and DOI are not published/i));
   const card=make("div","aside-block article-facts");card.append(make("h2","",l[0]));const dl=make("dl","article-fact-list");
   function fact(name,value){if(!value)return;const dt=make("dt","",name),dd=make("dd","");if(typeof value==="string")dd.textContent=value;else dd.append(value);dl.append(dt,dd)}
   fact(l[2],author?.cloneNode(true));fact(l[3],date?.cloneNode(true));
@@ -169,28 +172,33 @@ function presentScientificArticle(){
   const list=materials.querySelector(".material-list"),pdf=materials.querySelector(".file-list");
   const sources=make("div","reader-source-links"),seen=new Set();
   const manuscriptLinks=[...materials.querySelectorAll(".machine-files a")];
-  const links=[...manuscriptLinks,...materials.querySelectorAll(".material-list a")];
+  const inlineLinks=[...materials.querySelectorAll(":scope > a")];
+  const links=[...manuscriptLinks,...materials.querySelectorAll(".material-list a"),...inlineLinks,...originalAsideLinks];
   const directManuscripts=new Set(manuscriptLinks.map(a=>decodeURIComponent(new URL(a.href,location.href).pathname.split("/").pop()||"")).filter(n=>/\.tex$/i.test(n)));
   const rows=make("ul","reader-file-grid");
   const push=(a,label,sub)=>{const key=a.href;if(seen.has(key))return;seen.add(key);const li=make("li","reader-file");const link=a.cloneNode(true);link.textContent=label;li.append(link);if(sub)li.append(make("small","",sub));rows.append(li)};
-  if(pdf){for(const li of pdf.querySelectorAll("li")){const a=li.querySelector("a.pdf-link");if(a)push(a,a.textContent,li.querySelector("small")?.textContent?.split("·")[0].trim())}}
+  const pdfRows=pdf?[...pdf.querySelectorAll("li")]:originalAsidePdf;
+  for(const li of pdfRows){const a=li.querySelector("a.pdf-link");if(a)push(a,a.textContent,li.querySelector("small")?.textContent?.split("·")[0].trim())}
+  if(!pdfRows.some(li=>li.querySelector("a.pdf-link")))for(const a of article.querySelectorAll(".paper-header .primary-pdf"))push(a,a.textContent,"");
   for(const a of links){
    const url=new URL(a.href,location.href),name=decodeURIComponent(url.pathname.split("/").pop()||"");
    if(/\.zip$/i.test(name)){const proof=/proof|certificate|supplement/i.test(name);const size=a.closest("li")?.querySelector("small")?.textContent?.split("·")[0].trim();const kb=Number(size?.match(/^([0-9]+) KB$/)?.[1]);const display=kb>=1024?Math.round(kb/1024*10)/10+" MB":size;push(a,proof?l[8]:l[9],name+(display?" · "+display:""))}
    else if(/\.(tex|lean|py|rs)$/i.test(name)){if(/\/releases\/download\//.test(url.pathname)&&directManuscripts.has(name)&&!manuscriptLinks.includes(a))continue;push(a,l[7],name)}
-   else if(/^(?:SOURCE-NOTICE|REPRODUCE|THIRD-PARTY-NOTICES)\.md$/i.test(name)){push(a,l[6],name)}
+   else if(/^(?:SOURCE-NOTICE|REPRODUCE|REPRODUCIBILITY|THIRD-PARTY-NOTICES)\.md$/i.test(name)){push(a,l[6],name)}
   }
   if(rows.children.length){
    sources.append(rows);const title=list?.previousElementSibling;if(title?.tagName==="H3")title.remove();
    if(pdf)pdf.replaceWith(sources);else if(list)list.before(sources);else materials.append(sources);
    list?.remove();materials.querySelector(".machine-files")?.remove();
+   for(const a of inlineLinks)if(seen.has(a.href))a.remove();
+   for(const n of [...materials.childNodes])if(n.nodeType===3&&/^\s*·\s*$/.test(n.nodeValue))n.remove();
+   for(const n of materials.querySelectorAll(":scope > p"))if(/available in the sidebar\.$/i.test(n.textContent))n.remove();
   }
   // Other formats remain in the release/source repository, not a long reader-facing inventory.
   for(const small of materials.querySelectorAll("small"))if(/SHA-256/.test(small.textContent))small.textContent=small.textContent.split("·")[0].trim();
  }
  // Keep the preview status machine-readable and the explicit history status; no intrusive top banner.
- const banner=document.querySelector('main > .source-note[role="note"]');
- if(banner&&/Local review of unpublished revision|Local preview using/i.test(banner.textContent))banner.hidden=true;
+ for(const banner of localNotes)banner.hidden=true;
  if(nav){
   const toggle=nav.querySelector(".all-sections");
   if(toggle){nav.prepend(toggle);toggle.dataset.fullLabel=l[13];toggle.dataset.compactLabel=l[14]}

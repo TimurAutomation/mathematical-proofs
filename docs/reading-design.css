@@ -274,3 +274,5 @@ html{scroll-behavior:auto;scrollbar-gutter:stable}
 @media(max-width:400px){.reader-file-grid{grid-template-columns:1fr}}
 
 main>.source-note[hidden]{display:none!important}
+
+.reader-article-v2 .paper-header>.source-note[hidden]{display:none!important}
