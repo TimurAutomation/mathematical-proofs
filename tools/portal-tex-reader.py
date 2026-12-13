@@ -3,7 +3,7 @@ import re
 from io import BytesIO
 from pypdf import PdfReader
 
-def project(tex,pdf,config):
+def project(tex,pdf,config,resolve_pdf=None):
  spec=config['tex_reader'];pages=[' '.join((x.extract_text() or '').split()) for x in PdfReader(BytesIO(pdf)).pages]
  title=re.search(r'\\title\{([^{}]+)\}',tex);assert title,'missing manuscript title'
  env=re.compile(r'\\begin\{(theorem|lemma)\}(?:\[([^\]]+)\])?(?:\\label\{[^}]+\})?\s*(.*?)\\end\{\1\}',re.S)
@@ -33,7 +33,13 @@ def project(tex,pdf,config):
   lo=tex.index(extra['start']);hi=tex.index(extra['end'],lo)
   body=convert(tex[lo:hi].strip())
   for old,new in extra.get('replacements',[]):body=body.replace(old,new)
-  pg=extra['page'];ap=extra['appendix_page'];assert 1<=pg<=len(pages) and 1<=ap<=len(pages)
-  rows.append((extra['title'],f'[Statement and proof in the article]({spec["pdf"]}#page={pg}) · [Evaluated residue tables]({spec["pdf"]}#page={ap}).\n\n'+body))
+  pg=extra['page'];ap=extra['appendix_page'];appendix_pdf=extra.get('appendix_pdf',spec['pdf'])
+  assert appendix_pdf in config['pdfs'].values(),('unknown appendix PDF',appendix_pdf)
+  if appendix_pdf==spec['pdf']:appendix_pages=len(pages)
+  else:
+   assert resolve_pdf is not None,('appendix PDF bytes required',appendix_pdf)
+   appendix_pages=len(PdfReader(BytesIO(resolve_pdf(appendix_pdf))).pages)
+  assert 1<=pg<=len(pages) and 1<=ap<=appendix_pages
+  rows.append((extra['title'],f'[Statement and proof in the article]({spec["pdf"]}#page={pg}) · [Evaluated residue tables]({appendix_pdf}#page={ap}).\n\n'+body))
  assert len(rows)==config['statement_count']
  return '# '+title[1]+'\n\n## Abstract\n\nThe published manuscript gives the original abstract.\n\n## Main results\n\n'+'\n\n'.join(f'### {i}. {t}\n\n{body}' for i,(t,body) in enumerate(rows,1))+'\n\n## Source note\n\nStatement projection of the exact published LaTeX manuscript. See the article for complete definitions and proofs.\n'
