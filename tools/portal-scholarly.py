@@ -117,6 +117,12 @@ def load(c,text):
 def citation_markup(meta,lang,link,cur):
  l=LABELS[lang]
  return '<h3>'+escape(l[2])+'</h3><p class="source-note">'+escape(l[3])+'</p><ol class="resource-list scholarly-references" lang="en">'+''.join('<li>'+escape(x['text'])+(' · '+' · '.join(link(cur,u,reference_label(u,i,len(x['urls']))) for i,u in enumerate(x['urls'])) if x['urls'] else ' · <span class="print-reference">'+escape(x['print_only_reason'])+'</span>')+'</li>' for x in meta['references'])+'</ol>'
+def publication_kind(c):
+ """Native classification if explicitly recorded; preserve legacy preprint default."""
+ resource=(c.get('registration') or {}).get('resource_type','publication-preprint')
+ if resource not in ('publication-preprint','publication'):raise ValueError('Unsupported native research publication type')
+ return 'publication' if resource=='publication' else 'preprint'
+
 def bind_registration(c,d,row):
  """Reject a wrong or unregistered DOI even if another edition has similar files."""
  if (d.get('doi'),d.get('version'),d.get('release_url'),d.get('state'))!=(c.get('doi'),c['version'],c['release'],'findable'):
@@ -129,6 +135,7 @@ def bind_registration(c,d,row):
   if len({x['name'] for x in xs})!=len(xs) or not xs:raise ValueError('Ambiguous asset list')
   return {x['name']:(x['size'],x['sha256']) for x in xs}
  if assets(row['assets'])!=assets(d['assets']):raise ValueError('Registration asset identity mismatch')
+ publication_kind({'registration':d})
  return d
 
 def remaining_reader_context(overview,original):
@@ -153,7 +160,7 @@ def artifacts(D,C,H,titles,site,author,orcid,langs,route,write,put):
  records=[]
  for slug,c in C.items():
   m=c['scholarly'];record=work_record(c,titles,site,author,orcid)
-  records.append({'id':slug,'work':record,'status':'preprint','manuscript_date':c['first'],'release_published_at':release_time(c,c['tag']),'first_release_published_at':min(v['published_at'] for v in H[slug]),'first_work_published_at':min(v['published_at'] for v in H[slug] if v['published_at'][:10]==c['public'] and (slug!='domination' or v['tag']=='v3')),'version':c['version'],'doi':{'value':c['registration']['doi'],'status':'registered_findable','registered_utc':c['registration']['registered_utc'],'concept_doi':c['registration']['concept_doi'],'url':c['registration']['doi_url']} if c.get('registration') else None,'abstracts':m['abstracts'],'abstract_format':'markdown with TeX math','abstract_sources':m['sources'],'keywords':m['keywords'],'msc2020':m['msc'],'references':m['references'],'reader_pages':{l:site+route(l,slug).removesuffix('index.html') for l in c.get('languages',langs)},'repository':c['url'],'release':c['release'],'pdfs':[{'url':site+slug+'/'+a['name'],'sha256':a['sha256'],'bytes':a['size'],'language':'ru' if '.ru.' in a['name'] else 'en','role':'supplement' if a['name'].startswith('Supplement') else 'article'} for a in c['assets'] if a['name'].endswith('.pdf')]})
+  records.append({'id':slug,'work':record,'status':publication_kind(c),'manuscript_date':c['first'],'release_published_at':release_time(c,c['tag']),'first_release_published_at':min(v['published_at'] for v in H[slug]),'first_work_published_at':min(v['published_at'] for v in H[slug] if v['published_at'][:10]==c['public'] and (slug!='domination' or v['tag']=='v3')),'version':c['version'],'doi':{'value':c['registration']['doi'],'status':'registered_findable','registered_utc':c['registration']['registered_utc'],'concept_doi':c['registration']['concept_doi'],'url':c['registration']['doi_url']} if c.get('registration') else None,'abstracts':m['abstracts'],'abstract_format':'markdown with TeX math','abstract_sources':m['sources'],'keywords':m['keywords'],'msc2020':m['msc'],'references':m['references'],'reader_pages':{l:site+route(l,slug).removesuffix('index.html') for l in c.get('languages',langs)},'repository':c['url'],'release':c['release'],'pdfs':[{'url':site+slug+'/'+a['name'],'sha256':a['sha256'],'bytes':a['size'],'language':'ru' if '.ru.' in a['name'] else 'en','role':'supplement' if a['name'].startswith('Supplement') else 'article'} for a in c['assets'] if a['name'].endswith('.pdf')]})
  records.sort(key=lambda r:r['work']['datePublished'],reverse=True)
  for r in records:
   c=C[r['id']];r['discovery']=c['discovery'];discovery.metadata(c,r['work'],site,orcid,D,write)
@@ -167,6 +174,6 @@ def artifacts(D,C,H,titles,site,author,orcid,langs,route,write,put):
  el(root,'link',href=site);el(root,'link',href=site+'atom.xml',rel='self',type='application/atom+xml')
  au=el(root,'author');el(au,'name',author);el(au,'uri','https://orcid.org/'+orcid)
  for r in sorted(records,key=lambda r:r['work']['dateModified'],reverse=True):
-  w=r['work'];entry=el(root,'entry');el(entry,'id',w['@id']);el(entry,'title',w['name']);el(entry,'published',r['first_work_published_at']);el(entry,'updated',max(r['release_published_at'],(r['doi'] or {}).get('registered_utc','')));el(entry,'link',href=w['url']);el(entry,'summary',r['abstracts']['en']);el(entry,'category',term='preprint')
+  w=r['work'];entry=el(root,'entry');el(entry,'id',w['@id']);el(entry,'title',w['name']);el(entry,'published',r['first_work_published_at']);el(entry,'updated',max(r['release_published_at'],(r['doi'] or {}).get('registered_utc','')));el(entry,'link',href=w['url']);el(entry,'summary',r['abstracts']['en']);el(entry,'category',term=r['status'])
  ET.indent(root,space='  ');put(D/'atom.xml',ET.tostring(root,encoding='utf-8',xml_declaration=True)+b'\n')
  discovery.llms(D,records,site,write)
