@@ -267,7 +267,10 @@ try:
       assert response.ok and hashlib.sha256(response.body()).hexdigest()==expected['sha256']
       topic=[t for t in (canonical_works[slug].get('topics') or []) if count in t['results']]
       assert len(topic)==1 and topic[0].get('pdf_page'),(slug,count,'missing exact reviewed topic page')
-      page.goto(base+slug+'/'+topic[0]['slug']+'/index.html',wait_until='load')
+      topic_link=page.locator('.article-topics a.topic-link').filter(has_text=topic[0]['title'])
+      assert topic_link.count()==1 and topic_link.is_visible(),(slug,count,'source-pinned topic not accessible')
+      topic_link.click();page.wait_for_load_state('load')
+      assert urllib.parse.urlsplit(page.url).path.endswith('/'+slug+'/'+topic[0]['slug']+'/index.html'),page.url
       pdf=page.locator('#proof a[href$=".pdf#page='+str(topic[0]['pdf_page'])+'"]').first
       assert pdf.count(),(slug,count,'missing exact topic proof locator')
      assert pdf.count()==1,(slug,count,'missing proof route')
@@ -276,6 +279,10 @@ try:
      response=ctx.request.get(u);raw=response.body()
      assert response.ok and hashlib.sha256(raw).hexdigest()==expected['sha256'] and 1<=int(v.fragment.split('=')[1])<=m['pdf_pages'][rel]
      proof_route='exact_manuscript_page'
+     if not urllib.parse.urlsplit(page.url).path.endswith('/'+slug+'/index.html'):
+      page.goto(base+slug+'/index.html#result-'+str(count),wait_until='load')
+     expect_result(page,'/'+slug+'/index.html',count)
+    assert page.locator('.article-cite-copy').count()==1,(slug,page.url,'missing citation action')
     citation=page.locator('.article-cite-copy');expected=citation.get_attribute('data-citation')
     citation.click()
     page.wait_for_function('document.querySelector(".article-cite-copy").nextElementSibling.textContent.length>0')
