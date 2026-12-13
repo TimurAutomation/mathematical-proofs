@@ -127,6 +127,17 @@ def prepare(record_path,base_site,reader_dir):
             allowed.add(n)
     require(all((reader/n).is_file() for n in allowed),'local preview file missing')
     locales=read(G/'tools/portal-locales.json');labels=read(G/'tools/portal-reading-labels.json')
+    overviews=c.get('local_preview_overviews',{})
+    require(not overviews or successor,'localized overview replacement is only for a successor')
+    for lang,digest in overviews.items():
+        require(lang in locales and lang!='en','unknown preview overview locale')
+        f=reader.parent/lang/slug/'index.html'
+        require(f.is_file() and sha(f)==digest,'localized overview bytes changed: '+lang)
+        text=f.read_text(encoding='utf8');p=Page(text)
+        require('noindex,nofollow' in text and 'class="manuscript"' in text and text.count('class="result-entry"')==c['statement_count'],'localized overview not native or incomplete')
+        require({'results','verification','citation','materials','history','rights'}<=p.ids,'localized overview sections missing')
+        require(any(u.endswith('/Article.en.pdf') for u in p.hrefs),'localized overview must link exact English manuscript')
+        require((base/lang/slug/'index.html').is_file(),'do not create a new locale route as a retained overview')
     homes={}
     for lang,t in locales.items():
         cur=('' if lang=='en' else lang+'/')+'index.html'
@@ -134,7 +145,7 @@ def prepare(record_path,base_site,reader_dir):
         require(successor or '<li data-work="'+slug+'">' not in native,'duplicate work card')
         nw=len(re.findall(r'<li data-work="[^"]+">',native));nt=len(re.findall(r'data-topic-work="[^"]+"',native))
         require(nw==len(published['works']) and nt>0,'native catalogue counts mismatch')
-        parent=slug+'/index.html'
+        parent=(lang+'/' if lang in overviews else '')+slug+'/index.html'
         rows=[(v['title'],link(cur,slug+'/'+v['slug']+'/index.html',v['title']+(' · EN' if lang!='en' else ''))) for v in record['topics']]
         topic_links='<div class="topic-links">'+''.join(link(cur,slug+'/'+v['slug']+'/index.html',v['title']+(' · EN' if lang!='en' else ''),' class="topic-link" lang="en"') for v in record['topics'])+'</div>'
         card=ui.card(slug,'<small>Local preview</small>',c['discipline'],link(cur,parent,title+(' · EN' if lang!='en' else '')),c['summary'],' '.join([link(cur,parent,t['abstract']),link(cur,parent+'#results',t['results']),link(cur,slug+'/Article.en.pdf','PDF · EN'),link(cur,parent+'#verification',t['verification'])]),ui.topic_details(labels[lang]['topics']+' · '+str(len(rows)),topic_links))
