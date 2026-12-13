@@ -231,6 +231,17 @@ for(const article of document.querySelectorAll("article.manuscript:not(.theorem-
  for(const a of article.querySelectorAll('a[href="#history"]'))a.remove();
  for(const d of article.querySelectorAll(".result-entry"))d.open=false;
 }
+// Keep comparison with independent prior literature, not a changelog of our releases.
+for(const table of document.querySelectorAll(".manuscript:not(.theorem-reader) .result-body table,.topic-article table")){
+ const rows=[...table.querySelectorAll("tr")],header=[...rows[0]?.querySelectorAll("th")||[]].map(x=>x.textContent.trim());
+ if(header.join("|")!=="Stage|Lower bound|Upper bound")continue;
+ const old=rows.slice(1).filter(r=>/^V\d+(?:\.\d+)*(?:\s+and\s+V\d+(?:\.\d+)*)?$/i.test(r.cells[0]?.textContent.trim()||""));
+ if(!old.length||old.at(-1)!==rows.at(-1))continue;
+ // Existing source tables end with the actual current result. The pinned scientific source retains every historical comparison.
+ for(const row of old.slice(0,-1))row.remove();
+ old.at(-1).cells[0].textContent="This article";
+ rows[0].cells[0].textContent="Work";
+}
 for(const aside of document.querySelectorAll(".topic-aside .aside-block")){
  if(aside.querySelector('a[href$="#history"]'))aside.remove();
 }
