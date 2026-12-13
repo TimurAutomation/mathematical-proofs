@@ -156,37 +156,47 @@ function presentScientificArticle(){
   const version=current?.querySelector("summary strong")?.textContent?.split("·").pop().trim();
   const localDraft=localNotes.some(n=>/unpublished|not published|not registered/i.test(n.textContent))||Boolean(history?.textContent?.match(/candidate is private|release and DOI are not published/i));
   const ui={
-   en:["Publication details","Citation","First published","Current manuscript","Research field","Pages","Version history","Sources","Reserved DOI","Copy citation","Copied","Select and copy the citation.","GitHub","Zenodo"],
-   ru:["Об статье","Цитирование","Первая публикация","Текущая рукопись","Область исследования","Страницы","История версий","Материалы","Зарезервированный DOI","Копировать цитату","Скопировано","Выделите и скопируйте цитату.","GitHub","Zenodo"],
-   es:["Detalles del artículo","Cita","Primera publicación","Manuscrito actual","Área de investigación","Páginas","Historial de versiones","Materiales","DOI reservado","Copiar cita","Copiado","Seleccione y copie la cita.","GitHub","Zenodo"],
-   ja:["論文情報","引用","初版公開","現在の原稿","研究分野","ページ","版の履歴","資料","予約済み DOI","引用をコピー","コピーしました","引用を選択してコピーしてください。","GitHub","Zenodo"],
-   "zh-Hans":["文章信息","引用","首次发表","当前稿件","研究领域","页数","版本历史","资料","预留 DOI","复制引用","已复制","请选择并复制引用。","GitHub","Zenodo"],
-   "zh-Hant":["文章資訊","引用","首次發表","目前稿件","研究領域","頁數","版本歷史","資料","預留 DOI","複製引用","已複製","請選取並複製引用。","GitHub","Zenodo"]
+   en:["Article","Citation","Reserved DOI","Copy citation","Copied","Select and copy the citation.","Topics","Show citation"],
+   ru:["Об статье","Цитирование","DOI зарезервирован","Копировать цитату","Скопировано","Выделите и скопируйте цитату.","Темы","Показать цитату"],
+   es:["Artículo","Cita","DOI reservado","Copiar cita","Copiado","Seleccione y copie la cita.","Temas","Mostrar cita"],
+   ja:["論文","引用","予約済み DOI","引用をコピー","コピーしました","引用を選択してコピーしてください。","研究テーマ","引用を表示"],
+   "zh-Hans":["文章","引用","预留 DOI","复制引用","已复制","请选择并复制引用。","研究主题","显示引用"],
+   "zh-Hant":["文章","引用","預留 DOI","複製引用","已複製","請選取並複製引用。","研究主題","顯示引用"]
   };const u=ui[lang]||ui.en;
   const card=make("div","aside-block article-facts");card.append(make("h2","",u[0]));const dl=make("dl","article-fact-list");
   function fact(name,value){if(!value)return;const dt=make("dt","",name),dd=make("dd","");if(typeof value==="string")dd.textContent=value;else dd.append(value);dl.append(dt,dd)}
   const draftVersion=history?.textContent?.match(/current\s+([0-9.]+)\s+candidate/i)?.[1];
-  fact(l[1],draftVersion||citeVersion||(!localDraft?version:null));
-  fact(l[2],author?.cloneNode(true));
-  fact(localDraft?l[3]:u[2],date?.cloneNode(true));
-  fact(u[4],header?.querySelector(".discipline")?.textContent);
-  const primary=originalAsidePdf.find(li=>li.querySelector("a.pdf-link"));const pages=primary?.querySelector("small")?.textContent?.split("·")[0].trim();
-  if(pages)fact(u[5],pages);
-  const topic=article.querySelector(".catalogue-topics summary")?.textContent?.match(/\d+/)?.[0];if(topic)fact(l[10],topic);
+  fact(l[1],(draftVersion||citeVersion||(!localDraft?version:null))?.replace(/^v/i,""));
   const doi=header?.querySelector('a[href^="https://doi.org/"]')?.href||citationDoi;
-  if(doi){const a=make("a","",doi.replace("https://doi.org/",""));a.href=doi;fact(localDraft?u[8]:"DOI",a)}
+  if(doi){
+   const identifier=doi.replace("https://doi.org/",""),a=make("a","",identifier.startsWith("10.5281/zenodo.")?identifier.replace("10.5281/",""):identifier);
+   a.href=doi;a.title=identifier;a.setAttribute("aria-label","DOI "+identifier);fact(localDraft?u[2]:"DOI",a)
+  }
   card.append(dl);
-  const actions=make("div","article-fact-actions");
-  for(const a of header?.querySelectorAll(".paper-actions a")||[]){const x=a.cloneNode(true);x.className="article-fact-link";actions.append(x)}
-  
-  const sourceLink=make("a","article-fact-link",u[7]);sourceLink.href="#materials";actions.append(sourceLink);card.append(actions);
-  const citeBlock=make("div","aside-block article-citation");citeBlock.append(make("h2","",u[1]));
+  // One owner for each fact: byline in heading, resources in sidebar.
+  const actions=make("div","article-fact-actions"),actionSource=header?.querySelector(".paper-actions");
+  for(const a of actionSource?.querySelectorAll("a")||[]){
+   if(a.href===doi){a.remove();continue}
+   a.classList.add("article-fact-link");actions.append(a)
+  }
+  if(actions.children.length)card.append(actions);
+  if(actionSource&&!actionSource.textContent.trim())actionSource.remove();
+  // Move the existing topic URLs and source order out of the closed wrapper.
+  const topicSource=article.querySelector(":scope > .catalogue-topics"),topicLinks=topicSource?.querySelector(".topic-links");
+  const topicBlock=make("div","aside-block article-topics");
+  if(topicLinks?.querySelector("a.topic-link")){
+   topicBlock.append(make("h2","",u[6]),topicLinks);topicSource.remove()
+  }
+  const citeBlock=make("div","aside-block article-citation");
   const cite=citationText||[author?.textContent,header?.querySelector("h1")?.textContent,date?.dateTime?.slice(0,4)].filter(Boolean).join(". ");
   const citeFull=cite+(doi&&!cite.includes(doi)&&!localDraft?" "+doi:"");
-  citeBlock.append(make("p","article-citation-text",citeFull));
-  const b=make("button","article-cite-copy",u[9]);b.type="button";const status=make("span","sr-only");status.setAttribute("role","status");
-  b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(citeFull);status.textContent=u[10];b.textContent=u[10];setTimeout(()=>b.textContent=u[9],1600)}catch{status.className="citation-fallback";status.textContent=u[11];const range=document.createRange();range.selectNodeContents(citeBlock.querySelector(".article-citation-text"));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}});
-  citeBlock.append(b,status);aside.replaceChildren(card,citeBlock);aside.setAttribute("aria-label",u[0]);
+  const disclosure=make("details","article-citation-disclosure"),summary=make("summary","",u[7]);
+  disclosure.append(summary,make("p","article-citation-text",citeFull));
+  const b=make("button","article-cite-copy",u[3]);b.type="button";const status=make("span","sr-only");status.setAttribute("role","status");
+  b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(citeFull);status.textContent=u[4];b.textContent=u[4];setTimeout(()=>b.textContent=u[3],1600)}catch{disclosure.open=true;status.className="citation-fallback";status.textContent=u[5];const range=document.createRange();range.selectNodeContents(citeBlock.querySelector(".article-citation-text"));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}});
+  citeBlock.append(b,disclosure,status);
+  aside.replaceChildren(card,citeBlock);if(topicBlock.children.length)aside.append(topicBlock);
+  aside.setAttribute("aria-label",u[0]);
  }
  if(materials){
   const list=materials.querySelector(".material-list"),pdf=materials.querySelector(".file-list");
@@ -199,7 +209,7 @@ function presentScientificArticle(){
   const push=(a,label,sub)=>{const key=a.href;if(seen.has(key))return;seen.add(key);const li=make("li","reader-file");const link=a.cloneNode(true);link.textContent=label;li.append(link);if(sub)li.append(make("small","",sub));rows.append(li)};
   const pdfRows=pdf?[...pdf.querySelectorAll("li")]:originalAsidePdf;
   for(const li of pdfRows){const a=li.querySelector("a.pdf-link");if(a)push(a,a.textContent,li.querySelector("small")?.textContent?.split("·")[0].trim())}
-  if(!pdfRows.some(li=>li.querySelector("a.pdf-link")))for(const a of article.querySelectorAll(".paper-header .primary-pdf"))push(a,a.textContent,"");
+  if(!pdfRows.some(li=>li.querySelector("a.pdf-link")))for(const a of article.querySelectorAll(".paper-aside .primary-pdf"))push(a,a.textContent,"");
   for(const a of links){
    const url=new URL(a.href,location.href),name=decodeURIComponent(url.pathname.split("/").pop()||"");
    if(/\.zip$/i.test(name)){const proof=/proof|certificate|supplement/i.test(name);const size=a.closest("li")?.querySelector("small")?.textContent?.split("·")[0].trim();const kb=Number(size?.match(/^([0-9]+) KB$/)?.[1]);const display=kb>=1024?Math.round(kb/1024*10)/10+" MB":size;push(a,proof?l[8]:l[9],name+(display?" · "+display:""))}
