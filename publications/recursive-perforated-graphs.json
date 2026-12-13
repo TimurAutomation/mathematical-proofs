@@ -99,7 +99,8 @@
         "THIRD-PARTY-NOTICES.md",
         "licenses/CC-BY-4.0.txt",
         "certificates/hall/junction-hall-independent.json",
-        "certificates/menger/menger-exact-all-level.json"
+        "certificates/menger/menger-exact-all-level.json",
+        "Article.en.pdf"
       ],
       "06e0ea1477f7eef1bb0d47ef8469d54154e9faee": [
         "CITATION.cff",
@@ -114,6 +115,9 @@
         "certificates/hall/junction-hall-independent.json",
         "certificates/menger/menger-exact-all-level.json",
         "licenses/CC-BY-4.0.txt",
+        "Article.en.pdf"
+      ],
+      "cf4149e6c1a94035fff7f96c13cbeae4b6ebfd87": [
         "Article.en.pdf"
       ]
     },
