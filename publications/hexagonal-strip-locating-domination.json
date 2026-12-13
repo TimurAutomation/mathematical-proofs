@@ -8,8 +8,8 @@
     "repo": "hexagonal-strip-locating-domination",
     "first": "2026-12-13",
     "rev": "2026-12-13",
-    "version": "1.0.0",
-    "tag": "v1.0.0",
+    "version": "1.0.1",
+    "tag": "v1.0.1",
     "public": "2026-12-13",
     "reader": "Article.en.md",
     "pdfs": {
@@ -65,30 +65,40 @@
     ],
     "related_text": "The exact numerical results are credited to Yasuhito Tsujimura (7 December 2026). The earlier proof uses a local window inequality and width contraction by six; this article uses a joint central finite-state graph, defect influence and balanced cuts.",
     "pdf_note": "The English article and its exact companion computational archive.",
-    "change_text": "Initial article version.",
-    "ref": "23a6933225ae8a10f4beb2192cb9a125931dd618",
+    "change_text": "Corrected Zenodo bibliography link display and synchronized version DOI and citation metadata. Scientific content and computational evidence unchanged.",
+    "ref": "8562f83a2b2d86377c807ed6bd624120811dab75",
     "history": [
       [
         "1.0.0",
         "2026-12-13",
         "v1.0.0"
+      ],
+      [
+        "1.0.1",
+        "2026-12-13",
+        "v1.0.1"
       ]
     ],
-    "doi": "10.5281/zenodo.25118745",
-    "topic_definitions": "The brick-wall strip $H_k$ has vertices $(x,y)\\in\\mathbb Z\\times\\{0,\\ldots,k-1\\}$, horizontal edges to $(x\\pm1,y)$ and a vertical edge to $(x,y+(-1)^{x+y})$ when that vertex lies in the strip. A locating-dominating set has nonempty, pairwise distinct open-neighborhood signatures for all unselected vertices. Its density is the graph-ball $\\limsup$ of the selected fraction. The minimum over all such sets is $\\rho_k$."
+    "doi": "10.5281/zenodo.25166098",
+    "topic_definitions": "The brick-wall strip $H_k$ has vertices $(x,y)\\in\\mathbb Z\\times\\{0,\\ldots,k-1\\}$, horizontal edges to $(x\\pm1,y)$ and a vertical edge to $(x,y+(-1)^{x+y})$ when that vertex lies in the strip. A locating-dominating set has nonempty, pairwise distinct open-neighborhood signatures for all unselected vertices. Its density is the graph-ball $\\limsup$ of the selected fraction. The minimum over all such sets is $\\rho_k$.",
+    "historical_sources": {
+      "23a6933225ae8a10f4beb2192cb9a125931dd618": [
+        "Article.en.pdf"
+      ]
+    }
   },
   "catalogue": {
     "id": "hexagonal-strip-locating-domination",
     "repository": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination",
-    "release": "v1.0.0",
-    "doi": "10.5281/zenodo.25118745",
+    "release": "v1.0.1",
+    "doi": "10.5281/zenodo.25166098",
     "landing_url": "https://timurautomation.github.io/mathematical-proofs/hexagonal-strip-locating-domination/",
     "current_publication": {
-      "version": "1.0.0",
-      "release_tag": "v1.0.0",
-      "release_url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/tag/v1.0.0",
-      "source_commit": "23a6933225ae8a10f4beb2192cb9a125931dd618",
-      "doi": "10.5281/zenodo.25118745",
+      "version": "1.0.1",
+      "release_tag": "v1.0.1",
+      "release_url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/tag/v1.0.1",
+      "source_commit": "8562f83a2b2d86377c807ed6bd624120811dab75",
+      "doi": "10.5281/zenodo.25166098",
       "doi_status": "registered_findable",
       "release_status": "release",
       "first_manuscript_date": "2026-12-09",
@@ -101,44 +111,126 @@
         {
           "name": "Article.en.pdf",
           "size": 100796,
-          "sha256": "8b68ad596bbe4b004c4b568f61290c3544259bd18a072fab86f3589b3b4e089b",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.0/Article.en.pdf"
+          "sha256": "bce8f781b6587f3f1926e1db2e696fc2d994e1565e22df68f580529745b03091",
+          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.1/Article.en.pdf"
         },
         {
           "name": "Article.en.tex",
           "size": 36559,
-          "sha256": "dbfa46c9fd14e09ff3c23f2d7705f62f4146480576712f77b5d6ef1e036cbb26",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.0/Article.en.tex"
+          "sha256": "c7644204ffddec8a5805886dc17bdbf6e2ceebe4f855062cd15202f7bcd8e948",
+          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.1/Article.en.tex"
         },
         {
           "name": "Computational-Evidence.zip",
           "size": 21448,
           "sha256": "2038dd1f8a8467848c845d186b37fcc183fc79ae8ec3f06c625092363523b52d",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.0/Computational-Evidence.zip"
+          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.1/Computational-Evidence.zip"
         },
         {
-          "name": "Hexagonal-Strip-Source-1.0.0.zip",
-          "size": 122898,
-          "sha256": "d82543f5104e0a8f26fc1fc37a75d8aa91b42c4033a3c00739c216131b446f95",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.0/Hexagonal-Strip-Source-1.0.0.zip"
+          "name": "Hexagonal-Strip-Source-1.0.1.zip",
+          "size": 122942,
+          "sha256": "45113558f3395fe0ce2c7dea23f3c5614499a48fb7427dfc9e48e891ce1f9b6f",
+          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.1/Hexagonal-Strip-Source-1.0.1.zip"
         }
       ],
       "landing_status": "local_candidate_not_deployed",
-      "release_published_at": "2026-12-13T20:15:44Z",
+      "release_published_at": "2026-12-13T20:41:46Z",
       "archive_status": "public",
-      "source_archive_sha256": "d82543f5104e0a8f26fc1fc37a75d8aa91b42c4033a3c00739c216131b446f95",
-      "source_archive_name": "Hexagonal-Strip-Source-1.0.0.zip",
-      "doi_registered_utc": "2026-12-13T20:16:06.000Z",
+      "source_archive_sha256": "45113558f3395fe0ce2c7dea23f3c5614499a48fb7427dfc9e48e891ce1f9b6f",
+      "source_archive_name": "Hexagonal-Strip-Source-1.0.1.zip",
+      "doi_registered_utc": "2026-12-13T20:42:09.000Z",
       "concept_doi": "10.5281/zenodo.25118744",
-      "doi_url": "https://doi.org/10.5281/zenodo.25118745"
+      "doi_url": "https://doi.org/10.5281/zenodo.25166098"
     },
     "historical_catalogue_record": {
       "initial_release": true,
       "release_scope": "Initial public article and supporting computational evidence."
     },
-    "previous_publications": []
+    "previous_publications": [
+      {
+        "version": "1.0.0",
+        "release_tag": "v1.0.0",
+        "release_url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/tag/v1.0.0",
+        "source_commit": "23a6933225ae8a10f4beb2192cb9a125931dd618",
+        "doi": "10.5281/zenodo.25118745",
+        "doi_status": "registered_findable",
+        "release_status": "release",
+        "first_manuscript_date": "2026-12-09",
+        "first_public_article_date": "2026-12-13",
+        "revision_date": "2026-12-13",
+        "publication_status": "github_and_zenodo_public",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/hexagonal-strip-locating-domination/",
+        "peer_review_status": "independent_peer_review_not_established",
+        "assets": [
+          {
+            "name": "Article.en.pdf",
+            "size": 100796,
+            "sha256": "8b68ad596bbe4b004c4b568f61290c3544259bd18a072fab86f3589b3b4e089b",
+            "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.0/Article.en.pdf"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 36559,
+            "sha256": "dbfa46c9fd14e09ff3c23f2d7705f62f4146480576712f77b5d6ef1e036cbb26",
+            "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.0/Article.en.tex"
+          },
+          {
+            "name": "Computational-Evidence.zip",
+            "size": 21448,
+            "sha256": "2038dd1f8a8467848c845d186b37fcc183fc79ae8ec3f06c625092363523b52d",
+            "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.0/Computational-Evidence.zip"
+          },
+          {
+            "name": "Hexagonal-Strip-Source-1.0.0.zip",
+            "size": 122898,
+            "sha256": "d82543f5104e0a8f26fc1fc37a75d8aa91b42c4033a3c00739c216131b446f95",
+            "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.0/Hexagonal-Strip-Source-1.0.0.zip"
+          }
+        ],
+        "landing_status": "local_candidate_not_deployed",
+        "release_published_at": "2026-12-13T20:15:44Z",
+        "archive_status": "public",
+        "source_archive_sha256": "d82543f5104e0a8f26fc1fc37a75d8aa91b42c4033a3c00739c216131b446f95",
+        "source_archive_name": "Hexagonal-Strip-Source-1.0.0.zip",
+        "doi_registered_utc": "2026-12-13T20:16:06.000Z",
+        "concept_doi": "10.5281/zenodo.25118744",
+        "doi_url": "https://doi.org/10.5281/zenodo.25118745"
+      }
+    ]
   },
   "history": [
+    {
+      "tag": "v1.0.1",
+      "published_at": "2026-12-13T20:41:46Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/tag/v1.0.1",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 100796,
+          "digest": "sha256:bce8f781b6587f3f1926e1db2e696fc2d994e1565e22df68f580529745b03091",
+          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.1/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 36559,
+          "digest": "sha256:c7644204ffddec8a5805886dc17bdbf6e2ceebe4f855062cd15202f7bcd8e948",
+          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.1/Article.en.tex"
+        },
+        {
+          "name": "Computational-Evidence.zip",
+          "size": 21448,
+          "digest": "sha256:2038dd1f8a8467848c845d186b37fcc183fc79ae8ec3f06c625092363523b52d",
+          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.1/Computational-Evidence.zip"
+        },
+        {
+          "name": "Hexagonal-Strip-Source-1.0.1.zip",
+          "size": 122942,
+          "digest": "sha256:45113558f3395fe0ce2c7dea23f3c5614499a48fb7427dfc9e48e891ce1f9b6f",
+          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.1/Hexagonal-Strip-Source-1.0.1.zip"
+        }
+      ]
+    },
     {
       "tag": "v1.0.0",
       "published_at": "2026-12-13T20:15:44Z",
@@ -169,21 +261,71 @@
           "digest": "sha256:d82543f5104e0a8f26fc1fc37a75d8aa91b42c4033a3c00739c216131b446f95",
           "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.0/Hexagonal-Strip-Source-1.0.0.zip"
         }
-      ]
+      ],
+      "registration": {
+        "doi": "10.5281/zenodo.25118745",
+        "concept_doi": "10.5281/zenodo.25118744",
+        "state": "findable",
+        "registered_utc": "2026-12-13T20:16:06.000Z",
+        "version": "1.0.0",
+        "title": "A Joint-State Potential Proof for Locating Domination on Hexagonal Strips",
+        "release_url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/tag/v1.0.0",
+        "doi_url": "https://doi.org/10.5281/zenodo.25118745",
+        "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25118745",
+        "archive_api": "https://zenodo.org/api/records/25118745",
+        "assets": [
+          {
+            "name": "Computational-Evidence.zip",
+            "size": 21448,
+            "sha256": "2038dd1f8a8467848c845d186b37fcc183fc79ae8ec3f06c625092363523b52d",
+            "zenodo_checksum": "md5:3f94e6763a3c700bde3eab77c9315987"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 36559,
+            "sha256": "dbfa46c9fd14e09ff3c23f2d7705f62f4146480576712f77b5d6ef1e036cbb26",
+            "zenodo_checksum": "md5:c1cf03d29a266274a93bcec635593358"
+          },
+          {
+            "name": "Article.en.pdf",
+            "size": 100796,
+            "sha256": "8b68ad596bbe4b004c4b568f61290c3544259bd18a072fab86f3589b3b4e089b",
+            "zenodo_checksum": "md5:7d5095feba478334adae096c6da359ca"
+          },
+          {
+            "name": "Hexagonal-Strip-Source-1.0.0.zip",
+            "size": 122898,
+            "sha256": "d82543f5104e0a8f26fc1fc37a75d8aa91b42c4033a3c00739c216131b446f95",
+            "zenodo_checksum": "md5:87b72118437f08faeef88a44d130cfc6"
+          }
+        ]
+      }
     }
   ],
   "registration": {
-    "doi": "10.5281/zenodo.25118745",
+    "doi": "10.5281/zenodo.25166098",
     "concept_doi": "10.5281/zenodo.25118744",
     "state": "findable",
-    "registered_utc": "2026-12-13T20:16:06.000Z",
-    "version": "1.0.0",
+    "registered_utc": "2026-12-13T20:42:09.000Z",
+    "version": "1.0.1",
     "title": "A Joint-State Potential Proof for Locating Domination on Hexagonal Strips",
-    "release_url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/tag/v1.0.0",
-    "doi_url": "https://doi.org/10.5281/zenodo.25118745",
-    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25118745",
-    "archive_api": "https://zenodo.org/api/records/25118745",
+    "release_url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/tag/v1.0.1",
+    "doi_url": "https://doi.org/10.5281/zenodo.25166098",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25166098",
+    "archive_api": "https://zenodo.org/api/records/25166098",
     "assets": [
+      {
+        "name": "Article.en.pdf",
+        "size": 100796,
+        "sha256": "bce8f781b6587f3f1926e1db2e696fc2d994e1565e22df68f580529745b03091",
+        "zenodo_checksum": "md5:52058e5c601afb472a5aa339f7fe4861"
+      },
+      {
+        "name": "Article.en.tex",
+        "size": 36559,
+        "sha256": "c7644204ffddec8a5805886dc17bdbf6e2ceebe4f855062cd15202f7bcd8e948",
+        "zenodo_checksum": "md5:02f99aee2e265b1596265426626e535f"
+      },
       {
         "name": "Computational-Evidence.zip",
         "size": 21448,
@@ -191,28 +333,16 @@
         "zenodo_checksum": "md5:3f94e6763a3c700bde3eab77c9315987"
       },
       {
-        "name": "Article.en.tex",
-        "size": 36559,
-        "sha256": "dbfa46c9fd14e09ff3c23f2d7705f62f4146480576712f77b5d6ef1e036cbb26",
-        "zenodo_checksum": "md5:c1cf03d29a266274a93bcec635593358"
-      },
-      {
-        "name": "Article.en.pdf",
-        "size": 100796,
-        "sha256": "8b68ad596bbe4b004c4b568f61290c3544259bd18a072fab86f3589b3b4e089b",
-        "zenodo_checksum": "md5:7d5095feba478334adae096c6da359ca"
-      },
-      {
-        "name": "Hexagonal-Strip-Source-1.0.0.zip",
-        "size": 122898,
-        "sha256": "d82543f5104e0a8f26fc1fc37a75d8aa91b42c4033a3c00739c216131b446f95",
-        "zenodo_checksum": "md5:87b72118437f08faeef88a44d130cfc6"
+        "name": "Hexagonal-Strip-Source-1.0.1.zip",
+        "size": 122942,
+        "sha256": "45113558f3395fe0ce2c7dea23f3c5614499a48fb7427dfc9e48e891ce1f9b6f",
+        "zenodo_checksum": "md5:f53416455a6d6c039407588eb0765f4a"
       }
     ]
   },
   "status": {
-    "tag": "v1.0.0",
-    "version": "1.0.0",
+    "tag": "v1.0.1",
+    "version": "1.0.1",
     "verification": "computational",
     "development": "in_progress",
     "basis": "The analytical argument extends exact finite-state and integer-potential checks to arbitrary infinite configurations. The companion archive is necessary to reproduce the finite components. No kernel-level formalization or independent human peer review is claimed.",
@@ -227,8 +357,8 @@
       "title": "Optimal locating-domination densities of infinite hexagonal strips",
       "context": "What is the exact minimum attainable density of locating-dominating sets on infinite hexagonal strips of widths k=3n+1 or k=3n+2 for n ≥ 4?",
       "definitions": "The brick-wall strip $H_k$ has vertices $(x,y)\\in\\mathbb Z\\times\\{0,\\ldots,k-1\\}$, horizontal edges to $(x\\pm1,y)$ and a vertical edge to $(x,y+(-1)^{x+y})$ when that vertex lies in the strip. A locating-dominating set has nonempty, pairwise distinct open-neighborhood signatures for all unselected vertices. Its density is the graph-ball $\\limsup$ of the selected fraction. The minimum over all such sets is $\\rho_k$.",
-      "source_commit": "23a6933225ae8a10f4beb2192cb9a125931dd618",
-      "source_tag": "v1.0.0",
+      "source_commit": "8562f83a2b2d86377c807ed6bd624120811dab75",
+      "source_tag": "v1.0.1",
       "pdf_page": 1,
       "statement_hashes": [
         "06f4e752884cdc24f085ca68c5ff66ac649c6abec2288f9ecab3df64af697fd6"
