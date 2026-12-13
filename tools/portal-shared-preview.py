@@ -5,7 +5,8 @@ contains only reviewed generations and is never part of a public Git commit.
 Registration validates outside the lock; a short compare-and-swap transaction
 merges one slug, verifies the combined catalogue, then replaces state.json.
 """
-import argparse, contextlib, hashlib, importlib, io, json, os, re, subprocess, sys, tempfile, threading, time
+import argparse, contextlib, hashlib, importlib, io, json, os, re, subprocess, sys, tempfile, threading, time, html as html_lib
+from datetime import date as ISODate
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path, PurePosixPath
@@ -357,7 +358,25 @@ def make_server(registry,port,presentation_ref=None,title_review_root=None):
         for n in ('portal.js','reading-design.css'):
             presentation[n]=subprocess.check_output(['git','-C',str(G),'show',presentation_id+':docs/'+n])
 
-    def present_html(html):
+    def present_html(html,record=None):
+        # The visible date is the current manuscript revision, not the first release.
+        # This is presentation only; DOI/release dates remain in the exact source record.
+        if record:
+            current=record['catalogue']['current_publication']
+            d=current.get('revision_date')
+            lang_match=re.search(r'<html\b[^>]*lang="([^"]+)"',html)
+            if d and lang_match:
+                lang=lang_match[1];v=ISODate.fromisoformat(d)
+                months={
+                    'en':'January February March April May June July August September October November December'.split(),
+                    'ru':'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(),
+                    'es':'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+                }
+                if lang in ('ja','zh-Hans','zh-Hant'):label=f'{v.year}年{v.month}月{v.day}日'
+                elif lang=='es':label=f'{v.day} de {months[lang][v.month-1]} de {v.year}'
+                elif lang in months:label=f'{v.day} {months[lang][v.month-1]} {v.year}'
+                else:label=d
+                html=re.sub(r'(<div class="paper-byline">.*?)<time datetime="[^"]+">.*?</time>',lambda m:m[1]+f'<time datetime="{d}">{html_lib.escape(label)}</time>',html,count=1,flags=re.S)
         if not presentation_id:return html
         # Apply the same cache key to composed homepages and all article/topic routes.
         html=re.sub(r'((?:src|href)="[^"]*(?:portal\.js|reading-design\.css))(?:\?[^"]*)?"',lambda m:m[1]+'?v='+presentation_id[:12]+'"',html)
@@ -424,7 +443,13 @@ def make_server(registry,port,presentation_ref=None,title_review_root=None):
                         p=files[name]
                         if name.endswith('.html'):
                             html=bytes_pin(registry,p).decode('utf8')
-                            data=local_html(present_html(html));f=io.BytesIO(data);mime='text/html; charset=utf-8';length=len(data)
+                            record=None
+                            # Apply only on the exact article landing, not unrelated topic/evidence pages.
+                            match=re.fullmatch(r'(?:(?:en|ru|es|ja|zh-Hans|zh-Hant)/)?([^/]+)/index.html',name)
+                            if match:
+                                _,records=effective_source(registry,s,entries)
+                                record=records.get(match[1])
+                            data=local_html(present_html(html,record));f=io.BytesIO(data);mime='text/html; charset=utf-8';length=len(data)
                         else:f=open_pin(registry,p);length=p['size'];mime=self.guess_type(name)
                     else:self.send_error(404);return None
                 self.send_response(200);self.send_header('Content-type',mime);self.send_header('Content-Length',str(length));self.send_header('X-Robots-Tag','noindex, nofollow');self.send_header('Cache-Control','no-store');self.end_headers();return f

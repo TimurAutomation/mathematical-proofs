@@ -572,7 +572,7 @@ def m7_table(t,c):
 def paper(lang,slug,c):
  t=L[lang];extra=EXTRA[lang];cur=route(lang,slug);i=list(C).index(slug);title=titles[slug][lang]
  out=header(cur,lang,title,slug,True)+'<div class="breadcrumb">'+link(cur,route(lang),t['all'])+'</div>'
- out+='<article class="manuscript"><header class="paper-header"><p class="discipline">'+E(c['discipline'] if c.get('english_only') else t['discipline'][i])+'</p><h1>'+E(title)+'</h1><div class="paper-byline"><a href="https://orcid.org/'+ORCID+'">'+E(author_display(lang))+'</a><span aria-hidden="true">·</span>'+date(c['public'],lang)+'</div><div class="paper-actions">'
+ out+='<article class="manuscript"><header class="paper-header"><p class="discipline">'+E(c['discipline'] if c.get('english_only') else t['discipline'][i])+'</p><h1>'+E(title)+'</h1><div class="paper-byline"><a href="https://orcid.org/'+ORCID+'">'+E(author_display(lang))+'</a><span aria-hidden="true">·</span>'+date(c.get('rev') or c['public'],lang)+'</div><div class="paper-actions">'
  originals=set(scholarly.SOURCE[c['w']])
  for code in sorted(originals,key=lambda x:(x!=lang,x)):
   pdf='paper.pdf' if c['w']=='M7' else 'Article.ru.pdf' if code=='ru' else 'Article.en.pdf'
