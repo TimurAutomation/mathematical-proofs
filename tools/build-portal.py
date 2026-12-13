@@ -353,7 +353,7 @@ for slug,c in C.items():
   name=c['reader'].format(lang);s=text(c,c['ref'],name)
   if c.get('tex_reader'):
    assert c.get('english_only') and lang=='en' and name==c['manuscript_source']
-   s=importlib.import_module('portal-tex-reader').project(s,get(c,c['ref'],c['tex_reader']['pdf']),c)
+   s=importlib.import_module('portal-tex-reader').project(s,get(c,c['ref'],c['tex_reader']['pdf']),c,lambda name:get(c,c['ref'],name))
   if c.get('english_only'):s=s.replace('\r\n','\n')
   assert s.startswith('# ');titles[slug][lang]=s.splitlines()[0][2:].strip()
   headings=list(re.finditer(r'^## (.+)$',s,re.M));assert (len(headings)>=2 if c.get('english_only') else len(headings)==2),(slug,lang)
