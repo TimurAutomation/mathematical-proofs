@@ -238,8 +238,9 @@ try:
     assert page.locator('meta[name=citation_doi]').count()==int(bool(work['doi']))
     page.locator('.article-nav a[href="#results"]').click()
     count=work['discovery']['statement_count'];assert page.locator('.result-entry').count()==count
-    if count>1:
-     page.locator('#result-'+str(count)+'>summary').click();page.wait_for_function("location.hash==='#result-"+str(count)+"'")
+    if page.locator('#result-'+str(count)+'[open]').count()==0:
+     page.locator('#result-'+str(count)+'>summary').click()
+    expect_result(page,'/'+slug+'/index.html',count)
     proof=page.locator('#result-'+str(count)+' a[href*="evidence/"]')
     if proof.count():
      proof.first.click();page.wait_for_load_state('load')
