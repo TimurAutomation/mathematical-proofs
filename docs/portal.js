@@ -156,25 +156,26 @@ function presentScientificArticle(){
   const version=current?.querySelector("summary strong")?.textContent?.split("·").pop().trim();
   const localDraft=localNotes.some(n=>/unpublished|not published|not registered/i.test(n.textContent))||Boolean(history?.textContent?.match(/candidate is private|release and DOI are not published/i));
   const ui={
-   en:["Article","Citation","Reserved DOI","Copy citation","Copied","Select and copy the citation.","Topics","Show citation"],
-   ru:["Об статье","Цитирование","DOI зарезервирован","Копировать цитату","Скопировано","Выделите и скопируйте цитату.","Темы","Показать цитату"],
-   es:["Artículo","Cita","DOI reservado","Copiar cita","Copiado","Seleccione y copie la cita.","Temas","Mostrar cita"],
-   ja:["論文","引用","予約済み DOI","引用をコピー","コピーしました","引用を選択してコピーしてください。","研究テーマ","引用を表示"],
-   "zh-Hans":["文章","引用","预留 DOI","复制引用","已复制","请选择并复制引用。","研究主题","显示引用"],
-   "zh-Hant":["文章","引用","預留 DOI","複製引用","已複製","請選取並複製引用。","研究主題","顯示引用"]
+   en:["Article","Citation","Reserved DOI","Copy citation","Copied","Select and copy the citation.","Topics"],
+   ru:["Об статье","Цитирование","DOI зарезервирован","Копировать цитату","Скопировано","Выделите и скопируйте цитату.","Темы"],
+   es:["Artículo","Cita","DOI reservado","Copiar cita","Copiado","Seleccione y copie la cita.","Temas"],
+   ja:["論文","引用","予約済み DOI","引用をコピー","コピーしました","引用を選択してコピーしてください。","研究テーマ"],
+   "zh-Hans":["文章","引用","预留 DOI","复制引用","已复制","请选择并复制引用。","研究主题"],
+   "zh-Hant":["文章","引用","預留 DOI","複製引用","已複製","請選取並複製引用。","研究主題"]
   };const u=ui[lang]||ui.en;
   const card=make("div","aside-block article-facts");card.append(make("h2","",u[0]));const dl=make("dl","article-fact-list");
   function fact(name,value){if(!value)return;const dt=make("dt","",name),dd=make("dd","");if(typeof value==="string")dd.textContent=value;else dd.append(value);dl.append(dt,dd)}
   const draftVersion=history?.textContent?.match(/current\s+([0-9.]+)\s+candidate/i)?.[1];
   fact(l[1],(draftVersion||citeVersion||(!localDraft?version:null))?.replace(/^v/i,""));
   const doi=header?.querySelector('a[href^="https://doi.org/"]')?.href||citationDoi;
-  if(doi){
-   const identifier=doi.replace("https://doi.org/",""),a=make("a","",identifier.startsWith("10.5281/zenodo.")?identifier.replace("10.5281/",""):identifier);
-   a.href=doi;a.title=identifier;a.setAttribute("aria-label","DOI "+identifier);fact(localDraft?u[2]:"DOI",a)
-  }
   card.append(dl);
-  // One owner for each fact: byline in heading, resources in sidebar.
   const actions=make("div","article-fact-actions"),actionSource=header?.querySelector(".paper-actions");
+  if(doi){
+   const identifier=doi.replace("https://doi.org/",""),a=make("a","article-fact-link article-doi-link","DOI");
+   a.href=doi;a.title=(localDraft?u[2]+": ":"")+identifier;
+   a.setAttribute("aria-label",a.title);actions.append(a);
+   if(localDraft) a.dataset.reserved="true";
+  }
   for(const a of actionSource?.querySelectorAll("a")||[]){
    if(a.href===doi){a.remove();continue}
    a.classList.add("article-fact-link");actions.append(a)
@@ -187,15 +188,24 @@ function presentScientificArticle(){
   if(topicLinks?.querySelector("a.topic-link")){
    topicBlock.append(make("h2","",u[6]),topicLinks);topicSource.remove()
   }
-  const citeBlock=make("div","aside-block article-citation");
-  const cite=citationText||[author?.textContent,header?.querySelector("h1")?.textContent,date?.dateTime?.slice(0,4)].filter(Boolean).join(". ");
+  const cite= citationText||[author?.textContent,header?.querySelector("h1")?.textContent,date?.dateTime?.slice(0,4)].filter(Boolean).join(". ");
   const citeFull=cite+(doi&&!cite.includes(doi)&&!localDraft?" "+doi:"");
-  const disclosure=make("details","article-citation-disclosure"),summary=make("summary","",u[7]);
-  disclosure.append(summary,make("p","article-citation-text",citeFull));
-  const b=make("button","article-cite-copy",u[3]);b.type="button";const status=make("span","sr-only");status.setAttribute("role","status");
-  b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(citeFull);status.textContent=u[4];b.textContent=u[4];setTimeout(()=>b.textContent=u[3],1600)}catch{disclosure.open=true;status.className="citation-fallback";status.textContent=u[5];const range=document.createRange();range.selectNodeContents(citeBlock.querySelector(".article-citation-text"));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}});
-  citeBlock.append(b,disclosure,status);
-  aside.replaceChildren(card,citeBlock);if(topicBlock.children.length)aside.append(topicBlock);
+  const b=make("button","article-cite-copy",u[3]);b.type="button";b.dataset.citation=citeFull;
+  const status=make("span","sr-only");status.setAttribute("role","status");
+  const fallback=make("textarea","article-citation-fallback");fallback.hidden=true;fallback.readOnly=true;
+  fallback.value=citeFull;fallback.setAttribute("aria-label",u[1]);
+  b.addEventListener("click",async()=>{
+   try{
+    await navigator.clipboard.writeText(citeFull);
+    fallback.hidden=true;status.className="sr-only";status.textContent=u[4];b.textContent=u[4];
+    setTimeout(()=>b.textContent=u[3],1600);
+   }catch{
+    fallback.hidden=false;fallback.focus();fallback.select();
+    status.className="citation-fallback";status.textContent=u[5];
+   }
+  });
+  const citeActions=make("div","article-cite-actions");citeActions.append(b,status,fallback);card.append(citeActions);
+  aside.replaceChildren();if(topicBlock.children.length)aside.append(topicBlock);aside.append(card);
   aside.setAttribute("aria-label",u[0]);
  }
  if(materials){

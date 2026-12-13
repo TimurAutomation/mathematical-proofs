@@ -301,26 +301,29 @@ main>.source-note[hidden]{display:none!important}
 .reader-paint-pending .manuscript:not(.theorem-reader) .article-nav{visibility:hidden}
 .reader-paint-pending .works,.reader-paint-pending .catalogue-views{visibility:hidden}
 
-/* One visible owner per fact: header byline, sidebar version/DOI/resources/topics.
-   Keep the complete citation available without repeating the article heading. */
+/* Topics first; one metadata block and a single citation action. */
 @media screen{
 .reader-paint-pending .manuscript:not(.theorem-reader) .paper-header .paper-actions,
 .reader-paint-pending .manuscript:not(.theorem-reader)>.catalogue-topics{visibility:hidden}
-.reader-article-v2 .paper-aside .aside-block.article-topics{display:block;min-width:0;border-top:1px solid var(--line);padding:17px 0 4px;margin:0}
-.reader-article-v2 .paper-aside .article-facts{padding:0 0 14px}
+.reader-article-v2 .paper-aside .aside-block.article-topics{display:block;min-width:0;border:0;padding:0 0 16px;margin:0}
+.reader-article-v2 .paper-aside .article-facts{padding:0 0 14px;border:0}
+.reader-article-v2 .paper-aside .article-topics + .article-facts{border-top:1px solid var(--line);padding-top:16px}
 .reader-article-v2 .paper-aside .article-fact-list{grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:baseline;gap:8px 12px;margin:12px 0 15px}
 .reader-article-v2 .paper-aside .article-fact-list dt{margin:0;font:12px/1.45 var(--sans)}
 .reader-article-v2 .paper-aside .article-fact-list dd{margin:0;font:600 13px/1.45 var(--sans);overflow-wrap:anywhere}
 .reader-article-v2 .paper-aside .article-fact-actions{gap:6px}
 .reader-article-v2 .paper-aside .article-fact-link{display:inline-block;margin:0;font:600 12px/1.5 var(--sans);text-decoration:none}
-.reader-article-v2 .paper-aside .article-citation{padding:0 0 15px;border-top:0}
 .reader-article-v2 .paper-aside .article-cite-copy{width:auto;text-align:left}
-.reader-article-v2 .article-citation-disclosure{margin:7px 0 0;font:12px/1.5 var(--sans);color:var(--muted)}
-.reader-article-v2 .article-citation-disclosure summary{cursor:pointer;color:var(--link)}
-.reader-article-v2 .article-citation-text{margin:8px 0 0}
 .reader-article-v2 .article-topics .topic-links{grid-template-columns:minmax(0,1fr);gap:0;margin:6px 0 0}
 .reader-article-v2 .article-topics .topic-link{font:13px/1.45 var(--sans);padding:8px 0;border-bottom:1px solid var(--line)}
 .reader-article-v2 .article-topics .topic-link:last-child{border-bottom:0}
 .reader-article-v2 .article-topics .topic-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .reader-article-v2 .paper-aside{scrollbar-gutter:stable}
+}
+
+@media screen{
+.reader-article-v2 .paper-aside .article-topics + .article-facts{display:block;border-top:1px solid var(--line);padding-top:16px}
+.reader-article-v2 .paper-aside .article-cite-actions{margin-top:8px}
+.reader-article-v2 .paper-aside .article-citation-fallback{width:100%;min-height:110px;margin-top:8px;font:12px/1.5 var(--sans);background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.reader-article-v2 .paper-aside .article-citation-fallback[hidden]{display:none}
 }
