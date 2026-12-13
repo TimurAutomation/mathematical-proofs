@@ -161,9 +161,19 @@ for p in protected:
  slug=p.split('/')[1]
  if p==f'docs/{slug}/citation.bib':
   r=next(x for x in I['works'] if x['id']==slug)
-  assert r['doi'],p
+  rec=read(G/'publications'/f'{slug}.json')
+  cfg=rec['config'];edition=rec['catalogue']['current_publication']
   bib=current.decode('utf8')
-  assert 'doi = {'+r['doi']['value']+'}' in bib and 'url = {'+r['doi']['url']+'}' in bib
+  # Generated current citation follows actual source; immutable older release bytes remain protected.
+  def fields(text):
+   return dict(re.findall(r'(?m)^  ([a-z]+) = \{([^\n]*)\},?$',text))
+  before=fields(original.decode('utf8'));after=fields(bib)
+  assert set(after)==({'author','title','year','howpublished','note','url'}|({'doi'} if r['doi'] else set())),p
+  assert all(after[k]==before[k] for k in ('author','title','year','howpublished')),p
+  assert after['note']=='Version '+cfg['version']+'; manuscript dated '+cfg['first']+('; revised '+cfg['rev'] if cfg['rev']!=cfg['first'] else ''),p
+  assert after['url']==(r['doi']['url'] if r['doi'] else edition['release_url']),p
+  if r['doi']:assert after['doi']==r['doi']['value']==edition['doi'],p
+  else:assert edition['doi'] is None,p
   updated_bib.add(p)
  elif p.endswith('.pdf') and len(p.split('/'))==3:
   digest='sha256:'+sha(original)
