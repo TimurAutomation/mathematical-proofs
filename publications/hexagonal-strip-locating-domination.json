@@ -99,12 +99,6 @@
       "peer_review_status": "independent_peer_review_not_established",
       "assets": [
         {
-          "name": "Article.en.md",
-          "size": 3702,
-          "sha256": "c29054f0891973beda4f0382f8b73c48efb978b5e0d189a16a5c7d308647b489",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/blob/23a6933225ae8a10f4beb2192cb9a125931dd618/Article.en.md"
-        },
-        {
           "name": "Article.en.pdf",
           "size": 100796,
           "sha256": "8b68ad596bbe4b004c4b568f61290c3544259bd18a072fab86f3589b3b4e089b",
@@ -114,55 +108,7 @@
           "name": "Article.en.tex",
           "size": 36559,
           "sha256": "dbfa46c9fd14e09ff3c23f2d7705f62f4146480576712f77b5d6ef1e036cbb26",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/blob/23a6933225ae8a10f4beb2192cb9a125931dd618/Article.en.tex"
-        },
-        {
-          "name": "CITATION.cff",
-          "size": 1093,
-          "sha256": "919ac39b1abfb33709828845b7fff71bac0a69285f6ca9b80001802fff49765a",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/blob/23a6933225ae8a10f4beb2192cb9a125931dd618/CITATION.cff"
-        },
-        {
-          "name": "LICENSE-code.txt",
-          "size": 9159,
-          "sha256": "7ef159fd8db5a7a9e8051aac48997353f26d744e25f730a0594a806c126d2114",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/blob/23a6933225ae8a10f4beb2192cb9a125931dd618/LICENSE-code.txt"
-        },
-        {
-          "name": "LICENSING.md",
-          "size": 478,
-          "sha256": "02396b6362ec30cd189b5483d064be3236185309ef3b7bac3a7a41093090a8bc",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/blob/23a6933225ae8a10f4beb2192cb9a125931dd618/LICENSING.md"
-        },
-        {
-          "name": "PROOF-ASSET.json",
-          "size": 238,
-          "sha256": "b274eb7d81f6135f4d5100da7ebf567af342a7daf31d59c188d6cd813dd55665",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/blob/23a6933225ae8a10f4beb2192cb9a125931dd618/PROOF-ASSET.json"
-        },
-        {
-          "name": "README.md",
-          "size": 2369,
-          "sha256": "b34235c1ca5bad9a9fbb06e377ff554f6d9d3587c7d0cec6ddd9f7fe9ad6e447",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/blob/23a6933225ae8a10f4beb2192cb9a125931dd618/README.md"
-        },
-        {
-          "name": "article-metadata.json",
-          "size": 3214,
-          "sha256": "07c1d24823bfd625b41d3bc7e46ba2b6b280f36ee8096a4339ed72cc825312d3",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/blob/23a6933225ae8a10f4beb2192cb9a125931dd618/article-metadata.json"
-        },
-        {
-          "name": "citation.bib",
-          "size": 271,
-          "sha256": "771446603af7aeec774bf88882ff90218ae696eec92f1ac16133366cecf0f3ae",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/blob/23a6933225ae8a10f4beb2192cb9a125931dd618/citation.bib"
-        },
-        {
-          "name": "codemeta.json",
-          "size": 1929,
-          "sha256": "447302f97e2c57e1f71c861b7250def87d0b877a4b583180cf565138c9602e7a",
-          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/blob/23a6933225ae8a10f4beb2192cb9a125931dd618/codemeta.json"
+          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.0/Article.en.tex"
         },
         {
           "name": "Computational-Evidence.zip",
@@ -204,6 +150,12 @@
           "size": 100796,
           "digest": "sha256:8b68ad596bbe4b004c4b568f61290c3544259bd18a072fab86f3589b3b4e089b",
           "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.0/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 36559,
+          "digest": "sha256:dbfa46c9fd14e09ff3c23f2d7705f62f4146480576712f77b5d6ef1e036cbb26",
+          "url": "https://github.com/TimurAutomation/hexagonal-strip-locating-domination/releases/download/v1.0.0/Article.en.tex"
         },
         {
           "name": "Computational-Evidence.zip",
