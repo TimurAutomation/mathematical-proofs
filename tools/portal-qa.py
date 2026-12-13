@@ -230,7 +230,10 @@ try:
     if set(work['reader_pages'])!={'en'}:continue
     slug=work['id'];page.goto(base+'ru/index.html',wait_until='load')
     page.locator('.paper-list>li[data-work="'+slug+'"] h3 a').click();page.wait_for_load_state('load')
-    assert page.url.endswith('/'+slug+'/index.html') and page.locator('html').get_attribute('lang')=='en'
+    u=urllib.parse.urlsplit(page.url)
+    assert u.path.endswith('/'+slug+'/index.html') and page.locator('html').get_attribute('lang')=='en',page.url
+    assert page.locator('.result-entry[open]').count()==0,(slug,'fresh reader results must remain closed')
+    assert page.locator('article.manuscript.reader-article-v2').count()==1,(slug,'current shared reader missing')
     assert page.locator('a[data-language]').count()==0
     assert page.locator('meta[name=citation_doi]').count()==int(bool(work['doi']))
     page.locator('.article-nav a[href="#results"]').click()
