@@ -67,6 +67,11 @@
         "v3-manuscript-20261208"
       ],
       [
+        "4",
+        "2026-12-12",
+        "v4"
+      ],
+      [
         "4.0.1",
         "2026-12-13",
         "v4.0.1"
@@ -126,6 +131,10 @@
         "publication/reader-rup.py",
         "publication/unified/article.tex",
         "publication/verification-summary.json"
+      ],
+      "207234081d7e02f849fc1653654dab78e98ed588": [
+        "publication/unified/article.pdf",
+        "publication/ru/article.ru.pdf"
       ]
     },
     "doi": "10.5281/zenodo.25166348",
