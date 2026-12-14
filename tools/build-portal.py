@@ -746,7 +746,9 @@ while True:
    body='<p class="source-note">Original English source · <code>'+E(ref[:12])+'</code> · '+link(cur,rawpath,'Download original',' download')+'</p>'+body
   backmap={l:{'href':relative(cur,route(l,c['slug'])),'label':EXTRA[l]['back']} for l in work_langs(c['slug'])}
   generated[cur]=header(cur,'en',title,c['slug'],locales=False)+'<div class="breadcrumb">'+link(cur,route('en',c['slug'])+'#verification','Back to paper · Verification',' data-portal-back="'+E(json.dumps(backmap,ensure_ascii=False))+'"')+'</div><article class="evidence-page"><h1>'+E(title)+'</h1><p class="source-note">'+E(n)+' · Git blob snapshot '+E(ref[:12])+'</p>'+body+'<p class="source-note">'+link(cur,c['url']+('/tree/' if n.endswith('/') else '/blob/')+ref+'/'+n.rstrip('/'),'Original technical repository')+'</p></article>'+footer('en')
-  assert len(done)<300, 'unexpected evidence graph growth'
+  # The current catalogue keeps 57 previously published v4 evidence routes.
+ # Keep a hard limit on transitive expansion; allow those retained routes.
+ assert len(done)<360, ('unexpected evidence graph growth',len(done))
 print('Generated page templates',len(generated),'source viewers',len(done),'math expressions',len(math),flush=True)
 katex=V/'package/dist/katex.js'
 js='const k=require(process.argv[1]);let s="";process.stdin.setEncoding("utf8");process.stdin.on("data",x=>s+=x);process.stdin.on("end",()=>{const out=JSON.parse(s).map(x=>{try{return {key:x.key,html:k.renderToString(x.tex,{displayMode:x.display,throwOnError:true,trust:false,strict:"ignore",output:"htmlAndMathml",maxExpand:1000})}}catch(e){return {key:x.key,error:String(e),tex:x.tex}}});console.log(JSON.stringify(out));});'
