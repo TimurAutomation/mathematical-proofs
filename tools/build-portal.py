@@ -391,10 +391,13 @@ for slug,c in C.items():
    if a['name'].endswith('.pdf'):
     p=D/slug/'history'/version['tag']/a['name']
     if not p.is_file():
-     candidates=[r for r,names in c.get('historical_sources',{}).items() if a['name'] in names]
-     for ref in candidates:
-      raw=get(c,ref,a['name'])
-      if len(raw)==a['size'] and 'sha256:'+sha(raw)==a['digest']:put(p,raw);break
+     # Release asset names can differ from their immutable repository paths.
+     for ref,names in c.get('historical_sources',{}).items():
+      matches=[name for name in names if name==a['name'] or c.get('pdfs',{}).get(name)==a['name']]
+      for name in matches:
+       raw=get(c,ref,name)
+       if len(raw)==a['size'] and 'sha256:'+sha(raw)==a['digest']:put(p,raw);break
+      if p.is_file():break
     raw=p.read_bytes();assert len(raw)==a['size'] and 'sha256:'+sha(raw)==a['digest']
  for a in c['assets']:
   if a['name'].endswith('.pdf'):
