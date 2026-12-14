@@ -29,13 +29,14 @@ The live cumulative catalogue links the source repositories and exact published 
 
 Use the registered version DOI where available, and otherwise cite the exact GitHub release. Use the concept DOI only to identify the work across versions, not to cite a specific manuscript. The publication index preserves exact artifact identities and scholarly records.
 
-## Open questions in the published identifying-codes snapshot
+## Current status of the identifying-code problems
 
-These are the questions remaining in the public v1.0.0 manuscript; this is not a claim about the latest unpublished research or an external priority verdict.
+The [current article (v3.0.0)](https://github.com/TimurAutomation/identifying-codes-archimedean/releases/tag/v3) gives the exact minimum density for the rhombitrihexagonal grid (11/30) and the snub-square grid (9/28), using computer-assisted arguments. The [original snub-square proposal](https://github.com/lefttosolve2/open-math-agents/pull/91013) predates the exact result.
 
-- [Identifying-code density of the snub square grid](https://github.com/lefttosolve2/open-math-agents/pull/91013)
-- [Identifying-code density of the truncated trihexagonal grid](https://github.com/lefttosolve2/open-math-agents/pull/91033)
-- [Identifying-code density of the hexagonal grid](https://github.com/lefttosolve2/open-math-agents/pull/91055)
+Two exact minimum densities remain open in the current article:
+
+- [Truncated trihexagonal grid](https://github.com/lefttosolve2/open-math-agents/pull/91033)
+- [Hexagonal grid](https://github.com/lefttosolve2/open-math-agents/pull/91055)
 
 ## About
 
