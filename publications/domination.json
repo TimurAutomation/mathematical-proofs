@@ -8,12 +8,11 @@
     "repo": "domination-in-perforated-grids",
     "first": "2026-11-30",
     "public": "2026-12-03",
-    "rev": "2026-12-12",
-    "version": "4",
-    "reserved_doi": "10.5281/zenodo.25085095",
-    "tag": "v4",
+    "rev": "2026-12-13",
+    "version": "4.0.1",
+    "tag": "v4.0.1",
     "oldref": "d16d6d9aad2aff3b7ff8428931f9342cad479f81",
-    "ref": "207234081d7e02f849fc1653654dab78e98ed588",
+    "ref": "6803c62db8c19d4959b653413f75c3b66e3fada8",
     "reader": "publication/readers/README.{}.md",
     "pdfs": {
       "publication/unified/article.pdf": "Article.en.pdf",
@@ -66,6 +65,16 @@
         "3 · 2026-12-08",
         "2026-12-08",
         "v3-manuscript-20261208"
+      ],
+      [
+        "4",
+        "2026-12-12",
+        "v4"
+      ],
+      [
+        "4.0.1",
+        "2026-12-13",
+        "v4.0.1"
       ]
     ],
     "historical_sources": {
@@ -122,71 +131,125 @@
         "publication/reader-rup.py",
         "publication/unified/article.tex",
         "publication/verification-summary.json"
+      ],
+      "207234081d7e02f849fc1653654dab78e98ed588": [
+        "publication/unified/article.pdf",
+        "publication/ru/article.ru.pdf",
+        "CITATION.cff",
+        "ChallengeAll.lean",
+        "LICENSE-ARTICLE.txt",
+        "LICENSE",
+        "Solution.lean",
+        "SolutionAll.lean",
+        "SolutionConnectedFrame.lean",
+        "SolutionCount.lean",
+        "SolutionFrameGap.lean",
+        "SolutionFrontier.lean",
+        "SolutionGeneral.lean",
+        "SolutionKing.lean",
+        "SolutionMask.lean",
+        "SolutionMaskFamily.lean",
+        "SolutionMaskGap.lean",
+        "SolutionMaskGapCount.lean",
+        "SolutionMaskTransfer.lean",
+        "SolutionRect.lean",
+        "SolutionResidual.lean",
+        "SolutionStripE.lean",
+        "SolutionStripG.lean",
+        "SolutionStripG4.lean",
+        "THIRD-PARTY-NOTICES.md",
+        "publication/FORMAL-DEPENDENCY-INDEX.md",
+        "publication/FORMAL-STATEMENT-INDEX.md",
+        "publication/PUBLIC-CITATION-INDEX.md",
+        "publication/VERIFICATION-SUPPLEMENT.md",
+        "publication/census/README.md",
+        "publication/census/accepted-output.log",
+        "publication/reader-replay.py",
+        "publication/reader-rup-certificates.json",
+        "publication/reader-rup.py",
+        "publication/unified/article.tex",
+        "publication/verification-summary.json",
+        "source-lock.json",
+        "verification/comparator.json"
       ]
+    },
+    "doi": "10.5281/zenodo.25166348",
+    "statement_count": 11,
+    "topic_definitions": "The graph replaces each occupied cell of a finite square grid by an eight-vertex cycle, joining neighboring blocks by three edges. B is the number of blocks. Ordinary domination minimizes a dominating vertex set; independent domination requires the set also to be independent. A minimum-set count counts distinct optimum subsets in the specified mode. Dimensions are coarse block dimensions unless otherwise stated. The periodic king strip uses the separate adjacency model defined in the article.",
+    "topic_aliases": {
+      "staircase-recognition": "complete-frame-bounds",
+      "narrow-strip-stabilization": "width-three-stabilization",
+      "width-four-exponential-growth": "width-three-stabilization"
     }
   },
   "catalogue": {
     "id": "domination-in-perforated-grids",
     "repository": "https://github.com/TimurAutomation/domination-in-perforated-grids",
-    "release": "v4",
-    "doi": null,
+    "release": "v4.0.1",
+    "doi": "10.5281/zenodo.25166348",
     "landing_url": "https://timurautomation.github.io/mathematical-proofs/domination/",
     "current_publication": {
-      "version": "4",
-      "revision_date": "2026-12-12",
-      "release_tag": "v4",
+      "version": "4.0.1",
+      "revision_date": "2026-12-13",
+      "release_tag": "v4.0.1",
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/domination/",
-      "doi": null,
-      "source_archive_sha256": "4e512eda391d90f7b1c94e734fef845e55a4537ba2240b453171f3608824b849",
+      "doi": "10.5281/zenodo.25166348",
+      "source_archive_sha256": "3d76101e028caff016157f2bae034f3eb8dafc059e3553b667f62579191962e6",
       "assets": [
         {
           "name": "Article.en.pdf",
-          "size": 158553,
-          "sha256": "b41e459a2d24d1d91e84c118f6ab506cb84597e30b7d02e2872ed26f5061d5e8",
-          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4/Article.en.pdf"
+          "size": 158490,
+          "sha256": "67cbd6714fe460d8ce80530bf10a229afb3341be3b298b58a686a825f5ba7262",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Article.en.pdf"
         },
         {
           "name": "Article.en.tex",
-          "size": 81848,
-          "sha256": "37f287301330e8122471360bebec7b521418b84e9ab1c45847f60332dbff1bd6",
-          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4/Article.en.tex"
+          "size": 81776,
+          "sha256": "efb85243b28ededfea562ac176215e2fcae6b7f23d25472134f6648b9383894d",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Article.en.tex"
         },
         {
           "name": "Article.ru.pdf",
-          "size": 264285,
-          "sha256": "b8f640100dade64e8b3ca4ef03373c28ae2e7de788ddc191f1a3a33bba413abc",
-          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4/Article.ru.pdf"
+          "size": 264178,
+          "sha256": "8b001fd96dc656328e0e7074163e5156cc4414412662ff3d2bd14c51cc306b42",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Article.ru.pdf"
+        },
+        {
+          "name": "Article.ru.tex",
+          "size": 138388,
+          "sha256": "9604888452ec3d41957f0d3166f24e81725ea0e7d34fa1f3b54caa248742562e",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Article.ru.tex"
         },
         {
           "name": "Domination-Proof-Exports-v4.zip",
           "size": 44130389,
           "sha256": "9c51906fd082db0ab847762d3818d29f05d28412057894ca6cfcefbea1e9df29",
-          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4/Domination-Proof-Exports-v4.zip"
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Domination-Proof-Exports-v4.zip"
         },
         {
-          "name": "Domination-Source-v4.zip",
-          "size": 4821443,
-          "sha256": "4e512eda391d90f7b1c94e734fef845e55a4537ba2240b453171f3608824b849",
-          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4/Domination-Source-v4.zip"
+          "name": "Domination-Source-v4.0.1.zip",
+          "size": 4821807,
+          "sha256": "3d76101e028caff016157f2bae034f3eb8dafc059e3553b667f62579191962e6",
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Domination-Source-v4.0.1.zip"
         }
       ],
-      "publication_status": "github_public",
-      "doi_status": "not_established",
-      "source_archive_name": "Domination-Source-v4.zip",
-      "release_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4",
-      "release_commit": "207234081d7e02f849fc1653654dab78e98ed588",
-      "release_status": "prerelease",
+      "publication_status": "github_and_zenodo_public",
+      "doi_status": "registered_findable",
+      "source_archive_name": "Domination-Source-v4.0.1.zip",
+      "release_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4.0.1",
+      "release_commit": "6803c62db8c19d4959b653413f75c3b66e3fada8",
+      "release_status": "release",
       "first_manuscript_date": "2026-11-30",
       "first_public_article_date": "2026-12-03",
-      "concept_doi": null,
-      "doi_url": null,
-      "archive_status": "github_public",
+      "concept_doi": "10.5281/zenodo.24699662",
+      "doi_url": "https://doi.org/10.5281/zenodo.25166348",
+      "archive_status": "public",
       "peer_review_status": "independent_peer_review_not_established",
-      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
+      "source_commit": "6803c62db8c19d4959b653413f75c3b66e3fada8",
       "landing_status": "local_candidate_not_deployed",
-      "release_published_at": "2026-12-11T23:53:10Z",
+      "release_published_at": "2026-12-13T21:31:16Z",
       "release_date_timezone_offset_minutes": 180,
-      "reserved_version_doi": "10.5281/zenodo.25085095"
+      "doi_registered_utc": "2026-12-13T21:08:43.000Z"
     },
     "historical_catalogue_record": {
       "id": "domination-in-perforated-grids",
@@ -270,6 +333,63 @@
     },
     "previous_publications": [
       {
+        "version": "4",
+        "revision_date": "2026-12-12",
+        "release_tag": "v4",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/domination/",
+        "doi": null,
+        "source_archive_sha256": "4e512eda391d90f7b1c94e734fef845e55a4537ba2240b453171f3608824b849",
+        "assets": [
+          {
+            "name": "Article.en.pdf",
+            "size": 158553,
+            "sha256": "b41e459a2d24d1d91e84c118f6ab506cb84597e30b7d02e2872ed26f5061d5e8",
+            "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4/Article.en.pdf"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 81848,
+            "sha256": "37f287301330e8122471360bebec7b521418b84e9ab1c45847f60332dbff1bd6",
+            "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4/Article.en.tex"
+          },
+          {
+            "name": "Article.ru.pdf",
+            "size": 264285,
+            "sha256": "b8f640100dade64e8b3ca4ef03373c28ae2e7de788ddc191f1a3a33bba413abc",
+            "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4/Article.ru.pdf"
+          },
+          {
+            "name": "Domination-Proof-Exports-v4.zip",
+            "size": 44130389,
+            "sha256": "9c51906fd082db0ab847762d3818d29f05d28412057894ca6cfcefbea1e9df29",
+            "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4/Domination-Proof-Exports-v4.zip"
+          },
+          {
+            "name": "Domination-Source-v4.zip",
+            "size": 4821443,
+            "sha256": "4e512eda391d90f7b1c94e734fef845e55a4537ba2240b453171f3608824b849",
+            "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4/Domination-Source-v4.zip"
+          }
+        ],
+        "publication_status": "github_public",
+        "doi_status": "not_established",
+        "source_archive_name": "Domination-Source-v4.zip",
+        "release_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4",
+        "release_commit": "207234081d7e02f849fc1653654dab78e98ed588",
+        "release_status": "prerelease",
+        "first_manuscript_date": "2026-11-30",
+        "first_public_article_date": "2026-12-03",
+        "concept_doi": null,
+        "doi_url": null,
+        "archive_status": "github_public",
+        "peer_review_status": "independent_peer_review_not_established",
+        "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
+        "landing_status": "local_candidate_not_deployed",
+        "release_published_at": "2026-12-11T23:53:10Z",
+        "release_date_timezone_offset_minutes": 180,
+        "reserved_version_doi": "10.5281/zenodo.25085095"
+      },
+      {
         "version": "v3",
         "revision_date": "2026-12-08",
         "release_tag": "v3-manuscript-20261208",
@@ -333,6 +453,51 @@
     ]
   },
   "history": [
+    {
+      "tag": "v4.0.1",
+      "published_at": "2026-12-13T21:31:16Z",
+      "calendar_date": "2026-12-14",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4.0.1",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "digest": "sha256:67cbd6714fe460d8ce80530bf10a229afb3341be3b298b58a686a825f5ba7262",
+          "size": 158490,
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "digest": "sha256:efb85243b28ededfea562ac176215e2fcae6b7f23d25472134f6648b9383894d",
+          "size": 81776,
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Article.en.tex"
+        },
+        {
+          "name": "Article.ru.pdf",
+          "digest": "sha256:8b001fd96dc656328e0e7074163e5156cc4414412662ff3d2bd14c51cc306b42",
+          "size": 264178,
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Article.ru.pdf"
+        },
+        {
+          "name": "Article.ru.tex",
+          "digest": "sha256:9604888452ec3d41957f0d3166f24e81725ea0e7d34fa1f3b54caa248742562e",
+          "size": 138388,
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Article.ru.tex"
+        },
+        {
+          "name": "Domination-Proof-Exports-v4.zip",
+          "digest": "sha256:9c51906fd082db0ab847762d3818d29f05d28412057894ca6cfcefbea1e9df29",
+          "size": 44130389,
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Domination-Proof-Exports-v4.zip"
+        },
+        {
+          "name": "Domination-Source-v4.0.1.zip",
+          "digest": "sha256:3d76101e028caff016157f2bae034f3eb8dafc059e3553b667f62579191962e6",
+          "size": 4821807,
+          "url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/download/v4.0.1/Domination-Source-v4.0.1.zip"
+        }
+      ]
+    },
     {
       "tag": "v4",
       "published_at": "2026-12-11T23:53:10Z",
@@ -583,10 +748,59 @@
       ]
     }
   ],
-  "registration": null,
+  "registration": {
+    "doi": "10.5281/zenodo.25166348",
+    "concept_doi": "10.5281/zenodo.24699662",
+    "state": "findable",
+    "registered_utc": "2026-12-13T21:08:43.000Z",
+    "version": "4.0.1",
+    "title": "Domination and Enumeration in Perforated Block Grids",
+    "release_url": "https://github.com/TimurAutomation/domination-in-perforated-grids/releases/tag/v4.0.1",
+    "doi_url": "https://doi.org/10.5281/zenodo.25166348",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25166348",
+    "archive_api": "https://zenodo.org/api/records/25166348",
+    "assets": [
+      {
+        "name": "Article.en.pdf",
+        "size": 158490,
+        "sha256": "67cbd6714fe460d8ce80530bf10a229afb3341be3b298b58a686a825f5ba7262",
+        "zenodo_checksum": "md5:86e18b59181b98a9d629b69b4659e86c"
+      },
+      {
+        "name": "Article.en.tex",
+        "size": 81776,
+        "sha256": "efb85243b28ededfea562ac176215e2fcae6b7f23d25472134f6648b9383894d",
+        "zenodo_checksum": "md5:f2b07356009137cbde45d7768bc276e4"
+      },
+      {
+        "name": "Article.ru.pdf",
+        "size": 264178,
+        "sha256": "8b001fd96dc656328e0e7074163e5156cc4414412662ff3d2bd14c51cc306b42",
+        "zenodo_checksum": "md5:21d7f1162ff73915a1b60ac21ff226fb"
+      },
+      {
+        "name": "Article.ru.tex",
+        "size": 138388,
+        "sha256": "9604888452ec3d41957f0d3166f24e81725ea0e7d34fa1f3b54caa248742562e",
+        "zenodo_checksum": "md5:dbd9247b280607a3eb19b58c2bda0e58"
+      },
+      {
+        "name": "Domination-Proof-Exports-v4.zip",
+        "size": 44130389,
+        "sha256": "9c51906fd082db0ab847762d3818d29f05d28412057894ca6cfcefbea1e9df29",
+        "zenodo_checksum": "md5:05bc29c2ebff188e5b540be7e77d9dc5"
+      },
+      {
+        "name": "Domination-Source-v4.0.1.zip",
+        "size": 4821807,
+        "sha256": "3d76101e028caff016157f2bae034f3eb8dafc059e3553b667f62579191962e6",
+        "zenodo_checksum": "md5:b0290923ce8e3a603d0c988300e494d2"
+      }
+    ]
+  },
   "status": {
-    "tag": "v4",
-    "version": "4",
+    "tag": "v4.0.1",
+    "version": "4.0.1",
     "verification": "lean",
     "development": "verified_scope",
     "basis": "Exact 390 locked Lean source files and retained independently verified proof exports. Fresh clean archive Linux reproduction not asserted.",
@@ -600,35 +814,24 @@
       ],
       "title": "General domination bounds for perforated block grids",
       "context": "A coarse mask selects eight-vertex rings. The question is how the geometry of the mask constrains ordinary and independent domination. The incidence argument bounds both parameters in terms of block count and the two diagonal orientations.",
-      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
-      "source_tag": "v4",
+      "source_commit": "6803c62db8c19d4959b653413f75c3b66e3fada8",
+      "source_tag": "v4.0.1",
       "statement_hashes": [
         "b1851dd4f82db2a606c97882cd6557ce9aa28193b41b2a0df71d32502cf8f355"
       ]
     },
     {
       "slug": "complete-frame-bounds",
+      "title": "Domination bounds and exact staircase criterion for complete frames",
+      "context": "For complete frames, how do boundary conditions determine domination, and when do masks with unique diagonal extrema attain the lower value? The general frame bounds and the exact staircase recognition criterion form one structural question.",
       "results": [
-        2
-      ],
-      "title": "Domination bounds for complete frames",
-      "context": "A complete outer frame imposes extra boundary constraints beyond the general block-count estimate. The result isolates these constraints and the effect of blocked extreme corners.",
-      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
-      "source_tag": "v4",
-      "statement_hashes": [
-        "6cedaba905ee8eb0dafdab13ad5842daf5f0e42c57b1cfbd2ccb881d9a1eaaa6"
-      ]
-    },
-    {
-      "slug": "staircase-recognition",
-      "results": [
+        2,
         3
       ],
-      "title": "Exact staircase criterion for framed masks",
-      "context": "For a complete frame with unique source and sink in each diagonal orientation, the result gives a structural recognition criterion distinguishing the two possible optimum values. It addresses when the lower alternative can actually be attained.",
-      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
-      "source_tag": "v4",
+      "source_commit": "6803c62db8c19d4959b653413f75c3b66e3fada8",
+      "source_tag": "v4.0.1",
       "statement_hashes": [
+        "6cedaba905ee8eb0dafdab13ad5842daf5f0e42c57b1cfbd2ccb881d9a1eaaa6",
         "7d7e1d28091543233165e2b9a6315812c1ece8f639b402da6a8db7467ffd3720"
       ]
     },
@@ -639,8 +842,8 @@
       ],
       "title": "Exact domination of full perforated rectangles",
       "context": "The theorem classifies every full coarse rectangle of width and height at least three. In particular, near-square and elongated rectangles have different exact costs, while ordinary and independent domination agree.",
-      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
-      "source_tag": "v4",
+      "source_commit": "6803c62db8c19d4959b653413f75c3b66e3fada8",
+      "source_tag": "v4.0.1",
       "statement_hashes": [
         "b684349d1f398a3575c43a315a26f9afb35b7f387fa47078940df205bbf57340"
       ]
@@ -652,8 +855,8 @@
       ],
       "title": "Exact row-transfer algorithm for finite masks",
       "context": "A finite row-transfer construction computes the optimum and counts the minimum subsets. This is an algorithmic result for arbitrary finite coarse masks, not a polynomial-time claim for unbounded width.",
-      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
-      "source_tag": "v4",
+      "source_commit": "6803c62db8c19d4959b653413f75c3b66e3fada8",
+      "source_tag": "v4.0.1",
       "statement_hashes": [
         "dd6a57195f359da9f13f34c0dfc6e21e6d8e541f547b36ddac5c0031e8be9c83"
       ]
@@ -665,8 +868,8 @@
       ],
       "title": "Unbounded separation of ordinary and independent domination",
       "context": "The construction answers a distinct question: whether the additive difference between the two domination parameters is bounded at fixed coarse width. A connected complete-frame family witnesses unbounded separation.",
-      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
-      "source_tag": "v4",
+      "source_commit": "6803c62db8c19d4959b653413f75c3b66e3fada8",
+      "source_tag": "v4.0.1",
       "statement_hashes": [
         "327d3a5a86dfbdf39d47115e1c9188ee1f35c1b0e38cd0972d7253b3865ddcd1"
       ]
@@ -678,48 +881,26 @@
       ],
       "title": "Counting minimum independent dominating sets in near-square rectangles",
       "context": "The minimum cardinality does not determine the number of minimum sets. This result gives exact independent optimum counts for square and near-square full rectangles.",
-      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
-      "source_tag": "v4",
+      "source_commit": "6803c62db8c19d4959b653413f75c3b66e3fada8",
+      "source_tag": "v4.0.1",
       "statement_hashes": [
         "f8b63cbc4efb0a60361d4226caeca9086021e606d39e6850e77aa90ed0c1ac80"
       ]
     },
     {
       "slug": "width-three-stabilization",
+      "title": "Stabilization and growth of minimum-set counts in narrow strips",
+      "context": "For fixed-width full strips, which minimum-set counts stabilize, and when can they grow exponentially? Width-specific formulas and the width-four ordinary lower bound address the same enumeration question, while keeping their distinct hypotheses and conclusions.",
       "results": [
-        8
-      ],
-      "title": "Stabilization of minimum-set counts at width three",
-      "context": "For the width-three full strip, exact ordinary and independent minimum-set counts become constant beyond their respective length thresholds. Both the minimum sizes and the multiplicities are specified.",
-      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
-      "source_tag": "v4",
-      "statement_hashes": [
-        "f4767b5e07600fabddef31bc9954721fcd01c05c39364ae3c9393de65eac1901"
-      ]
-    },
-    {
-      "slug": "narrow-strip-stabilization",
-      "results": [
-        9
-      ],
-      "title": "Exact stabilized counts at widths one, two and four",
-      "context": "The theorem determines the stabilized multiplicities for ordinary and independent domination at widths one and two, and independent domination at width four. It complements the separate width-three result.",
-      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
-      "source_tag": "v4",
-      "statement_hashes": [
-        "54b527b6f917d435deb8d393b914d6193fc716641d15c477381f58a59feedbc0"
-      ]
-    },
-    {
-      "slug": "width-four-exponential-growth",
-      "results": [
+        8,
+        9,
         10
       ],
-      "title": "Exponential growth of ordinary minimum-set counts at width four",
-      "context": "In contrast to stabilization of independent optimum counts, ordinary minimum dominating subsets can grow exponentially with strip length. The theorem supplies an explicit all-length lower bound.",
-      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
-      "source_tag": "v4",
+      "source_commit": "6803c62db8c19d4959b653413f75c3b66e3fada8",
+      "source_tag": "v4.0.1",
       "statement_hashes": [
+        "f4767b5e07600fabddef31bc9954721fcd01c05c39364ae3c9393de65eac1901",
+        "54b527b6f917d435deb8d393b914d6193fc716641d15c477381f58a59feedbc0",
         "9b8dad64fe1096742e05581e5d94520ed0e932e78c6dfe43abf28219802d6957"
       ]
     },
@@ -730,8 +911,8 @@
       ],
       "title": "Domination and minimum-set counts in the periodic perforated king strip",
       "context": "This result concerns a different adjacency model: a periodic perforated king strip. It determines both domination parameters, both optimum counts, and independence of every minimum set. It is not a statement about the ordinary lattice strip.",
-      "source_commit": "207234081d7e02f849fc1653654dab78e98ed588",
-      "source_tag": "v4",
+      "source_commit": "6803c62db8c19d4959b653413f75c3b66e3fada8",
+      "source_tag": "v4.0.1",
       "statement_hashes": [
         "ed55c168ad89cda7db83fbb2c9c7a4c886af5c77eaae7f465326426b20f3092d"
       ]
