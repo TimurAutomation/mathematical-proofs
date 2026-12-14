@@ -405,8 +405,14 @@ for slug,c in C.items():
    # New article-only bundles must be buildable without tracked generated PDFs.
    # The immutable Git blob must equal the actual released asset digest and size.
    if not p.is_file() or sha(p.read_bytes())!=a['sha256']:
-    raw=get(c,c['ref'],a['name'])
-    assert len(raw)==a['size'] and sha(raw)==a['sha256'],(slug,a['name'],'release/source PDF mismatch')
+    tree=trees[(c['w'],c['ref'])]
+    paths=[k for k,v in c['pdfs'].items() if v==a['name'] and k in tree]
+    if a['name'] in tree and a['name'] not in paths:paths.append(a['name'])
+    raw=None
+    for name in paths:
+     candidate=get(c,c['ref'],name)
+     if len(candidate)==a['size'] and sha(candidate)==a['sha256']:raw=candidate;break
+    assert raw is not None,(slug,a['name'],'release/source PDF mismatch')
     put(p,raw)
    assert p.stat().st_size==a['size'] and sha(p.read_bytes())==a['sha256']
  c['page_counts']={n:len(PdfReader(D/slug/n).pages) for n in c['pdfs'].values()}
