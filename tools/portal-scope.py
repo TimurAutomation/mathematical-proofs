@@ -31,6 +31,23 @@ def delta(base,head):
     raw=git('diff','--name-status','--no-renames','-z',base,head).decode()
     parts=raw.split('\0');return [(parts[i],parts[i+1]) for i in range(0,len(parts)-1,2)]
 def check_paths(branch,changes,bootstrap=False):
+    # Scoped editorial split of the 16 December Notes issue. Each subject
+    # retains the single-note scope checks and append-only history checks.
+    if branch=='portal/notes-separate-20261216':
+        expected=set(["m12-q633","m13-k5","m13-k4plus","m14-torus","m15-demand","m16-ordinary-dominator","m16-ordinary-staller","m16-total-dominator","m16-total-staller","m20-f4","m20-f5","m20-groups","m20-integer","m20-ternary-extremal","research-update-2026-12-16"])
+        groups={}
+        require(not bootstrap and bool(changes),'invalid per-task Notes release')
+        for status,path in changes:
+            m=re.fullmatch(r'research-notes/(?:records/('+SLUG+r')\.json|('+SLUG+r')/r[1-9]\d*\.md)',path)
+            require(m is not None,'per-task Notes out-of-scope '+path)
+            k=m[1] or m[2]
+            require(k in expected,'unassigned per-task note '+k)
+            groups.setdefault(k,[]).append((status,path))
+        require(set(groups)==expected,'incomplete per-task Notes release')
+        for k,rows in groups.items():
+            require(any(path==f'research-notes/records/{k}.json' for _,path in rows),'missing scoped note record '+k)
+            check_paths(f'note/{k}/separate-20261216',rows)
+        return 'portal',branch.split('/',1)[1]
     # Owner-requested coordinated Notes closeout of 2026-12-15. Reuse the
     # ordinary single-note scope checks independently for every affected ID.
     # No release, catalogue, generated page, old source, or deletion is allowed.
