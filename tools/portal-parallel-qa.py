@@ -124,3 +124,15 @@ print('PASS coordinated closeout: per-note scopes and negative controls')
 # Owner-authorized follow-up keeps the same narrow per-note scope.
 scope.check_paths('portal/notes-editorial-20261215',[_a,_c,('A','research-notes/m12-q633/r2.md'),('M','tools/portal-live.py')])
 denied(lambda:scope.check_paths('portal/notes-editorial-20261215',[_a,('M','publications/grid-domination-parameters.json')]))
+
+# Exact scope of the independent task Notes correction.
+_split='portal/notes-separate-20261216'
+_ids=["m12-q633","m13-k5","m13-k4plus","m14-torus","m15-demand","m16-ordinary-dominator","m16-ordinary-staller","m16-total-dominator","m16-total-staller","m20-f4","m20-f5","m20-groups","m20-integer","m20-ternary-extremal","research-update-2026-12-16"]
+_d=[('M','research-notes/records/'+k+'.json') for k in _ids]
+scope.check_paths(_split,_d+[('A','research-notes/m12-q633/r4.md')])
+denied(lambda:scope.check_paths(_split,_d[:-1]))
+denied(lambda:scope.check_paths(_split,_d+[('M','docs/index.html')]))
+denied(lambda:scope.check_paths(_split,_d+[('M','tools/portal-scope.py')]))
+denied(lambda:scope.check_paths(_split,_d+[('A','research-notes/unrelated/r1.md')]))
+denied(lambda:scope.check_paths(_split,_d+[('M','research-notes/m12-q633/r3.md')]))
+denied(lambda:scope.check_paths(_split,_d+[('D','research-notes/records/m12-q633.json')]))
