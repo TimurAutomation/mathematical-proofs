@@ -1,0 +1,124 @@
+{
+  "schema": "portal-research/v1",
+  "id": "splitter-packing",
+  "seed_order": null,
+  "revisions": [
+    {
+      "id": "splitter-packing",
+      "date": "2026-12-15",
+      "state": "research",
+      "text": {
+        "ru": {
+          "title": "Максимальная упаковка троек по простому модулю",
+          "problem": "Для простого q>3 каково максимальное число ненулевых остатков b, для которых тройки {b,2b,3b} по модулю q попарно не пересекаются?",
+          "result": "Все 164 случая выбранной конечной выборки вычислены точно. Получена точная матричная формула для каждого простого q>3; в 116 случаях выборки более простые арифметические формулы с учётом периодических хвостов и конечных исключений дают тот же ответ. Предел доли упаковки равен 1/3 и следует также из известных теорем.",
+          "remaining": "Найти короткую скалярную формулу, не требующую растущей матрицы, для произвольного простого q; определить оптимальную скорость сходимости. Приоритет отдельных новых утверждений остаётся открытым.",
+          "verification": "Точные конечные вычисления и конструктивные проверки выполнены. Полная формальная и независимая научная приёмка не заявлена; есть существенная известная предыстория.",
+          "scope": "Все простые q>3; точные конечные максимумы и отдельные асимптотические вопросы."
+        },
+        "en": {
+          "title": "Maximum triple packing modulo a prime",
+          "problem": "For a prime q>3, what is the largest number of nonzero residues b for which the triples {b,2b,3b} modulo q are pairwise disjoint?",
+          "result": "All 164 cases in the selected finite sample have exact values. An exact matrix formula is obtained for every prime q>3; in 116 sample cases simpler arithmetic formulas, including periodic tails and finite exceptions, give the same answer. The limiting packing ratio is 1/3, which also follows from established theorems.",
+          "remaining": "Find a short scalar formula that does not require a growing matrix for arbitrary prime q; determine the optimal convergence rate. Priority of individual new assertions remains open.",
+          "verification": "Exact finite calculations and constructive checks have been carried out. Full formal and independent mathematical acceptance is not claimed; substantial prior work exists.",
+          "scope": "All primes q>3; exact finite maxima and separate asymptotic questions."
+        }
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "164/164 точных проверенных случаев",
+          "en": "164/164 exact checked cases"
+        },
+        "summary": {
+          "ru": "Все 164 случая выбранной конечной выборки вычислены точно. Получена точная матричная формула для каждого простого q>3; в 116 случаях выборки более простые арифметические формулы с учётом периодических хвостов и конечных исключений дают тот же ответ. Предел доли упаковки равен 1/3 и следует также из известных теорем.",
+          "en": "All 164 cases in the selected finite sample have exact values. An exact matrix formula is obtained for every prime q>3; in 116 sample cases simpler arithmetic formulas, including periodic tails and finite exceptions, give the same answer. The limiting packing ratio is 1/3, which also follows from established theorems."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "children": [],
+        "formal": {
+          "ru": "Точные конечные вычисления и конструктивные проверки выполнены. Полная формальная и независимая научная приёмка не заявлена; есть существенная известная предыстория.",
+          "en": "Exact finite calculations and constructive checks have been carried out. Full formal and independent mathematical acceptance is not claimed; substantial prior work exists."
+        },
+        "formal_stage": "open"
+      },
+      "editorial": {
+        "background": {
+          "ru": "Задачи V.4–V.5 поставлены Yuan–Chen–Feng–Ge. Основная модель упаковки и графовая редукция известны; предел 1/3 следует из результатов о раскраске тора. Новизна отдельных точных арифметических формул проверяется.",
+          "en": "Problems V.4–V.5 were posed by Yuan–Chen–Feng–Ge. The packing model and graph reduction are known; the limit 1/3 follows from torus-coloring results. Priority of individual exact arithmetic formulas is under review."
+        },
+        "citations": [
+          {
+            "label": "Yuan–Chen–Feng–Ge",
+            "url": "https://arxiv.org/abs/2607.05026"
+          },
+          {
+            "label": "Roche-Newton–Shkredov–Winterhof",
+            "url": "https://arxiv.org/abs/1611.00529"
+          },
+          {
+            "label": "Gimbel–Kündgen–Li–Thomassen",
+            "url": "https://doi.org/10.1137/18M1177317"
+          },
+          {
+            "label": "Ye–Zhang–Zhang–Ge",
+            "url": "https://doi.org/10.1109/TIT.2019.2952370"
+          }
+        ],
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Для простого q>3 каково максимальное число ненулевых остатков b, для которых тройки {b,2b,3b} по модулю q попарно не пересекаются?",
+          "meaning": "Все 164 случая выбранной конечной выборки вычислены точно. Получена точная матричная формула для каждого простого q>3; в 116 случаях выборки более простые арифметические формулы с учётом периодических хвостов и конечных исключений дают тот же ответ. Предел доли упаковки равен 1/3 и следует также из известных теорем.",
+          "method": "",
+          "next": "Найти короткую скалярную формулу, не требующую растущей матрицы, для произвольного простого q; определить оптимальную скорость сходимости. Приоритет отдельных новых утверждений остаётся открытым."
+        },
+        "en": {
+          "question": "For a prime q>3, what is the largest number of nonzero residues b for which the triples {b,2b,3b} modulo q are pairwise disjoint?",
+          "meaning": "All 164 cases in the selected finite sample have exact values. An exact matrix formula is obtained for every prime q>3; in 116 sample cases simpler arithmetic formulas, including periodic tails and finite exceptions, give the same answer. The limiting packing ratio is 1/3, which also follows from established theorems.",
+          "method": "",
+          "next": "Find a short scalar formula that does not require a growing matrix for arbitrary prime q; determine the optimal convergence rate. Priority of individual new assertions remains open."
+        },
+        "ref": 0,
+        "result_date": "2026-12-15"
+      },
+      "note": {
+        "level": "proof",
+        "ru": "Все 164 случая выбранной конечной выборки вычислены точно. Получена точная матричная формула для каждого простого q>3; в 116 случаях выборки более простые арифметические формулы с учётом периодических хвостов и конечных исключений дают тот же ответ. Предел доли упаковки равен 1/3 и следует также из известных теорем.",
+        "en": "All 164 cases in the selected finite sample have exact values. An exact matrix formula is obtained for every prime q>3; in 116 sample cases simpler arithmetic formulas, including periodic tails and finite exceptions, give the same answer. The limiting packing ratio is 1/3, which also follows from established theorems.",
+        "ref": 0
+      },
+      "proof_outline": {
+        "ru": [
+          "Перейти от упаковки к независимому множеству в графе конфликтов с отношениями 2, 3 и 2/3.",
+          "Разложить ненулевые остатки на смежные классы подгруппы, порождённой 2 и 3.",
+          "Использовать точный перенос между строками конечной решётки с учётом склейки границ; это даёт матричную формулу для каждого q.",
+          "Для отдельных арифметических режимов вывести более короткие формулы через насыщение соседних строк и периодические структуры; универсальная короткая формула открыта."
+        ],
+        "en": [
+          "Convert packing to an independent-set problem in the conflict graph with ratios 2, 3 and 2/3.",
+          "Split the nonzero residues into cosets of the subgroup generated by 2 and 3.",
+          "Use exact row transfer on the finite lattice including the boundary twist, giving a matrix formula for each q.",
+          "Derive shorter formulas for particular arithmetic regimes via adjacent-row saturation and periodic structure; the universal short formula remains open."
+        ],
+        "ref": 0
+      },
+      "revision": 1,
+      "visibility": "published",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized research note update, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "3c7aa4cafd887c6acfc6ce7ead839e9fc14ba2d2fe5d665991e0fbe63296dca5",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/fd942d1fbbf0a04a4be8ed4bbcc8e7116988afa2/research-notes/splitter-packing/r1.md"
+        }
+      ]
+    }
+  ]
+}
