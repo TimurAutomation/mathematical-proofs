@@ -102,7 +102,6 @@
         }
       ],
       "article": "permutation-matrix-representations",
-      "topic": "finite-group-diameter",
       "publication_result": {
         "commit": "4440c17965bc73518e8e4b0971a0711a3a028b38",
         "version": "1",

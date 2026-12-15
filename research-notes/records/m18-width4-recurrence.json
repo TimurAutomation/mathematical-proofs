@@ -102,7 +102,6 @@
         }
       ],
       "article": "optimal-periodic-domination",
-      "topic": "optimal-word-languages",
       "publication_result": {
         "commit": "e8bcff636ffb442d279de62e2224ea86b140fdaf",
         "version": "1.0.1",

@@ -539,7 +539,6 @@
           "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd"
         }
       ],
-      "topic": "integer-demand-domination",
       "publication_result": {
         "commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
         "version": "3.0.1",

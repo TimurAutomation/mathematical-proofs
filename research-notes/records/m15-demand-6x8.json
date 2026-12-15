@@ -102,7 +102,6 @@
         }
       ],
       "article": "grid-domination-parameters",
-      "topic": "integer-demand-domination",
       "publication_result": {
         "commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
         "version": "3.0.1",

@@ -288,7 +288,6 @@
           "sha256": "29bbe732256c937114b77e215df54c7fbd301b61fd9fdb5a7ed9f4d88c4e8ecd"
         }
       ],
-      "topic": "finite-group-diameter",
       "highlight": {
         "kind": "partial",
         "value": {
