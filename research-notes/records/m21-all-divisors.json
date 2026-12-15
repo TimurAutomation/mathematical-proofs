@@ -107,6 +107,105 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m21-all-divisors.md"
         }
       ]
+    },
+    {
+      "id": "m21-all-divisors",
+      "revision": 2,
+      "date": "2026-12-05",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Exact residue-class partitions with any common divisor",
+          "problem": "For every fixed d≥2 and ε>0, can every sufficiently long integer interval be partitioned into disjoint full residue classes with distinct moduli divisible by d, at least two integers per class, and reciprocal-modulus sum at most 1+ε?",
+          "result": "Proposed theorem: for fixed integers d≥2 and H with log(H/2)>d, and any ε>0, every sufficiently long integer interval admits an exact partition into residue classes with distinct moduli divisible by d. Each class contains 2 to H elements, and the sum of reciprocal moduli is at most 1+ε.",
+          "remaining": "Obtain an effective threshold length for such partitions.",
+          "verification": "Analytic construction using Kahn's theorem.",
+          "scope": "Asymptotic existence for fixed d,H,ε."
+        },
+        "ru": {
+          "title": "Точные разбиения на классы вычетов с произвольным общим делителем",
+          "problem": "Для любого фиксированного d≥2 и любого ε>0 можно ли разбить каждый достаточно длинный отрезок целых чисел на полные непересекающиеся классы вычетов с различными модулями, кратными d, не менее чем двумя числами в каждом классе и суммой обратных модулей не больше 1+ε?",
+          "result": "Предлагаемая теорема: для фиксированных целых d≥2 и H с log(H/2)>d и любого ε>0 каждый достаточно длинный отрезок допускает точное разбиение на классы вычетов с различными модулями, кратными d. Каждый класс содержит от 2 до H элементов, сумма обратных модулей не превышает 1+ε.",
+          "remaining": "Получить эффективную оценку длины, начиная с которой существует такое разбиение.",
+          "verification": "Аналитическое построение с применением теоремы Кана.",
+          "scope": "Асимптотическое существование при фиксированных d,H,ε."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "ru": "Все фиксированные d≥2",
+          "en": "All fixed d≥2"
+        },
+        "summary": {
+          "ru": "Предлагаемая теорема: для фиксированных целых d≥2 и H с log(H/2)>d и любого ε>0 каждый достаточно длинный отрезок допускает точное разбиение на классы вычетов с различными модулями, кратными d. Каждый класс содержит от 2 до H элементов, сумма обратных модулей не превышает 1+ε.",
+          "en": "Proposed theorem: for fixed integers d≥2 and H with log(H/2)>d, and any ε>0, every sufficiently long integer interval admits an exact partition into residue classes with distinct moduli divisible by d. Each class contains 2 to H elements, and the sum of reciprocal moduli is at most 1+ε."
+        },
+        "ref": 1
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "author_proof",
+        "children": [],
+        "formal": {
+          "ru": "Аналитическое построение с применением теоремы Кана.",
+          "en": "Analytic construction using Kahn's theorem."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Previous constructions gave near-full packings or exact partitions for individual divisors. Our argument shares a modulus reservoir across all d lanes and completes the covering.",
+          "ru": "Предыдущие конструкции давали почти полное покрытие или точные разбиения для отдельных делителей. Наш аргумент использует общий резерв модулей для всех классов по модулю d и завершает покрытие."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Мейерсон, Пун и Симпсон (2009) / Myerson–Poon–Simpson (2009)",
+            "url": "https://doi.org/10.1016/j.disc.2009.02.002"
+          },
+          {
+            "label": "Kahn (1996)",
+            "url": "https://doi.org/10.1006/jcta.1996.0001"
+          }
+        ]
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Для любого фиксированного d≥2 и любого ε>0 можно ли разбить каждый достаточно длинный отрезок целых чисел на полные непересекающиеся классы вычетов с различными модулями, кратными d, не менее чем двумя числами в каждом классе и суммой обратных модулей не больше 1+ε?",
+          "meaning": "Предлагаемая теорема: для фиксированных целых d≥2 и H с log(H/2)>d и любого ε>0 каждый достаточно длинный отрезок допускает точное разбиение на классы вычетов с различными модулями, кратными d. Каждый класс содержит от 2 до H элементов, сумма обратных модулей не превышает 1+ε.",
+          "method": "Доказательство строит совместную систему поглощения остаточных точек и разреженного раскрашивания гиперграфа; используются ограниченный ранг и малая кодегрень в теореме Кана.",
+          "next": "Получить эффективную оценку длины, начиная с которой существует такое разбиение."
+        },
+        "en": {
+          "question": "For every fixed d≥2 and ε>0, can every sufficiently long integer interval be partitioned into disjoint full residue classes with distinct moduli divisible by d, at least two integers per class, and reciprocal-modulus sum at most 1+ε?",
+          "meaning": "Proposed theorem: for fixed integers d≥2 and H with log(H/2)>d, and any ε>0, every sufficiently long integer interval admits an exact partition into residue classes with distinct moduli divisible by d. Each class contains 2 to H elements, and the sum of reciprocal moduli is at most 1+ε.",
+          "method": "The argument constructs simultaneous absorption of residual points and sparse hypergraph coloring, using Kahn's bounded-rank small-codegree theorem.",
+          "next": "Obtain an effective threshold length for such partitions."
+        },
+        "ref": 1,
+        "result_date": "2026-12-05"
+      },
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "8a2ed8174f0d51bf948fa7e23fccd71f4786665b3dd380500f5c525a5dde5b54",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m21-all-divisors.md"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m21-all-divisors/r2.md",
+          "sha256": "205ec506edf22fc4778af4eafa8524367399dad05caf58bfa6d9193c7e0823df",
+          "label": "Research note / Научная заметка"
+        }
+      ],
+      "note": {
+        "level": "result",
+        "ru": "Предлагаемая теорема: для фиксированных целых d≥2 и H с log(H/2)>d и любого ε>0 каждый достаточно длинный отрезок допускает точное разбиение на классы вычетов с различными модулями, кратными d. Каждый класс содержит от 2 до H элементов, сумма обратных модулей не превышает 1+ε.",
+        "en": "Proposed theorem: for fixed integers d≥2 and H with log(H/2)>d, and any ε>0, every sufficiently long integer interval admits an exact partition into residue classes with distinct moduli divisible by d. Each class contains 2 to H elements, and the sum of reciprocal moduli is at most 1+ε.",
+        "ref": 1
+      }
     }
   ]
 }

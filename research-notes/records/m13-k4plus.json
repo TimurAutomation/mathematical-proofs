@@ -215,6 +215,105 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6b1dcd6ad807d491df33eec34bc263ba14bb0094/research-notes/m13-k4plus/r2.md"
         }
       ]
+    },
+    {
+      "id": "m13-k4plus",
+      "date": "2026-12-15",
+      "state": "research",
+      "text": {
+        "en": {
+          "title": "Shell+self domination on the square grid: k≥7",
+          "problem": "On the infinite square grid a selected point covers itself and points at exactly Manhattan distance k. How does the minimum density of a complete cover depend on integers k≥7?",
+          "result": "For every k≥10, δₖ≥20000/(65563k+40000), with upper bound δₖ≤(k−1)/(3k²−k−1). The bounds δ₈≥25/708, δ₉≥25/788 and the previous bound for k=7 remain valid. The reference density is optimal for covers consisting of minimal and contiguous straight components.",
+          "remaining": "Determine the exact density for all k≥7, including covers with large nonstraight components.",
+          "verification": "The mathematical argument is given in the note.",
+          "scope": "Integer k≥7; square lattice with distance-k shell and center."
+        },
+        "ru": {
+          "title": "Доминирование по оболочкам на квадратной решётке: k≥7",
+          "problem": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно на манхэттенском расстоянии k. Как зависит минимальная плотность полного покрытия от целого k≥7?",
+          "result": "Для каждого k≥10 получена нижняя оценка δₖ≥20000/(65563k+40000); верхняя δₖ≤(k−1)/(3k²−k−1). Сохраняются δ₈≥25/708, δ₉≥25/788 и прежняя оценка для k=7. Для покрытий из минимальных и сплошных прямолинейных компонент эталонная плотность оптимальна.",
+          "remaining": "Установить точную плотность для всех k≥7, включая покрытия с крупными непрямолинейными компонентами.",
+          "verification": "Математический аргумент приведён в заметке.",
+          "scope": "Целые k≥7; квадратная решётка с оболочкой расстояния k и центром."
+        }
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "20000/(65563k+40000) ≤ δₖ",
+          "en": "20000/(65563k+40000) ≤ δₖ"
+        },
+        "summary": {
+          "ru": "Для каждого k≥10 получена нижняя оценка δₖ≥20000/(65563k+40000); верхняя δₖ≤(k−1)/(3k²−k−1). Сохраняются δ₈≥25/708, δ₉≥25/788 и прежняя оценка для k=7. Для покрытий из минимальных и сплошных прямолинейных компонент эталонная плотность оптимальна.",
+          "en": "For every k≥10, δₖ≥20000/(65563k+40000), with upper bound δₖ≤(k−1)/(3k²−k−1). The bounds δ₈≥25/708, δ₉≥25/788 and the previous bound for k=7 remain valid. The reference density is optimal for covers consisting of minimal and contiguous straight components."
+        },
+        "ref": 1
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Математический аргумент приведён в заметке.",
+          "en": "The mathematical argument is given in the note."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Das, Das and Sadhukhan posed the exact-distance domination problem. Earlier work supplies partial bounds; our work develops the original infinite-grid problem.",
+          "ru": "Исходная задача о доминировании на точном расстоянии сформулирована в работе Das, Das и Sadhukhan. Внешние исследования дают частичные оценки; наша работа развивает их для исходной бесконечной решётки."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Das–Das–Sadhukhan",
+            "url": "https://arxiv.org/abs/2607.29648v2"
+          }
+        ],
+        "baseline": {
+          "en": "Starting research interval",
+          "ru": "Исходный интервал исследования"
+        }
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно на манхэттенском расстоянии k. Как зависит минимальная плотность полного покрытия от целого k≥7?",
+          "meaning": "Для каждого k≥10 получена нижняя оценка δₖ≥20000/(65563k+40000); верхняя δₖ≤(k−1)/(3k²−k−1). Сохраняются δ₈≥25/708, δ₉≥25/788 и прежняя оценка для k=7. Для покрытий из минимальных и сплошных прямолинейных компонент эталонная плотность оптимальна.",
+          "method": "Совместный учёт слоёв дефицита усиливает общую оценку для обеих чётностей. В прямолинейном классе все отмеченные принимающие точки одной длинной компоненты можно сохранить одним её минимальным подотрезком; затем применяется общий учёт взаимодействий компонент.",
+          "next": "Установить точную плотность для всех k≥7, включая покрытия с крупными непрямолинейными компонентами."
+        },
+        "en": {
+          "question": "On the infinite square grid a selected point covers itself and points at exactly Manhattan distance k. How does the minimum density of a complete cover depend on integers k≥7?",
+          "meaning": "For every k≥10, δₖ≥20000/(65563k+40000), with upper bound δₖ≤(k−1)/(3k²−k−1). The bounds δ₈≥25/708, δ₉≥25/788 and the previous bound for k=7 remain valid. The reference density is optimal for covers consisting of minimal and contiguous straight components.",
+          "method": "Joint accounting of deficit layers strengthens the general bound for both parities. In the straight-component class, a single minimal subsegment of a long component preserves all its marked receivers; the common component interaction argument then applies.",
+          "next": "Determine the exact density for all k≥7, including covers with large nonstraight components."
+        },
+        "ref": 1,
+        "result_date": "2026-12-15"
+      },
+      "note": {
+        "level": "result",
+        "ru": "Для каждого k≥10 получена нижняя оценка δₖ≥20000/(65563k+40000); верхняя δₖ≤(k−1)/(3k²−k−1). Сохраняются δ₈≥25/708, δ₉≥25/788 и прежняя оценка для k=7. Для покрытий из минимальных и сплошных прямолинейных компонент эталонная плотность оптимальна.",
+        "en": "For every k≥10, δₖ≥20000/(65563k+40000), with upper bound δₖ≤(k−1)/(3k²−k−1). The bounds δ₈≥25/708, δ₉≥25/788 and the previous bound for k=7 remain valid. The reference density is optimal for covers consisting of minimal and contiguous straight components.",
+        "ref": 1
+      },
+      "revision": 3,
+      "visibility": "published",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "2a9d0bead7df34a1b78069e959e96c0ff0f605a15f3b17008e308c0f272b6302",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6b1dcd6ad807d491df33eec34bc263ba14bb0094/research-notes/m13-k4plus/r2.md"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m13-k4plus/r3.md",
+          "sha256": "0b5fe7214c08251b378d7463498ac4b2cef29bbe3f28724e85c0c9fa6b939eaf",
+          "label": "Research note / Научная заметка"
+        }
+      ]
     }
   ]
 }

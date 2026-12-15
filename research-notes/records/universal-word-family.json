@@ -79,6 +79,90 @@
           "en": "Author proofs, independent replay of finite reductions; not complete literature or scientific acceptance."
         }
       }
+    },
+    {
+      "id": "universal-word-family",
+      "revision": 2,
+      "state": "research",
+      "text": {
+        "ru": {
+          "title": "Универсальные слова для всех перестановок: общие границы",
+          "problem": "Пусть f(n) — минимальная длина слова, содержащего все перестановки n букв как подпоследовательности. Каковы точные значения и общий закон?",
+          "result": "Для минимальной длины f(n) получены 118≤f(12)≤121, f(13)≥137, f(14)≥157, f(15)≥179, f(20)≥308 и f(30)≥671. Доказано f(ab)≥f(a)f(b). Более общая величина g(n,k), минимальная длина слова, содержащего все упорядоченные k-подмножества n букв, выражена точным минимумом по линейным расширениям усечённой булевой решётки.",
+          "remaining": "Найти закономерность максимального совместного использования интервалов по всем порядкам завершения и определить точные f(n).",
+          "verification": "Математический аргумент приведён в заметке.",
+          "scope": "Универсальные слова для перестановок и частичных перестановок как подпоследовательностей."
+        },
+        "en": {
+          "title": "Universal words for all permutations: general bounds",
+          "problem": "Let f(n) be the shortest word containing all permutations of n letters as subsequences. What are its exact values and general law?",
+          "result": "The minimum length satisfies 118≤f(12)≤121, f(13)≥137, f(14)≥157, f(15)≥179, f(20)≥308 and f(30)≥671. The inequality f(ab)≥f(a)f(b) holds. The more general quantity g(n,k), the shortest word containing all ordered k-subsets of n letters, is expressed as an exact minimum over linear extensions of a truncated Boolean lattice.",
+          "remaining": "Find a law for maximum interval sharing over all completion orders and determine exact f(n).",
+          "verification": "The mathematical argument is given in the note.",
+          "scope": "Universal words for full and partial permutations as subsequences."
+        }
+      },
+      "evidence": [
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "1b9a0569b57f30a73352418bf68108de10d94d179f0c1813d66ffa61f29646a9",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/universal-word-family/r1.md"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/universal-word-family/r2.md",
+          "sha256": "baf80146d3e94330cd43925e7cc47cb8f6c462780a1ca72933e087995a57d4cf",
+          "label": "Research note / Научная заметка"
+        }
+      ],
+      "date": "2026-12-15",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "visibility": "published",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "f(12)≥118; f(30)≥671",
+          "en": "f(12)≥118; f(30)≥671"
+        },
+        "summary": {
+          "ru": "Для минимальной длины f(n) получены 118≤f(12)≤121, f(13)≥137, f(14)≥157, f(15)≥179, f(20)≥308 и f(30)≥671. Доказано f(ab)≥f(a)f(b). Более общая величина g(n,k), минимальная длина слова, содержащего все упорядоченные k-подмножества n букв, выражена точным минимумом по линейным расширениям усечённой булевой решётки.",
+          "en": "The minimum length satisfies 118≤f(12)≤121, f(13)≥137, f(14)≥157, f(15)≥179, f(20)≥308 and f(30)≥671. The inequality f(ab)≥f(a)f(b) holds. The more general quantity g(n,k), the shortest word containing all ordered k-subsets of n letters, is expressed as an exact minimum over linear extensions of a truncated Boolean lattice."
+        },
+        "ref": 1
+      },
+      "note": {
+        "level": "result",
+        "ru": "Для минимальной длины f(n) получены 118≤f(12)≤121, f(13)≥137, f(14)≥157, f(15)≥179, f(20)≥308 и f(30)≥671. Доказано f(ab)≥f(a)f(b). Более общая величина g(n,k), минимальная длина слова, содержащего все упорядоченные k-подмножества n букв, выражена точным минимумом по линейным расширениям усечённой булевой решётки.",
+        "en": "The minimum length satisfies 118≤f(12)≤121, f(13)≥137, f(14)≥157, f(15)≥179, f(20)≥308 and f(30)≥671. The inequality f(ab)≥f(a)f(b) holds. The more general quantity g(n,k), the shortest word containing all ordered k-subsets of n letters, is expressed as an exact minimum over linear extensions of a truncated Boolean lattice.",
+        "ref": 1
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Пусть f(n) — минимальная длина слова, содержащего все перестановки n букв как подпоследовательности. Каковы точные значения и общий закон?",
+          "meaning": "Для минимальной длины f(n) получены 118≤f(12)≤121, f(13)≥137, f(14)≥157, f(15)≥179, f(20)≥308 и f(30)≥671. Доказано f(ab)≥f(a)f(b). Более общая величина g(n,k), минимальная длина слова, содержащего все упорядоченные k-подмножества n букв, выражена точным минимумом по линейным расширениям усечённой булевой решётки.",
+          "method": "Порядок завершения подмножеств задаёт интервалы, которые должны пересекаться очередными вхождениями букв; оптимальная стоимость для фиксированного порядка сводится к упаковке непересекающихся интервалов по цветам. Совместные проекции исключают длину 117 для 12 букв и переносят нижние оценки на большие алфавиты.",
+          "next": "Найти закономерность максимального совместного использования интервалов по всем порядкам завершения и определить точные f(n)."
+        },
+        "en": {
+          "question": "Let f(n) be the shortest word containing all permutations of n letters as subsequences. What are its exact values and general law?",
+          "meaning": "The minimum length satisfies 118≤f(12)≤121, f(13)≥137, f(14)≥157, f(15)≥179, f(20)≥308 and f(30)≥671. The inequality f(ab)≥f(a)f(b) holds. The more general quantity g(n,k), the shortest word containing all ordered k-subsets of n letters, is expressed as an exact minimum over linear extensions of a truncated Boolean lattice.",
+          "method": "Subset completion orders specify intervals that successive letter occurrences must hit; the optimal cost for a fixed order reduces to disjoint-interval packing by color. Joint projections exclude length 117 for 12 letters and propagate lower bounds to larger alphabets.",
+          "next": "Find a law for maximum interval sharing over all completion orders and determine exact f(n)."
+        },
+        "ref": 1,
+        "result_date": "2026-12-15"
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "universal-word-11"
+        ],
+        "formal": {
+          "ru": "Математический аргумент приведён в заметке.",
+          "en": "The mathematical argument is given in the note."
+        }
+      }
     }
   ]
 }

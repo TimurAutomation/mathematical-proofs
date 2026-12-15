@@ -256,6 +256,122 @@
         "baseline_ref": 2,
         "result_ref": 1
       }
+    },
+    {
+      "id": "m16-games",
+      "revision": 3,
+      "date": "2026-12-15",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Domination games on Sierpiński graphs",
+          "problem": "Two players alternately select vertices of a Sierpiński graph, each move covering at least one previously uncovered vertex. One minimizes moves and the other maximizes them. Determine optimal lengths for ordinary domination (self and neighbors) and total domination (neighbors only), with either starting player.",
+          "result": "Finite covering games have an additive mean under repeated independent copies. Chain states E_r with a full mask and r singleton masks satisfy the exact contextual identity 2E_r ∼ E_{r−1}+2 (r≥1) and have weight 2−2⁻ʳ; the weights classify and order their sums in independent contexts. For Sierpiński graphs this compresses detached rows under both covering conventions.",
+          "remaining": "Find a composition rule across live boundary links that yields general GD, GS, TD and TS formulas. TS on S₄³ remains between 28 and 29.",
+          "verification": "The mathematical argument is given in the note.",
+          "scope": "Covering games with a minimizer and maximizer; contextual identities for independent components."
+        },
+        "ru": {
+          "title": "Игры доминирования на графах Серпинского",
+          "problem": "Два игрока по очереди выбирают вершины графа Серпинского, каждый ход должен покрывать хотя бы одну ещё не покрытую вершину. Один игрок стремится закончить игру быстрее, другой — затянуть её. Сколько ходов при оптимальной игре, если в обычном варианте вершина покрывает себя и соседей, а в полном — только соседей, и первым может ходить любой игрок?",
+          "result": "Для конечных игр покрытия получено аддитивное среднее по повторным независимым копиям. Цепочечные состояния E_r с одной полной маской и r одиночными масками имеют точное контекстное тождество 2E_r ∼ E_{r−1}+2 (r≥1) и вес 2−2⁻ʳ; эти веса классифицируют и упорядочивают их суммы в независимом окружении. Для графов Серпинского это даёт сжатие отделённых строк при обоих правилах покрытия.",
+          "remaining": "Найти правило композиции через действующие граничные связи, позволяющее получить общие формулы GD, GS, TD и TS. Для TS на S₄³ остаётся 28–29.",
+          "verification": "Математический аргумент приведён в заметке.",
+          "scope": "Игры покрытия с минимизатором и максимизатором; контекстные тождества для независимых компонент."
+        }
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m16-level2",
+          "m16-s33",
+          "m16-s43"
+        ],
+        "formal": {
+          "ru": "Математический аргумент приведён в заметке.",
+          "en": "The mathematical argument is given in the note."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "This continues the questions of Dravec et al. on ordinary and total domination games on Sierpiński graphs.",
+          "ru": "Продолжение задач Dravec и соавторов об обычной и полной игре доминирования на графах Серпинского."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Dravec et al.",
+            "url": "https://doi.org/10.1017/S0004972726102159"
+          }
+        ]
+      },
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "285d0047f0bb6d75f1bc999bfa6c70c83649d4328bf77f4c4254a8d9f5058b4f",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m16-games.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "6649747e2b518a058091c7dd30c0d331265e9c66b4bca251b86895562025abf0",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m16-games/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/blob/cb6751ca6176154a91a29d1867f507d75f602767/Article.en.md",
+          "sha256": "743498c4bd46c203f4843e48d39c7c6add68104999b72e00289372310d86bbd1"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m16-games/r3.md",
+          "sha256": "31e63946879b32ffbd22487de1edda023847530fe4e1e229c05bbb973ad7f5a6",
+          "label": "Research note / Научная заметка"
+        }
+      ],
+      "article": "sierpinski-domination-games",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "2E_r ∼ E_{r−1}+2",
+          "en": "2E_r ∼ E_{r−1}+2"
+        },
+        "summary": {
+          "ru": "Для конечных игр покрытия получено аддитивное среднее по повторным независимым копиям. Цепочечные состояния E_r с одной полной маской и r одиночными масками имеют точное контекстное тождество 2E_r ∼ E_{r−1}+2 (r≥1) и вес 2−2⁻ʳ; эти веса классифицируют и упорядочивают их суммы в независимом окружении. Для графов Серпинского это даёт сжатие отделённых строк при обоих правилах покрытия.",
+          "en": "Finite covering games have an additive mean under repeated independent copies. Chain states E_r with a full mask and r singleton masks satisfy the exact contextual identity 2E_r ∼ E_{r−1}+2 (r≥1) and have weight 2−2⁻ʳ; the weights classify and order their sums in independent contexts. For Sierpiński graphs this compresses detached rows under both covering conventions."
+        },
+        "ref": 3
+      },
+      "note": {
+        "level": "result",
+        "ru": "Для конечных игр покрытия получено аддитивное среднее по повторным независимым копиям. Цепочечные состояния E_r с одной полной маской и r одиночными масками имеют точное контекстное тождество 2E_r ∼ E_{r−1}+2 (r≥1) и вес 2−2⁻ʳ; эти веса классифицируют и упорядочивают их суммы в независимом окружении. Для графов Серпинского это даёт сжатие отделённых строк при обоих правилах покрытия.",
+        "en": "Finite covering games have an additive mean under repeated independent copies. Chain states E_r with a full mask and r singleton masks satisfy the exact contextual identity 2E_r ∼ E_{r−1}+2 (r≥1) and have weight 2−2⁻ʳ; the weights classify and order their sums in independent contexts. For Sierpiński graphs this compresses detached rows under both covering conventions.",
+        "ref": 3
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Два игрока по очереди выбирают вершины графа Серпинского, каждый ход должен покрывать хотя бы одну ещё не покрытую вершину. Один игрок стремится закончить игру быстрее, другой — затянуть её. Сколько ходов при оптимальной игре, если в обычном варианте вершина покрывает себя и соседей, а в полном — только соседей, и первым может ходить любой игрок?",
+          "meaning": "Для конечных игр покрытия получено аддитивное среднее по повторным независимым копиям. Цепочечные состояния E_r с одной полной маской и r одиночными масками имеют точное контекстное тождество 2E_r ∼ E_{r−1}+2 (r≥1) и вес 2−2⁻ʳ; эти веса классифицируют и упорядочивают их суммы в независимом окружении. Для графов Серпинского это даёт сжатие отделённых строк при обоих правилах покрытия.",
+          "method": "Две версии минимаксной рекурсии соответствуют выбору минимизатора и максимизатора. Для независимых цепочек перенос двоичных весов сохраняет обе версии в любом внешнем независимом контексте. Живые связи между строками требуют отдельного правила склейки.",
+          "next": "Найти правило композиции через действующие граничные связи, позволяющее получить общие формулы GD, GS, TD и TS. Для TS на S₄³ остаётся 28–29."
+        },
+        "en": {
+          "question": "Two players alternately select vertices of a Sierpiński graph, each move covering at least one previously uncovered vertex. One minimizes moves and the other maximizes them. Determine optimal lengths for ordinary domination (self and neighbors) and total domination (neighbors only), with either starting player.",
+          "meaning": "Finite covering games have an additive mean under repeated independent copies. Chain states E_r with a full mask and r singleton masks satisfy the exact contextual identity 2E_r ∼ E_{r−1}+2 (r≥1) and have weight 2−2⁻ʳ; the weights classify and order their sums in independent contexts. For Sierpiński graphs this compresses detached rows under both covering conventions.",
+          "method": "The two minimax recurrences correspond to minimizer and maximizer moves. Binary carries for independent chains preserve both versions in every independent external context. Live links between rows require a separate gluing rule.",
+          "next": "Find a composition rule across live boundary links that yields general GD, GS, TD and TS formulas. TS on S₄³ remains between 28 and 29."
+        },
+        "ref": 3,
+        "result_date": "2026-12-15"
+      },
+      "release_delta": {
+        "baseline_version": "1.0.1",
+        "baseline_commit": "cb6751ca6176154a91a29d1867f507d75f602767",
+        "baseline_ref": 2,
+        "result_ref": 3
+      }
     }
   ]
 }

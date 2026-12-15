@@ -79,6 +79,90 @@
           "en": "Author proof, independent exact subgame and quantitative certificate checks; priority of the new structural bridges remains unknown."
         }
       }
+    },
+    {
+      "id": "logit-equilibria-growth",
+      "revision": 2,
+      "state": "research",
+      "text": {
+        "ru": {
+          "title": "Рост числа логит-равновесий в играх",
+          "problem": "Как растёт максимальное число логит-равновесий двух игроков при увеличении числа действий?",
+          "result": "Построена рациональная игра 7×7 с не менее чем 1861 регулярным логит-равновесием. Для фиксированных матриц взаимодействия C,D порог единственности при всех смещениях выигрышей равен t*=1/Λ, где Λ — наибольшее положительное вещественное собственное значение S_x C S_y D по замкнутым симплексам (t*=∞ при отсутствии таких значений). При t≤t* равновесие единственно для всех смещений; при t>t* существует открытое множество смещений с несколькими равновесиями. Каждая неупорядоченная пара равновесий с общими смещениями взаимно однозначно соответствует внутреннему сингулярному профилю меньшего масштаба и проективному направлению ядра. В слабосвязанном нормированном семействе точный счёт равен 1861 при достаточно малых последовательных параметрах. Для квадратных игр имеется конструктивная нижняя оценка роста 1805^floor((n−1)/6)·3^((n−1) mod 6).",
+          "remaining": "Установить глобальную верхнюю оценку числа равновесий и определить экспоненциальный или сверхэкспоненциальный характер максимального роста.",
+          "verification": "Математический аргумент приведён в заметке.",
+          "scope": "Конечные игры двух игроков, фиксированные взаимодействия и произвольные смещения; конструктивные границы роста."
+        },
+        "en": {
+          "title": "Growth of the number of logit equilibria in games",
+          "problem": "How does the maximal number of two-player logit equilibria grow with the number of actions?",
+          "result": "A rational 7×7 game has at least 1861 regular logit equilibria. For fixed interaction matrices C,D, the all-bias uniqueness threshold is t*=1/Λ, where Λ is the largest positive real eigenvalue of S_x C S_y D over the closed simplices (t*=∞ if none exists). For t≤t*, equilibrium is unique for every bias; for t>t*, an open set of biases gives multiple equilibria. Each unordered pair of equilibria with common biases is in bijection with an interior singular profile at a smaller scale and a projective kernel direction. In the normalized weak-coupling family the exact count is 1861 for sufficiently small successive parameters. For square games a constructive lower bound is 1805^floor((n−1)/6)·3^((n−1) mod 6).",
+          "remaining": "Establish a global upper bound on the number of equilibria and determine whether maximal growth is exponential or superexponential.",
+          "verification": "The mathematical argument is given in the note.",
+          "scope": "Finite two-player games, fixed interactions and arbitrary biases; constructive growth bounds."
+        }
+      },
+      "evidence": [
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "8b669694fbbf3aeb439146bf450b33564e2689c8c122178db47814e43655037d",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/logit-equilibria-growth/r1.md"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/logit-equilibria-growth/r2.md",
+          "sha256": "eb5ee353113b4fd7468146bef35c527cc615e9fa522fc4fb1d99f85458100375",
+          "label": "Research note / Научная заметка"
+        }
+      ],
+      "date": "2026-12-15",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "visibility": "published",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "1861 равновесие; точный порог единственности",
+          "en": "1861 equilibria; exact uniqueness threshold"
+        },
+        "summary": {
+          "ru": "Построена рациональная игра 7×7 с не менее чем 1861 регулярным логит-равновесием. Для фиксированных матриц взаимодействия C,D порог единственности при всех смещениях выигрышей равен t*=1/Λ, где Λ — наибольшее положительное вещественное собственное значение S_x C S_y D по замкнутым симплексам (t*=∞ при отсутствии таких значений). При t≤t* равновесие единственно для всех смещений; при t>t* существует открытое множество смещений с несколькими равновесиями. Каждая неупорядоченная пара равновесий с общими смещениями взаимно однозначно соответствует внутреннему сингулярному профилю меньшего масштаба и проективному направлению ядра. В слабосвязанном нормированном семействе точный счёт равен 1861 при достаточно малых последовательных параметрах. Для квадратных игр имеется конструктивная нижняя оценка роста 1805^floor((n−1)/6)·3^((n−1) mod 6).",
+          "en": "A rational 7×7 game has at least 1861 regular logit equilibria. For fixed interaction matrices C,D, the all-bias uniqueness threshold is t*=1/Λ, where Λ is the largest positive real eigenvalue of S_x C S_y D over the closed simplices (t*=∞ if none exists). For t≤t*, equilibrium is unique for every bias; for t>t*, an open set of biases gives multiple equilibria. Each unordered pair of equilibria with common biases is in bijection with an interior singular profile at a smaller scale and a projective kernel direction. In the normalized weak-coupling family the exact count is 1861 for sufficiently small successive parameters. For square games a constructive lower bound is 1805^floor((n−1)/6)·3^((n−1) mod 6)."
+        },
+        "ref": 1
+      },
+      "note": {
+        "level": "result",
+        "ru": "Построена рациональная игра 7×7 с не менее чем 1861 регулярным логит-равновесием. Для фиксированных матриц взаимодействия C,D порог единственности при всех смещениях выигрышей равен t*=1/Λ, где Λ — наибольшее положительное вещественное собственное значение S_x C S_y D по замкнутым симплексам (t*=∞ при отсутствии таких значений). При t≤t* равновесие единственно для всех смещений; при t>t* существует открытое множество смещений с несколькими равновесиями. Каждая неупорядоченная пара равновесий с общими смещениями взаимно однозначно соответствует внутреннему сингулярному профилю меньшего масштаба и проективному направлению ядра. В слабосвязанном нормированном семействе точный счёт равен 1861 при достаточно малых последовательных параметрах. Для квадратных игр имеется конструктивная нижняя оценка роста 1805^floor((n−1)/6)·3^((n−1) mod 6).",
+        "en": "A rational 7×7 game has at least 1861 regular logit equilibria. For fixed interaction matrices C,D, the all-bias uniqueness threshold is t*=1/Λ, where Λ is the largest positive real eigenvalue of S_x C S_y D over the closed simplices (t*=∞ if none exists). For t≤t*, equilibrium is unique for every bias; for t>t*, an open set of biases gives multiple equilibria. Each unordered pair of equilibria with common biases is in bijection with an interior singular profile at a smaller scale and a projective kernel direction. In the normalized weak-coupling family the exact count is 1861 for sufficiently small successive parameters. For square games a constructive lower bound is 1805^floor((n−1)/6)·3^((n−1) mod 6).",
+        "ref": 1
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Как растёт максимальное число логит-равновесий двух игроков при увеличении числа действий?",
+          "meaning": "Построена рациональная игра 7×7 с не менее чем 1861 регулярным логит-равновесием. Для фиксированных матриц взаимодействия C,D порог единственности при всех смещениях выигрышей равен t*=1/Λ, где Λ — наибольшее положительное вещественное собственное значение S_x C S_y D по замкнутым симплексам (t*=∞ при отсутствии таких значений). При t≤t* равновесие единственно для всех смещений; при t>t* существует открытое множество смещений с несколькими равновесиями. Каждая неупорядоченная пара равновесий с общими смещениями взаимно однозначно соответствует внутреннему сингулярному профилю меньшего масштаба и проективному направлению ядра. В слабосвязанном нормированном семействе точный счёт равен 1861 при достаточно малых последовательных параметрах. Для квадратных игр имеется конструктивная нижняя оценка роста 1805^floor((n−1)/6)·3^((n−1) mod 6).",
+          "method": "Здесь t — произведение чувствительностей, S_x и S_y — ковариационные матрицы вероятностей. Логарифмические средние переводят две различные точки равновесия в сингулярный профиль. Обратная секущая конструкция восстанавливает пару с единственной положительной амплитудой. Для любого выбранного набора из N равновесий и рангов p=rank C,q=rank D их можно сохранить на не более чем N(q+1) и N(p+1) действиях соответственно. Моментная конструкция для выровненных игр 2×m допускает слияние и расщепление 2m−1 локальных корней; это локальный механизм, а не новая глобальная верхняя оценка.",
+          "next": "Установить глобальную верхнюю оценку числа равновесий и определить экспоненциальный или сверхэкспоненциальный характер максимального роста."
+        },
+        "en": {
+          "question": "How does the maximal number of two-player logit equilibria grow with the number of actions?",
+          "meaning": "A rational 7×7 game has at least 1861 regular logit equilibria. For fixed interaction matrices C,D, the all-bias uniqueness threshold is t*=1/Λ, where Λ is the largest positive real eigenvalue of S_x C S_y D over the closed simplices (t*=∞ if none exists). For t≤t*, equilibrium is unique for every bias; for t>t*, an open set of biases gives multiple equilibria. Each unordered pair of equilibria with common biases is in bijection with an interior singular profile at a smaller scale and a projective kernel direction. In the normalized weak-coupling family the exact count is 1861 for sufficiently small successive parameters. For square games a constructive lower bound is 1805^floor((n−1)/6)·3^((n−1) mod 6).",
+          "method": "Here t is the product of precisions and S_x,S_y are probability covariance matrices. Logarithmic means map distinct equilibria to a singular profile. The inverse secant construction reconstructs the pair with a unique positive amplitude. For any selected set of N equilibria and ranks p=rank C,q=rank D, they can be retained using at most N(q+1) and N(p+1) actions respectively. A moment construction for aligned 2×m games allows coalescence and splitting of 2m−1 local roots; this is a local mechanism, not a new global upper bound.",
+          "next": "Establish a global upper bound on the number of equilibria and determine whether maximal growth is exponential or superexponential."
+        },
+        "ref": 1,
+        "result_date": "2026-12-15"
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "logit-equilibria-3x3"
+        ],
+        "formal": {
+          "ru": "Математический аргумент приведён в заметке.",
+          "en": "The mathematical argument is given in the note."
+        }
+      }
     }
   ]
 }

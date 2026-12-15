@@ -274,6 +274,122 @@
         "baseline_ref": 2,
         "result_ref": 1
       }
+    },
+    {
+      "id": "m20-f5",
+      "revision": 3,
+      "date": "2026-12-15",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Semimagic matrices over the five-element field",
+          "problem": "For square matrices of order 5k over the five-element field whose row and column sums are all zero, what is the worst-case minimum number of distinct permutation matrices in a linear decomposition?",
+          "result": "For order 5k with zero common sum, the interval is [8k,8k+8]. A general criterion for simultaneous extraction of term bundles over any finite abelian group is obtained in a fixed integral-lift model. Multiple bundles can share a supply of neutral additions without double spending cell resources.",
+          "remaining": "Remove the fixed-lift restriction and determine the exact maximum over F₅.",
+          "verification": "The mathematical argument is given in the note.",
+          "scope": "Zero-line-sum F₅ family only."
+        },
+        "ru": {
+          "title": "Полумагические матрицы над полем из пяти элементов",
+          "problem": "Рассмотрим квадратные матрицы порядка 5k над полем из пяти элементов, у которых сумма каждой строки и каждого столбца равна нулю. Какое наибольшее число различных матриц перестановок необходимо для линейного разложения таких матриц?",
+          "result": "Для порядка 5k с нулевой общей суммой известен интервал [8k,8k+8]. Получен общий критерий совместного выделения групп слагаемых над любой конечной абелевой группой в фиксированной модели целочисленного подъёма. Несколько групп могут использовать общий запас нейтральных добавлений без двойного расходования клеточных ресурсов.",
+          "remaining": "Устранить ограничение фиксированного подъёма и определить точный максимум для F₅.",
+          "verification": "Математический аргумент приведён в заметке.",
+          "scope": "Только семейство F₅ с нулевой суммой."
+        }
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m20-f5-affine",
+          "m20-f5-doubly-paired",
+          "m20-f5-zero-five"
+        ],
+        "formal": {
+          "ru": "Математический аргумент приведён в заметке.",
+          "en": "The mathematical argument is given in the note."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "This continues our work on minimal permutation-matrix support, extending from F₃ to other fields, groups and integers, or to the classification of extremizers.",
+          "ru": "Продолжение нашей работы о минимальном числе перестановочных матриц в разложении. От поля F₃ переходим к новым полям, группам и целочисленным коэффициентам либо к классификации достигающих матриц."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Leep–Myerson (1999)",
+            "url": "https://doi.org/10.2307/2589146"
+          }
+        ]
+      },
+      "article": "permutation-matrix-representations",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "0b2c8c2a0099c9da1bcb1a949217c51fc7ebc260795cbb4e4547584986c7bdaa",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-f5.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "849c0dc38caa3c2fa0ae630a4ed58f33c2a5dbc279903280b5123a2819d4bd13",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m20-f5/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/blob/4440c17965bc73518e8e4b0971a0711a3a028b38/README.md",
+          "sha256": "29bbe732256c937114b77e215df54c7fbd301b61fd9fdb5a7ed9f4d88c4e8ecd"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m20-f5/r3.md",
+          "sha256": "2c11165fec7fada1c39d859728875eae8d3716be89d600ba36309dd0fe6089a4",
+          "label": "Research note / Научная заметка"
+        }
+      ],
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "8k ≤ β ≤ 8k+8",
+          "en": "8k ≤ β ≤ 8k+8"
+        },
+        "summary": {
+          "ru": "Для порядка 5k с нулевой общей суммой известен интервал [8k,8k+8]. Получен общий критерий совместного выделения групп слагаемых над любой конечной абелевой группой в фиксированной модели целочисленного подъёма. Несколько групп могут использовать общий запас нейтральных добавлений без двойного расходования клеточных ресурсов.",
+          "en": "For order 5k with zero common sum, the interval is [8k,8k+8]. A general criterion for simultaneous extraction of term bundles over any finite abelian group is obtained in a fixed integral-lift model. Multiple bundles can share a supply of neutral additions without double spending cell resources."
+        },
+        "ref": 3
+      },
+      "note": {
+        "level": "result",
+        "ru": "Для порядка 5k с нулевой общей суммой известен интервал [8k,8k+8]. Получен общий критерий совместного выделения групп слагаемых над любой конечной абелевой группой в фиксированной модели целочисленного подъёма. Несколько групп могут использовать общий запас нейтральных добавлений без двойного расходования клеточных ресурсов.",
+        "en": "For order 5k with zero common sum, the interval is [8k,8k+8]. A general criterion for simultaneous extraction of term bundles over any finite abelian group is obtained in a fixed integral-lift model. Multiple bundles can share a supply of neutral additions without double spending cell resources.",
+        "ref": 3
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Рассмотрим квадратные матрицы порядка 5k над полем из пяти элементов, у которых сумма каждой строки и каждого столбца равна нулю. Какое наибольшее число различных матриц перестановок необходимо для линейного разложения таких матриц?",
+          "meaning": "Для порядка 5k с нулевой общей суммой известен интервал [8k,8k+8]. Получен общий критерий совместного выделения групп слагаемых над любой конечной абелевой группой в фиксированной модели целочисленного подъёма. Несколько групп могут использовать общий запас нейтральных добавлений без двойного расходования клеточных ресурсов.",
+          "method": "Каждому типу объединения соответствует неотрицательная целочисленная матрица с постоянными строковыми и столбцовыми суммами. Совместные поклеточные неравенства необходимы и достаточны в данной модели; факторизация по Холлу превращает их в реальные перестановки.",
+          "next": "Устранить ограничение фиксированного подъёма и определить точный максимум для F₅."
+        },
+        "en": {
+          "question": "For square matrices of order 5k over the five-element field whose row and column sums are all zero, what is the worst-case minimum number of distinct permutation matrices in a linear decomposition?",
+          "meaning": "For order 5k with zero common sum, the interval is [8k,8k+8]. A general criterion for simultaneous extraction of term bundles over any finite abelian group is obtained in a fixed integral-lift model. Multiple bundles can share a supply of neutral additions without double spending cell resources.",
+          "method": "Each bundle type is represented by a nonnegative integer matrix with constant row and column sums. Joint per-cell inequalities are necessary and sufficient in this model; Hall factorization converts them into actual permutations.",
+          "next": "Remove the fixed-lift restriction and determine the exact maximum over F₅."
+        },
+        "ref": 3,
+        "result_date": "2026-12-15"
+      },
+      "release_delta": {
+        "baseline_version": "1",
+        "baseline_commit": "4440c17965bc73518e8e4b0971a0711a3a028b38",
+        "baseline_ref": 2,
+        "result_ref": 3
+      }
     }
   ]
 }

@@ -107,6 +107,105 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m21-three-hit.md"
         }
       ]
+    },
+    {
+      "id": "m21-three-hit",
+      "revision": 2,
+      "date": "2026-12-05",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Residue-class partitions with at least three hits",
+          "problem": "For every ε>0 and every sufficiently large n, can the integers from 0 to n−1 be partitioned into disjoint full residue classes with distinct moduli, at least three integers per class, and reciprocal-modulus sum at most 1+ε?",
+          "result": "Proposed theorem: for fixed integers d≥1 and H with log(H/3)>d, and any ε>0, every sufficiently long integer interval admits an exact partition into residue classes with distinct moduli divisible by d, 3 to H elements per class, and sum of reciprocal moduli at most 1+ε.",
+          "remaining": "Obtain an effective length threshold and sharper restrictions on class sizes.",
+          "verification": "Analytic construction and a finite rational certificate.",
+          "scope": "Asymptotic existence for fixed d,H,ε."
+        },
+        "ru": {
+          "title": "Разбиения на классы вычетов с не менее чем тремя элементами",
+          "problem": "Можно ли для любого ε>0 и каждого достаточно большого n разбить числа от 0 до n−1 на непересекающиеся полные классы вычетов с различными модулями, не менее чем тремя числами в каждом классе и суммой обратных модулей не больше 1+ε?",
+          "result": "Предлагаемая теорема: для фиксированных целых d≥1 и H с log(H/3)>d и любого ε>0 каждый достаточно длинный отрезок допускает точное разбиение на классы вычетов с различными модулями, кратными d, от 3 до H элементов в каждом классе и суммой обратных модулей не более 1+ε.",
+          "remaining": "Получить эффективный порог длины и более точные ограничения на число элементов в классе.",
+          "verification": "Аналитическое построение и конечный рациональный сертификат.",
+          "scope": "Асимптотическое существование при фиксированных d,H,ε."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "ru": "От 3 до H элементов в каждом классе",
+          "en": "3 to H elements per class"
+        },
+        "summary": {
+          "ru": "Предлагаемая теорема: для фиксированных целых d≥1 и H с log(H/3)>d и любого ε>0 каждый достаточно длинный отрезок допускает точное разбиение на классы вычетов с различными модулями, кратными d, от 3 до H элементов в каждом классе и суммой обратных модулей не более 1+ε.",
+          "en": "Proposed theorem: for fixed integers d≥1 and H with log(H/3)>d, and any ε>0, every sufficiently long integer interval admits an exact partition into residue classes with distinct moduli divisible by d, 3 to H elements per class, and sum of reciprocal moduli at most 1+ε."
+        },
+        "ref": 1
+      },
+      "portfolio": {
+        "status": "complete",
+        "formal_stage": "author_proof",
+        "children": [],
+        "formal": {
+          "ru": "Аналитическое построение и конечный рациональный сертификат.",
+          "en": "Analytic construction and a finite rational certificate."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "This extends our partition construction with an arbitrary common divisor. Every class now contains at least three elements, requiring a different completion mechanism.",
+          "ru": "Продолжение нашей конструкции разбиений с произвольным общим делителем. Здесь каждый класс содержит не менее трёх элементов; для этого заменён механизм завершения покрытия."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Мейерсон, Пун и Симпсон (2009) / Myerson–Poon–Simpson (2009)",
+            "url": "https://doi.org/10.1016/j.disc.2009.02.002"
+          },
+          {
+            "label": "Kahn (1996)",
+            "url": "https://doi.org/10.1006/jcta.1996.0001"
+          }
+        ]
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Можно ли для любого ε>0 и каждого достаточно большого n разбить числа от 0 до n−1 на непересекающиеся полные классы вычетов с различными модулями, не менее чем тремя числами в каждом классе и суммой обратных модулей не больше 1+ε?",
+          "meaning": "Предлагаемая теорема: для фиксированных целых d≥1 и H с log(H/3)>d и любого ε>0 каждый достаточно длинный отрезок допускает точное разбиение на классы вычетов с различными модулями, кратными d, от 3 до H элементов в каждом классе и суммой обратных модулей не более 1+ε.",
+          "method": "В отличие от разбиений с двумя элементами, используются поглощающие конструкции, сохраняющие минимум три элемента в каждом классе. Совместная дробная поправка и раскраска по теореме Кана обеспечивают покрытие остатка.",
+          "next": "Получить эффективный порог длины и более точные ограничения на число элементов в классе."
+        },
+        "en": {
+          "question": "For every ε>0 and every sufficiently large n, can the integers from 0 to n−1 be partitioned into disjoint full residue classes with distinct moduli, at least three integers per class, and reciprocal-modulus sum at most 1+ε?",
+          "meaning": "Proposed theorem: for fixed integers d≥1 and H with log(H/3)>d, and any ε>0, every sufficiently long integer interval admits an exact partition into residue classes with distinct moduli divisible by d, 3 to H elements per class, and sum of reciprocal moduli at most 1+ε.",
+          "method": "Unlike partitions allowing two elements, the absorbers preserve at least three elements per class. A joint fractional repair and coloring via Kahn's theorem cover the residual set.",
+          "next": "Obtain an effective length threshold and sharper restrictions on class sizes."
+        },
+        "ref": 1,
+        "result_date": "2026-12-05"
+      },
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "b8d3961a31b91fe04b067d3ce838faa0d34af44d64d0ddf1dcc66dd9868c6f8f",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m21-three-hit.md"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m21-three-hit/r2.md",
+          "sha256": "ebfdab59f72c950258a4c0eaf3427397d7f3db0d481c0c05a264814cee76f1f1",
+          "label": "Research note / Научная заметка"
+        }
+      ],
+      "note": {
+        "level": "result",
+        "ru": "Предлагаемая теорема: для фиксированных целых d≥1 и H с log(H/3)>d и любого ε>0 каждый достаточно длинный отрезок допускает точное разбиение на классы вычетов с различными модулями, кратными d, от 3 до H элементов в каждом классе и суммой обратных модулей не более 1+ε.",
+        "en": "Proposed theorem: for fixed integers d≥1 and H with log(H/3)>d, and any ε>0, every sufficiently long integer interval admits an exact partition into residue classes with distinct moduli divisible by d, 3 to H elements per class, and sum of reciprocal moduli at most 1+ε.",
+        "ref": 1
+      }
     }
   ]
 }

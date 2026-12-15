@@ -111,6 +111,116 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/63a122a8b678c92ee7a895036cfa933af8604159/research-notes/logit-equilibria-3x3/r1.md"
         }
       ]
+    },
+    {
+      "id": "logit-equilibria-3x3",
+      "date": "2026-12-15",
+      "state": "bounds",
+      "text": {
+        "ru": {
+          "title": "Максимальное число логит-равновесий игры 3×3",
+          "problem": "Каково максимальное число различных логит-равновесий двух игроков с тремя действиями у каждого при фиксированных конечных параметрах чувствительности?",
+          "result": "Из известных результатов следует 13≤N₃,₃≤1368408064. Исследуем, является ли 13 точным максимумом для произвольных игр 3×3 при фиксированных конечных параметрах чувствительности.",
+          "remaining": "Доказать верхнюю оценку 13 или построить игру 3×3 с более чем 13 равновесиями.",
+          "verification": "Математический аргумент приведён в заметке.",
+          "scope": "Произвольные вещественные игры двух игроков с тремя действиями у каждого."
+        },
+        "en": {
+          "title": "Maximum number of logit equilibria in 3×3 games",
+          "problem": "What is the maximum number of distinct logit equilibria in a two-player game with three actions per player at fixed finite precision?",
+          "result": "Known results give 13≤N₃,₃≤1368408064. We investigate whether 13 is the exact maximum for arbitrary 3×3 games at fixed finite precisions.",
+          "remaining": "Prove the upper bound 13 or construct a 3×3 game with more than 13 equilibria.",
+          "verification": "The mathematical argument is given in the note.",
+          "scope": "Arbitrary real two-player games with three actions per player."
+        }
+      },
+      "bounds": {
+        "unit": "number",
+        "original": [
+          "13",
+          "1368408064"
+        ],
+        "before": [
+          "13",
+          "1368408064"
+        ],
+        "current": [
+          "13",
+          "1368408064"
+        ]
+      },
+      "highlight": {
+        "kind": "ongoing",
+        "value": {
+          "ru": "13 – 1368408064",
+          "en": "13 – 1368408064"
+        },
+        "summary": {
+          "ru": "Из известных результатов следует 13≤N₃,₃≤1368408064. Исследуем, является ли 13 точным максимумом для произвольных игр 3×3 при фиксированных конечных параметрах чувствительности.",
+          "en": "Known results give 13≤N₃,₃≤1368408064. We investigate whether 13 is the exact maximum for arbitrary 3×3 games at fixed finite precisions."
+        },
+        "ref": 1
+      },
+      "editorial": {
+        "background": {
+          "ru": "Бешевич построил пример с 13 равновесиями. Zixuan He 10 декабря доказал конечность, точную оценку 2m−1 для игр 2×m и общую верхнюю оценку; эти результаты предшествуют нашей работе и не заявляются как наши открытия.",
+          "en": "Besevic constructed an example with 13 equilibria. On December 10, Zixuan He established finiteness, the exact 2m−1 bound for 2×m games, and a general upper bound; these results precede our work and are not claimed as our discoveries."
+        },
+        "citations": [
+          {
+            "label": "Ivan Besevic",
+            "url": "https://hexagonmath.org/pdf/2612.00565v1"
+          },
+          {
+            "label": "Zixuan He",
+            "url": "https://doi.org/10.5281/zenodo.25067807"
+          },
+          {
+            "label": "M. Itakura (1996)",
+            "url": "https://doi.org/10.1103/PhysRevB.55.48"
+          }
+        ],
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Каково максимальное число различных логит-равновесий двух игроков с тремя действиями у каждого при фиксированных конечных параметрах чувствительности?",
+          "meaning": "Из известных результатов следует 13≤N₃,₃≤1368408064. Исследуем, является ли 13 точным максимумом для произвольных игр 3×3 при фиксированных конечных параметрах чувствительности.",
+          "method": "Логит-равновесия описываются системой логарифмических уравнений на двух симплексах. Общая теория порога и сингулярных состояний связывает пары различных равновесий с критическими профилями при меньшей чувствительности.",
+          "next": "Доказать верхнюю оценку 13 или построить игру 3×3 с более чем 13 равновесиями."
+        },
+        "en": {
+          "question": "What is the maximum number of distinct logit equilibria in a two-player game with three actions per player at fixed finite precision?",
+          "meaning": "Known results give 13≤N₃,₃≤1368408064. We investigate whether 13 is the exact maximum for arbitrary 3×3 games at fixed finite precisions.",
+          "method": "Logit equilibria satisfy a system of logarithmic equations on two simplices. The general threshold and singular-state theory relates pairs of distinct equilibria to critical profiles at lower precision.",
+          "next": "Prove the upper bound 13 or construct a 3×3 game with more than 13 equilibria."
+        },
+        "ref": 1,
+        "result_date": "2026-12-15"
+      },
+      "note": {
+        "level": "result",
+        "ru": "Из известных результатов следует 13≤N₃,₃≤1368408064. Исследуем, является ли 13 точным максимумом для произвольных игр 3×3 при фиксированных конечных параметрах чувствительности.",
+        "en": "Known results give 13≤N₃,₃≤1368408064. We investigate whether 13 is the exact maximum for arbitrary 3×3 games at fixed finite precisions.",
+        "ref": 1
+      },
+      "revision": 2,
+      "visibility": "published",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "ec09293fc0d2e08564839632e6f649eb212d90b2c7b8042f252335fac43e9d96",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/63a122a8b678c92ee7a895036cfa933af8604159/research-notes/logit-equilibria-3x3/r1.md"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/logit-equilibria-3x3/r2.md",
+          "sha256": "83a0188ed46ad781394e431857d2dd2106488b87ad94eabe5c5b36753ff3b21a",
+          "label": "Research note / Научная заметка"
+        }
+      ],
+      "portfolio_parent": "logit-equilibria-growth"
     }
   ]
 }

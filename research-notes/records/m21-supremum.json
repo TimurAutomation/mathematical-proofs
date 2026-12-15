@@ -207,6 +207,101 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/94f55edf323ceca682d2f6f19eece35e8e116c0c/research-notes/m21-supremum/r2.md"
         }
       ]
+    },
+    {
+      "id": "m21-supremum",
+      "date": "2026-12-13",
+      "state": "research",
+      "text": {
+        "en": {
+          "title": "Maximum heft of residue-class partitions",
+          "problem": "Partition a finite integer interval into disjoint full residue classes with distinct moduli, each containing at least two integers. What is the supremum of the sum of reciprocal moduli over all such partitions and lengths? Is it attained on a finite interval?",
+          "result": "For the supremum over all finite lengths, 540809905214513/500000000000000 < H_sup ≤ 664307822716/614000000000. Its width is approximately 0.000314754255013.",
+          "remaining": "Determine the exact supremum and whether it is attained on a finite interval.",
+          "verification": "The mathematical argument is given in the note.",
+          "scope": "All finite interval lengths; supremum of weights of exact partitions."
+        },
+        "ru": {
+          "title": "Максимальный вес разбиений на классы остатков",
+          "problem": "Разобьём конечный отрезок целых чисел на непересекающиеся полные классы вычетов с различными модулями, каждый из которых содержит хотя бы два числа. Каков супремум суммы обратных модулей по всем таким разбиениям и всем длинам отрезка? Достигается ли он на конечном отрезке?",
+          "result": "Для супремума по всем конечным длинам получен интервал 540809905214513/500000000000000 < H_sup ≤ 664307822716/614000000000. Его ширина составляет приблизительно 0,000314754255013.",
+          "remaining": "Найти точный супремум и установить, достигается ли он на конечном отрезке.",
+          "verification": "Математический аргумент приведён в заметке.",
+          "scope": "Все конечные длины отрезка; супремум веса точных разбиений."
+        }
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "1,0816198104 < H_sup ≤ 1,0819345647",
+          "en": "1.0816198104 < H_sup ≤ 1.0819345647"
+        },
+        "summary": {
+          "ru": "Для супремума по всем конечным длинам получен интервал 540809905214513/500000000000000 < H_sup ≤ 664307822716/614000000000. Его ширина составляет приблизительно 0,000314754255013.",
+          "en": "For the supremum over all finite lengths, 540809905214513/500000000000000 < H_sup ≤ 664307822716/614000000000. Its width is approximately 0.000314754255013."
+        },
+        "ref": 1
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Математический аргумент приведён в заметке.",
+          "en": "The mathematical argument is given in the note."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "The exact supremum of heft belongs to the study of finite partitions into residue classes with distinct moduli. Here we develop universal upper bounds.",
+          "ru": "Вопрос о точном супремуме веса относится к исследованиям конечных разбиений на классы вычетов с различными модулями. Здесь развиваются общие верхние оценки."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Мейерсон, Пун и Симпсон (2009) / Myerson–Poon–Simpson (2009)",
+            "url": "https://doi.org/10.1016/j.disc.2009.02.002"
+          }
+        ]
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Разобьём конечный отрезок целых чисел на непересекающиеся полные классы вычетов с различными модулями, каждый из которых содержит хотя бы два числа. Каков супремум суммы обратных модулей по всем таким разбиениям и всем длинам отрезка? Достигается ли он на конечном отрезке?",
+          "meaning": "Для супремума по всем конечным длинам получен интервал 540809905214513/500000000000000 < H_sup ≤ 664307822716/614000000000. Его ширина составляет приблизительно 0,000314754255013.",
+          "method": "Нижняя оценка строится совместным рациональным распределением масс в области допустимых параметров. Все ограничения ёмкости проверяются в точках рационального разбиения, а логарифмические интегралы ограничиваются рациональными рядами.",
+          "next": "Найти точный супремум и установить, достигается ли он на конечном отрезке."
+        },
+        "en": {
+          "question": "Partition a finite integer interval into disjoint full residue classes with distinct moduli, each containing at least two integers. What is the supremum of the sum of reciprocal moduli over all such partitions and lengths? Is it attained on a finite interval?",
+          "meaning": "For the supremum over all finite lengths, 540809905214513/500000000000000 < H_sup ≤ 664307822716/614000000000. Its width is approximately 0.000314754255013.",
+          "method": "The lower bound uses a joint rational mass allocation in the feasible parameter region. Capacity constraints are checked at rational breakpoints, and logarithmic integrals are bounded by rational series.",
+          "next": "Determine the exact supremum and whether it is attained on a finite interval."
+        },
+        "ref": 1,
+        "result_date": "2026-12-13"
+      },
+      "note": {
+        "level": "result",
+        "ru": "Для супремума по всем конечным длинам получен интервал 540809905214513/500000000000000 < H_sup ≤ 664307822716/614000000000. Его ширина составляет приблизительно 0,000314754255013.",
+        "en": "For the supremum over all finite lengths, 540809905214513/500000000000000 < H_sup ≤ 664307822716/614000000000. Its width is approximately 0.000314754255013.",
+        "ref": 1
+      },
+      "revision": 3,
+      "visibility": "published",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "de1aaaea0cb40e28268a9e78254d95fa0bfc8f77fa1a4bfb01002a6ea5f4d53b",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/94f55edf323ceca682d2f6f19eece35e8e116c0c/research-notes/m21-supremum/r2.md"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m21-supremum/r3.md",
+          "sha256": "ccd96ace6e73d9af62bbe88e6e98fe9abd55c5fadb0e6c4884101820689f0810",
+          "label": "Research note / Научная заметка"
+        }
+      ]
     }
   ]
 }
