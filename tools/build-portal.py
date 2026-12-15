@@ -704,7 +704,7 @@ for lang in langs:
   e=history[-1]
   if not e.get('publication_result') or not any(x['visibility']=='published' for x in history):continue
   cur=live.route(lang,e['id']);slug=e['article'];target=lang if lang in work_langs(slug) else 'en'
-  generated[cur]=header(cur,lang,e['text'].get(lang,e['text']['en'])['title'])+'<article class="manuscript"><h1>'+E(e['text'].get(lang,e['text']['en'])['title'])+'</h1><p>'+E('Результат включён в статью.' if lang=='ru' else 'This result is included in the paper.')+'</p><p>'+link(cur,route(target,slug),titles[slug][target])+'</p></article>'+footer(lang)
+  generated[cur]=header(cur,lang,e['text'].get(lang,e['text']['en'])['title'],locales=False)+'<article class="manuscript"><h1>'+E(e['text'].get(lang,e['text']['en'])['title'])+'</h1><p>'+E('Результат включён в статью.' if lang=='ru' else 'This result is included in the paper.')+'</p><p>'+link(cur,route(target,slug),titles[slug][target])+'</p></article>'+footer(lang)
 # Preserve stable historical evidence URLs and exact original bytes.
 for c in C.values():
  for historic_ref,names in c.get('historical_sources',{}).items():

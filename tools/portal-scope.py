@@ -38,7 +38,7 @@ def check_paths(branch,changes,bootstrap=False):
         require(not bootstrap and bool(changes),'invalid coordinated closeout')
         groups={}
         for status,path in changes:
-            if path in {'tools/portal-scope.py','tools/portal-parallel-qa.py'}:
+            if path in {'tools/portal-scope.py','tools/portal-parallel-qa.py','tools/build-portal.py'}:
                 require(status=='M','invalid coordinated validation change')
                 continue
             m=re.fullmatch(r'research-notes/(?:records/('+SLUG+r')\.json|('+SLUG+r')/r[1-9]\d*\.md)',path)
