@@ -454,6 +454,137 @@
         "baseline_ref": 2,
         "result_ref": 3
       }
+    },
+    {
+      "id": "m20-f4",
+      "revision": 4,
+      "date": "2026-12-16",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Semimagic matrices over the four-element field",
+          "problem": "How many weighted permutation matrices over F₄ suffice to represent any odd-order semimagic matrix, whose rows and columns have a common sum?",
+          "result": "At orders 7,9,11,13,15,17 the intervals remain [11,12], [14,15], [17,18], [20,21], [23,24], [26,27]. In the affine zero-sum reduction at order 7, coverage grew from 37 to 39 of 1560 shapes: two new domains of 67108864 inputs each. The latest one needed 629430 certificates rather than 2895614 for the same domain.",
+          "remaining": "Extend the short decomposition beyond the covered affine domains, including other common sums.",
+          "verification": "The mathematical argument states the assumptions, established result, and scope of computation.",
+          "scope": "Specified odd sizes."
+        },
+        "ru": {
+          "title": "Полумагические матрицы над полем из четырёх элементов",
+          "problem": "Сколько матриц перестановок с коэффициентами над полем F₄ достаточно для разложения произвольной полумагической матрицы нечётного порядка? У полумагической матрицы все строки и столбцы имеют общую сумму.",
+          "result": "Для порядков 7,9,11,13,15,17 общие интервалы остаются [11,12], [14,15], [17,18], [20,21], [23,24], [26,27]. В аффинной редукции нулевых сумм порядка 7 покрытие расширилось с 37 до 39 из 1560 форм: доказаны две дополнительные области по 67108864 входа. Для последней достаточно 629430 сертификатов вместо 2895614 на той же области.",
+          "remaining": "Распространить короткое разложение за пределы уже охваченных аффинных областей, в том числе на другие общие суммы.",
+          "verification": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "scope": "Указанные нечётные размеры."
+        }
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m20-f4-zero-odd"
+        ],
+        "formal": {
+          "ru": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "en": "The mathematical argument states the assumptions, established result, and scope of computation."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "This continues our work on minimal permutation-matrix support, extending from F₃ to other fields, groups and integers, or to the classification of extremizers.",
+          "ru": "Продолжение нашей работы о минимальном числе перестановочных матриц в разложении. От поля F₃ переходим к новым полям, группам и целочисленным коэффициентам либо к классификации достигающих матриц."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Leep–Myerson (1999)",
+            "url": "https://doi.org/10.2307/2589146"
+          }
+        ]
+      },
+      "article": "permutation-matrix-representations",
+      "publication_date": "2026-12-16",
+      "owner_approval": "Owner instructed replacement with separate research notes, 2026-12-16",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "0d38d391e70c0f4927e65b9f121f91ef38059ee40069c05397760c2845d38bcb",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-f4.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "b4eba6628acdf9ea455785f4380585cff4950b3058c327872e418676a555b1f9",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m20-f4/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/blob/4440c17965bc73518e8e4b0971a0711a3a028b38/README.md",
+          "sha256": "29bbe732256c937114b77e215df54c7fbd301b61fd9fdb5a7ed9f4d88c4e8ecd"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m20-f4/r3.md",
+          "sha256": "639f65d91554e8edd635aa4eb5c37c8f7a13f8c0fe509d2672f017936bf12a38",
+          "label": "Research note / Научная заметка"
+        },
+        {
+          "label": "Полный текст заметки / Full note text",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6822b62a35f6b43565cc0140ed4a7f781646f69a/research-notes/m20-f4/r4.md",
+          "sha256": "149e70dc97de9575eff7c2e0cabb1ed0885f66e7f2bead7baa1b0f995128fd47"
+        }
+      ],
+      "topic": "finite-group-diameter",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "Аффинная редукция порядка 7: 39 из 1560 областей",
+          "en": "Order-7 affine reduction: 39 of 1560 domains"
+        },
+        "summary": {
+          "ru": "Для порядков 7,9,11,13,15,17 общие интервалы остаются [11,12], [14,15], [17,18], [20,21], [23,24], [26,27]. В аффинной редукции нулевых сумм порядка 7 покрытие расширилось с 37 до 39 из 1560 форм: доказаны две дополнительные области по 67108864 входа. Для последней достаточно 629430 сертификатов вместо 2895614 на той же области.",
+          "en": "At orders 7,9,11,13,15,17 the intervals remain [11,12], [14,15], [17,18], [20,21], [23,24], [26,27]. In the affine zero-sum reduction at order 7, coverage grew from 37 to 39 of 1560 shapes: two new domains of 67108864 inputs each. The latest one needed 629430 certificates rather than 2895614 for the same domain."
+        },
+        "ref": 4
+      },
+      "note": {
+        "level": "result",
+        "ref": 4,
+        "ru": "Для порядков 7,9,11,13,15,17 общие интервалы остаются [11,12], [14,15], [17,18], [20,21], [23,24], [26,27]. В аффинной редукции нулевых сумм порядка 7 покрытие расширилось с 37 до 39 из 1560 форм: доказаны две дополнительные области по 67108864 входа. Для последней достаточно 629430 сертификатов вместо 2895614 на той же области.",
+        "en": "At orders 7,9,11,13,15,17 the intervals remain [11,12], [14,15], [17,18], [20,21], [23,24], [26,27]. In the affine zero-sum reduction at order 7, coverage grew from 37 to 39 of 1560 shapes: two new domains of 67108864 inputs each. The latest one needed 629430 certificates rather than 2895614 for the same domain."
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Сколько матриц перестановок с коэффициентами над полем F₄ достаточно для разложения произвольной полумагической матрицы нечётного порядка? У полумагической матрицы все строки и столбцы имеют общую сумму.",
+          "meaning": "Для порядков 7,9,11,13,15,17 общие интервалы остаются [11,12], [14,15], [17,18], [20,21], [23,24], [26,27]. В аффинной редукции нулевых сумм порядка 7 покрытие расширилось с 37 до 39 из 1560 форм: доказаны две дополнительные области по 67108864 входа. Для последней достаточно 629430 сертификатов вместо 2895614 на той же области.",
+          "method": "",
+          "next": "Распространить короткое разложение за пределы уже охваченных аффинных областей, в том числе на другие общие суммы."
+        },
+        "en": {
+          "question": "How many weighted permutation matrices over F₄ suffice to represent any odd-order semimagic matrix, whose rows and columns have a common sum?",
+          "meaning": "At orders 7,9,11,13,15,17 the intervals remain [11,12], [14,15], [17,18], [20,21], [23,24], [26,27]. In the affine zero-sum reduction at order 7, coverage grew from 37 to 39 of 1560 shapes: two new domains of 67108864 inputs each. The latest one needed 629430 certificates rather than 2895614 for the same domain.",
+          "method": "",
+          "next": "Extend the short decomposition beyond the covered affine domains, including other common sums."
+        },
+        "ref": 4,
+        "result_date": "2026-12-16"
+      },
+      "release_delta": {
+        "baseline_version": "1",
+        "baseline_commit": "4440c17965bc73518e8e4b0971a0711a3a028b38",
+        "baseline_ref": 2,
+        "result_ref": 3
+      },
+      "proof_outline": {
+        "ref": 4,
+        "ru": [
+          "Переключение по чередующемуся циклу сохраняет суммы по строкам и столбцам. Совместимые переключения группируют исходные матрицы в блоки, которые покрывает одно доказательство.",
+          "Для последней области набор из девяти направлений построил более компактное разбиение, чем набор из одиннадцати. Это сравнение размеров двух сертификатов на одной области, а не процент решения общей задачи."
+        ],
+        "en": [
+          "Switches along alternating cycles preserve row and column sums. Compatible switches group inputs into blocks covered by one proof.",
+          "For the latest domain, nine directions produced a more compact cover than eleven. The comparison measures two certificate sizes on the same domain rather than the fraction of the full problem solved."
+        ]
+      }
     }
   ]
 }

@@ -552,6 +552,196 @@
         "baseline_ref": 3,
         "result_ref": 4
       }
+    },
+    {
+      "id": "m15-demand",
+      "revision": 4,
+      "date": "2026-12-16",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Multiple domination on rectangular grids",
+          "problem": "What is the minimum total nonnegative integer weight on an m×n grid when every closed neighbourhood must have weight at least q?",
+          "result": "At q=720 on a 1000×1000 grid, the constructive upper bound fell from 144172260 to 144160448; the exact minimum is not known. Separately, each fixed integer q≥1 has a strictly positive integrality correction to the asymptotic lower bound on boundary cost. The previous exact range for q=2 is retained.",
+          "remaining": "Determine the exact cost of open sides and corners in unrestricted rectangles and match the lower bound.",
+          "verification": "The mathematical argument states the assumptions, established result, and scope of computation.",
+          "scope": "Integer weights on rectangular grids; exact boundary formula within the stated class."
+        },
+        "ru": {
+          "title": "Кратное доминирование на прямоугольных решётках",
+          "problem": "Каков минимальный суммарный неотрицательный целочисленный вес на решётке m×n, если сумма весов в каждой замкнутой окрестности не меньше q?",
+          "result": "При q=720 на решётке 1000×1000 конструктивная верхняя оценка снизилась с 144172260 до 144160448; общий минимум не установлен. Для каждого фиксированного целого q≥1 отдельно доказан строго положительный целочисленный добавок к асимптотической нижней оценке вклада края. Доказанная точная область q=2 сохранена.",
+          "remaining": "Найти точную цену открытой границы и угла в произвольных прямоугольниках и согласовать её с нижней оценкой.",
+          "verification": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "scope": "Целочисленные веса на прямоугольных решётках; точная граничная формула в указанном классе."
+        }
+      },
+      "article": "grid-domination-parameters",
+      "topic": "integer-demand-domination",
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m15-active-face",
+          "m15-demand-3x10",
+          "m15-demand-3x11",
+          "m15-demand-3x13",
+          "m15-demand-3x14",
+          "m15-demand-3x15",
+          "m15-demand-3x3",
+          "m15-demand-3x4",
+          "m15-demand-3x5",
+          "m15-demand-3x6",
+          "m15-demand-3x7",
+          "m15-demand-3x8",
+          "m15-demand-3x9",
+          "m15-demand-4x10",
+          "m15-demand-4x11",
+          "m15-demand-4x12",
+          "m15-demand-4x13",
+          "m15-demand-4x14",
+          "m15-demand-4x15",
+          "m15-demand-4x4",
+          "m15-demand-4x5",
+          "m15-demand-4x6",
+          "m15-demand-4x7",
+          "m15-demand-4x8",
+          "m15-demand-4x9",
+          "m15-demand-5x10",
+          "m15-demand-5x12",
+          "m15-demand-5x13",
+          "m15-demand-5x18",
+          "m15-demand-5x5",
+          "m15-demand-5x6",
+          "m15-demand-5x7",
+          "m15-demand-5x9",
+          "m15-demand-6x6",
+          "m15-demand-6x7",
+          "m15-demand-6x8",
+          "m15-demand-7x7",
+          "m15-demand-7x8",
+          "m15-demand-8x8",
+          "m15-folded-width3",
+          "m15-length-3-q10",
+          "m15-length-3-q17",
+          "m15-length-3-q24",
+          "m15-length-3-q3",
+          "m15-length-3-q4",
+          "m15-length-3-q5",
+          "m15-length-3-q6",
+          "m15-length-3-q7",
+          "m15-length-3-q8",
+          "m15-length-3-q9",
+          "m15-length-4-q3",
+          "m15-length-4-q4",
+          "m15-length-4-q5",
+          "m15-length-5-q3",
+          "m15-q3-compatible"
+        ],
+        "formal": {
+          "ru": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "en": "The mathematical argument states the assumptions, established result, and scope of computation."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Statement 15 of our published v2 paper proves eventual demand scaling for each fixed rectangle, but gives no uniform threshold or exact formula for all sizes and demands. The new work derives explicit formulas for 38 size pairs and new bounds for larger rectangles.",
+          "ru": "Утверждение 15 нашей опубликованной статьи v2 доказывает закономерность масштабирования спроса для каждого фиксированного прямоугольника, но не даёт общего порога или точной формулы для всех размеров и спросов. В новой работе получены явные формулы для 38 пар размеров и новые оценки для больших прямоугольников."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Ли и Лю / Lee–Liu",
+            "url": "https://arxiv.org/abs/2502.00134"
+          }
+        ]
+      },
+      "publication_date": "2026-12-16",
+      "owner_approval": "Owner instructed replacement with separate research notes, 2026-12-16",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "521b8db80b0442759a3314509973af55fa219e21cacf913587cc28e5bf5c9628",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m15-demand.md"
+        },
+        {
+          "label": "Published paper statements / Утверждения опубликованной статьи",
+          "sha256": "cd1ef53a695935b87eefb2805df7eb1eecbb0fd1f615a7c0ea0d93ed950aaf4e",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/a2ad83d234f328880885bc190789633c2f255726/docs/grid-domination-parameters/statements.json"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "f11e8a500f5e42619ba4ba102a82433fdf9c4f9094df2357e1b4f820f5db10e1",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m15-demand/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/blob/c1385f4cd7dae74b20d9c5e5f13a55bded38ec49/Article.en.tex",
+          "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m15-demand/r3.md",
+          "sha256": "f98ecf65096fdc6d15aea2babe11dce4bbc09649bfa0ebfee4c76cf4c7778b3f",
+          "label": "Research note / Научная заметка"
+        },
+        {
+          "label": "Полный текст заметки / Full note text",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6822b62a35f6b43565cc0140ed4a7f781646f69a/research-notes/m15-demand/r4.md",
+          "sha256": "29451e29adc26e12f6cd04f1edb151c384bc82f46acb0485711cf61feaddcf5c"
+        }
+      ],
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "Точная стоимость периодической границы",
+          "en": "Exact periodic boundary cost"
+        },
+        "summary": {
+          "ru": "При q=720 на решётке 1000×1000 конструктивная верхняя оценка снизилась с 144172260 до 144160448; общий минимум не установлен. Для каждого фиксированного целого q≥1 отдельно доказан строго положительный целочисленный добавок к асимптотической нижней оценке вклада края. Доказанная точная область q=2 сохранена.",
+          "en": "At q=720 on a 1000×1000 grid, the constructive upper bound fell from 144172260 to 144160448; the exact minimum is not known. Separately, each fixed integer q≥1 has a strictly positive integrality correction to the asymptotic lower bound on boundary cost. The previous exact range for q=2 is retained."
+        },
+        "ref": 5
+      },
+      "note": {
+        "level": "result",
+        "ref": 5,
+        "ru": "При q=720 на решётке 1000×1000 конструктивная верхняя оценка снизилась с 144172260 до 144160448; общий минимум не установлен. Для каждого фиксированного целого q≥1 отдельно доказан строго положительный целочисленный добавок к асимптотической нижней оценке вклада края. Доказанная точная область q=2 сохранена.",
+        "en": "At q=720 on a 1000×1000 grid, the constructive upper bound fell from 144172260 to 144160448; the exact minimum is not known. Separately, each fixed integer q≥1 has a strictly positive integrality correction to the asymptotic lower bound on boundary cost. The previous exact range for q=2 is retained."
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Каков минимальный суммарный неотрицательный целочисленный вес на решётке m×n, если сумма весов в каждой замкнутой окрестности не меньше q?",
+          "meaning": "При q=720 на решётке 1000×1000 конструктивная верхняя оценка снизилась с 144172260 до 144160448; общий минимум не установлен. Для каждого фиксированного целого q≥1 отдельно доказан строго положительный целочисленный добавок к асимптотической нижней оценке вклада края. Доказанная точная область q=2 сохранена.",
+          "method": "",
+          "next": "Найти точную цену открытой границы и угла в произвольных прямоугольниках и согласовать её с нижней оценкой."
+        },
+        "en": {
+          "question": "What is the minimum total nonnegative integer weight on an m×n grid when every closed neighbourhood must have weight at least q?",
+          "meaning": "At q=720 on a 1000×1000 grid, the constructive upper bound fell from 144172260 to 144160448; the exact minimum is not known. Separately, each fixed integer q≥1 has a strictly positive integrality correction to the asymptotic lower bound on boundary cost. The previous exact range for q=2 is retained.",
+          "method": "",
+          "next": "Determine the exact cost of open sides and corners in unrestricted rectangles and match the lower bound."
+        },
+        "ref": 5,
+        "result_date": "2026-12-16"
+      },
+      "release_delta": {
+        "baseline_version": "3.0.1",
+        "baseline_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+        "baseline_ref": 3,
+        "result_ref": 4
+      },
+      "proof_outline": {
+        "ref": 5,
+        "ru": [
+          "Для профилей конечной глубины с фиксированным периодом L положим D₀=1, D₁=3, D_j=3D_{j−1}−D_{j−2}. Для допустимых L,h и q=5D_h/L минимальная поправка за период в этом классе равна ceil((5−√5)D_h/10). Это точный результат о профилях, а не об произвольных прямоугольниках.",
+          "Угол исправляется после совмещения двух конструкций для сторон: часть раздельно посчитанного дефицита уже покрыта соседней стороной. Нижняя оценка использует непересекающиеся полоски края, где нельзя везде избежать избыточного веса."
+        ],
+        "en": [
+          "For finite-depth profiles of fixed period L, set D₀=1, D₁=3, D_j=3D_{j−1}−D_{j−2}. For admissible L,h and q=5D_h/L, the minimum correction per period in this class is ceil((5−√5)D_h/10). This is an exact profile result, not an unrestricted rectangle result.",
+          "Corner repair takes both sides together: one side already pays part of the deficit measured separately on the other. The lower bound charges disjoint boundary segments on which excess weight cannot be avoided throughout."
+        ]
+      }
     }
   ]
 }

@@ -110,6 +110,100 @@
           "en": "Each note distinguishes exact values, changed bounds, and intermediate results."
         }
       }
+    },
+    {
+      "id": "research-update-2026-12-16",
+      "revision": 2,
+      "state": "research",
+      "date": "2026-12-16",
+      "publication_date": "2026-12-16",
+      "owner_approval": "Owner instructed separate research notes and removal of the combined issue from active Notes, 2026-12-16",
+      "visibility": "published",
+      "text": {
+        "ru": {
+          "title": "Open Math Lab: итоги исследований за 15–16 декабря",
+          "problem": "Что удалось доказать 15–16 декабря для покрытий квадратной решётки, доминирования на торах и прямоугольниках, игр на графах Серпинского и полумагических матриц?",
+          "result": "Этот выпуск заменён самостоятельными заметками по каждой задаче. Ссылки на актуальные страницы собраны в материале ниже.",
+          "remaining": "Остаются общие границы для произвольных покрытий, точные формулы для оставшихся классов торов и игр Серпинского, а также открытые задачи о полумагических матрицах.",
+          "scope": "Датированный выпуск из четырёх заметок; точные результаты относятся к указанным семействам, исходные тематические страницы сохранены.",
+          "verification": "В каждой заметке указано, где получено точное значение, где изменились границы и где доказан промежуточный результат."
+        },
+        "en": {
+          "title": "Open Math Lab: research update, 15–16 December",
+          "problem": "What did we establish on 15–16 December about square-grid covers, domination on tori and rectangles, Sierpiński graph games, and semimagic matrices?",
+          "result": "This issue was replaced with separate notes for each problem. The source below links to the current pages.",
+          "remaining": "Open questions include sharp bounds for arbitrary covers, exact formulae for the remaining torus classes and Sierpiński games, and the outstanding semimagic matrix problems.",
+          "scope": "A dated issue of four research notes; exact results concern the stated families, and the existing subject pages are preserved.",
+          "verification": "Each note distinguishes exact values, changed bounds, and intermediate results."
+        }
+      },
+      "evidence": [
+        {
+          "label": "Четыре научные заметки / Four research notes",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6285e488f78aca1cdc09024527dd4694b8a71927/research-notes/research-update-2026-12-16/r1.md",
+          "sha256": "f955f11450773528d76e51331ee00cc46ab43307c5f352a4e33753c16d6a24af"
+        },
+        {
+          "label": "Полный текст заметки / Full note text",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6822b62a35f6b43565cc0140ed4a7f781646f69a/research-notes/research-update-2026-12-16/r2.md",
+          "sha256": "293c66779e86aab8954aff435b3fb20f767093663bb52a58107a84948baff835"
+        }
+      ],
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "Архив выпуска",
+          "en": "Archived issue"
+        },
+        "summary": {
+          "ru": "Этот выпуск заменён самостоятельными заметками по каждой задаче. Ссылки на актуальные страницы собраны в материале ниже.",
+          "en": "This issue was replaced with separate notes for each problem. The source below links to the current pages."
+        },
+        "ref": 1
+      },
+      "note": {
+        "level": "observation",
+        "ru": "Этот выпуск заменён самостоятельными заметками по каждой задаче. Ссылки на актуальные страницы собраны в материале ниже.",
+        "en": "This issue was replaced with separate notes for each problem. The source below links to the current pages.",
+        "ref": 1
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Что удалось доказать 15–16 декабря для покрытий квадратной решётки, доминирования на торах и прямоугольниках, игр на графах Серпинского и полумагических матриц?",
+          "meaning": "Этот выпуск заменён самостоятельными заметками по каждой задаче. Ссылки на актуальные страницы собраны в материале ниже.",
+          "method": "",
+          "next": "Остаются общие границы для произвольных покрытий, точные формулы для оставшихся классов торов и игр Серпинского, а также открытые задачи о полумагических матрицах."
+        },
+        "en": {
+          "question": "What did we establish on 15–16 December about square-grid covers, domination on tori and rectangles, Sierpiński graph games, and semimagic matrices?",
+          "meaning": "This issue was replaced with separate notes for each problem. The source below links to the current pages.",
+          "method": "",
+          "next": "Open questions include sharp bounds for arbitrary covers, exact formulae for the remaining torus classes and Sierpiński games, and the outstanding semimagic matrix problems."
+        },
+        "ref": 1,
+        "result_date": "2026-12-16"
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "В каждой заметке указано, где получено точное значение, где изменились границы и где доказан промежуточный результат.",
+          "en": "Each note distinguishes exact values, changed bounds, and intermediate results."
+        }
+      },
+      "inactive_question": {
+        "ref": 1
+      },
+      "editorial": {
+        "ref": 1,
+        "citations": [
+          {
+            "label": "Указатель заметок / Note index",
+            "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6822b62a35f6b43565cc0140ed4a7f781646f69a/research-notes/research-update-2026-12-16/r2.md"
+          }
+        ]
+      }
     }
   ]
 }
