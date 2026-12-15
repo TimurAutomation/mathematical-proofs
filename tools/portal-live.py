@@ -443,7 +443,7 @@ def catalogue(histories,lang,cur,relative,date_display):
             if p.get('children'):status=tr('Связанных результатов: ','Related results: ')+str(len(p['children']))
             keys=[e['id'],t['title'],t['problem'],h['summary'][l],visible_value(e,l),date,status,b.get('question',''),b.get('meaning',''),e.get('_article_title',{}).get(l,'')]
             ctx=e.get('editorial',{})
-            if ctx:keys += [ctx['background'][l]]+[c['label'] for c in ctx['citations']]
+            if ctx:keys += [ctx.get('background',{}).get(l,'')]+[c['label'] for c in ctx['citations']]
             for c in p.get('children',[]):
                 x=all_rows[c]; tt=x['text'].get(l,x['text']['en']);hh=headline_data(x)
                 keys.extend([c,tt['title'],hh['value'][l],hh['summary'][l]])
