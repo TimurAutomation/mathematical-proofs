@@ -400,7 +400,7 @@
       "text": {
         "en": {
           "title": "Semimagic matrices over the five-element field",
-          "problem": "What is the largest minimum number of weighted permutation matrices over F₅ at order n=5k and zero total sum?",
+          "problem": "What is the largest minimum number of weighted permutation matrices over F₅ at order n=5k when every row and column sums to zero?",
           "result": "The general interval stays [8k,8k+8]. A counterexample on the interaction graph K₂,₃ shows that individual cycles can meet the local condition even though no common choice exists for fixed reserves.",
           "remaining": "Prove a universal joint reserve rule, or exhibit a configuration that actually requires more than 8k summands.",
           "verification": "The mathematical argument states the assumptions, established result, and scope of computation.",
@@ -408,7 +408,7 @@
         },
         "ru": {
           "title": "Полумагические матрицы над полем из пяти элементов",
-          "problem": "Каково максимальное необходимое число взвешенных матриц перестановок над F₅ при порядке n=5k и нулевой общей сумме?",
+          "problem": "Каково максимальное необходимое число взвешенных матриц перестановок над F₅ при порядке n=5k и нулевой сумме в каждой строке и каждом столбце?",
           "result": "Общий интервал [8k,8k+8] сохранился. Построен контрпример к достаточности независимых циклов: на графе взаимодействий K₂,₃ отдельные циклы удовлетворяют локальному условию, но при фиксированных резервах единого согласованного выбора нет.",
           "remaining": "Доказать универсальное правило совместного выбора резервов или выявить конфигурацию, которая действительно требует больше 8k слагаемых.",
           "verification": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
@@ -467,8 +467,8 @@
         },
         {
           "label": "Полный текст заметки / Full note text",
-          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6822b62a35f6b43565cc0140ed4a7f781646f69a/research-notes/m20-f5/r4.md",
-          "sha256": "f8f7ffae751ebe48fd897052707fcf8188b0d36ededfa2e7b377db38b9a9ecb9"
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/85b43bcbbc5e4e890dc69df9f24f4f8580ff10c5/research-notes/m20-f5/r4.md",
+          "sha256": "081080482261f656b11b2fde6a2218fd868132ca0b34042084b36bcea14e25f3"
         }
       ],
       "highlight": {
@@ -491,13 +491,13 @@
       },
       "reader_brief": {
         "ru": {
-          "question": "Каково максимальное необходимое число взвешенных матриц перестановок над F₅ при порядке n=5k и нулевой общей сумме?",
+          "question": "Каково максимальное необходимое число взвешенных матриц перестановок над F₅ при порядке n=5k и нулевой сумме в каждой строке и каждом столбце?",
           "meaning": "Общий интервал [8k,8k+8] сохранился. Построен контрпример к достаточности независимых циклов: на графе взаимодействий K₂,₃ отдельные циклы удовлетворяют локальному условию, но при фиксированных резервах единого согласованного выбора нет.",
           "method": "",
           "next": "Доказать универсальное правило совместного выбора резервов или выявить конфигурацию, которая действительно требует больше 8k слагаемых."
         },
         "en": {
-          "question": "What is the largest minimum number of weighted permutation matrices over F₅ at order n=5k and zero total sum?",
+          "question": "What is the largest minimum number of weighted permutation matrices over F₅ at order n=5k when every row and column sums to zero?",
           "meaning": "The general interval stays [8k,8k+8]. A counterexample on the interaction graph K₂,₃ shows that individual cycles can meet the local condition even though no common choice exists for fixed reserves.",
           "method": "",
           "next": "Prove a universal joint reserve rule, or exhibit a configuration that actually requires more than 8k summands."
