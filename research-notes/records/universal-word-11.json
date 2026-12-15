@@ -126,6 +126,116 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/acef24bee0eec260d65734206c303ceec7d90cde/research-notes/universal-word-11/r1.md"
         }
       ]
+    },
+    {
+      "id": "universal-word-11",
+      "date": "2026-12-15",
+      "state": "bounds",
+      "text": {
+        "ru": {
+          "title": "Кратчайшее универсальное слово из 11 букв",
+          "problem": "Какова минимальная длина слова над 11 различными буквами, содержащего каждую их перестановку как подпоследовательность? Буквы между выбранными позициями можно пропускать.",
+          "result": "Минимальная длина f(11) удовлетворяет 100≤f(11)≤101. Длины 98 и 99 исключены; известное слово длины 101 содержит каждую из перестановок одиннадцати букв.",
+          "remaining": "Построить слово длины 100 или доказать невозможность такой длины.",
+          "verification": "Математический аргумент приведён в заметке.",
+          "scope": "Подпоследовательности над алфавитом из 11 букв."
+        },
+        "en": {
+          "title": "Shortest universal word on 11 letters",
+          "problem": "What is the shortest word on 11 distinct symbols containing every permutation as a subsequence? Intermediate positions may be skipped.",
+          "result": "The minimum length satisfies 100≤f(11)≤101. Lengths 98 and 99 are excluded; the known word of length 101 contains every permutation of the eleven letters.",
+          "remaining": "Construct a word of length 100 or prove that length impossible.",
+          "verification": "The mathematical argument is given in the note.",
+          "scope": "Subsequences over an eleven-letter alphabet."
+        }
+      },
+      "bounds": {
+        "unit": "number",
+        "original": [
+          "98",
+          "101"
+        ],
+        "before": [
+          "100",
+          "101"
+        ],
+        "current": [
+          "100",
+          "101"
+        ]
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "100 – 101",
+          "en": "100 – 101"
+        },
+        "summary": {
+          "ru": "Минимальная длина f(11) удовлетворяет 100≤f(11)≤101. Длины 98 и 99 исключены; известное слово длины 101 содержит каждую из перестановок одиннадцати букв.",
+          "en": "The minimum length satisfies 100≤f(11)≤101. Lengths 98 and 99 are excluded; the known word of length 101 contains every permutation of the eleven letters."
+        },
+        "ref": 1
+      },
+      "editorial": {
+        "background": {
+          "ru": "Используем результат Джейсона Дэвиса для 10 букв и опубликованное Кумаром Аманом свидетельство длины 101. Интервал 98–101 — начальный рабочий интервал проекта, не утверждение о мировой истории нижней границы.",
+          "en": "We use Jason Davies's ten-symbol result and Kumar Aman's published length-101 witness. The interval 98–101 is the project's initial working interval, not a claim about the history of the global lower bound."
+        },
+        "citations": [
+          {
+            "label": "Jason Davies",
+            "url": "https://github.com/jasondavies/permutation-supersequence-length"
+          },
+          {
+            "label": "OEIS A062714",
+            "url": "https://oeis.org/A062714"
+          },
+          {
+            "label": "Kumar Aman — witness",
+            "url": "https://oeis.org/A062714/a062714_1.txt"
+          }
+        ],
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Какова минимальная длина слова над 11 различными буквами, содержащего каждую их перестановку как подпоследовательность? Буквы между выбранными позициями можно пропускать.",
+          "meaning": "Минимальная длина f(11) удовлетворяет 100≤f(11)≤101. Длины 98 и 99 исключены; известное слово длины 101 содержит каждую из перестановок одиннадцати букв.",
+          "method": "Нижняя оценка использует обязательные проекции на меньшие алфавиты и ограничения на порядок опорных букв. Для верхней оценки проверяется наличие всех перестановок динамикой по подмножествам.",
+          "next": "Построить слово длины 100 или доказать невозможность такой длины."
+        },
+        "en": {
+          "question": "What is the shortest word on 11 distinct symbols containing every permutation as a subsequence? Intermediate positions may be skipped.",
+          "meaning": "The minimum length satisfies 100≤f(11)≤101. Lengths 98 and 99 are excluded; the known word of length 101 contains every permutation of the eleven letters.",
+          "method": "The lower bound uses mandatory projections to smaller alphabets and restrictions on pivot order. The upper witness is checked for all permutations by subset dynamic programming.",
+          "next": "Construct a word of length 100 or prove that length impossible."
+        },
+        "ref": 1,
+        "result_date": "2026-12-15"
+      },
+      "note": {
+        "level": "result",
+        "ru": "Минимальная длина f(11) удовлетворяет 100≤f(11)≤101. Длины 98 и 99 исключены; известное слово длины 101 содержит каждую из перестановок одиннадцати букв.",
+        "en": "The minimum length satisfies 100≤f(11)≤101. Lengths 98 and 99 are excluded; the known word of length 101 contains every permutation of the eleven letters.",
+        "ref": 1
+      },
+      "revision": 2,
+      "visibility": "published",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "5c077ee6116afa3ff4308205bc09d76f0be022ef98895083bfccd44a08900462",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/acef24bee0eec260d65734206c303ceec7d90cde/research-notes/universal-word-11/r1.md"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/universal-word-11/r2.md",
+          "sha256": "ae078a2775e509b5cafda845e1aed1a366830d99fba7803ea908013e1b75f84f",
+          "label": "Research note / Научная заметка"
+        }
+      ],
+      "portfolio_parent": "universal-word-family"
     }
   ]
 }

@@ -435,6 +435,148 @@
         "baseline_ref": 2,
         "result_ref": 1
       }
+    },
+    {
+      "id": "m13-k5",
+      "date": "2026-12-15",
+      "state": "bounds",
+      "text": {
+        "en": {
+          "title": "Shell+self domination on the square grid: k=5",
+          "problem": "On the infinite square grid a selected point covers itself and points at exactly five Manhattan steps, not all closer points. What is the minimum density needed to cover every point?",
+          "result": "The minimum density satisfies 111363/2002361 ≤ δ₅ ≤ 4/69. For covers whose components are minimal components or contiguous straight components of arbitrary length, the reference density 4/69 is optimal.",
+          "remaining": "Can a cover with positive density of large nonstraight components improve on 4/69?",
+          "verification": "The mathematical argument is given in the note.",
+          "scope": "Square lattice; arbitrary covers by the distance-five shell plus its center."
+        },
+        "ru": {
+          "title": "Доминирование по оболочкам на квадратной решётке: k=5",
+          "problem": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно в пяти шагах по горизонтали и вертикали вместе. Более близкие точки автоматически не покрываются. Какова минимальная плотность выбора, при которой покрыты все точки?",
+          "result": "Для минимальной плотности получено 111363/2002361 ≤ δ₅ ≤ 4/69. В классе покрытий, состоящих из минимальных компонент и сплошных прямолинейных компонент произвольной длины, достигается эталонная плотность 4/69.",
+          "remaining": "Может ли покрытие с положительной плотностью непрямолинейных крупных компонент улучшить 4/69?",
+          "verification": "Математический аргумент приведён в заметке.",
+          "scope": "Квадратная решётка; произвольные покрытия оболочкой расстояния 5 с центром."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "492/9019",
+          "4/69"
+        ],
+        "before": [
+          "1293/23258",
+          "4/69"
+        ],
+        "current": [
+          "111363/2002361",
+          "4/69"
+        ]
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Математический аргумент приведён в заметке.",
+          "en": "The mathematical argument is given in the note."
+        }
+      },
+      "editorial": {
+        "background": {
+          "ru": "Das, Das и Sadhukhan поставили задачу; Sniper предложил интервал [3/55,4/69]. Новая авторская оценка усиливает нижнюю границу; верхняя конструкция сохраняется.",
+          "en": "Das, Das and Sadhukhan posed the problem; Sniper proposed [3/55,4/69]. The new author estimate strengthens the lower bound while retaining the upper construction."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Das–Das–Sadhukhan",
+            "url": "https://arxiv.org/abs/2607.29648v2"
+          },
+          {
+            "label": "Sniper",
+            "url": "https://github.com/FlareZ123/sniper/blob/d588f5ae0b0c259c724c996a0280262d09459484/problems/exact-distance-grid-domination/im-results/delta5-component-donation-agent48.md"
+          }
+        ],
+        "baseline": {
+          "ru": "Предложенная оценка Sniper",
+          "en": "Sniper proposed bounds"
+        }
+      },
+      "gap_baseline": {
+        "value": [
+          "3/55",
+          "4/69"
+        ],
+        "ref": 0
+      },
+      "revision": 4,
+      "visibility": "published",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "1622b9854a670b1f71a780fbe6b88fd94956093cccfeba48802d98c7a8c1f32a",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/4f49dfc8d22214fe6782c724dd24e04368bbde24/research-notes/m13-k5/r2.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "b7efeb7888f03af7c5b0c1c9f7ffe9b9ebf403f2ec98f4340d8ebed31fe620eb",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m13-k5/r3.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/blob/c1385f4cd7dae74b20d9c5e5f13a55bded38ec49/Article.en.tex",
+          "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m13-k5/r4.md",
+          "sha256": "54284b2cfd402fec18d17ec3e0fded876f969c4a077d5e95084594256fa34c45",
+          "label": "Research note / Научная заметка"
+        }
+      ],
+      "article": "grid-domination-parameters",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "5,56% – 5,80%",
+          "en": "5.56% – 5.80%"
+        },
+        "summary": {
+          "ru": "Для минимальной плотности получено 111363/2002361 ≤ δ₅ ≤ 4/69. В классе покрытий, состоящих из минимальных компонент и сплошных прямолинейных компонент произвольной длины, достигается эталонная плотность 4/69.",
+          "en": "The minimum density satisfies 111363/2002361 ≤ δ₅ ≤ 4/69. For covers whose components are minimal components or contiguous straight components of arbitrary length, the reference density 4/69 is optimal."
+        },
+        "ref": 3
+      },
+      "note": {
+        "level": "result",
+        "ru": "Для минимальной плотности получено 111363/2002361 ≤ δ₅ ≤ 4/69. В классе покрытий, состоящих из минимальных компонент и сплошных прямолинейных компонент произвольной длины, достигается эталонная плотность 4/69.",
+        "en": "The minimum density satisfies 111363/2002361 ≤ δ₅ ≤ 4/69. For covers whose components are minimal components or contiguous straight components of arbitrary length, the reference density 4/69 is optimal.",
+        "ref": 3
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно в пяти шагах по горизонтали и вертикали вместе. Более близкие точки автоматически не покрываются. Какова минимальная плотность выбора, при которой покрыты все точки?",
+          "meaning": "Для минимальной плотности получено 111363/2002361 ≤ δ₅ ≤ 4/69. В классе покрытий, состоящих из минимальных компонент и сплошных прямолинейных компонент произвольной длины, достигается эталонная плотность 4/69.",
+          "method": "Новая общая оценка учитывает совместную ёмкость областей, принимающих вклад от нескольких выбранных групп. Для прямолинейного класса используется одновременное усечение длинных компонент: один короткий участок сохраняет все необходимые отмеченные точки.",
+          "next": "Может ли покрытие с положительной плотностью непрямолинейных крупных компонент улучшить 4/69?"
+        },
+        "en": {
+          "question": "On the infinite square grid a selected point covers itself and points at exactly five Manhattan steps, not all closer points. What is the minimum density needed to cover every point?",
+          "meaning": "The minimum density satisfies 111363/2002361 ≤ δ₅ ≤ 4/69. For covers whose components are minimal components or contiguous straight components of arbitrary length, the reference density 4/69 is optimal.",
+          "method": "The new general bound accounts jointly for receiving capacity shared by several selected groups. In the straight-component class, simultaneous truncation of long components preserves all required marked points in one short segment.",
+          "next": "Can a cover with positive density of large nonstraight components improve on 4/69?"
+        },
+        "ref": 3,
+        "result_date": "2026-12-15"
+      },
+      "release_delta": {
+        "baseline_version": "3.0.1",
+        "baseline_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+        "baseline_ref": 2,
+        "result_ref": 3
+      }
     }
   ]
 }

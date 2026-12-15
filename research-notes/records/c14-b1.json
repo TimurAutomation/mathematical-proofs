@@ -270,6 +270,149 @@
         "baseline_ref": 2,
         "result_ref": 1
       }
+    },
+    {
+      "id": "c14-b1",
+      "revision": 3,
+      "date": "2026-12-15",
+      "state": "bounds",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Open locating domination on the king grid",
+          "problem": "Detectors see the eight king-neighbors, but not their own cell. Every cell, including detectors, must have a distinct nonempty set of observing detectors. Minimize detector density.",
+          "result": "The density interval is 11628544679643/48112450721348 ≤ δ ≤ 1/4. A feasible configuration with twelve negatively charged vertices shows that a particular local compensation scheme is insufficient.",
+          "remaining": "Determine the exact minimum density of an open-locating-dominating code.",
+          "verification": "The mathematical argument is given in the note.",
+          "scope": "Open-locating-dominating codes on the infinite king lattice."
+        },
+        "ru": {
+          "title": "Открытое локализующее доминирование на королевской решётке",
+          "problem": "На шахматной доске детекторы видят восемь соседей по ходу короля, но не собственную клетку. У каждой клетки, включая детектор, должен быть свой непустой набор видящих её детекторов. Какова минимальная доля детекторов?",
+          "result": "Общий интервал плотности: 11628544679643/48112450721348 ≤ δ ≤ 1/4. Допустимая конфигурация с двенадцатью отрицательно заряженными вершинами показывает, что конкретная схема локальной компенсации недостаточна.",
+          "remaining": "Определить точную минимальную плотность открытого локализующего кода.",
+          "verification": "Математический аргумент приведён в заметке.",
+          "scope": "Открытые локализующие коды на бесконечной королевской решётке."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "2561/10596",
+          "1/4"
+        ],
+        "before": [
+          "11628544679643/48112450721348",
+          "1/4"
+        ],
+        "current": [
+          "11628544679643/48112450721348",
+          "1/4"
+        ]
+      },
+      "gap_baseline": {
+        "value": [
+          "6/25",
+          "1/4"
+        ],
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Математический аргумент приведён в заметке.",
+          "en": "The mathematical argument is given in the note."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Seo (2018) gave [6/25,1/4]; our lower bound is now about 24.17%.",
+          "ru": "У Seo (2018) исходный интервал [6/25,1/4]; наша нижняя оценка теперь около 24,17%."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Со (2018) / Seo (2018)",
+            "url": "https://combinatorialpress.com/jcmcc/vol104/"
+          },
+          {
+            "label": "Жан и Со (2026) / Jean–Seo (2026)",
+            "url": "https://combinatorialpress.com/jcmcc-articles/volume-128/fault-tolerant-detection-systems-on-the-infinite-king-grid/"
+          }
+        ],
+        "baseline": {
+          "en": "Seo (2018)",
+          "ru": "Seo (2018)"
+        }
+      },
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "1bb8330f13a2450c3aceec5f53f25cf6ce7860f2e87951882f7c81aed04a5128",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/c14-b1.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "92db09d3f23a5f803ed990bd84d99595529f6ec4b149de2355ec0af66478bb4e",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/c14-b1/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/lattice-code-densities/blob/02aedcaeccaa4715ac35f0a0de3d0b9f3bfc941b/Article.en.md",
+          "sha256": "7cbcb875765a4fdacec699b965dee039478d5950acaddf89d19deed6befd6cd8"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/c14-b1/r3.md",
+          "sha256": "35ae498432e497252d308e9d371aa2537bd2bba00c9c8228fdec930d89f0c486",
+          "label": "Research note / Научная заметка"
+        }
+      ],
+      "article": "lattice-code-densities",
+      "topic": "king-open-location",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "24,17% – 25,00%",
+          "en": "24.17% – 25.00%"
+        },
+        "summary": {
+          "ru": "Общий интервал плотности: 11628544679643/48112450721348 ≤ δ ≤ 1/4. Допустимая конфигурация с двенадцатью отрицательно заряженными вершинами показывает, что конкретная схема локальной компенсации недостаточна.",
+          "en": "The density interval is 11628544679643/48112450721348 ≤ δ ≤ 1/4. A feasible configuration with twelve negatively charged vertices shows that a particular local compensation scheme is insufficient."
+        },
+        "ref": 3
+      },
+      "note": {
+        "level": "observation",
+        "ru": "Общий интервал плотности: 11628544679643/48112450721348 ≤ δ ≤ 1/4. Допустимая конфигурация с двенадцатью отрицательно заряженными вершинами показывает, что конкретная схема локальной компенсации недостаточна.",
+        "en": "The density interval is 11628544679643/48112450721348 ≤ δ ≤ 1/4. A feasible configuration with twelve negatively charged vertices shows that a particular local compensation scheme is insufficient.",
+        "ref": 3
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На шахматной доске детекторы видят восемь соседей по ходу короля, но не собственную клетку. У каждой клетки, включая детектор, должен быть свой непустой набор видящих её детекторов. Какова минимальная доля детекторов?",
+          "meaning": "Общий интервал плотности: 11628544679643/48112450721348 ≤ δ ≤ 1/4. Допустимая конфигурация с двенадцатью отрицательно заряженными вершинами показывает, что конкретная схема локальной компенсации недостаточна.",
+          "method": "В локальном перераспределении отрицательный заряд должен покрываться допустимыми положительными ресурсами. Пример показывает, что таких ресурсов у указанных вершин недостаточно; нужен совместный учёт более широких областей.",
+          "next": "Определить точную минимальную плотность открытого локализующего кода."
+        },
+        "en": {
+          "question": "Detectors see the eight king-neighbors, but not their own cell. Every cell, including detectors, must have a distinct nonempty set of observing detectors. Minimize detector density.",
+          "meaning": "The density interval is 11628544679643/48112450721348 ≤ δ ≤ 1/4. A feasible configuration with twelve negatively charged vertices shows that a particular local compensation scheme is insufficient.",
+          "method": "Local redistribution requires negative charge to be covered by admissible positive resources. The example lacks sufficient resources at the specified vertices, motivating joint accounting across larger regions.",
+          "next": "Determine the exact minimum density of an open-locating-dominating code."
+        },
+        "ref": 3,
+        "result_date": "2026-12-11"
+      },
+      "release_delta": {
+        "baseline_version": "1.0.2",
+        "baseline_commit": "02aedcaeccaa4715ac35f0a0de3d0b9f3bfc941b",
+        "baseline_ref": 2,
+        "result_ref": 3
+      }
     }
   ]
 }

@@ -120,3 +120,7 @@ denied(lambda:scope.check_paths(_b,[_a,('M','research-notes/m13-k6/r1.md')]))
 denied(lambda:scope.check_paths(_b,[_a,('A','research-notes/m12-q633/r2.md')]))
 denied(lambda:scope.check_paths('portal/other-cleanup',[_a,_c]))
 print('PASS coordinated closeout: per-note scopes and negative controls')
+
+# Owner-authorized follow-up keeps the same narrow per-note scope.
+scope.check_paths('portal/notes-editorial-20261215',[_a,_c,('A','research-notes/m12-q633/r2.md'),('M','tools/portal-live.py')])
+denied(lambda:scope.check_paths('portal/notes-editorial-20261215',[_a,('M','publications/grid-domination-parameters.json')]))

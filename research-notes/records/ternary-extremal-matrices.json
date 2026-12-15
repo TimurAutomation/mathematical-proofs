@@ -80,6 +80,89 @@
           "en": "Author all-parameter theorem for the stated subclass, independent exact checks of all 29 parameter triples at n=8,11; not general scientific acceptance."
         }
       }
+    },
+    {
+      "id": "ternary-extremal-matrices",
+      "revision": 2,
+      "state": "research",
+      "text": {
+        "ru": {
+          "title": "Экстремальные полумагические матрицы над F3",
+          "problem": "Какие полумагические матрицы над F3 требуют максимального числа матриц перестановок, и насколько близки почти экстремальные матрицы к экстремальным?",
+          "result": "Для n=3k+1, k≥2, построены полумагические матрицы A над F₃ с β(A)=4k, на две перестановки меньше общего максимума ceil(4n/3)=4k+2. При этом расстояние до множества всех экстремизаторов в метрике максимального построчного или постолбцового расстояния Хэмминга не меньше ceil((n−1)/2). Следовательно, в этой метрике обратная устойчивость с оценкой, зависящей только от дефекта, невозможна.",
+          "remaining": "Классифицировать все экстремальные матрицы и исследовать устойчивость в других метриках, например по общей доле отличающихся элементов.",
+          "verification": "Математический аргумент приведён в заметке.",
+          "scope": "Полумагические матрицы над F₃, все общие суммы в сравнении с экстремизаторами."
+        },
+        "en": {
+          "title": "Extremal semimagic matrices over F3",
+          "problem": "Which semimagic matrices over F3 attain the maximum permutation support, and how close are near-extremizers to extremizers?",
+          "result": "For n=3k+1, k≥2, semimagic matrices A over F₃ are constructed with β(A)=4k, two permutations below the overall maximum ceil(4n/3)=4k+2. Their distance to the set of all extremizers in the maximum row-or-column Hamming metric is at least ceil((n−1)/2). Hence inverse stability with a bound depending only on the defect is impossible in this metric.",
+          "remaining": "Classify all extremal matrices and investigate stability in other metrics, such as the fraction of differing entries.",
+          "verification": "The mathematical argument is given in the note.",
+          "scope": "Semimagic matrices over F₃; all common sums in the comparison with extremizers."
+        }
+      },
+      "evidence": [
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "38d8a5e3a3a70a6c66a2dc17803730bd86545a6786df8f57fc0c80fa9a5b629e",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/ternary-extremal-matrices/r1.md"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/ternary-extremal-matrices/r2.md",
+          "sha256": "41f986cbebf4bb9c23da5e260cfc0459ffc9df1cb5c12cb7657ff037ef960e16",
+          "label": "Research note / Научная заметка"
+        }
+      ],
+      "date": "2026-12-15",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "visibility": "published",
+      "article": "myerson",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "Дефект 2, расстояние ≥ceil((n−1)/2)",
+          "en": "Defect 2, distance ≥ceil((n−1)/2)"
+        },
+        "summary": {
+          "ru": "Для n=3k+1, k≥2, построены полумагические матрицы A над F₃ с β(A)=4k, на две перестановки меньше общего максимума ceil(4n/3)=4k+2. При этом расстояние до множества всех экстремизаторов в метрике максимального построчного или постолбцового расстояния Хэмминга не меньше ceil((n−1)/2). Следовательно, в этой метрике обратная устойчивость с оценкой, зависящей только от дефекта, невозможна.",
+          "en": "For n=3k+1, k≥2, semimagic matrices A over F₃ are constructed with β(A)=4k, two permutations below the overall maximum ceil(4n/3)=4k+2. Their distance to the set of all extremizers in the maximum row-or-column Hamming metric is at least ceil((n−1)/2). Hence inverse stability with a bound depending only on the defect is impossible in this metric."
+        },
+        "ref": 1
+      },
+      "note": {
+        "level": "result",
+        "ru": "Для n=3k+1, k≥2, построены полумагические матрицы A над F₃ с β(A)=4k, на две перестановки меньше общего максимума ceil(4n/3)=4k+2. При этом расстояние до множества всех экстремизаторов в метрике максимального построчного или постолбцового расстояния Хэмминга не меньше ceil((n−1)/2). Следовательно, в этой метрике обратная устойчивость с оценкой, зависящей только от дефекта, невозможна.",
+        "en": "For n=3k+1, k≥2, semimagic matrices A over F₃ are constructed with β(A)=4k, two permutations below the overall maximum ceil(4n/3)=4k+2. Their distance to the set of all extremizers in the maximum row-or-column Hamming metric is at least ceil((n−1)/2). Hence inverse stability with a bound depending only on the defect is impossible in this metric.",
+        "ref": 1
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Какие полумагические матрицы над F3 требуют максимального числа матриц перестановок, и насколько близки почти экстремальные матрицы к экстремальным?",
+          "meaning": "Для n=3k+1, k≥2, построены полумагические матрицы A над F₃ с β(A)=4k, на две перестановки меньше общего максимума ceil(4n/3)=4k+2. При этом расстояние до множества всех экстремизаторов в метрике максимального построчного или постолбцового расстояния Хэмминга не меньше ceil((n−1)/2). Следовательно, в этой метрике обратная устойчивость с оценкой, зависящей только от дефекта, невозможна.",
+          "method": "Матрица имеет две противоположные ненулевые строки. Взвешенные оценки числа слагаемых и точный критерий потока дают β=4k. Любая матрица на меньшем расстоянии имеет не более двух полных линий; анализ разрезов потока для каждой общей суммы исключает экстремальность. Ранее получена точная классификация смешанного класса при n=3k+2: β=4k+3 тогда и только тогда, когда z=0 или max(a,b)>2k+1, иначе β=4k+2, где a,b — количества строк (1,…,1,2) и (2,…,2,1), z — число нулевых строк, a,b>0, a+b+z=n, a≡b mod 3.",
+          "next": "Классифицировать все экстремальные матрицы и исследовать устойчивость в других метриках, например по общей доле отличающихся элементов."
+        },
+        "en": {
+          "question": "Which semimagic matrices over F3 attain the maximum permutation support, and how close are near-extremizers to extremizers?",
+          "meaning": "For n=3k+1, k≥2, semimagic matrices A over F₃ are constructed with β(A)=4k, two permutations below the overall maximum ceil(4n/3)=4k+2. Their distance to the set of all extremizers in the maximum row-or-column Hamming metric is at least ceil((n−1)/2). Hence inverse stability with a bound depending only on the defect is impossible in this metric.",
+          "method": "The matrix has two opposite nonzero rows. Weighted term bounds and the exact flow criterion give β=4k. Any closer matrix has at most two full lines; flow-cut analysis for every common sum excludes extremality. The earlier mixed-hub family at n=3k+2 has β=4k+3 iff z=0 or max(a,b)>2k+1, otherwise β=4k+2, where a,b count rows (1,…,1,2) and (2,…,2,1), z counts zero rows, a,b>0, a+b+z=n and a≡b mod 3.",
+          "next": "Classify all extremal matrices and investigate stability in other metrics, such as the fraction of differing entries."
+        },
+        "ref": 1,
+        "result_date": "2026-12-15"
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Математический аргумент приведён в заметке.",
+          "en": "The mathematical argument is given in the note."
+        }
+      }
     }
   ]
 }

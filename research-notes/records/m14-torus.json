@@ -311,6 +311,136 @@
         "baseline_ref": 2,
         "result_ref": 1
       }
+    },
+    {
+      "id": "m14-torus",
+      "revision": 3,
+      "date": "2026-12-15",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Disjunctive domination on tori",
+          "problem": "An m×n grid wraps horizontally and vertically. Minimize the selected vertices so every unselected vertex has a selected neighbor or two distinct selected vertices at exactly distance two. Determine the minimum for arbitrary dimensions.",
+          "result": "For odd a≥11 and n≥14, γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4(a+2))). When n=2b and k₀ is the least positive integer ≥b/(a+2) having the parity of b, the condition k₀(a−2)≤b gives the exact value (ab+k₀)/2. For width 18, γ_d(C₁₈×C_n)≥ceil(9n/4+n/48) for n≥14; in particular γ_d(C₁₈×C₄₄₀)=1000 and γ_d(C₁₈×C₅₀₆)=1150.",
+          "remaining": "Find a unified formula for the remaining size pairs, including mixed parities and short tori.",
+          "verification": "The mathematical argument is given in the note.",
+          "scope": "Disjunctive domination on Cartesian products of cycles."
+        },
+        "ru": {
+          "title": "Дизъюнктивное доминирование на торах",
+          "problem": "Сетка m×n замкнута по горизонтали и вертикали. Нужно выбрать минимум вершин так, чтобы любая невыбранная вершина имела выбранного соседа либо две разные выбранные вершины на расстоянии ровно два. Найти минимум для произвольных размеров.",
+          "result": "Для нечётных a≥11 и n≥14 имеем γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4(a+2))). При n=2b и k₀ — наименьшем положительном целом ≥b/(a+2) той же чётности, что b, условие k₀(a−2)≤b даёт точное значение (ab+k₀)/2. Для ширины 18 получена общая оценка γ_d(C₁₈×C_n)≥ceil(9n/4+n/48), n≥14; в частности, γ_d(C₁₈×C₄₄₀)=1000 и γ_d(C₁₈×C₅₀₆)=1150.",
+          "remaining": "Получить единую формулу для остальных пар размеров, включая смешанные чётности и короткие торы.",
+          "verification": "Математический аргумент приведён в заметке.",
+          "scope": "Дизъюнктивное доминирование на декартовых произведениях циклов."
+        }
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m14-affine-first",
+          "m14-affine-second",
+          "m14-even-square",
+          "m14-rounded-equality",
+          "m14-seams",
+          "m14-structural",
+          "m14-width10",
+          "m14-width5",
+          "m14-width6",
+          "m14-width7",
+          "m14-width8",
+          "m14-width9"
+        ],
+        "formal": {
+          "ru": "Математический аргумент приведён в заметке.",
+          "en": "The mathematical argument is given in the note."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "The study continues disjunctive domination on Cartesian products of cycles, extending known exact families to general dimensions.",
+          "ru": "Исследование продолжает задачи о дизъюнктивном доминировании на декартовых произведениях циклов; известные точные семейства служат отправной точкой для общих размеров."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Цяо, Ся и Хун / Qiao–Xia–Hong",
+            "url": "https://arxiv.org/abs/2605.19497"
+          },
+          {
+            "label": "Дрюс, Харрис и Рэндольф / Drews–Harris–Randolph",
+            "url": "https://arxiv.org/abs/1711.11116"
+          }
+        ]
+      },
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized scientific Notes revision, 15 December 2026",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "b9179c48d9f4df363cc3686c4cf49932eeb5f5e0e4b72c7ffdc3715efa0d03cd",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m14-torus.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "e2325ff01d984fb5e13bbdae98b8e3daf084af1bea0c1038070b76db3d4e35c8",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m14-torus/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/blob/c1385f4cd7dae74b20d9c5e5f13a55bded38ec49/Article.en.tex",
+          "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m14-torus/r3.md",
+          "sha256": "266ec85454a5212609a1b9f2cb52916d1d79a6133e3750f64215d28497965ba5",
+          "label": "Research note / Научная заметка"
+        }
+      ],
+      "article": "grid-domination-parameters",
+      "topic": "toroidal-domination",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "Точная формула при нечётных a≥11",
+          "en": "Exact formula for odd a≥11"
+        },
+        "summary": {
+          "ru": "Для нечётных a≥11 и n≥14 имеем γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4(a+2))). При n=2b и k₀ — наименьшем положительном целом ≥b/(a+2) той же чётности, что b, условие k₀(a−2)≤b даёт точное значение (ab+k₀)/2. Для ширины 18 получена общая оценка γ_d(C₁₈×C_n)≥ceil(9n/4+n/48), n≥14; в частности, γ_d(C₁₈×C₄₄₀)=1000 и γ_d(C₁₈×C₅₀₆)=1150.",
+          "en": "For odd a≥11 and n≥14, γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4(a+2))). When n=2b and k₀ is the least positive integer ≥b/(a+2) having the parity of b, the condition k₀(a−2)≤b gives the exact value (ab+k₀)/2. For width 18, γ_d(C₁₈×C_n)≥ceil(9n/4+n/48) for n≥14; in particular γ_d(C₁₈×C₄₄₀)=1000 and γ_d(C₁₈×C₅₀₆)=1150."
+        },
+        "ref": 3
+      },
+      "note": {
+        "level": "result",
+        "ru": "Для нечётных a≥11 и n≥14 имеем γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4(a+2))). При n=2b и k₀ — наименьшем положительном целом ≥b/(a+2) той же чётности, что b, условие k₀(a−2)≤b даёт точное значение (ab+k₀)/2. Для ширины 18 получена общая оценка γ_d(C₁₈×C_n)≥ceil(9n/4+n/48), n≥14; в частности, γ_d(C₁₈×C₄₄₀)=1000 и γ_d(C₁₈×C₅₀₆)=1150.",
+        "en": "For odd a≥11 and n≥14, γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4(a+2))). When n=2b and k₀ is the least positive integer ≥b/(a+2) having the parity of b, the condition k₀(a−2)≤b gives the exact value (ab+k₀)/2. For width 18, γ_d(C₁₈×C_n)≥ceil(9n/4+n/48) for n≥14; in particular γ_d(C₁₈×C₄₄₀)=1000 and γ_d(C₁₈×C₅₀₆)=1150.",
+        "ref": 3
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Сетка m×n замкнута по горизонтали и вертикали. Нужно выбрать минимум вершин так, чтобы любая невыбранная вершина имела выбранного соседа либо две разные выбранные вершины на расстоянии ровно два. Найти минимум для произвольных размеров.",
+          "meaning": "Для нечётных a≥11 и n≥14 имеем γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4(a+2))). При n=2b и k₀ — наименьшем положительном целом ≥b/(a+2) той же чётности, что b, условие k₀(a−2)≤b даёт точное значение (ab+k₀)/2. Для ширины 18 получена общая оценка γ_d(C₁₈×C_n)≥ceil(9n/4+n/48), n≥14; в частности, γ_d(C₁₈×C₄₄₀)=1000 и γ_d(C₁₈×C₅₀₆)=1150.",
+          "method": "Нижние оценки получаются из суммарной платы за разрезы и отклонения от эталонных строк. Для ширины 18 три последовательных отмеченных граничных состояния дают необходимую дополнительную плату. В указанных семействах нижняя оценка совпадает с явной конструкцией швов.",
+          "next": "Получить единую формулу для остальных пар размеров, включая смешанные чётности и короткие торы."
+        },
+        "en": {
+          "question": "An m×n grid wraps horizontally and vertically. Minimize the selected vertices so every unselected vertex has a selected neighbor or two distinct selected vertices at exactly distance two. Determine the minimum for arbitrary dimensions.",
+          "meaning": "For odd a≥11 and n≥14, γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4(a+2))). When n=2b and k₀ is the least positive integer ≥b/(a+2) having the parity of b, the condition k₀(a−2)≤b gives the exact value (ab+k₀)/2. For width 18, γ_d(C₁₈×C_n)≥ceil(9n/4+n/48) for n≥14; in particular γ_d(C₁₈×C₄₄₀)=1000 and γ_d(C₁₈×C₅₀₆)=1150.",
+          "method": "The lower bounds combine cut payments and deviations from reference rows. At width 18, three consecutive marked boundary states provide the necessary extra payment. In the stated families the lower bound matches an explicit seam construction.",
+          "next": "Find a unified formula for the remaining size pairs, including mixed parities and short tori."
+        },
+        "ref": 3,
+        "result_date": "2026-12-15"
+      },
+      "release_delta": {
+        "baseline_version": "3.0.1",
+        "baseline_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+        "baseline_ref": 2,
+        "result_ref": 3
+      }
     }
   ]
 }
