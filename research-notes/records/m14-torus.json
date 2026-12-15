@@ -186,6 +186,131 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m14-torus.md"
         }
       ]
+    },
+    {
+      "id": "m14-torus",
+      "revision": 2,
+      "date": "2026-12-15",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Disjunctive domination on tori",
+          "problem": "An m×n grid wraps horizontally and vertically. Minimize the selected vertices so every unselected vertex has a selected neighbor or two distinct selected vertices at exactly distance two. Determine the minimum for arbitrary dimensions.",
+          "result": "For odd a≥7 and n≥14, γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4D(a))), with D(7)=15 and D(a)=max(a+2,(a+19)/2) for a≥9. For odd a≥15 and b≥((a−1)/2)(a−2), the exact value on C₂ₐ×C₂ᵦ is ceil(ab/2+b/(2(a+2))). The previous threshold a≥169 is reduced to a≥15.",
+          "remaining": "A general formula for all sizes, including remaining smaller and mixed odd cases.",
+          "verification": "Author theorem; full independent review pending.",
+          "scope": "Specified finite cases are not a general bivariate formula."
+        },
+        "ru": {
+          "title": "Дизъюнктивное доминирование на торах",
+          "problem": "Сетка m×n замкнута по горизонтали и вертикали. Нужно выбрать минимум вершин так, чтобы любая невыбранная вершина имела выбранного соседа либо две разные выбранные вершины на расстоянии ровно два. Найти минимум для произвольных размеров.",
+          "result": "Для нечётных a≥7 и n≥14 доказана нижняя оценка γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4D(a))), где D(7)=15, D(a)=max(a+2,(a+19)/2) при a≥9. Для нечётных a≥15 и b≥((a−1)/2)(a−2) получаем точное значение ceil(ab/2+b/(2(a+2))) на C₂ₐ×C₂ᵦ. Порог a≥169 снижен до a≥15.",
+          "remaining": "Общая формула для всех пар размеров, включая оставшиеся меньшие и смешанные нечётные случаи.",
+          "verification": "Авторская теорема; независимая полная проверка не завершена.",
+          "scope": "Конечные случаи не являются общей формулой."
+        }
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m14-affine-first",
+          "m14-affine-second",
+          "m14-even-square",
+          "m14-rounded-equality",
+          "m14-seams",
+          "m14-structural",
+          "m14-width10",
+          "m14-width5",
+          "m14-width6",
+          "m14-width7",
+          "m14-width8",
+          "m14-width9"
+        ],
+        "formal": {
+          "ru": "Авторская теорема; независимая полная проверка не завершена.",
+          "en": "Author theorem; full independent review pending."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "The study continues disjunctive domination on Cartesian products of cycles, extending known exact families to general dimensions.",
+          "ru": "Исследование продолжает задачи о дизъюнктивном доминировании на декартовых произведениях циклов; известные точные семейства служат отправной точкой для общих размеров."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Цяо, Ся и Хун / Qiao–Xia–Hong",
+            "url": "https://arxiv.org/abs/2605.19497"
+          },
+          {
+            "label": "Дрюс, Харрис и Рэндольф / Drews–Harris–Randolph",
+            "url": "https://arxiv.org/abs/1711.11116"
+          }
+        ]
+      },
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized coordinated Notes reconciliation, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "b9179c48d9f4df363cc3686c4cf49932eeb5f5e0e4b72c7ffdc3715efa0d03cd",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m14-torus.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "e2325ff01d984fb5e13bbdae98b8e3daf084af1bea0c1038070b76db3d4e35c8",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m14-torus/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/blob/c1385f4cd7dae74b20d9c5e5f13a55bded38ec49/Article.en.tex",
+          "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd"
+        }
+      ],
+      "article": "grid-domination-parameters",
+      "topic": "toroidal-domination",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "Все нечётные a≥15: точная формула длинных торов",
+          "en": "All odd a≥15: exact long-torus formula"
+        },
+        "summary": {
+          "ru": "Для нечётных a≥7 и n≥14 доказана нижняя оценка γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4D(a))), где D(7)=15, D(a)=max(a+2,(a+19)/2) при a≥9. Для нечётных a≥15 и b≥((a−1)/2)(a−2) получаем точное значение ceil(ab/2+b/(2(a+2))) на C₂ₐ×C₂ᵦ. Порог a≥169 снижен до a≥15.",
+          "en": "For odd a≥7 and n≥14, γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4D(a))), with D(7)=15 and D(a)=max(a+2,(a+19)/2) for a≥9. For odd a≥15 and b≥((a−1)/2)(a−2), the exact value on C₂ₐ×C₂ᵦ is ceil(ab/2+b/(2(a+2))). The previous threshold a≥169 is reduced to a≥15."
+        },
+        "ref": 1
+      },
+      "note": {
+        "level": "result",
+        "ru": "Для нечётных a≥7 и n≥14 доказана нижняя оценка γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4D(a))), где D(7)=15, D(a)=max(a+2,(a+19)/2) при a≥9. Для нечётных a≥15 и b≥((a−1)/2)(a−2) получаем точное значение ceil(ab/2+b/(2(a+2))) на C₂ₐ×C₂ᵦ. Порог a≥169 снижен до a≥15.",
+        "en": "For odd a≥7 and n≥14, γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4D(a))), with D(7)=15 and D(a)=max(a+2,(a+19)/2) for a≥9. For odd a≥15 and b≥((a−1)/2)(a−2), the exact value on C₂ₐ×C₂ᵦ is ceil(ab/2+b/(2(a+2))). The previous threshold a≥169 is reduced to a≥15.",
+        "ref": 1
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Сетка m×n замкнута по горизонтали и вертикали. Нужно выбрать минимум вершин так, чтобы любая невыбранная вершина имела выбранного соседа либо две разные выбранные вершины на расстоянии ровно два. Найти минимум для произвольных размеров.",
+          "meaning": "Для нечётных a≥7 и n≥14 доказана нижняя оценка γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4D(a))), где D(7)=15, D(a)=max(a+2,(a+19)/2) при a≥9. Для нечётных a≥15 и b≥((a−1)/2)(a−2) получаем точное значение ceil(ab/2+b/(2(a+2))) на C₂ₐ×C₂ᵦ. Порог a≥169 снижен до a≥15.",
+          "method": "Новый квантованный учёт чистых разрезов и восстановления двух столбцов усиливает цену промежутков. Нижняя оценка совпадает с явной конструкцией швов для указанной области.",
+          "next": "Общая формула для всех пар размеров, включая оставшиеся меньшие и смешанные нечётные случаи."
+        },
+        "en": {
+          "question": "An m×n grid wraps horizontally and vertically. Minimize the selected vertices so every unselected vertex has a selected neighbor or two distinct selected vertices at exactly distance two. Determine the minimum for arbitrary dimensions.",
+          "meaning": "For odd a≥7 and n≥14, γ_d(C₂ₐ×C_n)≥ceil(an/4+n/(4D(a))), with D(7)=15 and D(a)=max(a+2,(a+19)/2) for a≥9. For odd a≥15 and b≥((a−1)/2)(a−2), the exact value on C₂ₐ×C₂ᵦ is ceil(ab/2+b/(2(a+2))). The previous threshold a≥169 is reduced to a≥15.",
+          "method": "Quantized clean-cut accounting and two-column restoration strengthen gap payments. The lower bound matches the explicit seam construction in the stated domain.",
+          "next": "A general formula for all sizes, including remaining smaller and mixed odd cases."
+        },
+        "ref": 1,
+        "result_date": "2026-12-15"
+      },
+      "release_delta": {
+        "baseline_version": "3.0.1",
+        "baseline_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+        "baseline_ref": 2,
+        "result_ref": 1
+      }
     }
   ]
 }

@@ -1,0 +1,85 @@
+{
+  "schema": "portal-research/v1",
+  "id": "ternary-extremal-matrices",
+  "seed_order": null,
+  "revisions": [
+    {
+      "id": "ternary-extremal-matrices",
+      "revision": 1,
+      "state": "research",
+      "text": {
+        "ru": {
+          "title": "Экстремальные полумагические матрицы над F3",
+          "problem": "Какие полумагические матрицы над F3 требуют максимального числа матриц перестановок, и насколько близки почти экстремальные матрицы к экстремальным?",
+          "result": "Для n=3k+2, k≥2, с общей суммой ноль рассмотрим a строк (1,…,1,2), b строк (2,…,2,1) и z нулевых строк; a,b>0, a+b+z=n, a≡b mod 3. Точный минимум числа перестановок равен 4k+3 тогда и только тогда, когда z=0 или max(a,b)>2k+1; иначе он равен 4k+2.",
+          "remaining": "Классификация всех экстремизаторов, все остатки n mod 3 и все суммы; обратная устойчивость относительно полного множества экстремизаторов остаётся открытой.",
+          "verification": "Авторская общая теорема для указанного подкласса, независимая точная проверка всех 29 параметров при n=8,11; не общая научная приёмка.",
+          "scope": "Полумагические матрицы над F3; указанный класс строк и нулевая общая сумма."
+        },
+        "en": {
+          "title": "Extremal semimagic matrices over F3",
+          "problem": "Which semimagic matrices over F3 attain the maximum permutation support, and how close are near-extremizers to extremizers?",
+          "result": "For n=3k+2, k≥2, common sum zero, consider a rows (1,…,1,2), b rows (2,…,2,1), and z zero rows, with a,b>0, a+b+z=n and a≡b mod 3. The exact permutation support is 4k+3 iff z=0 or max(a,b)>2k+1; otherwise it is 4k+2.",
+          "remaining": "Classification of all extremizers, all residues n mod 3 and all common sums; inverse stability relative to the full extremizer set remains open.",
+          "verification": "Author all-parameter theorem for the stated subclass, independent exact checks of all 29 parameter triples at n=8,11; not general scientific acceptance.",
+          "scope": "Semimagic matrices over F3, the stated row class and zero common sum."
+        }
+      },
+      "evidence": [
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "38d8a5e3a3a70a6c66a2dc17803730bd86545a6786df8f57fc0c80fa9a5b629e",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/ternary-extremal-matrices/r1.md"
+        }
+      ],
+      "date": "2026-12-15",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized coordinated Notes reconciliation, 2026-12-15",
+      "visibility": "published",
+      "article": "myerson",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "Точная классификация смешанного класса",
+          "en": "Exact mixed-hub family classification"
+        },
+        "summary": {
+          "ru": "Для n=3k+2, k≥2, с общей суммой ноль рассмотрим a строк (1,…,1,2), b строк (2,…,2,1) и z нулевых строк; a,b>0, a+b+z=n, a≡b mod 3. Точный минимум числа перестановок равен 4k+3 тогда и только тогда, когда z=0 или max(a,b)>2k+1; иначе он равен 4k+2.",
+          "en": "For n=3k+2, k≥2, common sum zero, consider a rows (1,…,1,2), b rows (2,…,2,1), and z zero rows, with a,b>0, a+b+z=n and a≡b mod 3. The exact permutation support is 4k+3 iff z=0 or max(a,b)>2k+1; otherwise it is 4k+2."
+        },
+        "ref": 0
+      },
+      "note": {
+        "level": "result",
+        "ru": "Для n=3k+2, k≥2, с общей суммой ноль рассмотрим a строк (1,…,1,2), b строк (2,…,2,1) и z нулевых строк; a,b>0, a+b+z=n, a≡b mod 3. Точный минимум числа перестановок равен 4k+3 тогда и только тогда, когда z=0 или max(a,b)>2k+1; иначе он равен 4k+2.",
+        "en": "For n=3k+2, k≥2, common sum zero, consider a rows (1,…,1,2), b rows (2,…,2,1), and z zero rows, with a,b>0, a+b+z=n and a≡b mod 3. The exact permutation support is 4k+3 iff z=0 or max(a,b)>2k+1; otherwise it is 4k+2.",
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Какие полумагические матрицы над F3 требуют максимального числа матриц перестановок, и насколько близки почти экстремальные матрицы к экстремальным?",
+          "meaning": "Для n=3k+2, k≥2, с общей суммой ноль рассмотрим a строк (1,…,1,2), b строк (2,…,2,1) и z нулевых строк; a,b>0, a+b+z=n, a≡b mod 3. Точный минимум числа перестановок равен 4k+3 тогда и только тогда, когда z=0 или max(a,b)>2k+1; иначе он равен 4k+2.",
+          "method": "Необходимость получается из двух взвешенных оценок числа положительных и отрицательных слагаемых. В обратную сторону целочисленные парные и тройные транспорты заполняют дефицит нулевых строк, затем применяется теорема Холла. В этом классе дефект один может сочетаться с расстоянием не меньше 2k до его экстремизаторов.",
+          "next": "Классификация всех экстремизаторов, все остатки n mod 3 и все суммы; обратная устойчивость относительно полного множества экстремизаторов остаётся открытой."
+        },
+        "en": {
+          "question": "Which semimagic matrices over F3 attain the maximum permutation support, and how close are near-extremizers to extremizers?",
+          "meaning": "For n=3k+2, k≥2, common sum zero, consider a rows (1,…,1,2), b rows (2,…,2,1), and z zero rows, with a,b>0, a+b+z=n and a≡b mod 3. The exact permutation support is 4k+3 iff z=0 or max(a,b)>2k+1; otherwise it is 4k+2.",
+          "method": "Two weighted lower bounds on positive and negative terms give necessity. Integral pair and triple transportation fills zero-row deficits, followed by Hall factorization. Within this class, defect one can coexist with distance at least 2k to its extremizers.",
+          "next": "Classification of all extremizers, all residues n mod 3 and all common sums; inverse stability relative to the full extremizer set remains open."
+        },
+        "ref": 0,
+        "result_date": "2026-12-15"
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Авторская общая теорема для указанного подкласса, независимая точная проверка всех 29 параметров при n=8,11; не общая научная приёмка.",
+          "en": "Author all-parameter theorem for the stated subclass, independent exact checks of all 29 parameter triples at n=8,11; not general scientific acceptance."
+        }
+      }
+    }
+  ]
+}

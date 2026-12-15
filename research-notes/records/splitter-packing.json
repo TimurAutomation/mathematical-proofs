@@ -119,6 +119,113 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/fd942d1fbbf0a04a4be8ed4bbcc8e7116988afa2/research-notes/splitter-packing/r1.md"
         }
       ]
+    },
+    {
+      "id": "splitter-packing",
+      "date": "2026-12-15",
+      "state": "research",
+      "text": {
+        "ru": {
+          "title": "Максимальная упаковка троек по простому модулю",
+          "problem": "Для простого q>3 каково максимальное число ненулевых остатков b, для которых тройки {b,2b,3b} по модулю q попарно не пересекаются?",
+          "result": "Сохраняются 164 точных конечных значения и конструкции; 116 случаев имеют короткую арифметическую формулу, 121 — с учётом периодических хвостов, 122 — также с конечными префиксами. Для плотных упаковок с одним занятым интервалом суммы индикаторов, когда разность двух направлений конфликта порождает циклическую группу, получена точная арифметическая классификация: s|m и N/4<m≤(N−1+s)/4. Она даёт единственный возможный размер m=s floor((N−1+s)/(4s)).",
+          "remaining": "Общий элементарный закон при нескольких взаимодействующих интервалах, и оптимальный темп сходимости. Не все максимумы относятся к одноблочному классу.",
+          "verification": "Авторская теорема для указанного класса, конечные контроли; научный приоритет и общая формула остаются открытыми.",
+          "scope": "Все простые q>3; точные конечные максимумы и отдельные асимптотические вопросы."
+        },
+        "en": {
+          "title": "Maximum triple packing modulo a prime",
+          "problem": "For a prime q>3, what is the largest number of nonzero residues b for which the triples {b,2b,3b} modulo q are pairwise disjoint?",
+          "result": "All 164 finite exact values and constructions are retained; 116 have short arithmetic formulas, 121 including periodic tails and 122 including finite prefixes. For dense packings with a single run in the summed indicator and a generating difference of conflict directions, an exact arithmetic classification is obtained: s divides m and N/4<m≤(N−1+s)/4. The only possible size is m=s floor((N−1+s)/(4s)).",
+          "remaining": "A general elementary law with multiple interacting runs, and the optimal convergence rate. Not all optima are one-run packings.",
+          "verification": "Author theorem in the stated class, finite controls; scientific priority and the general formula remain open.",
+          "scope": "All primes q>3; exact finite maxima and separate asymptotic questions."
+        }
+      },
+      "portfolio": {
+        "status": "open",
+        "children": [],
+        "formal": {
+          "ru": "Авторская теорема для указанного класса, конечные контроли; научный приоритет и общая формула остаются открытыми.",
+          "en": "Author theorem in the stated class, finite controls; scientific priority and the general formula remain open."
+        },
+        "formal_stage": "open"
+      },
+      "editorial": {
+        "background": {
+          "ru": "Задачи V.4–V.5 поставлены Yuan–Chen–Feng–Ge. Основная модель упаковки и графовая редукция известны; предел 1/3 следует из результатов о раскраске тора. Новизна отдельных точных арифметических формул проверяется.",
+          "en": "Problems V.4–V.5 were posed by Yuan–Chen–Feng–Ge. The packing model and graph reduction are known; the limit 1/3 follows from torus-coloring results. Priority of individual exact arithmetic formulas is under review."
+        },
+        "citations": [
+          {
+            "label": "Yuan–Chen–Feng–Ge",
+            "url": "https://arxiv.org/abs/2607.05026"
+          },
+          {
+            "label": "Roche-Newton–Shkredov–Winterhof",
+            "url": "https://arxiv.org/abs/1611.00529"
+          },
+          {
+            "label": "Gimbel–Kündgen–Li–Thomassen",
+            "url": "https://doi.org/10.1137/18M1177317"
+          },
+          {
+            "label": "Ye–Zhang–Zhang–Ge",
+            "url": "https://doi.org/10.1109/TIT.2019.2952370"
+          }
+        ],
+        "ref": 0
+      },
+      "revision": 2,
+      "visibility": "published",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized coordinated Notes reconciliation, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "3c7aa4cafd887c6acfc6ce7ead839e9fc14ba2d2fe5d665991e0fbe63296dca5",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/fd942d1fbbf0a04a4be8ed4bbcc8e7116988afa2/research-notes/splitter-packing/r1.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "d7420c54024bf3522186b0d6f4d2b1cf4564204f40421cbf110c3adc92332264",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/splitter-packing/r2.md"
+        }
+      ],
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "164/164; точная формула одного блока",
+          "en": "164/164; exact one-run formula"
+        },
+        "summary": {
+          "ru": "Сохраняются 164 точных конечных значения и конструкции; 116 случаев имеют короткую арифметическую формулу, 121 — с учётом периодических хвостов, 122 — также с конечными префиксами. Для плотных упаковок с одним занятым интервалом суммы индикаторов, когда разность двух направлений конфликта порождает циклическую группу, получена точная арифметическая классификация: s|m и N/4<m≤(N−1+s)/4. Она даёт единственный возможный размер m=s floor((N−1+s)/(4s)).",
+          "en": "All 164 finite exact values and constructions are retained; 116 have short arithmetic formulas, 121 including periodic tails and 122 including finite prefixes. For dense packings with a single run in the summed indicator and a generating difference of conflict directions, an exact arithmetic classification is obtained: s divides m and N/4<m≤(N−1+s)/4. The only possible size is m=s floor((N−1+s)/(4s))."
+        },
+        "ref": 1
+      },
+      "note": {
+        "level": "result",
+        "ru": "Сохраняются 164 точных конечных значения и конструкции; 116 случаев имеют короткую арифметическую формулу, 121 — с учётом периодических хвостов, 122 — также с конечными префиксами. Для плотных упаковок с одним занятым интервалом суммы индикаторов, когда разность двух направлений конфликта порождает циклическую группу, получена точная арифметическая классификация: s|m и N/4<m≤(N−1+s)/4. Она даёт единственный возможный размер m=s floor((N−1+s)/(4s)).",
+        "en": "All 164 finite exact values and constructions are retained; 116 have short arithmetic formulas, 121 including periodic tails and 122 including finite prefixes. For dense packings with a single run in the summed indicator and a generating difference of conflict directions, an exact arithmetic classification is obtained: s divides m and N/4<m≤(N−1+s)/4. The only possible size is m=s floor((N−1+s)/(4s)).",
+        "ref": 1
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Для простого q>3 каково максимальное число ненулевых остатков b, для которых тройки {b,2b,3b} по модулю q попарно не пересекаются?",
+          "meaning": "Сохраняются 164 точных конечных значения и конструкции; 116 случаев имеют короткую арифметическую формулу, 121 — с учётом периодических хвостов, 122 — также с конечными префиксами. Для плотных упаковок с одним занятым интервалом суммы индикаторов, когда разность двух направлений конфликта порождает циклическую группу, получена точная арифметическая классификация: s|m и N/4<m≤(N−1+s)/4. Она даёт единственный возможный размер m=s floor((N−1+s)/(4s)).",
+          "method": "Разместим конфликты A,B,C с A+B+C=0 и B−C=1 в Z/N, C=c. Тогда s=|2c+1−N|>0. Для заданного суммарного индикатора исходные занятые точки реконструируются независимо по циклам; один интервал разбивается на чередующиеся блоки длины s. Условие плотности 4m>N обязательно.",
+          "next": "Общий элементарный закон при нескольких взаимодействующих интервалах, и оптимальный темп сходимости. Не все максимумы относятся к одноблочному классу."
+        },
+        "en": {
+          "question": "For a prime q>3, what is the largest number of nonzero residues b for which the triples {b,2b,3b} modulo q are pairwise disjoint?",
+          "meaning": "All 164 finite exact values and constructions are retained; 116 have short arithmetic formulas, 121 including periodic tails and 122 including finite prefixes. For dense packings with a single run in the summed indicator and a generating difference of conflict directions, an exact arithmetic classification is obtained: s divides m and N/4<m≤(N−1+s)/4. The only possible size is m=s floor((N−1+s)/(4s)).",
+          "method": "Use conflict directions A,B,C with A+B+C=0 and B−C=1 in Z/N, C=c, and s=|2c+1−N|>0. For a prescribed summed indicator, reconstruct selected points independently along cycles; a single interval splits into alternating blocks of size s. The density condition 4m>N is required.",
+          "next": "A general elementary law with multiple interacting runs, and the optimal convergence rate. Not all optima are one-run packings."
+        },
+        "ref": 1,
+        "result_date": "2026-12-15"
+      }
     }
   ]
 }

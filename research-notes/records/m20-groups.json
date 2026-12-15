@@ -203,6 +203,132 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-groups.md"
         }
       ]
+    },
+    {
+      "id": "m20-groups",
+      "revision": 2,
+      "date": "2026-12-15",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Semimagic matrices over finite abelian groups",
+          "problem": "Consider 4×4 matrices over a finite abelian group with a common row and column sum. Decompose them into permutation matrices with group coefficients. For which groups are ten distinct permutations necessary in the worst case, and for which are fewer sufficient?",
+          "result": "At matrix order four in the catalogue of groups of order below 170, exact values increase from the published 250 to 255 of 324. C63,C81,C90,C99,C100 have value 9 in the current catalogue. There are 69 remaining [9,10] intervals. This is not the fraction of a universal theorem proved.",
+          "remaining": "Close the 69 finite residual cases and prove an exact law for arbitrary groups and orders.",
+          "verification": "Author results with partial independent replay; full inner replay and scientific review remain pending.",
+          "scope": "Finite enumerated cases, not a measure of general completion."
+        },
+        "ru": {
+          "title": "Полумагические матрицы над конечными абелевыми группами",
+          "problem": "Рассмотрим матрицы 4×4 с элементами конечной абелевой группы и одинаковой суммой всех строк и столбцов. Разрешено складывать матрицы перестановок с групповыми коэффициентами. Для каких групп в худшем случае необходимы десять различных перестановок, а для каких достаточно меньшего числа?",
+          "result": "В конечном каталоге групп порядка <170 при размере матрицы четыре число точных значений выросло с опубликованных 250 до 255 из 324. Новые для текущего каталога C63,C81,C90,C99,C100 имеют значение 9. Осталось 69 интервалов [9,10]. Это не доля доказанной общей теоремы.",
+          "remaining": "Закрыть 69 оставшихся конечных случаев и доказать точный закон для произвольных групп и порядков.",
+          "verification": "Авторские результаты, частичное независимое воспроизведение; полный внутренний повтор и научная приёмка ожидаются.",
+          "scope": "Конечный набор случаев, не мера завершения общей задачи."
+        }
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m20-c4-cubed",
+          "m20-f125-four",
+          "m20-group-values-0-1",
+          "m20-group-values-1-1",
+          "m20-group-values-1-2",
+          "m20-group-values-1-3",
+          "m20-group-values-1-4",
+          "m20-group-values-2-1",
+          "m20-group-values-2-2",
+          "m20-group-values-2-3",
+          "m20-group-values-3-1",
+          "m20-group-values-3-2",
+          "m20-group-values-4-1",
+          "m20-group-values-5-1",
+          "m20-group-values-6-1",
+          "m20-group-values-7-1",
+          "m20-saturation170"
+        ],
+        "formal": {
+          "ru": "Авторские результаты, частичное независимое воспроизведение; полный внутренний повтор и научная приёмка ожидаются.",
+          "en": "Author results with partial independent replay; full inner replay and scientific review remain pending."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "This continues our work on minimal permutation-matrix support, extending from F₃ to other fields, groups and integers, or to the classification of extremizers.",
+          "ru": "Продолжение нашей работы о минимальном числе перестановочных матриц в разложении. От поля F₃ переходим к новым полям, группам и целочисленным коэффициентам либо к классификации достигающих матриц."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Leep–Myerson (1999)",
+            "url": "https://doi.org/10.2307/2589146"
+          }
+        ]
+      },
+      "article": "permutation-matrix-representations",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized coordinated Notes reconciliation, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "9705129e9bd9b62dc1d2a2ea097e8600f23117561b0a8bcff238e3f45f824aa5",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-groups.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "935d3d12e465df85fedcd0c4041b15c1861ad07922091bfb407c878559f09fd6",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m20-groups/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/blob/4440c17965bc73518e8e4b0971a0711a3a028b38/README.md",
+          "sha256": "29bbe732256c937114b77e215df54c7fbd301b61fd9fdb5a7ed9f4d88c4e8ecd"
+        }
+      ],
+      "topic": "finite-group-diameter",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "255/324 · 78,70%",
+          "en": "255/324 · 78.70%"
+        },
+        "summary": {
+          "ru": "В конечном каталоге групп порядка <170 при размере матрицы четыре число точных значений выросло с опубликованных 250 до 255 из 324. Новые для текущего каталога C63,C81,C90,C99,C100 имеют значение 9. Осталось 69 интервалов [9,10]. Это не доля доказанной общей теоремы.",
+          "en": "At matrix order four in the catalogue of groups of order below 170, exact values increase from the published 250 to 255 of 324. C63,C81,C90,C99,C100 have value 9 in the current catalogue. There are 69 remaining [9,10] intervals. This is not the fraction of a universal theorem proved."
+        },
+        "ref": 1
+      },
+      "note": {
+        "level": "result",
+        "ru": "В конечном каталоге групп порядка <170 при размере матрицы четыре число точных значений выросло с опубликованных 250 до 255 из 324. Новые для текущего каталога C63,C81,C90,C99,C100 имеют значение 9. Осталось 69 интервалов [9,10]. Это не доля доказанной общей теоремы.",
+        "en": "At matrix order four in the catalogue of groups of order below 170, exact values increase from the published 250 to 255 of 324. C63,C81,C90,C99,C100 have value 9 in the current catalogue. There are 69 remaining [9,10] intervals. This is not the fraction of a universal theorem proved.",
+        "ref": 1
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Рассмотрим матрицы 4×4 с элементами конечной абелевой группы и одинаковой суммой всех строк и столбцов. Разрешено складывать матрицы перестановок с групповыми коэффициентами. Для каких групп в худшем случае необходимы десять различных перестановок, а для каких достаточно меньшего числа?",
+          "meaning": "В конечном каталоге групп порядка <170 при размере матрицы четыре число точных значений выросло с опубликованных 250 до 255 из 324. Новые для текущего каталога C63,C81,C90,C99,C100 имеют значение 9. Осталось 69 интервалов [9,10]. Это не доля доказанной общей теоремы.",
+          "method": "Восстановлены завершённые точные циклические покрытия, сопоставленные с независимыми проверками внешних орбит, корней и аффинных тождеств. Полное независимое повторение внутренних обходов ещё не выполнено.",
+          "next": "Закрыть 69 оставшихся конечных случаев и доказать точный закон для произвольных групп и порядков."
+        },
+        "en": {
+          "question": "Consider 4×4 matrices over a finite abelian group with a common row and column sum. Decompose them into permutation matrices with group coefficients. For which groups are ten distinct permutations necessary in the worst case, and for which are fewer sufficient?",
+          "meaning": "At matrix order four in the catalogue of groups of order below 170, exact values increase from the published 250 to 255 of 324. C63,C81,C90,C99,C100 have value 9 in the current catalogue. There are 69 remaining [9,10] intervals. This is not the fraction of a universal theorem proved.",
+          "method": "Recovered completed cyclic covers are combined with independent outer-orbit, root and affine-identity checks. Full independent inner enumeration has not yet been rerun.",
+          "next": "Close the 69 finite residual cases and prove an exact law for arbitrary groups and orders."
+        },
+        "ref": 1,
+        "result_date": "2026-12-15"
+      },
+      "release_delta": {
+        "baseline_version": "1",
+        "baseline_commit": "4440c17965bc73518e8e4b0971a0711a3a028b38",
+        "baseline_ref": 2,
+        "result_ref": 1
+      }
     }
   ]
 }

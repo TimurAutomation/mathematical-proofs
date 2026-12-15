@@ -229,6 +229,116 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-f4.md"
         }
       ]
+    },
+    {
+      "id": "m20-f4",
+      "revision": 2,
+      "date": "2026-12-15",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Semimagic matrices over the four-element field",
+          "problem": "A permutation matrix has one 1 in every row and column. For odd-order square matrices over the four-element field with a common row and column sum, what is the worst-case minimum number of distinct permutation matrices in a linear decomposition?",
+          "result": "For three specific zero-sum classes at order seven, eleven permutation matrices suffice. The exhaustive cover of 50,331,648 tagged matrices (overlaps allowed) and 1,418,688 checked lifts certifies these classes only. The six unrestricted odd-order intervals remain open.",
+          "remaining": "Resolve unrestricted n=7,9,11,13,15,17 without imposing a common-sum or matrix-class restriction.",
+          "verification": "The finite classes were checked by a separate exact algorithm; not full independent scientific acceptance.",
+          "scope": "Specified odd sizes."
+        },
+        "ru": {
+          "title": "Полумагические матрицы над полем из четырёх элементов",
+          "problem": "Матрица перестановки имеет по одной единице в каждой строке и столбце. Рассмотрим квадратные матрицы нечётного порядка над полем из четырёх элементов, у которых суммы всех строк и столбцов одинаковы. Какое наибольшее число различных матриц перестановок может понадобиться для их линейного разложения?",
+          "result": "Для трёх конкретных классов нулевой суммы порядка семь доказано, что достаточно 11 матриц перестановок. Исчерпывающее покрытие 50331648 размеченных матриц (с допустимыми перекрытиями классов) и 1418688 проверенных подъёмов подтверждает только эти классы. Шесть общих нечётных интервалов не закрыты.",
+          "remaining": "Решить общие случаи n=7,9,11,13,15,17, без ограничения на общую сумму или класс матрицы.",
+          "verification": "Конечные классы проверены отдельным точным алгоритмом; не полная независимая научная приёмка.",
+          "scope": "Указанные нечётные размеры."
+        }
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m20-f4-zero-odd"
+        ],
+        "formal": {
+          "ru": "Конечные классы проверены отдельным точным алгоритмом; не полная независимая научная приёмка.",
+          "en": "The finite classes were checked by a separate exact algorithm; not full independent scientific acceptance."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "This continues our work on minimal permutation-matrix support, extending from F₃ to other fields, groups and integers, or to the classification of extremizers.",
+          "ru": "Продолжение нашей работы о минимальном числе перестановочных матриц в разложении. От поля F₃ переходим к новым полям, группам и целочисленным коэффициентам либо к классификации достигающих матриц."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Leep–Myerson (1999)",
+            "url": "https://doi.org/10.2307/2589146"
+          }
+        ]
+      },
+      "article": "permutation-matrix-representations",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized coordinated Notes reconciliation, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "0d38d391e70c0f4927e65b9f121f91ef38059ee40069c05397760c2845d38bcb",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-f4.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "b4eba6628acdf9ea455785f4380585cff4950b3058c327872e418676a555b1f9",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m20-f4/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/blob/4440c17965bc73518e8e4b0971a0711a3a028b38/README.md",
+          "sha256": "29bbe732256c937114b77e215df54c7fbd301b61fd9fdb5a7ed9f4d88c4e8ecd"
+        }
+      ],
+      "topic": "finite-group-diameter",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "3 полных класса при n=7",
+          "en": "3 complete classes at n=7"
+        },
+        "summary": {
+          "ru": "Для трёх конкретных классов нулевой суммы порядка семь доказано, что достаточно 11 матриц перестановок. Исчерпывающее покрытие 50331648 размеченных матриц (с допустимыми перекрытиями классов) и 1418688 проверенных подъёмов подтверждает только эти классы. Шесть общих нечётных интервалов не закрыты.",
+          "en": "For three specific zero-sum classes at order seven, eleven permutation matrices suffice. The exhaustive cover of 50,331,648 tagged matrices (overlaps allowed) and 1,418,688 checked lifts certifies these classes only. The six unrestricted odd-order intervals remain open."
+        },
+        "ref": 1
+      },
+      "note": {
+        "level": "result",
+        "ru": "Для трёх конкретных классов нулевой суммы порядка семь доказано, что достаточно 11 матриц перестановок. Исчерпывающее покрытие 50331648 размеченных матриц (с допустимыми перекрытиями классов) и 1418688 проверенных подъёмов подтверждает только эти классы. Шесть общих нечётных интервалов не закрыты.",
+        "en": "For three specific zero-sum classes at order seven, eleven permutation matrices suffice. The exhaustive cover of 50,331,648 tagged matrices (overlaps allowed) and 1,418,688 checked lifts certifies these classes only. The six unrestricted odd-order intervals remain open.",
+        "ref": 1
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Матрица перестановки имеет по одной единице в каждой строке и столбце. Рассмотрим квадратные матрицы нечётного порядка над полем из четырёх элементов, у которых суммы всех строк и столбцов одинаковы. Какое наибольшее число различных матриц перестановок может понадобиться для их линейного разложения?",
+          "meaning": "Для трёх конкретных классов нулевой суммы порядка семь доказано, что достаточно 11 матриц перестановок. Исчерпывающее покрытие 50331648 размеченных матриц (с допустимыми перекрытиями классов) и 1418688 проверенных подъёмов подтверждает только эти классы. Шесть общих нечётных интервалов не закрыты.",
+          "method": "Полная аффинная редукция всех клеток, совместимые профили коэффициентов и разложение регулярных двудольных мультиграфов. Независимая проверка перебирает пространство решений линейных уравнений другим способом.",
+          "next": "Решить общие случаи n=7,9,11,13,15,17, без ограничения на общую сумму или класс матрицы."
+        },
+        "en": {
+          "question": "A permutation matrix has one 1 in every row and column. For odd-order square matrices over the four-element field with a common row and column sum, what is the worst-case minimum number of distinct permutation matrices in a linear decomposition?",
+          "meaning": "For three specific zero-sum classes at order seven, eleven permutation matrices suffice. The exhaustive cover of 50,331,648 tagged matrices (overlaps allowed) and 1,418,688 checked lifts certifies these classes only. The six unrestricted odd-order intervals remain open.",
+          "method": "A complete affine reduction of all cells, compatible coefficient profiles, and regular bipartite multigraph factorization. The independent checker traverses the linear solution space by a different enumeration.",
+          "next": "Resolve unrestricted n=7,9,11,13,15,17 without imposing a common-sum or matrix-class restriction."
+        },
+        "ref": 1,
+        "result_date": "2026-12-15"
+      },
+      "release_delta": {
+        "baseline_version": "1",
+        "baseline_commit": "4440c17965bc73518e8e4b0971a0711a3a028b38",
+        "baseline_ref": 2,
+        "result_ref": 1
+      }
     }
   ]
 }

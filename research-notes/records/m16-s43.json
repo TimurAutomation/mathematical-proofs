@@ -49,6 +49,64 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m16-games.md"
         }
       ]
+    },
+    {
+      "id": "m16-s43",
+      "revision": 2,
+      "date": "2026-12-15",
+      "state": "proof",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Exact ordinary game values on S₄³",
+          "problem": "Two players alternately select vertices of a Sierpiński graph, each move covering at least one previously uncovered vertex. One minimizes moves and the other maximizes them. Determine optimal lengths for ordinary domination (self and neighbors) and total domination (neighbors only), with either starting player.",
+          "result": "Dominator starts: 24; Staller starts: 23. Total-game values are not asserted.",
+          "remaining": "The stated scope has a working proof; claims outside that scope are separate.",
+          "verification": "Author result; independent scientific acceptance is not claimed.",
+          "scope": "Dominator starts: 24; Staller starts: 23. Total-game values are not asserted."
+        },
+        "ru": {
+          "title": "Точные числа обычной игры на S₄³",
+          "problem": "Два игрока по очереди выбирают вершины графа Серпинского, каждый ход должен покрывать хотя бы одну ещё не покрытую вершину. Один игрок стремится закончить игру быстрее, другой — затянуть её. Сколько ходов при оптимальной игре, если в обычном варианте вершина покрывает себя и соседей, а в полном — только соседей, и первым может ходить любой игрок?",
+          "result": "Первым ходит Доминатор: 24; Сталлер: 23. Значения полной игры не утверждаются.",
+          "remaining": "Для указанной области получено рабочее доказательство; за её пределами задачи отдельные.",
+          "verification": "Авторский результат; независимая научная проверка не заявлена.",
+          "scope": "Первым ходит Доминатор: 24; Сталлер: 23. Значения полной игры не утверждаются."
+        }
+      },
+      "highlight": {
+        "kind": "theorem",
+        "value": {
+          "en": "24 · 23",
+          "ru": "24 · 23"
+        },
+        "summary": {
+          "en": "Dominator starts: 24; Staller starts: 23. Total-game values are not asserted.",
+          "ru": "Первым ходит Доминатор: 24; Сталлер: 23. Значения полной игры не утверждаются."
+        },
+        "ref": 0
+      },
+      "portfolio_parent": "m16-games",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized coordinated Notes reconciliation, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "285d0047f0bb6d75f1bc999bfa6c70c83649d4328bf77f4c4254a8d9f5058b4f",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m16-games.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/blob/cb6751ca6176154a91a29d1867f507d75f602767/Article.en.md",
+          "sha256": "743498c4bd46c203f4843e48d39c7c6add68104999b72e00289372310d86bbd1"
+        }
+      ],
+      "article": "sierpinski-domination-games",
+      "publication_result": {
+        "commit": "cb6751ca6176154a91a29d1867f507d75f602767",
+        "version": "1.0.1",
+        "ref": 1
+      }
     }
   ]
 }

@@ -132,6 +132,144 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/c14-b1.md"
         }
       ]
+    },
+    {
+      "id": "c14-b1",
+      "revision": 2,
+      "date": "2026-12-15",
+      "state": "bounds",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Open locating domination on the king grid",
+          "problem": "Detectors see the eight king-neighbors, but not their own cell. Every cell, including detectors, must have a distinct nonempty set of observing detectors. Minimize detector density.",
+          "result": "The published unrestricted bounds 11628544679643/48112450721348 and 1/4 are unchanged. A distinct obstruction remains: an explicit feasible configuration refutes the sufficiency of one local redistribution scheme for attaining the target. It is a limitation of that method, not a new density bound. The exact-minimum research is active again.",
+          "remaining": "The exact minimum for arbitrary open-locating-dominating codes on the king grid remains open.",
+          "verification": "Previously established local obstruction; editorial clarification, not a new bound proof.",
+          "scope": "Open locating-dominating codes on the king grid."
+        },
+        "ru": {
+          "title": "Открытое локализующее доминирование на королевской решётке",
+          "problem": "На шахматной доске детекторы видят восемь соседей по ходу короля, но не собственную клетку. У каждой клетки, включая детектор, должен быть свой непустой набор видящих её детекторов. Какова минимальная доля детекторов?",
+          "result": "Опубликованные неограниченные оценки 11628544679643/48112450721348 и 1/4 не изменились. Сохраняется отдельное препятствие: явная допустимая конфигурация опровергает достаточность конкретной схемы локального перераспределения для достижения цели. Это ограничение метода, а не новая граница плотности. Исследование точного минимума возобновлено.",
+          "remaining": "Точный минимум для всех открытых локализующих кодов королевской решётки остаётся открытым.",
+          "verification": "Ранее установленная локальная преграда; редакционное уточнение, не новое доказательство оценки.",
+          "scope": "Открытые локализующие коды на королевской решётке."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "2561/10596",
+          "1/4"
+        ],
+        "before": [
+          "11628544679643/48112450721348",
+          "1/4"
+        ],
+        "current": [
+          "11628544679643/48112450721348",
+          "1/4"
+        ]
+      },
+      "gap_baseline": {
+        "value": [
+          "6/25",
+          "1/4"
+        ],
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Ранее установленная локальная преграда; редакционное уточнение, не новое доказательство оценки.",
+          "en": "Previously established local obstruction; editorial clarification, not a new bound proof."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Seo (2018) gave [6/25,1/4]; our lower bound is now about 24.17%.",
+          "ru": "У Seo (2018) исходный интервал [6/25,1/4]; наша нижняя оценка теперь около 24,17%."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Со (2018) / Seo (2018)",
+            "url": "https://combinatorialpress.com/jcmcc/vol104/"
+          },
+          {
+            "label": "Жан и Со (2026) / Jean–Seo (2026)",
+            "url": "https://combinatorialpress.com/jcmcc-articles/volume-128/fault-tolerant-detection-systems-on-the-infinite-king-grid/"
+          }
+        ],
+        "baseline": {
+          "en": "Seo (2018)",
+          "ru": "Seo (2018)"
+        }
+      },
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized coordinated Notes reconciliation, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "1bb8330f13a2450c3aceec5f53f25cf6ce7860f2e87951882f7c81aed04a5128",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/c14-b1.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "92db09d3f23a5f803ed990bd84d99595529f6ec4b149de2355ec0af66478bb4e",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/c14-b1/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/lattice-code-densities/blob/02aedcaeccaa4715ac35f0a0de3d0b9f3bfc941b/Article.en.md",
+          "sha256": "7cbcb875765a4fdacec699b965dee039478d5950acaddf89d19deed6befd6cd8"
+        }
+      ],
+      "article": "lattice-code-densities",
+      "topic": "king-open-location",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "24,1695123–25%; препятствие отдельному методу",
+          "en": "24.1695123–25%; obstruction to one method"
+        },
+        "summary": {
+          "ru": "Опубликованные неограниченные оценки 11628544679643/48112450721348 и 1/4 не изменились. Сохраняется отдельное препятствие: явная допустимая конфигурация опровергает достаточность конкретной схемы локального перераспределения для достижения цели. Это ограничение метода, а не новая граница плотности. Исследование точного минимума возобновлено.",
+          "en": "The published unrestricted bounds 11628544679643/48112450721348 and 1/4 are unchanged. A distinct obstruction remains: an explicit feasible configuration refutes the sufficiency of one local redistribution scheme for attaining the target. It is a limitation of that method, not a new density bound. The exact-minimum research is active again."
+        },
+        "ref": 1
+      },
+      "note": {
+        "level": "observation",
+        "ru": "Опубликованные неограниченные оценки 11628544679643/48112450721348 и 1/4 не изменились. Сохраняется отдельное препятствие: явная допустимая конфигурация опровергает достаточность конкретной схемы локального перераспределения для достижения цели. Это ограничение метода, а не новая граница плотности. Исследование точного минимума возобновлено.",
+        "en": "The published unrestricted bounds 11628544679643/48112450721348 and 1/4 are unchanged. A distinct obstruction remains: an explicit feasible configuration refutes the sufficiency of one local redistribution scheme for attaining the target. It is a limitation of that method, not a new density bound. The exact-minimum research is active again.",
+        "ref": 1
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На шахматной доске детекторы видят восемь соседей по ходу короля, но не собственную клетку. У каждой клетки, включая детектор, должен быть свой непустой набор видящих её детекторов. Какова минимальная доля детекторов?",
+          "meaning": "Опубликованные неограниченные оценки 11628544679643/48112450721348 и 1/4 не изменились. Сохраняется отдельное препятствие: явная допустимая конфигурация опровергает достаточность конкретной схемы локального перераспределения для достижения цели. Это ограничение метода, а не новая граница плотности. Исследование точного минимума возобновлено.",
+          "method": "В неблагоприятной конфигурации двенадцать выбранных вершин имеют отрицательный заряд и не получают допустимой компенсации в данной схеме. Это требует изменённого глобального учёта, а не повторения того же локального сертификата.",
+          "next": "Точный минимум для всех открытых локализующих кодов королевской решётки остаётся открытым."
+        },
+        "en": {
+          "question": "Detectors see the eight king-neighbors, but not their own cell. Every cell, including detectors, must have a distinct nonempty set of observing detectors. Minimize detector density.",
+          "meaning": "The published unrestricted bounds 11628544679643/48112450721348 and 1/4 are unchanged. A distinct obstruction remains: an explicit feasible configuration refutes the sufficiency of one local redistribution scheme for attaining the target. It is a limitation of that method, not a new density bound. The exact-minimum research is active again.",
+          "method": "In the adverse configuration twelve selected vertices have negative charge and no admissible compensation in the specified scheme. This calls for changed global accounting, not repetition of the same local certificate.",
+          "next": "The exact minimum for arbitrary open-locating-dominating codes on the king grid remains open."
+        },
+        "ref": 1,
+        "result_date": "2026-12-15"
+      },
+      "release_delta": {
+        "baseline_version": "1.0.2",
+        "baseline_commit": "02aedcaeccaa4715ac35f0a0de3d0b9f3bfc941b",
+        "baseline_ref": 2,
+        "result_ref": 1
+      }
     }
   ]
 }
