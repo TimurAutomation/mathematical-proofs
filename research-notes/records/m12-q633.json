@@ -129,6 +129,140 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m12-q633.md"
         }
       ]
+    },
+    {
+      "id": "m12-q633",
+      "revision": 2,
+      "date": "2026-12-15",
+      "state": "bounds",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Broadcast domination with parameters (3,3)",
+          "problem": "In the infinite truncated square tiling, a strength-three transmitter gives a vertex at distance d the signal max(3−d,0). Every vertex must receive total signal at least three. What is the minimum transmitter density?",
+          "result": "The unrestricted lower bound rises to 12246742128326513/50688000000000000; the upper bound remains 11/45. This improves the December 12 note and is not in the published article.",
+          "remaining": "Prove matching unrestricted bounds or construct a cover using fewer transmitters; the optimum is open.",
+          "verification": "Author proof and independent exact replay of the finite certificate; full scientific review is separate.",
+          "scope": "Broadcast domination with parameters (3,3)."
+        },
+        "ru": {
+          "title": "Широковещательное доминирование с параметрами (3,3)",
+          "problem": "На бесконечной усечённой квадратной решётке передатчик силы 3 даёт вершине на расстоянии d сигнал max(3−d,0). В каждой вершине сумма сигналов должна быть не меньше 3. Какова минимальная плотность передатчиков?",
+          "result": "Нижняя оценка для произвольных покрытий увеличена до 12246742128326513/50688000000000000; верхняя 11/45 не изменилась. Это улучшение по сравнению с заметкой 12 декабря и новая граница, отсутствующая в статье.",
+          "remaining": "Доказать совпадение неограниченных границ либо построить покрытие меньшей плотности; оптимум открыт.",
+          "verification": "Авторское доказательство и независимое точное воспроизведение конечного сертификата; полная научная приёмка отдельно.",
+          "scope": "Вещательное доминирование с параметрами (3,3)."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "47/200",
+          "1/4"
+        ],
+        "before": [
+          "48979482227275427/202752000000000000",
+          "11/45"
+        ],
+        "current": [
+          "12246742128326513/50688000000000000",
+          "11/45"
+        ]
+      },
+      "article": "grid-domination-parameters",
+      "topic": "broadcast-densities",
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Авторское доказательство и независимое точное воспроизведение конечного сертификата; полная научная приёмка отдельно.",
+          "en": "Author proof and independent exact replay of the finite certificate; full scientific review is separate."
+        }
+      },
+      "gap_baseline": {
+        "value": [
+          "3/14",
+          "1/4"
+        ],
+        "ref": 0
+      },
+      "editorial": {
+        "background": {
+          "en": "Cervantes and Harris posed broadcast-domination questions on the truncated square tiling. Our work establishes exact densities and general bounds.",
+          "ru": "В работе Cervantes и Harris поставлены задачи о вещательном доминировании на усечённой квадратной решётке. Наше исследование даёт точные плотности и общие оценки."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Cervantes–Harris",
+            "url": "https://doi.org/10.1007/s40687-026-00623-0"
+          }
+        ],
+        "baseline": {
+          "en": "Cervantes and Harris",
+          "ru": "Cervantes и Harris"
+        }
+      },
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized coordinated Notes reconciliation, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "305ce12ad81f16d8de102e156ceabb6ab4e8873671aadc5d984106c5f19f4d79",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m12-q633.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "5a2afa1fa008f3753ca271f1d1509df04ecec4d35abb7275572e0ba44b8b4ad6",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m12-q633/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/blob/c1385f4cd7dae74b20d9c5e5f13a55bded38ec49/Article.en.tex",
+          "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd"
+        }
+      ],
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "24,1610285–24,4444444%",
+          "en": "24.1610285–24.4444444%"
+        },
+        "summary": {
+          "ru": "Нижняя оценка для произвольных покрытий увеличена до 12246742128326513/50688000000000000; верхняя 11/45 не изменилась. Это улучшение по сравнению с заметкой 12 декабря и новая граница, отсутствующая в статье.",
+          "en": "The unrestricted lower bound rises to 12246742128326513/50688000000000000; the upper bound remains 11/45. This improves the December 12 note and is not in the published article."
+        },
+        "ref": 1
+      },
+      "note": {
+        "level": "result",
+        "ru": "Нижняя оценка для произвольных покрытий увеличена до 12246742128326513/50688000000000000; верхняя 11/45 не изменилась. Это улучшение по сравнению с заметкой 12 декабря и новая граница, отсутствующая в статье.",
+        "en": "The unrestricted lower bound rises to 12246742128326513/50688000000000000; the upper bound remains 11/45. This improves the December 12 note and is not in the published article.",
+        "ref": 1
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной усечённой квадратной решётке передатчик силы 3 даёт вершине на расстоянии d сигнал max(3−d,0). В каждой вершине сумма сигналов должна быть не меньше 3. Какова минимальная плотность передатчиков?",
+          "meaning": "Нижняя оценка для произвольных покрытий увеличена до 12246742128326513/50688000000000000; верхняя 11/45 не изменилась. Это улучшение по сравнению с заметкой 12 декабря и новая граница, отсутствующая в статье.",
+          "method": "Учитываются совместные физические требования к принимающим конфигурациям и 75 новых аксиальных и диагональных неравенств. Полная целочисленная проверка 613167 строк подтвердила новый минимум.",
+          "next": "Доказать совпадение неограниченных границ либо построить покрытие меньшей плотности; оптимум открыт."
+        },
+        "en": {
+          "question": "In the infinite truncated square tiling, a strength-three transmitter gives a vertex at distance d the signal max(3−d,0). Every vertex must receive total signal at least three. What is the minimum transmitter density?",
+          "meaning": "The unrestricted lower bound rises to 12246742128326513/50688000000000000; the upper bound remains 11/45. This improves the December 12 note and is not in the published article.",
+          "method": "Joint physical receiving constraints and 75 new axial and diagonal inequalities give the correction. An independent exact integer scan of all 613,167 rows confirms the new floor.",
+          "next": "Prove matching unrestricted bounds or construct a cover using fewer transmitters; the optimum is open."
+        },
+        "ref": 1,
+        "result_date": "2026-12-15"
+      },
+      "release_delta": {
+        "baseline_version": "3.0.1",
+        "baseline_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+        "baseline_ref": 2,
+        "result_ref": 1
+      }
     }
   ]
 }

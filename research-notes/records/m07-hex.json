@@ -320,6 +320,284 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/a2ad83d234f328880885bc190789633c2f255726/docs/identifying-codes/statements.json"
         }
       ]
+    },
+    {
+      "id": "m07-hex",
+      "date": "2026-12-12",
+      "state": "bounds",
+      "text": {
+        "en": {
+          "title": "Identifying codes on the hexagonal lattice",
+          "problem": "Mark vertices in the infinite hexagonal grid. Every vertex must have a nonempty, distinct set of marked vertices among itself and its neighbors. What is the minimum density, including aperiodic codes?",
+          "result": "The unrestricted interval remains 41.92261218172727–42.06349206349206%. For a particular class of extensions of the protected configuration bank, density at least 3493537111/8311818240 (42.0309613387%) is obtained. This is not a new unrestricted lower bound.",
+          "remaining": "Eliminate the remaining two deficit types in the protected class and extend joint accounting to arbitrary valid codes, or construct a sparser code.",
+          "verification": "Separate exact checkers for the restricted assertion passed; the unrestricted exact density is not established.",
+          "scope": "Graph-ball liminf, including nonperiodic codes."
+        },
+        "ru": {
+          "title": "Идентифицирующие коды на гексагональной решётке",
+          "problem": "На бесконечной гексагональной решётке отметим часть вершин. Для каждой вершины рассмотрим отмеченные вершины среди неё самой и ближайших соседей. Все такие наборы должны быть непустыми и попарно различными. Какова минимальная плотность отметок, включая непериодические коды?",
+          "result": "Общий интервал не изменился: 41,92261218172727–42,06349206349206%. Для специального класса расширений банка защищённых конфигураций доказана плотность не ниже 3493537111/8311818240 (42,0309613387%). Это не новая общая нижняя граница.",
+          "remaining": "Устранить два оставшихся типа дефицита в защищённом классе и распространить совместный учёт на произвольные допустимые коды, либо построить более разреженный код.",
+          "verification": "Отдельные точные проверяющие для ограниченного утверждения прошли; общей точной плотности не доказано.",
+          "scope": "Liminf по шарам графа, включая непериодические коды."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "1427623/3410330",
+          "53/126"
+        ],
+        "before": [
+          "1385170529343169/3304113120000000",
+          "53/126"
+        ],
+        "current": [
+          "1385170529343169/3304113120000000",
+          "53/126"
+        ]
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "41,92% – 42,06%",
+          "en": "41.92% – 42.06%"
+        },
+        "summary": {
+          "ru": "Общий интервал не изменился: 41,92261218172727–42,06349206349206%. Для специального класса расширений банка защищённых конфигураций доказана плотность не ниже 3493537111/8311818240 (42,0309613387%). Это не новая общая нижняя граница.",
+          "en": "The unrestricted interval remains 41.92261218172727–42.06349206349206%. For a particular class of extensions of the protected configuration bank, density at least 3493537111/8311818240 (42.0309613387%) is obtained. This is not a new unrestricted lower bound."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Отдельные точные проверяющие для ограниченного утверждения прошли; общей точной плотности не доказано.",
+          "en": "Separate exact checkers for the restricted assertion passed; the unrestricted exact density is not established."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Tsujimura obtained 1427623/3410330 as a lower bound; Salo and Törmä gave 53/126 as an upper bound. Our 29 November paper gave lower 41094989009/98155651209.",
+          "ru": "Tsujimura получил нижнюю границу 1427623/3410330, Salo и Törmä — верхнюю 53/126. В нашей статье от 29 ноября нижняя составляла 41094989009/98155651209."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Цудзимура — 11.11.2026 / Tsujimura — 11 Nov 2026",
+            "url": "https://doi.org/10.5281/zenodo.24136377"
+          },
+          {
+            "label": "Сало и Тёрмя (2024) / Salo–Törmä (2024)",
+            "url": "https://doi.org/10.3233/FI-242186"
+          },
+          {
+            "label": "Our published general bounds",
+            "url": "https://doi.org/10.5281/zenodo.24652309"
+          }
+        ],
+        "baseline": {
+          "en": "Tsujimura; Salo–Törmä",
+          "ru": "Tsujimura; Salo–Törmä"
+        }
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной гексагональной решётке отметим часть вершин. Для каждой вершины рассмотрим отмеченные вершины среди неё самой и ближайших соседей. Все такие наборы должны быть непустыми и попарно различными. Какова минимальная плотность отметок, включая непериодические коды?",
+          "meaning": "Общий интервал не изменился: 41,92261218172727–42,06349206349206%. Для специального класса расширений банка защищённых конфигураций доказана плотность не ниже 3493537111/8311818240 (42,0309613387%). Это не новая общая нижняя граница.",
+          "method": "",
+          "next": "Устранить два оставшихся типа дефицита в защищённом классе и распространить совместный учёт на произвольные допустимые коды, либо построить более разреженный код."
+        },
+        "en": {
+          "question": "Mark vertices in the infinite hexagonal grid. Every vertex must have a nonempty, distinct set of marked vertices among itself and its neighbors. What is the minimum density, including aperiodic codes?",
+          "meaning": "The unrestricted interval remains 41.92261218172727–42.06349206349206%. For a particular class of extensions of the protected configuration bank, density at least 3493537111/8311818240 (42.0309613387%) is obtained. This is not a new unrestricted lower bound.",
+          "method": "",
+          "next": "Eliminate the remaining two deficit types in the protected class and extend joint accounting to arbitrary valid codes, or construct a sparser code."
+        },
+        "ref": 0,
+        "result_date": "2026-12-12"
+      },
+      "note": {
+        "level": "proof",
+        "ru": "Общий интервал не изменился: 41,92261218172727–42,06349206349206%. Для специального класса расширений банка защищённых конфигураций доказана плотность не ниже 3493537111/8311818240 (42,0309613387%). Это не новая общая нижняя граница.",
+        "en": "The unrestricted interval remains 41.92261218172727–42.06349206349206%. For a particular class of extensions of the protected configuration bank, density at least 3493537111/8311818240 (42.0309613387%) is obtained. This is not a new unrestricted lower bound.",
+        "ref": 0
+      },
+      "proof_outline": {
+        "ru": [
+          "Учитывать совместно реальные строки ограничений и не расходовать один ресурс несколько раз.",
+          "В защищённом банке полностью компенсированы 67 из 69 типов; два типа сохраняют дефицит.",
+          "Из совместных ограничений получить усиленную нижнюю оценку в явно ограниченном классе расширений.",
+          "Для общего случая сохраняется опубликованный интервал; требуются дополнительные аргументы вне этого класса."
+        ],
+        "en": [
+          "Account jointly for actual constraint rows without spending any resource twice.",
+          "Within the protected bank, 67 of 69 types are fully compensated; two types retain a deficit.",
+          "Derive the stronger lower bound for the explicitly restricted extension class from the joint constraints.",
+          "For the general case retain the published interval; additional arguments outside the restricted class are needed."
+        ],
+        "ref": 0
+      },
+      "article": "identifying-codes",
+      "topic": "hexagonal-grid",
+      "revision": 2,
+      "visibility": "published",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized research note update, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "c443dbe41ae248e9d803b5896443ef6e00749c7c852cfb1066ef1e1d1664478d",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/f5accd07b46a267037cc14696ecb156710ff318f/research-notes/m07-hex/r2.md"
+        }
+      ]
+    },
+    {
+      "id": "m07-hex",
+      "date": "2026-12-15",
+      "state": "bounds",
+      "text": {
+        "en": {
+          "title": "Identifying codes on the hexagonal lattice",
+          "problem": "Mark vertices in the infinite hexagonal grid. Every vertex must have a nonempty, distinct set of marked vertices among itself and its neighbors. What is the minimum density, including aperiodic codes?",
+          "result": "The unrestricted interval remains 41.92261218172727–42.06349206349206%. For a particular class of extensions of the protected configuration bank, density at least 3493537111/8311818240 (42.0309613387%) is obtained. This is not a new unrestricted lower bound.",
+          "remaining": "Eliminate the remaining two deficit types in the protected class and extend joint accounting to arbitrary valid codes, or construct a sparser code.",
+          "verification": "Separate exact checkers for the restricted assertion passed; the unrestricted exact density is not established.",
+          "scope": "Graph-ball liminf, including nonperiodic codes."
+        },
+        "ru": {
+          "title": "Идентифицирующие коды на гексагональной решётке",
+          "problem": "На бесконечной гексагональной решётке отметим часть вершин. Для каждой вершины рассмотрим отмеченные вершины среди неё самой и ближайших соседей. Все такие наборы должны быть непустыми и попарно различными. Какова минимальная плотность отметок, включая непериодические коды?",
+          "result": "Общий интервал не изменился: 41,92261218172727–42,06349206349206%. Для специального класса расширений банка защищённых конфигураций доказана плотность не ниже 3493537111/8311818240 (42,0309613387%). Это не новая общая нижняя граница.",
+          "remaining": "Устранить два оставшихся типа дефицита в защищённом классе и распространить совместный учёт на произвольные допустимые коды, либо построить более разреженный код.",
+          "verification": "Отдельные точные проверяющие для ограниченного утверждения прошли; общей точной плотности не доказано.",
+          "scope": "Liminf по шарам графа, включая непериодические коды."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "1427623/3410330",
+          "53/126"
+        ],
+        "before": [
+          "1385170529343169/3304113120000000",
+          "53/126"
+        ],
+        "current": [
+          "1385170529343169/3304113120000000",
+          "53/126"
+        ]
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "41,92% – 42,06%",
+          "en": "41.92% – 42.06%"
+        },
+        "summary": {
+          "ru": "Общий интервал не изменился: 41,92261218172727–42,06349206349206%. Для специального класса расширений банка защищённых конфигураций доказана плотность не ниже 3493537111/8311818240 (42,0309613387%). Это не новая общая нижняя граница.",
+          "en": "The unrestricted interval remains 41.92261218172727–42.06349206349206%. For a particular class of extensions of the protected configuration bank, density at least 3493537111/8311818240 (42.0309613387%) is obtained. This is not a new unrestricted lower bound."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Отдельные точные проверяющие для ограниченного утверждения прошли; общей точной плотности не доказано.",
+          "en": "Separate exact checkers for the restricted assertion passed; the unrestricted exact density is not established."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Tsujimura obtained 1427623/3410330 as a lower bound; Salo and Törmä gave 53/126 as an upper bound. Our 29 November paper gave lower 41094989009/98155651209.",
+          "ru": "Tsujimura получил нижнюю границу 1427623/3410330, Salo и Törmä — верхнюю 53/126. В нашей статье от 29 ноября нижняя составляла 41094989009/98155651209."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Цудзимура — 11.11.2026 / Tsujimura — 11 Nov 2026",
+            "url": "https://doi.org/10.5281/zenodo.24136377"
+          },
+          {
+            "label": "Сало и Тёрмя (2024) / Salo–Törmä (2024)",
+            "url": "https://doi.org/10.3233/FI-242186"
+          },
+          {
+            "label": "Our published general bounds",
+            "url": "https://doi.org/10.5281/zenodo.24652309"
+          }
+        ],
+        "baseline": {
+          "en": "Tsujimura; Salo–Törmä",
+          "ru": "Tsujimura; Salo–Törmä"
+        }
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной гексагональной решётке отметим часть вершин. Для каждой вершины рассмотрим отмеченные вершины среди неё самой и ближайших соседей. Все такие наборы должны быть непустыми и попарно различными. Какова минимальная плотность отметок, включая непериодические коды?",
+          "meaning": "Общий интервал не изменился: 41,92261218172727–42,06349206349206%. Для специального класса расширений банка защищённых конфигураций доказана плотность не ниже 3493537111/8311818240 (42,0309613387%). Это не новая общая нижняя граница.",
+          "method": "",
+          "next": "Устранить два оставшихся типа дефицита в защищённом классе и распространить совместный учёт на произвольные допустимые коды, либо построить более разреженный код."
+        },
+        "en": {
+          "question": "Mark vertices in the infinite hexagonal grid. Every vertex must have a nonempty, distinct set of marked vertices among itself and its neighbors. What is the minimum density, including aperiodic codes?",
+          "meaning": "The unrestricted interval remains 41.92261218172727–42.06349206349206%. For a particular class of extensions of the protected configuration bank, density at least 3493537111/8311818240 (42.0309613387%) is obtained. This is not a new unrestricted lower bound.",
+          "method": "",
+          "next": "Eliminate the remaining two deficit types in the protected class and extend joint accounting to arbitrary valid codes, or construct a sparser code."
+        },
+        "ref": 0,
+        "result_date": "2026-12-12"
+      },
+      "note": {
+        "level": "proof",
+        "ru": "Общий интервал не изменился: 41,92261218172727–42,06349206349206%. Для специального класса расширений банка защищённых конфигураций доказана плотность не ниже 3493537111/8311818240 (42,0309613387%). Это не новая общая нижняя граница.",
+        "en": "The unrestricted interval remains 41.92261218172727–42.06349206349206%. For a particular class of extensions of the protected configuration bank, density at least 3493537111/8311818240 (42.0309613387%) is obtained. This is not a new unrestricted lower bound.",
+        "ref": 0
+      },
+      "proof_outline": {
+        "ru": [
+          "Учитывать совместно реальные строки ограничений и не расходовать один ресурс несколько раз.",
+          "В защищённом банке полностью компенсированы 67 из 69 типов; два типа сохраняют дефицит.",
+          "Из совместных ограничений получить усиленную нижнюю оценку в явно ограниченном классе расширений.",
+          "Для общего случая сохраняется опубликованный интервал; требуются дополнительные аргументы вне этого класса."
+        ],
+        "en": [
+          "Account jointly for actual constraint rows without spending any resource twice.",
+          "Within the protected bank, 67 of 69 types are fully compensated; two types retain a deficit.",
+          "Derive the stronger lower bound for the explicitly restricted extension class from the joint constraints.",
+          "For the general case retain the published interval; additional arguments outside the restricted class are needed."
+        ],
+        "ref": 0
+      },
+      "article": "identifying-codes",
+      "topic": "hexagonal-grid",
+      "revision": 3,
+      "visibility": "published",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized coordinated Notes reconciliation, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "c443dbe41ae248e9d803b5896443ef6e00749c7c852cfb1066ef1e1d1664478d",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/f5accd07b46a267037cc14696ecb156710ff318f/research-notes/m07-hex/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/identifying-codes-archimedean/blob/f3315daf7e599bd6a782be5d96826b4b70894039/README.md",
+          "sha256": "3f3613fe9153b9f5fcaf976445083ec209de635790a04c88615952e3780ebddd"
+        }
+      ],
+      "publication_result": {
+        "commit": "f3315daf7e599bd6a782be5d96826b4b70894039",
+        "version": "3.0.0",
+        "ref": 1
+      }
     }
   ]
 }

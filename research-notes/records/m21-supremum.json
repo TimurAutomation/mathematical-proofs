@@ -102,6 +102,111 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m21-supremum.md"
         }
       ]
+    },
+    {
+      "id": "m21-supremum",
+      "date": "2026-12-13",
+      "state": "research",
+      "text": {
+        "en": {
+          "title": "Maximum heft of residue-class partitions",
+          "problem": "Partition a finite integer interval into disjoint full residue classes with distinct moduli, each containing at least two integers. What is the supremum of the sum of reciprocal moduli over all such partitions and lengths? Is it attained on a finite interval?",
+          "result": "New author interval: 540809905214513/500000000000000 < Hsup ≤ 664307822716/614000000000. The gap is approximately 0.000314754255013. This concerns the supremum over all finite lengths, not merely the asymptotic quantity.",
+          "remaining": "Determine the exact value and whether it is attained on a finite interval; complete the comparison between the continuum estimate and all finite lengths.",
+          "verification": "Exact rational checks of the new construction passed; full independent scientific acceptance is not claimed.",
+          "scope": "Cmax and Hsup are different quantities."
+        },
+        "ru": {
+          "title": "Максимальный вес разбиений на классы остатков",
+          "problem": "Разобьём конечный отрезок целых чисел на непересекающиеся полные классы вычетов с различными модулями, каждый из которых содержит хотя бы два числа. Каков супремум суммы обратных модулей по всем таким разбиениям и всем длинам отрезка? Достигается ли он на конечном отрезке?",
+          "result": "Новый авторский интервал: 540809905214513/500000000000000 < Hsup ≤ 664307822716/614000000000. Разрыв составляет примерно 0,000314754255013. Это супремум по всем конечным длинам, а не только асимптотический предел.",
+          "remaining": "Найти точное значение и установить, достигается ли оно на конечном отрезке; необходимо завершить общий переход между непрерывной оценкой и всеми конечными длинами.",
+          "verification": "Точные рациональные проверки новой конструкции прошли; полная независимая научная приёмка не заявлена.",
+          "scope": "Cmax и Hsup — разные величины."
+        }
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "1,081619810 < Hsup ≤ 1,081934565",
+          "en": "1.081619810 < Hsup ≤ 1.081934565"
+        },
+        "summary": {
+          "ru": "Новый авторский интервал: 540809905214513/500000000000000 < Hsup ≤ 664307822716/614000000000. Разрыв составляет примерно 0,000314754255013. Это супремум по всем конечным длинам, а не только асимптотический предел.",
+          "en": "New author interval: 540809905214513/500000000000000 < Hsup ≤ 664307822716/614000000000. The gap is approximately 0.000314754255013. This concerns the supremum over all finite lengths, not merely the asymptotic quantity."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Точные рациональные проверки новой конструкции прошли; полная независимая научная приёмка не заявлена.",
+          "en": "Exact rational checks of the new construction passed; full independent scientific acceptance is not claimed."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "The exact supremum of heft belongs to the study of finite partitions into residue classes with distinct moduli. Here we develop universal upper bounds.",
+          "ru": "Вопрос о точном супремуме веса относится к исследованиям конечных разбиений на классы вычетов с различными модулями. Здесь развиваются общие верхние оценки."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Мейерсон, Пун и Симпсон (2009) / Myerson–Poon–Simpson (2009)",
+            "url": "https://doi.org/10.1016/j.disc.2009.02.002"
+          }
+        ]
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Разобьём конечный отрезок целых чисел на непересекающиеся полные классы вычетов с различными модулями, каждый из которых содержит хотя бы два числа. Каков супремум суммы обратных модулей по всем таким разбиениям и всем длинам отрезка? Достигается ли он на конечном отрезке?",
+          "meaning": "Новый авторский интервал: 540809905214513/500000000000000 < Hsup ≤ 664307822716/614000000000. Разрыв составляет примерно 0,000314754255013. Это супремум по всем конечным длинам, а не только асимптотический предел.",
+          "method": "",
+          "next": "Найти точное значение и установить, достигается ли оно на конечном отрезке; необходимо завершить общий переход между непрерывной оценкой и всеми конечными длинами."
+        },
+        "en": {
+          "question": "Partition a finite integer interval into disjoint full residue classes with distinct moduli, each containing at least two integers. What is the supremum of the sum of reciprocal moduli over all such partitions and lengths? Is it attained on a finite interval?",
+          "meaning": "New author interval: 540809905214513/500000000000000 < Hsup ≤ 664307822716/614000000000. The gap is approximately 0.000314754255013. This concerns the supremum over all finite lengths, not merely the asymptotic quantity.",
+          "method": "",
+          "next": "Determine the exact value and whether it is attained on a finite interval; complete the comparison between the continuum estimate and all finite lengths."
+        },
+        "ref": 0,
+        "result_date": "2026-12-13"
+      },
+      "note": {
+        "level": "proof",
+        "ru": "Новый авторский интервал: 540809905214513/500000000000000 < Hsup ≤ 664307822716/614000000000. Разрыв составляет примерно 0,000314754255013. Это супремум по всем конечным длинам, а не только асимптотический предел.",
+        "en": "New author interval: 540809905214513/500000000000000 < Hsup ≤ 664307822716/614000000000. The gap is approximately 0.000314754255013. This concerns the supremum over all finite lengths, not merely the asymptotic quantity.",
+        "ref": 0
+      },
+      "proof_outline": {
+        "ru": [
+          "Разрешить дополнительные области допустимых классов около границ рангов 7, 9 и 11.",
+          "Подобрать совместные веса классов, учитывая ёмкости точек и модулей.",
+          "Заменить численные веса рациональными и проверить все односторонние ограничения в точках разрыва. Проверено 14 310 условий без превышения ёмкости.",
+          "Применить ранее установленное неравенство для частичной упаковки со штрафом за непокрытие. Верхняя оценка для всех длин сохраняется; точный супремум открыт."
+        ],
+        "en": [
+          "Include additional feasible class regions near rank boundaries 7, 9 and 11.",
+          "Choose joint class weights subject to point and modulus capacities.",
+          "Replace numerical weights by rational masses and verify one-sided constraints at all breakpoints: 14,310 checks with no capacity excess.",
+          "Apply the retained penalized partial-packing inequality. The all-length upper bound remains valid in the author argument; the exact supremum is open."
+        ],
+        "ref": 0
+      },
+      "revision": 2,
+      "visibility": "published",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized research note update, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "de1aaaea0cb40e28268a9e78254d95fa0bfc8f77fa1a4bfb01002a6ea5f4d53b",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/94f55edf323ceca682d2f6f19eece35e8e116c0c/research-notes/m21-supremum/r2.md"
+        }
+      ]
     }
   ]
 }

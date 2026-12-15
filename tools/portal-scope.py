@@ -31,6 +31,24 @@ def delta(base,head):
     raw=git('diff','--name-status','--no-renames','-z',base,head).decode()
     parts=raw.split('\0');return [(parts[i],parts[i+1]) for i in range(0,len(parts)-1,2)]
 def check_paths(branch,changes,bootstrap=False):
+    # Owner-requested coordinated Notes closeout of 2026-12-15. Reuse the
+    # ordinary single-note scope checks independently for every affected ID.
+    # No release, catalogue, generated page, old source, or deletion is allowed.
+    if branch=='portal/notes-reconcile-20261215':
+        require(not bootstrap and bool(changes),'invalid coordinated closeout')
+        groups={}
+        for status,path in changes:
+            if path in {'tools/portal-scope.py','tools/portal-parallel-qa.py','tools/build-portal.py'}:
+                require(status=='M','invalid coordinated validation change')
+                continue
+            m=re.fullmatch(r'research-notes/(?:records/('+SLUG+r')\.json|('+SLUG+r')/r[1-9]\d*\.md)',path)
+            require(m is not None,'coordinated closeout out-of-scope '+path)
+            k=m[1] or m[2];groups.setdefault(k,[]).append((status,path))
+        require(bool(groups),'no coordinated note records')
+        for k,rows in groups.items():
+            require(any(path==f'research-notes/records/{k}.json' for _,path in rows),'missing scoped note record '+k)
+            check_paths(f'note/{k}/reconcile-20261215',rows)
+        return 'portal','notes-reconcile-20261215'
     kind,slug=ownership(branch)
     require(bool(changes),'empty change')
     for status,path in changes:
