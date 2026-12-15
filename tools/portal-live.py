@@ -390,7 +390,7 @@ def note_kind(e):
     if e.get('portfolio',{}).get('status')=='complete' and candidate(e):return 'candidate'
     return 'research'
 def note_kind_name(kind,lang):
-    return {'result':('Результаты к публикации','Results for publication'),'update':('Обновления к статьям','Article updates'),'candidate':('Авторские доказательства к проверке','Author proofs awaiting review'),'research':('Текущие исследования','Research in progress')}[kind][lang!='ru']
+    return {'result':('Теоремы и точные результаты','Theorems and exact results'),'update':('Обновления к статьям','Article updates'),'candidate':('Предлагаемые теоремы','Proposed theorems'),'research':('Текущие исследования','Research in progress')}[kind][lang!='ru']
 def preparation_label(e,lang):
     l='ru' if lang=='ru' else 'en'
     explicit=e.get('preparation')
@@ -434,13 +434,13 @@ def catalogue(histories,lang,cur,relative,date_display):
             e=r[-1]; h=headline_data(e); bl=lang if lang in e['text'] else 'en';t=e['text'][bl]; g=gap_info(e);p=e.get('portfolio',{})
             url=esc(relative(cur,route(lang,e['id'])))
             kicker=reader_status(e,l) if p else research_stage(e,l)
-            status=preparation_label(e,l)
+            status=''
             if kind=='update':
                 kicker=tr('Обновление · ','Update · ')+kicker
             brief=e.get('reader_brief',{});b=brief.get(l,{})
             date=brief.get('result_date',e['date'])
             date_label=research_date_label(brief,l)+date_display(date,l)
-            if p.get('children'):status+=' · '+tr('Новых результатов и формул: ','New results and formulas: ')+str(len(p['children']))
+            if p.get('children'):status=tr('Связанных результатов: ','Related results: ')+str(len(p['children']))
             keys=[e['id'],t['title'],t['problem'],h['summary'][l],visible_value(e,l),date,status,b.get('question',''),b.get('meaning',''),e.get('_article_title',{}).get(l,'')]
             ctx=e.get('editorial',{})
             if ctx:keys += [ctx['background'][l]]+[c['label'] for c in ctx['citations']]
@@ -448,7 +448,7 @@ def catalogue(histories,lang,cur,relative,date_display):
                 x=all_rows[c]; tt=x['text'].get(l,x['text']['en']);hh=headline_data(x)
                 keys.extend([c,tt['title'],hh['value'][l],hh['summary'][l]])
             attrs=' data-research-domain="'+domain(e)+'" data-research-status="'+kind+'" data-research-search="'+esc(' '.join(keys))+'"'
-            out+='<li class="research-note research-entry achievement-entry" id="research-'+esc(e['id'])+'"'+attrs+'><a class="research-row achievement-row" href="'+url+'"><span class="achievement-main" lang="'+l+'"><span class="achievement-kicker">'+esc(kicker)+'</span><span class="research-row-title" lang="'+bl+'">'+esc(t['title'])+'</span><span class="achievement-description">'+esc(b.get('meaning',h['summary'][l]))+'</span><span class="achievement-status">'+date_label+' · '+esc(status)+'</span></span><span class="achievement-metric" lang="'+l+'"><strong>'+esc(visible_value(e,l))+'</strong>'
+            out+='<li class="research-note research-entry achievement-entry" id="research-'+esc(e['id'])+'"'+attrs+'><a class="research-row achievement-row" href="'+url+'"><span class="achievement-main" lang="'+l+'"><span class="achievement-kicker">'+esc(kicker)+'</span><span class="research-row-title" lang="'+bl+'">'+esc(t['title'])+'</span><span class="achievement-description">'+esc(b.get('meaning',h['summary'][l]))+'</span><span class="achievement-status">'+date_label+(' · '+esc(status) if status else '')+'</span></span><span class="achievement-metric" lang="'+l+'"><strong>'+esc(visible_value(e,l))+'</strong>'
             if g:
                 base,now,closed=g
                 out+='<span class="achievement-gap">'+esc(compact_percent(closed,l))+' '+esc(tr('исходного разрыва закрыто','of original gap closed'))+'</span><span class="achievement-track" aria-hidden="true"><span style="width:'+str(float(closed))+'%"></span></span><small>'+esc(tr('Исходно: ','Initially: ')+compact_interval(base,e['bounds']['unit'],l))+'</small>'
@@ -469,7 +469,7 @@ def portfolio_subresults(e,lang,date_display):
     children=e.get('_portfolio_children',[])
     if not children:return ''
     l='ru' if lang=='ru' else 'en'
-    title='Доказанные подрезультаты, точные семейства и методы' if l=='ru' else 'Proved subresults, exact families and methods'
+    title='Связанные вопросы и результаты' if l=='ru' else 'Related questions and results'
     out='<section id="research-subresults"><h2>'+esc(title)+' ('+str(len(children))+')</h2>'
     def subgroup(rows):
         k=rows[-1]['id']
@@ -502,12 +502,10 @@ def scientific_metric(e,lang):
     l='ru' if lang=='ru' else 'en'
     tr=lambda a,b:a if l=='ru' else b
     g=gap_info(e);p=e.get('portfolio',{})
-    if g:
+    if g and g[2]>0:
         base,now,closed=g
-        txt=tr('исходного разрыва закрыто','of original gap closed')
+        txt=tr('разрыва между литературными границами закрыто','of the gap between literature bounds closed') if 'gap_baseline' in e else tr('разрыва между исходными границами закрыто','of the gap between initial bounds closed')
         return '<p class="research-gain"><strong>'+esc(compact_percent(closed,l))+'</strong> '+esc(txt)+'</p>'
-    if p.get('status')=='complete':
-        return '<p class="research-gain">'+esc(tr('Авторское решение представлено для указанной области','Author solution covers the stated domain') if candidate(e) else tr('Результат для всей указанной области','Result for the entire stated domain'))+'</p>'
     return ''
 
 def formal_short(e,lang):
@@ -655,9 +653,9 @@ def baseline_heading(e,lang):
     return esc(label)
 def reader_status(e,lang):
     l='ru' if lang=='ru' else 'en';tr=lambda a,b:a if l=='ru' else b
-    if candidate(e):return tr('Авторское доказательство · к проверке','Author proof · awaiting review')
+    if candidate(e):return tr('Предлагаемая теорема','Proposed theorem')
     if e.get('portfolio',{}).get('status')=='complete':return tr('Точное решение' if headline_data(e)['kind']=='exact' else 'Теорема','Exact solution' if headline_data(e)['kind']=='exact' else 'Theorem')
-    return tr('Частичный результат' if e.get('highlight',{}).get('kind')!='ongoing' else 'Исследовательская задача','Partial result' if e.get('highlight',{}).get('kind')!='ongoing' else 'Research question')
+    return tr('Научная заметка' if e.get('highlight',{}).get('kind')!='ongoing' else 'Исследовательская задача','Research note' if e.get('highlight',{}).get('kind')!='ongoing' else 'Research question')
 def article_intro(e,lang,date_display,related):
     l='ru' if lang=='ru' else 'en';tr=lambda a,b:a if l=='ru' else b
     b=e.get('reader_brief',{}).get(l,{})
@@ -741,7 +739,7 @@ def theorem_reader(rows,lang,date_display,related='',back='',siblings='',math_re
         materials=''.join('<p><a href="'+esc(s['url'])+'">'+esc(s['label'])+'</a></p>' for s in e['evidence'] if s['url'] not in used)
     out+=sec('materials',tr('Источники','Sources'),materials)
     out+='</div><aside class="paper-aside">'
-    if short:out+='<div class="aside-block"><h2>'+tr('Подготовка публикации','Publication preparation')+'</h2><p>'+esc(short)+'</p></div>'
+    if short and e.get('publication_result'):out+='<div class="aside-block"><h2>'+tr('Подготовка публикации','Publication preparation')+'</h2><p>'+esc(short)+'</p></div>'
 
     if siblings:out+='<div class="aside-block research-other"><h2>'+tr('Связанные исследования','Related research')+'</h2>'+siblings+'</div>'
     return research_nav(out+'</aside></div></article>',available)
@@ -750,6 +748,12 @@ def reader(rows,lang,date_display,related='',back='',siblings='',math_render=Non
     if 'pilot' in rows[-1]:
         return pilot_reader(rows,lang,date_display,related,back,siblings,math_render)
     if 'portfolio' in rows[-1]:return theorem_reader(rows,lang,date_display,related,back,siblings,math_render)
+    if rows[-1].get('portfolio_parent'):
+        import copy
+        e=copy.deepcopy(rows[-1])
+        exact=headline_data(e)['kind'] in ('exact','theorem') and ('bounds' not in e or interval(e['bounds']['current'])[0]==interval(e['bounds']['current'])[1])
+        e['portfolio']={'status':'complete' if exact else 'open','children':[],'formal_stage':'open','formal':{'ru':e['text']['ru']['verification'],'en':e['text']['en']['verification']}}
+        return theorem_reader([*rows[:-1],e],lang,date_display,related,back,siblings,math_render)
     e=rows[-1];u=labels(lang); v=READER[lang]; bl=lang if lang in e['text'] else 'en';t=e['text'][bl]
     def prose(item,key):
         l=lang if lang in item['text'] else 'en'
@@ -990,7 +994,7 @@ def pilot_reader(rows,lang,date_display,related='',back='',siblings='',math_rend
         materials+=''.join('<p>'+evidence_link(i)+'</p>' for i,s in enumerate(e['evidence']) if s['url'] not in used)
     out+=section('materials',tr('Источники','Sources'),materials)
     out+='</div><aside class="paper-aside">'
-    if short:out+='<div class="aside-block"><h2>'+tr('Подготовка публикации','Publication preparation')+'</h2><p>'+esc(short)+'</p></div>'
+    if short and e.get('publication_result'):out+='<div class="aside-block"><h2>'+tr('Подготовка публикации','Publication preparation')+'</h2><p>'+esc(short)+'</p></div>'
 
     if siblings:out+='<div class="aside-block research-other"><h2>'+tr('Связанные исследования','Related research')+'</h2>'+siblings+'</div>'
     return research_nav(out+'</aside></div></article>',available)

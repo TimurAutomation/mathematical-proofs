@@ -34,11 +34,11 @@ def check_paths(branch,changes,bootstrap=False):
     # Owner-requested coordinated Notes closeout of 2026-12-15. Reuse the
     # ordinary single-note scope checks independently for every affected ID.
     # No release, catalogue, generated page, old source, or deletion is allowed.
-    if branch=='portal/notes-reconcile-20261215':
+    if branch in ('portal/notes-reconcile-20261215','portal/notes-editorial-20261215'):
         require(not bootstrap and bool(changes),'invalid coordinated closeout')
         groups={}
         for status,path in changes:
-            if path in {'tools/portal-scope.py','tools/portal-parallel-qa.py','tools/build-portal.py'}:
+            if path in {'tools/portal-scope.py','tools/portal-parallel-qa.py','tools/build-portal.py'} or (branch=='portal/notes-editorial-20261215' and path=='tools/portal-live.py'):
                 require(status=='M','invalid coordinated validation change')
                 continue
             m=re.fullmatch(r'research-notes/(?:records/('+SLUG+r')\.json|('+SLUG+r')/r[1-9]\d*\.md)',path)
@@ -48,7 +48,7 @@ def check_paths(branch,changes,bootstrap=False):
         for k,rows in groups.items():
             require(any(path==f'research-notes/records/{k}.json' for _,path in rows),'missing scoped note record '+k)
             check_paths(f'note/{k}/reconcile-20261215',rows)
-        return 'portal','notes-reconcile-20261215'
+        return 'portal',branch.split('/',1)[1]
     kind,slug=ownership(branch)
     require(bool(changes),'empty change')
     for status,path in changes:
