@@ -161,6 +161,143 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m13-k5.md"
         }
       ]
+    },
+    {
+      "id": "m13-k5",
+      "date": "2026-12-13",
+      "state": "bounds",
+      "text": {
+        "en": {
+          "title": "Shell+self domination on the square grid: k=5",
+          "problem": "On the infinite square grid a selected point covers itself and points at exactly five Manhattan steps, not all closer points. What is the minimum density needed to cover every point?",
+          "result": "A stronger lower bound of 192/3455 is obtained for arbitrary square-grid covers by the distance-five shell plus the center. The known upper bound 4/69 is unchanged.",
+          "remaining": "Independently review the full new proof chain and determine the exact minimum. Optimality of the existing upper construction is not established.",
+          "verification": "The author proof uses exact finite enumeration with a separate checker for groups and an LRAT certificate for pairs. Full independent mathematical acceptance of the new lower bound remains pending.",
+          "scope": "Square-grid shell+self model."
+        },
+        "ru": {
+          "title": "Доминирование по оболочкам на квадратной решётке: k=5",
+          "problem": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно в пяти шагах по горизонтали и вертикали вместе. Более близкие точки автоматически не покрываются. Какова минимальная плотность выбора, при которой покрыты все точки?",
+          "result": "Усилена нижняя оценка для произвольных покрытий квадратной решётки точным расстоянием пять: 192/3455. Известная верхняя оценка 4/69 сохраняется.",
+          "remaining": "Независимо проверить полную цепочку нового доказательства и установить точный минимум. Прежняя верхняя конструкция не доказана оптимальной.",
+          "verification": "Авторское доказательство использует точный конечный перебор с независимым проверяющим для групп и LRAT-сертификат для пар. Полная независимая научная приёмка новой нижней оценки ещё не получена.",
+          "scope": "Модель shell+self на квадратной решётке."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "492/9019",
+          "4/69"
+        ],
+        "before": [
+          "11774647684800/211943658326399",
+          "4/69"
+        ],
+        "current": [
+          "192/3455",
+          "4/69"
+        ]
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "5,56% – 5,80%",
+          "en": "5.56% – 5.80%"
+        },
+        "summary": {
+          "ru": "Усилена нижняя оценка для произвольных покрытий квадратной решётки точным расстоянием пять: 192/3455. Известная верхняя оценка 4/69 сохраняется.",
+          "en": "A stronger lower bound of 192/3455 is obtained for arbitrary square-grid covers by the distance-five shell plus the center. The known upper bound 4/69 is unchanged."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Авторское доказательство использует точный конечный перебор с независимым проверяющим для групп и LRAT-сертификат для пар. Полная независимая научная приёмка новой нижней оценки ещё не получена.",
+          "en": "The author proof uses exact finite enumeration with a separate checker for groups and an LRAT certificate for pairs. Full independent mathematical acceptance of the new lower bound remains pending."
+        }
+      },
+      "editorial": {
+        "background": {
+          "ru": "Das, Das и Sadhukhan поставили задачу; Sniper предложил интервал [3/55,4/69]. Новая авторская оценка усиливает нижнюю границу; верхняя конструкция сохраняется.",
+          "en": "Das, Das and Sadhukhan posed the problem; Sniper proposed [3/55,4/69]. The new author estimate strengthens the lower bound while retaining the upper construction."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Das–Das–Sadhukhan",
+            "url": "https://arxiv.org/abs/2607.29648v2"
+          },
+          {
+            "label": "Sniper",
+            "url": "https://github.com/FlareZ123/sniper/blob/d588f5ae0b0c259c724c996a0280262d09459484/problems/exact-distance-grid-domination/im-results/delta5-component-donation-agent48.md"
+          }
+        ],
+        "baseline": {
+          "ru": "Предложенная оценка Sniper",
+          "en": "Sniper proposed bounds"
+        }
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно в пяти шагах по горизонтали и вертикали вместе. Более близкие точки автоматически не покрываются. Какова минимальная плотность выбора, при которой покрыты все точки?",
+          "meaning": "Усилена нижняя оценка для произвольных покрытий квадратной решётки точным расстоянием пять: 192/3455. Известная верхняя оценка 4/69 сохраняется.",
+          "method": "",
+          "next": "Независимо проверить полную цепочку нового доказательства и установить точный минимум. Прежняя верхняя конструкция не доказана оптимальной."
+        },
+        "en": {
+          "question": "On the infinite square grid a selected point covers itself and points at exactly five Manhattan steps, not all closer points. What is the minimum density needed to cover every point?",
+          "meaning": "A stronger lower bound of 192/3455 is obtained for arbitrary square-grid covers by the distance-five shell plus the center. The known upper bound 4/69 is unchanged.",
+          "method": "",
+          "next": "Independently review the full new proof chain and determine the exact minimum. Optimality of the existing upper construction is not established."
+        },
+        "ref": 0,
+        "result_date": "2026-12-13"
+      },
+      "note": {
+        "level": "proof",
+        "ru": "Усилена нижняя оценка для произвольных покрытий квадратной решётки точным расстоянием пять: 192/3455. Известная верхняя оценка 4/69 сохраняется.",
+        "en": "A stronger lower bound of 192/3455 is obtained for arbitrary square-grid covers by the distance-five shell plus the center. The known upper bound 4/69 is unchanged.",
+        "ref": 0
+      },
+      "proof_outline": {
+        "ru": [
+          "Разбить выбранные центры на непересекающиеся группы с сохранением общего избытка E=21D−A, где D — число центров, A — площадь.",
+          "Группы с большим избытком дают не менее 13/4 на центр; остальные являются одиночками или парами с избытком не менее 3.",
+          "Точными конечными аргументами показать, что каждую группу с малым избытком можно назначить центру большой группы на расстоянии не более 15 от каждого её элемента.",
+          "В шаре радиуса 20 имеется 841 вершина. Сохранение покрытия ограничивает число назначенных центров числом 47 на один центр большой группы. Поэтому доля центров больших групп не меньше 1/48.",
+          "Получаем E≥(3+1/192)D и A≤(18−1/192)D, откуда плотность не меньше 192/3455. Граничный воротник переносит неравенство на произвольные бесконечные покрытия."
+        ],
+        "en": [
+          "Partition the selected centers into disjoint groups, preserving total excess E=21D−A, where D is the number of centers and A is the area.",
+          "High-excess groups contribute at least 13/4 per center; the remaining groups are singletons or pairs with excess at least 3.",
+          "Exact finite arguments assign every low-excess group to a high-group center within distance 15 of every member of that low group.",
+          "A radius-20 ball has 841 vertices. Conserved coverage bounds the number of assigned low centers by 47 per high-group center, so at least 1/48 of all centers are in high groups.",
+          "Thus E≥(3+1/192)D and A≤(18−1/192)D, giving density at least 192/3455. A boundary collar transfers the estimate to arbitrary infinite covers."
+        ],
+        "ref": 0
+      },
+      "gap_baseline": {
+        "value": [
+          "3/55",
+          "4/69"
+        ],
+        "ref": 0
+      },
+      "revision": 2,
+      "visibility": "published",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized research note update, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "1622b9854a670b1f71a780fbe6b88fd94956093cccfeba48802d98c7a8c1f32a",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/4f49dfc8d22214fe6782c724dd24e04368bbde24/research-notes/m13-k5/r2.md"
+        }
+      ]
     }
   ]
 }

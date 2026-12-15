@@ -106,6 +106,115 @@
           "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m13-k4plus.md"
         }
       ]
+    },
+    {
+      "id": "m13-k4plus",
+      "date": "2026-12-10",
+      "state": "research",
+      "text": {
+        "en": {
+          "title": "Shell+self domination on the square grid: k≥7",
+          "problem": "On the infinite square grid a selected point covers itself and points at exactly Manhattan distance k. How does the minimum density of a complete cover depend on integers k≥7?",
+          "result": "For arbitrary covers the author obtains δₖ≥20000/(65567k+40000) for every integer k≥10, and δ₈≥25/708, δ₉≥25/788. The upper bound (k−1)/(3k²−k−1) remains unchanged; stronger earlier special-case bounds are retained.",
+          "remaining": "Determine an exact general formula for every k≥7. The estimate does not establish optimality of the upper construction.",
+          "verification": "Author analytic proof with exact checks of polynomial and finite conditions; full independent acceptance is not claimed.",
+          "scope": "Parametric problem; no scalar completion percentage."
+        },
+        "ru": {
+          "title": "Доминирование по оболочкам на квадратной решётке: k≥7",
+          "problem": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно на манхэттенском расстоянии k. Как зависит минимальная плотность полного покрытия от целого k≥7?",
+          "result": "Для произвольных покрытий получена нижняя оценка δₖ≥20000/(65567k+40000) при каждом целом k≥10, а также δ₈≥25/708 и δ₉≥25/788. Верхняя оценка (k−1)/(3k²−k−1) сохраняется; более сильные ранее установленные частные оценки не заменяются.",
+          "remaining": "Получить точную общую формулу для каждого k≥7. Доказанная оценка не утверждает оптимальность верхней конструкции.",
+          "verification": "Авторское аналитическое доказательство с точной проверкой полиномиальных и конечных условий; независимая полная приёмка не заявлена.",
+          "scope": "Параметрическая задача, без единого процента завершения."
+        }
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "k≥10: δₖ ≥ 20000/(65567k+40000)",
+          "en": "k≥10: δₖ ≥ 20000/(65567k+40000)"
+        },
+        "summary": {
+          "ru": "Для произвольных покрытий получена нижняя оценка δₖ≥20000/(65567k+40000) при каждом целом k≥10, а также δ₈≥25/708 и δ₉≥25/788. Верхняя оценка (k−1)/(3k²−k−1) сохраняется; более сильные ранее установленные частные оценки не заменяются.",
+          "en": "For arbitrary covers the author obtains δₖ≥20000/(65567k+40000) for every integer k≥10, and δ₈≥25/708, δ₉≥25/788. The upper bound (k−1)/(3k²−k−1) remains unchanged; stronger earlier special-case bounds are retained."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Авторское аналитическое доказательство с точной проверкой полиномиальных и конечных условий; независимая полная приёмка не заявлена.",
+          "en": "Author analytic proof with exact checks of polynomial and finite conditions; full independent acceptance is not claimed."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Das, Das and Sadhukhan posed the exact-distance domination problem. Earlier work supplies partial bounds; our work develops the original infinite-grid problem.",
+          "ru": "Исходная задача о доминировании на точном расстоянии сформулирована в работе Das, Das и Sadhukhan. Внешние исследования дают частичные оценки; наша работа развивает их для исходной бесконечной решётки."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Das–Das–Sadhukhan",
+            "url": "https://arxiv.org/abs/2607.29648v2"
+          }
+        ],
+        "baseline": {
+          "en": "Starting research interval",
+          "ru": "Исходный интервал исследования"
+        }
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "На бесконечной квадратной решётке выбранная точка покрывает себя и точки ровно на манхэттенском расстоянии k. Как зависит минимальная плотность полного покрытия от целого k≥7?",
+          "meaning": "Для произвольных покрытий получена нижняя оценка δₖ≥20000/(65567k+40000) при каждом целом k≥10, а также δ₈≥25/708 и δ₉≥25/788. Верхняя оценка (k−1)/(3k²−k−1) сохраняется; более сильные ранее установленные частные оценки не заменяются.",
+          "method": "",
+          "next": "Получить точную общую формулу для каждого k≥7. Доказанная оценка не утверждает оптимальность верхней конструкции."
+        },
+        "en": {
+          "question": "On the infinite square grid a selected point covers itself and points at exactly Manhattan distance k. How does the minimum density of a complete cover depend on integers k≥7?",
+          "meaning": "For arbitrary covers the author obtains δₖ≥20000/(65567k+40000) for every integer k≥10, and δ₈≥25/708, δ₉≥25/788. The upper bound (k−1)/(3k²−k−1) remains unchanged; stronger earlier special-case bounds are retained.",
+          "method": "",
+          "next": "Determine an exact general formula for every k≥7. The estimate does not establish optimality of the upper construction."
+        },
+        "ref": 0,
+        "result_date": "2026-12-10"
+      },
+      "note": {
+        "level": "proof",
+        "ru": "Для произвольных покрытий получена нижняя оценка δₖ≥20000/(65567k+40000) при каждом целом k≥10, а также δ₈≥25/708 и δ₉≥25/788. Верхняя оценка (k−1)/(3k²−k−1) сохраняется; более сильные ранее установленные частные оценки не заменяются.",
+        "en": "For arbitrary covers the author obtains δₖ≥20000/(65567k+40000) for every integer k≥10, and δ₈≥25/708, δ₉≥25/788. The upper bound (k−1)/(3k²−k−1) remains unchanged; stronger earlier special-case bounds are retained.",
+        "ref": 0
+      },
+      "proof_outline": {
+        "ru": [
+          "Учитывать совместно число длинных линий T и их внутренние точки I, сохраняя необходимое T≤I.",
+          "Использовать касательную нижнюю оценку квадратичного члена, не минимизируя по геометрически невозможным комбинациям.",
+          "Проверить всю область допустимых дефицитов и распределение вкладов между получателями.",
+          "Суммировать сохранённый ресурс и перенести оценку на произвольную бесконечную решётку с помощью граничного воротника."
+        ],
+        "en": [
+          "Account jointly for the number T of long lines and their internal points I, retaining T≤I.",
+          "Use a tangent lower bound for the quadratic term instead of minimizing over geometrically impossible combinations.",
+          "Check the entire admissible deficit range and the allocation of contributions among recipients.",
+          "Sum the conserved resource and transfer the bound to arbitrary infinite grids with a boundary collar."
+        ],
+        "ref": 0
+      },
+      "revision": 2,
+      "visibility": "published",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized research note update, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "2a9d0bead7df34a1b78069e959e96c0ff0f605a15f3b17008e308c0f272b6302",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6b1dcd6ad807d491df33eec34bc263ba14bb0094/research-notes/m13-k4plus/r2.md"
+        }
+      ]
     }
   ]
 }

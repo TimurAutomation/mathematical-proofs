@@ -1,0 +1,116 @@
+{
+  "schema": "portal-research/v1",
+  "id": "logit-equilibria-3x3",
+  "seed_order": null,
+  "revisions": [
+    {
+      "id": "logit-equilibria-3x3",
+      "date": "2026-12-15",
+      "state": "bounds",
+      "text": {
+        "ru": {
+          "title": "Максимальное число логит-равновесий игры 3×3",
+          "problem": "Каково максимальное число различных логит-равновесий двух игроков с тремя действиями у каждого при фиксированных конечных параметрах чувствительности?",
+          "result": "Внешние результаты дают нижнюю оценку 13 и верхнюю 1 368 408 064. Проверяем, верно ли, что 13 — глобальный максимум, или существует игра с большим числом равновесий. Наши симметричные и локальные исследования пока не дают новой глобальной границы.",
+          "remaining": "Доказать глобальную верхнюю оценку 13 либо предъявить проверенную игру с более чем 13 равновесиями при одной фиксированной чувствительности.",
+          "verification": "Проверены первоисточники и совпадения с более ранними результатами. Новое глобальное доказательство отсутствует; приоритет симметричных расширений не установлен.",
+          "scope": "Произвольные вещественные матрицы выигрышей 3×3; одна фиксированная конечная чувствительность каждого игрока."
+        },
+        "en": {
+          "title": "Maximum number of logit equilibria in 3×3 games",
+          "problem": "What is the maximum number of distinct logit equilibria in a two-player game with three actions per player at fixed finite precision?",
+          "result": "External results give lower bound 13 and upper bound 1,368,408,064. We investigate whether 13 is the global maximum or a game with more equilibria exists. Our symmetric and local investigations have not yet produced a new global bound.",
+          "remaining": "Prove the global upper bound 13 or give a certified game with more than 13 equilibria at a single fixed precision.",
+          "verification": "Primary sources and overlap with earlier work were reviewed. No new global proof is available; priority of symmetric extensions is not established.",
+          "scope": "Arbitrary real 3×3 payoff matrices; one fixed finite precision for each player."
+        }
+      },
+      "bounds": {
+        "unit": "number",
+        "original": [
+          "13",
+          "1368408064"
+        ],
+        "current": [
+          "13",
+          "1368408064"
+        ]
+      },
+      "highlight": {
+        "kind": "ongoing",
+        "value": {
+          "ru": "13 – 1368408064",
+          "en": "13 – 1368408064"
+        },
+        "summary": {
+          "ru": "Внешние результаты дают нижнюю оценку 13 и верхнюю 1 368 408 064. Проверяем, верно ли, что 13 — глобальный максимум, или существует игра с большим числом равновесий. Наши симметричные и локальные исследования пока не дают новой глобальной границы.",
+          "en": "External results give lower bound 13 and upper bound 1,368,408,064. We investigate whether 13 is the global maximum or a game with more equilibria exists. Our symmetric and local investigations have not yet produced a new global bound."
+        },
+        "ref": 0
+      },
+      "portfolio": {
+        "status": "open",
+        "children": [],
+        "formal": {
+          "ru": "Проверены первоисточники и совпадения с более ранними результатами. Новое глобальное доказательство отсутствует; приоритет симметричных расширений не установлен.",
+          "en": "Primary sources and overlap with earlier work were reviewed. No new global proof is available; priority of symmetric extensions is not established."
+        },
+        "formal_stage": "open"
+      },
+      "editorial": {
+        "background": {
+          "ru": "Бешевич построил пример с 13 равновесиями. Zixuan He 10 декабря доказал конечность, точную оценку 2m−1 для игр 2×m и общую верхнюю оценку; эти результаты предшествуют нашей работе и не заявляются как наши открытия.",
+          "en": "Besevic constructed an example with 13 equilibria. On December 10, Zixuan He established finiteness, the exact 2m−1 bound for 2×m games, and a general upper bound; these results precede our work and are not claimed as our discoveries."
+        },
+        "citations": [
+          {
+            "label": "Ivan Besevic",
+            "url": "https://hexagonmath.org/pdf/2612.00565v1"
+          },
+          {
+            "label": "Zixuan He",
+            "url": "https://doi.org/10.5281/zenodo.25067807"
+          },
+          {
+            "label": "M. Itakura (1996)",
+            "url": "https://doi.org/10.1103/PhysRevB.55.48"
+          }
+        ],
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Каково максимальное число различных логит-равновесий двух игроков с тремя действиями у каждого при фиксированных конечных параметрах чувствительности?",
+          "meaning": "Внешние результаты дают нижнюю оценку 13 и верхнюю 1 368 408 064. Проверяем, верно ли, что 13 — глобальный максимум, или существует игра с большим числом равновесий. Наши симметричные и локальные исследования пока не дают новой глобальной границы.",
+          "method": "",
+          "next": "Доказать глобальную верхнюю оценку 13 либо предъявить проверенную игру с более чем 13 равновесиями при одной фиксированной чувствительности."
+        },
+        "en": {
+          "question": "What is the maximum number of distinct logit equilibria in a two-player game with three actions per player at fixed finite precision?",
+          "meaning": "External results give lower bound 13 and upper bound 1,368,408,064. We investigate whether 13 is the global maximum or a game with more equilibria exists. Our symmetric and local investigations have not yet produced a new global bound.",
+          "method": "",
+          "next": "Prove the global upper bound 13 or give a certified game with more than 13 equilibria at a single fixed precision."
+        },
+        "ref": 0,
+        "result_date": "2026-12-15"
+      },
+      "note": {
+        "level": "result",
+        "ru": "Внешние результаты дают нижнюю оценку 13 и верхнюю 1 368 408 064. Проверяем, верно ли, что 13 — глобальный максимум, или существует игра с большим числом равновесий. Наши симметричные и локальные исследования пока не дают новой глобальной границы.",
+        "en": "External results give lower bound 13 and upper bound 1,368,408,064. We investigate whether 13 is the global maximum or a game with more equilibria exists. Our symmetric and local investigations have not yet produced a new global bound.",
+        "ref": 0
+      },
+      "revision": 1,
+      "visibility": "published",
+      "publication_date": "2026-12-15",
+      "owner_approval": "Owner-authorized research note update, 2026-12-15",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "ec09293fc0d2e08564839632e6f649eb212d90b2c7b8042f252335fac43e9d96",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/63a122a8b678c92ee7a895036cfa933af8604159/research-notes/logit-equilibria-3x3/r1.md"
+        }
+      ]
+    }
+  ]
+}
