@@ -1,0 +1,96 @@
+{
+  "schema": "portal-research/v1",
+  "id": "m16-ordinary-dominator",
+  "seed_order": null,
+  "revisions": [
+    {
+      "id": "m16-ordinary-dominator",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "ru": {
+          "title": "Обычная игра доминирования на графах Серпинского: первым ходит Доминатор",
+          "problem": "Сколько ходов при оптимальной игре требуется на Sₚⁿ, если Доминатор ходит первым и минимизирует длину партии, а Сталлер максимизирует её? В обычной игре ход покрывает выбранную вершину и её соседей.",
+          "result": "На контрольном S₃⁴ исходный интервал [27,36] ранее сузился до [33,34] и в новом проходе не изменился. Для каждого p≥3 доказано, что блок Sₚ² с любым набором внешних одиночных ходов на собственных диагоналях сохраняет контекстное значение (2p−2)T.",
+          "remaining": "Оценить совместный эффект соединений между блоками без разрезания графа и выбрать точное значение между 33 и 34 на контрольном примере.",
+          "verification": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "scope": "Сколько ходов при оптимальной игре требуется на Sₚⁿ, если Доминатор ходит первым и минимизирует длину партии, а Сталлер максимизирует её? В обычной игре ход покрывает выбранную вершину и её соседей."
+        },
+        "en": {
+          "title": "Ordinary domination games on Sierpiński graphs: Dominator starts",
+          "problem": "How many moves are needed in optimal play on Sₚⁿ when Dominator starts and minimises the game length, while Staller maximises it? In the ordinary game a move covers the chosen vertex and its neighbours.",
+          "result": "On the benchmark S₃⁴ the original interval [27,36] had narrowed to [33,34] and is unchanged. For every p≥3, a block Sₚ² with any set of external singleton moves at its private diagonals retains contextual value (2p−2)T.",
+          "remaining": "Bound the joint effect of inter-block edges without splitting the graph and decide between 33 and 34 on the benchmark.",
+          "verification": "The mathematical argument states the assumptions, established result, and scope of computation.",
+          "scope": "How many moves are needed in optimal play on Sₚⁿ when Dominator starts and minimises the game length, while Staller maximises it? In the ordinary game a move covers the chosen vertex and its neighbours."
+        }
+      },
+      "evidence": [
+        {
+          "label": "Полный текст заметки / Full note text",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6822b62a35f6b43565cc0140ed4a7f781646f69a/research-notes/m16-ordinary-dominator/r1.md",
+          "sha256": "a1fb3c1a08fe739669b0ccfde32d1175e1b94e495f5c33814440a8a299a4e953"
+        }
+      ],
+      "article": "sierpinski-domination-games",
+      "portfolio": {
+        "status": "open",
+        "children": [],
+        "formal_stage": "open",
+        "formal": {
+          "ru": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "en": "The mathematical argument states the assumptions, established result, and scope of computation."
+        }
+      },
+      "revision": 1,
+      "date": "2026-12-16",
+      "publication_date": "2026-12-16",
+      "owner_approval": "Owner instructed replacement with separate research notes, 2026-12-16",
+      "note": {
+        "level": "result",
+        "ref": 0,
+        "ru": "На контрольном S₃⁴ исходный интервал [27,36] ранее сузился до [33,34] и в новом проходе не изменился. Для каждого p≥3 доказано, что блок Sₚ² с любым набором внешних одиночных ходов на собственных диагоналях сохраняет контекстное значение (2p−2)T.",
+        "en": "On the benchmark S₃⁴ the original interval [27,36] had narrowed to [33,34] and is unchanged. For every p≥3, a block Sₚ² with any set of external singleton moves at its private diagonals retains contextual value (2p−2)T."
+      },
+      "proof_outline": {
+        "ref": 0,
+        "ru": [
+          "При проекции на полный блок второго уровня физические внешние рёбра порождают именно такие одиночные ходы. Каждый новый ход покрывает подмножество того, что покрывается одним старым ходом; это даёт нужную сторону сравнения.",
+          "Для обратной оценки Доминатор выбирает опорный ряд и запланированные ходы в остальных рядах. Они одновременно покрывают соответствующие позиции опорного ряда. После их выполнения остаётся не более одной диагональной вершины."
+        ],
+        "en": [
+          "Projection onto a full level-two block turns its physical exterior edges into precisely these singleton moves. Each added move covers a subset of a previous move, giving one direction of comparison.",
+          "For the reverse bound, Dominator fixes a sink row and plans moves in the other rows. Those moves also cover the corresponding positions of the sink row, leaving at most one diagonal vertex."
+        ]
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "Контрольный интервал [33,34]",
+          "en": "Benchmark interval [33,34]"
+        },
+        "summary": {
+          "ru": "На контрольном S₃⁴ исходный интервал [27,36] ранее сузился до [33,34] и в новом проходе не изменился. Для каждого p≥3 доказано, что блок Sₚ² с любым набором внешних одиночных ходов на собственных диагоналях сохраняет контекстное значение (2p−2)T.",
+          "en": "On the benchmark S₃⁴ the original interval [27,36] had narrowed to [33,34] and is unchanged. For every p≥3, a block Sₚ² with any set of external singleton moves at its private diagonals retains contextual value (2p−2)T."
+        },
+        "ref": 0
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Сколько ходов при оптимальной игре требуется на Sₚⁿ, если Доминатор ходит первым и минимизирует длину партии, а Сталлер максимизирует её? В обычной игре ход покрывает выбранную вершину и её соседей.",
+          "meaning": "На контрольном S₃⁴ исходный интервал [27,36] ранее сузился до [33,34] и в новом проходе не изменился. Для каждого p≥3 доказано, что блок Sₚ² с любым набором внешних одиночных ходов на собственных диагоналях сохраняет контекстное значение (2p−2)T.",
+          "method": "",
+          "next": "Оценить совместный эффект соединений между блоками без разрезания графа и выбрать точное значение между 33 и 34 на контрольном примере."
+        },
+        "en": {
+          "question": "How many moves are needed in optimal play on Sₚⁿ when Dominator starts and minimises the game length, while Staller maximises it? In the ordinary game a move covers the chosen vertex and its neighbours.",
+          "meaning": "On the benchmark S₃⁴ the original interval [27,36] had narrowed to [33,34] and is unchanged. For every p≥3, a block Sₚ² with any set of external singleton moves at its private diagonals retains contextual value (2p−2)T.",
+          "method": "",
+          "next": "Bound the joint effect of inter-block edges without splitting the graph and decide between 33 and 34 on the benchmark."
+        },
+        "ref": 0,
+        "result_date": "2026-12-16"
+      }
+    }
+  ]
+}

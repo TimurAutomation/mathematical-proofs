@@ -402,6 +402,161 @@
         "baseline_ref": 2,
         "result_ref": 3
       }
+    },
+    {
+      "id": "m12-q633",
+      "revision": 4,
+      "date": "2026-12-16",
+      "state": "bounds",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Broadcast domination with parameters (3,3)",
+          "problem": "What is the minimum density of a (3,3) broadcast on the infinite square grid? A transmitter at Manhattan distance d contributes max(0,3−d), and every vertex must receive at least three.",
+          "result": "The starting interval [47/200,1/4] narrowed to [204114623674553/844800000000000,11/45]. On 15 December, the previous lower endpoint 12246742128326513/50688000000000000 rose to the current one. The subsequent structural result leaves that density unchanged: in a genuine cover, a fraction of at least 1/81 lies outside a specified family of states.",
+          "remaining": "Prove that mandatory deviations improve the full lower bound, or construct a cover using fewer transmitters than the reference pattern.",
+          "verification": "The mathematical argument states the assumptions, established result, and scope of computation.",
+          "scope": "Infinite truncated square lattice; unrestricted bounds and a conditional phase-rigidity theorem."
+        },
+        "ru": {
+          "title": "Широковещательное доминирование с параметрами (3,3)",
+          "problem": "Какова минимальная плотность (3,3)-покрытия бесконечной квадратной решётки? Каждый передатчик на манхэттенском расстоянии d даёт max(0,3−d); суммарный сигнал в каждой вершине должен быть не меньше трёх.",
+          "result": "Исходный интервал [47/200,1/4] сузился до [204114623674553/844800000000000,11/45]. 15 декабря предыдущая нижняя оценка 12246742128326513/50688000000000000 выросла до текущей. Последующее структурное ограничение эту плотность не меняет: в настоящем покрытии вне выделенного семейства состояний обязана лежать доля не меньше 1/81.",
+          "remaining": "Доказать, что стоимость обязательных отклонений повышает общую нижнюю границу, либо найти покрытие плотнее эталона в смысле меньшего числа передатчиков.",
+          "verification": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "scope": "Бесконечная усечённая квадратная решётка; границы произвольных покрытий и условная теорема о фазах."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "47/200",
+          "1/4"
+        ],
+        "before": [
+          "204114623674553/844800000000000",
+          "11/45"
+        ],
+        "current": [
+          "204114623674553/844800000000000",
+          "11/45"
+        ]
+      },
+      "article": "grid-domination-parameters",
+      "topic": "broadcast-densities",
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "en": "The mathematical argument states the assumptions, established result, and scope of computation."
+        }
+      },
+      "gap_baseline": {
+        "value": [
+          "3/14",
+          "1/4"
+        ],
+        "ref": 0
+      },
+      "editorial": {
+        "background": {
+          "en": "Cervantes and Harris posed broadcast-domination questions on the truncated square tiling. Our work establishes exact densities and general bounds.",
+          "ru": "В работе Cervantes и Harris поставлены задачи о вещательном доминировании на усечённой квадратной решётке. Наше исследование даёт точные плотности и общие оценки."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Cervantes–Harris",
+            "url": "https://doi.org/10.1007/s40687-026-00623-0"
+          }
+        ],
+        "baseline": {
+          "en": "Cervantes and Harris",
+          "ru": "Cervantes и Harris"
+        }
+      },
+      "publication_date": "2026-12-16",
+      "owner_approval": "Owner instructed replacement with separate research notes, 2026-12-16",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "305ce12ad81f16d8de102e156ceabb6ab4e8873671aadc5d984106c5f19f4d79",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m12-q633.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "5a2afa1fa008f3753ca271f1d1509df04ecec4d35abb7275572e0ba44b8b4ad6",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m12-q633/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/blob/c1385f4cd7dae74b20d9c5e5f13a55bded38ec49/Article.en.tex",
+          "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m12-q633/r3.md",
+          "sha256": "314b1046347c25018e109ee5301f34f77f003fcf4ba5100d0193cca53678a061",
+          "label": "Research note / Научная заметка"
+        },
+        {
+          "label": "Полный текст заметки / Full note text",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6822b62a35f6b43565cc0140ed4a7f781646f69a/research-notes/m12-q633/r4.md",
+          "sha256": "7a5711b8fb37c181df0314ad6ce4e67397fc48a787363676553826512495111e"
+        }
+      ],
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "24,16% – 24,44%",
+          "en": "24.16% – 24.44%"
+        },
+        "summary": {
+          "ru": "Исходный интервал [47/200,1/4] сузился до [204114623674553/844800000000000,11/45]. 15 декабря предыдущая нижняя оценка 12246742128326513/50688000000000000 выросла до текущей. Последующее структурное ограничение эту плотность не меняет: в настоящем покрытии вне выделенного семейства состояний обязана лежать доля не меньше 1/81.",
+          "en": "The starting interval [47/200,1/4] narrowed to [204114623674553/844800000000000,11/45]. On 15 December, the previous lower endpoint 12246742128326513/50688000000000000 rose to the current one. The subsequent structural result leaves that density unchanged: in a genuine cover, a fraction of at least 1/81 lies outside a specified family of states."
+        },
+        "ref": 4
+      },
+      "note": {
+        "level": "result",
+        "ref": 4,
+        "ru": "Исходный интервал [47/200,1/4] сузился до [204114623674553/844800000000000,11/45]. 15 декабря предыдущая нижняя оценка 12246742128326513/50688000000000000 выросла до текущей. Последующее структурное ограничение эту плотность не меняет: в настоящем покрытии вне выделенного семейства состояний обязана лежать доля не меньше 1/81.",
+        "en": "The starting interval [47/200,1/4] narrowed to [204114623674553/844800000000000,11/45]. On 15 December, the previous lower endpoint 12246742128326513/50688000000000000 rose to the current one. The subsequent structural result leaves that density unchanged: in a genuine cover, a fraction of at least 1/81 lies outside a specified family of states."
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Какова минимальная плотность (3,3)-покрытия бесконечной квадратной решётки? Каждый передатчик на манхэттенском расстоянии d даёт max(0,3−d); суммарный сигнал в каждой вершине должен быть не меньше трёх.",
+          "meaning": "Исходный интервал [47/200,1/4] сузился до [204114623674553/844800000000000,11/45]. 15 декабря предыдущая нижняя оценка 12246742128326513/50688000000000000 выросла до текущей. Последующее структурное ограничение эту плотность не меняет: в настоящем покрытии вне выделенного семейства состояний обязана лежать доля не меньше 1/81.",
+          "method": "",
+          "next": "Доказать, что стоимость обязательных отклонений повышает общую нижнюю границу, либо найти покрытие плотнее эталона в смысле меньшего числа передатчиков."
+        },
+        "en": {
+          "question": "What is the minimum density of a (3,3) broadcast on the infinite square grid? A transmitter at Manhattan distance d contributes max(0,3−d), and every vertex must receive at least three.",
+          "meaning": "The starting interval [47/200,1/4] narrowed to [204114623674553/844800000000000,11/45]. On 15 December, the previous lower endpoint 12246742128326513/50688000000000000 rose to the current one. The subsequent structural result leaves that density unchanged: in a genuine cover, a fraction of at least 1/81 lies outside a specified family of states.",
+          "method": "",
+          "next": "Prove that mandatory deviations improve the full lower bound, or construct a cover using fewer transmitters than the reference pattern."
+        },
+        "ref": 4,
+        "result_date": "2026-12-16"
+      },
+      "release_delta": {
+        "baseline_version": "3.0.1",
+        "baseline_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+        "baseline_ref": 2,
+        "result_ref": 3
+      },
+      "proof_outline": {
+        "ref": 4,
+        "ru": [
+          "Если каждое окно 3×3 относится к одному из 82 эталонных узоров, склейка вынуждает одну из 90 глобальных эталонных фаз.",
+          "Новый аргумент исходит из более широкой модели: 831 состояние проходит начальную проверку, после склейки на стороне 9 остаётся 190 вариантов, на стороне 10 — ни одного. Повторяющийся обязательный выход из семейства даёт точное частотное ограничение 1/81. Локальные распределения, удовлетворяющие нескольким соседним окнам, потому ещё не обязаны быть настоящими покрытиями."
+        ],
+        "en": [
+          "If every 3×3 window is one of 82 reference patterns, overlaps force one of 90 global reference phases.",
+          "The new argument starts with a broader model: 831 states survive the initial check; 190 extensions survive at side length 9 and none at side length 10. The forced departures yield the exact frequency constraint 1/81. A law consistent with several adjoining windows therefore need not come from a genuine cover."
+        ]
+      }
     }
   ]
 }

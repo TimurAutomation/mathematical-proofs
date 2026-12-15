@@ -314,6 +314,121 @@
           "label": "Research note / Научная заметка"
         }
       ]
+    },
+    {
+      "id": "m13-k4plus",
+      "date": "2026-12-16",
+      "state": "research",
+      "text": {
+        "en": {
+          "title": "Shell+self domination on the square grid: k≥7",
+          "problem": "How does the minimum square-grid covering density depend on k≥7 when a centre covers itself and points at Manhattan distance exactly k?",
+          "result": "For k≥10, 20000/(65563k+40000)≤δₖ≤(k−1)/(3k²−k−1); the preceding uniform lower denominator used 65567 rather than 65563. Bounds δ₈≥25/708 and δ₉≥25/788 and the separate k=7 estimate remain in force. The latest theorem reduces the geometric residue without changing these endpoints.",
+          "remaining": "Establish joint compensation of small pieces for arbitrary k. The large-component result does not settle the unrestricted problem.",
+          "verification": "The mathematical argument states the assumptions, established result, and scope of computation.",
+          "scope": "Integer k≥7; square lattice with distance-k shell and center."
+        },
+        "ru": {
+          "title": "Доминирование по оболочкам на квадратной решётке: k≥7",
+          "problem": "Как меняется наименьшая плотность покрытий квадратной решётки, если центр покрывает себя и точки на точном манхэттенском расстоянии k≥7?",
+          "result": "При k≥10 доказано 20000/(65563k+40000)≤δₖ≤(k−1)/(3k²−k−1); в предыдущем равномерном нижнем знаменателе коэффициент был 65567 вместо 65563. Сохраняются δ₈≥25/708, δ₉≥25/788 и отдельная оценка для k=7. Последняя теорема уменьшает геометрический остаток без изменения границ.",
+          "remaining": "Установить совместную компенсацию малых частей для произвольного k. Доказательство для крупных компонент не закрывает полную задачу.",
+          "verification": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "scope": "Целые k≥7; квадратная решётка с оболочкой расстояния k и центром."
+        }
+      },
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "20000/(65563k+40000) ≤ δₖ",
+          "en": "20000/(65563k+40000) ≤ δₖ"
+        },
+        "summary": {
+          "ru": "При k≥10 доказано 20000/(65563k+40000)≤δₖ≤(k−1)/(3k²−k−1); в предыдущем равномерном нижнем знаменателе коэффициент был 65567 вместо 65563. Сохраняются δ₈≥25/708, δ₉≥25/788 и отдельная оценка для k=7. Последняя теорема уменьшает геометрический остаток без изменения границ.",
+          "en": "For k≥10, 20000/(65563k+40000)≤δₖ≤(k−1)/(3k²−k−1); the preceding uniform lower denominator used 65567 rather than 65563. Bounds δ₈≥25/708 and δ₉≥25/788 and the separate k=7 estimate remain in force. The latest theorem reduces the geometric residue without changing these endpoints."
+        },
+        "ref": 2
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "en": "The mathematical argument states the assumptions, established result, and scope of computation."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "Das, Das and Sadhukhan posed the exact-distance domination problem. Earlier work supplies partial bounds; our work develops the original infinite-grid problem.",
+          "ru": "Исходная задача о доминировании на точном расстоянии сформулирована в работе Das, Das и Sadhukhan. Внешние исследования дают частичные оценки; наша работа развивает их для исходной бесконечной решётки."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Das–Das–Sadhukhan",
+            "url": "https://arxiv.org/abs/2607.29648v2"
+          }
+        ],
+        "baseline": {
+          "en": "Starting research interval",
+          "ru": "Исходный интервал исследования"
+        }
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Как меняется наименьшая плотность покрытий квадратной решётки, если центр покрывает себя и точки на точном манхэттенском расстоянии k≥7?",
+          "meaning": "При k≥10 доказано 20000/(65563k+40000)≤δₖ≤(k−1)/(3k²−k−1); в предыдущем равномерном нижнем знаменателе коэффициент был 65567 вместо 65563. Сохраняются δ₈≥25/708, δ₉≥25/788 и отдельная оценка для k=7. Последняя теорема уменьшает геометрический остаток без изменения границ.",
+          "method": "",
+          "next": "Установить совместную компенсацию малых частей для произвольного k. Доказательство для крупных компонент не закрывает полную задачу."
+        },
+        "en": {
+          "question": "How does the minimum square-grid covering density depend on k≥7 when a centre covers itself and points at Manhattan distance exactly k?",
+          "meaning": "For k≥10, 20000/(65563k+40000)≤δₖ≤(k−1)/(3k²−k−1); the preceding uniform lower denominator used 65567 rather than 65563. Bounds δ₈≥25/708 and δ₉≥25/788 and the separate k=7 estimate remain in force. The latest theorem reduces the geometric residue without changing these endpoints.",
+          "method": "",
+          "next": "Establish joint compensation of small pieces for arbitrary k. The large-component result does not settle the unrestricted problem."
+        },
+        "ref": 2,
+        "result_date": "2026-12-16"
+      },
+      "note": {
+        "level": "result",
+        "ref": 2,
+        "ru": "При k≥10 доказано 20000/(65563k+40000)≤δₖ≤(k−1)/(3k²−k−1); в предыдущем равномерном нижнем знаменателе коэффициент был 65567 вместо 65563. Сохраняются δ₈≥25/708, δ₉≥25/788 и отдельная оценка для k=7. Последняя теорема уменьшает геометрический остаток без изменения границ.",
+        "en": "For k≥10, 20000/(65563k+40000)≤δₖ≤(k−1)/(3k²−k−1); the preceding uniform lower denominator used 65567 rather than 65563. Bounds δ₈≥25/708 and δ₉≥25/788 and the separate k=7 estimate remain in force. The latest theorem reduces the geometric residue without changing these endpoints."
+      },
+      "revision": 4,
+      "visibility": "published",
+      "publication_date": "2026-12-16",
+      "owner_approval": "Owner instructed replacement with separate research notes, 2026-12-16",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "2a9d0bead7df34a1b78069e959e96c0ff0f605a15f3b17008e308c0f272b6302",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6b1dcd6ad807d491df33eec34bc263ba14bb0094/research-notes/m13-k4plus/r2.md"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m13-k4plus/r3.md",
+          "sha256": "0b5fe7214c08251b378d7463498ac4b2cef29bbe3f28724e85c0c9fa6b939eaf",
+          "label": "Research note / Научная заметка"
+        },
+        {
+          "label": "Полный текст заметки / Full note text",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6822b62a35f6b43565cc0140ed4a7f781646f69a/research-notes/m13-k4plus/r4.md",
+          "sha256": "0c6bbd7adfa57957ee63a7871ce803b681b5ea91d7da138cc7ccc4b5dc64168f"
+        }
+      ],
+      "proof_outline": {
+        "ref": 2,
+        "ru": [
+          "Среди связных групп с заданным числом центров сплошная прямая цепочка максимизирует площадь объединения оболочек. Формула максимума действует равномерно по параметру k.",
+          "Крупную компоненту можно разбить на ограниченные связные части с неположительным дефицитом, даже если части не замкнуты внутри себя. При k=7,8,10 совместное распределение ресурса доказано для допустимого класса разбиений без требования расстояния между частями."
+        ],
+        "en": [
+          "Among connected sets with a fixed number of centres, a contiguous straight chain maximises the union of the shells. The formula for that maximum is uniform in k.",
+          "A large component can be partitioned into bounded connected pieces of nonpositive deficit even when the pieces are not internally closed. Joint resource allocation at k=7,8,10 is proved for eligible partitions without a separation requirement."
+        ]
+      }
     }
   ]
 }

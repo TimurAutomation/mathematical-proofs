@@ -577,6 +577,164 @@
         "baseline_ref": 2,
         "result_ref": 3
       }
+    },
+    {
+      "id": "m13-k5",
+      "date": "2026-12-16",
+      "state": "bounds",
+      "text": {
+        "en": {
+          "title": "Shell+self domination on the square grid: k=5",
+          "problem": "What is the minimum density of centres that cover themselves and the vertices at Manhattan distance exactly five?",
+          "result": "The current interval is [111363/2002361,4/69]; the previous working lower bound was 1293/23258. The new geometric result does not move these endpoints. In the new accounting, only six types of short straight components can have positive residual deficit.",
+          "remaining": "Pay for all six remaining types jointly in arbitrary covers, or construct a cover of density below 4/69.",
+          "verification": "The mathematical argument states the assumptions, established result, and scope of computation.",
+          "scope": "Square lattice; arbitrary covers by the distance-five shell plus its center."
+        },
+        "ru": {
+          "title": "Доминирование по оболочкам на квадратной решётке: k=5",
+          "problem": "Какова минимальная плотность множества центров, если каждый покрывает себя и вершины ровно на манхэттенском расстоянии пять?",
+          "result": "Текущий интервал [111363/2002361,4/69]; предыдущая рабочая нижняя граница была 1293/23258. Новый геометрический результат не меняет этот интервал. В новом балансе положительный остаток возможен только у шести типов коротких прямых компонент.",
+          "remaining": "Компенсировать одновременно шесть оставшихся типов в произвольном покрытии либо построить покрытие плотности меньше 4/69.",
+          "verification": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "scope": "Квадратная решётка; произвольные покрытия оболочкой расстояния 5 с центром."
+        }
+      },
+      "bounds": {
+        "unit": "density",
+        "original": [
+          "492/9019",
+          "4/69"
+        ],
+        "before": [
+          "111363/2002361",
+          "4/69"
+        ],
+        "current": [
+          "111363/2002361",
+          "4/69"
+        ]
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [],
+        "formal": {
+          "ru": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "en": "The mathematical argument states the assumptions, established result, and scope of computation."
+        }
+      },
+      "editorial": {
+        "background": {
+          "ru": "Das, Das и Sadhukhan поставили задачу; Sniper предложил интервал [3/55,4/69]. Новая авторская оценка усиливает нижнюю границу; верхняя конструкция сохраняется.",
+          "en": "Das, Das and Sadhukhan posed the problem; Sniper proposed [3/55,4/69]. The new author estimate strengthens the lower bound while retaining the upper construction."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Das–Das–Sadhukhan",
+            "url": "https://arxiv.org/abs/2607.29648v2"
+          },
+          {
+            "label": "Sniper",
+            "url": "https://github.com/FlareZ123/sniper/blob/d588f5ae0b0c259c724c996a0280262d09459484/problems/exact-distance-grid-domination/im-results/delta5-component-donation-agent48.md"
+          }
+        ],
+        "baseline": {
+          "ru": "Предложенная оценка Sniper",
+          "en": "Sniper proposed bounds"
+        }
+      },
+      "gap_baseline": {
+        "value": [
+          "3/55",
+          "4/69"
+        ],
+        "ref": 0
+      },
+      "revision": 5,
+      "visibility": "published",
+      "publication_date": "2026-12-16",
+      "owner_approval": "Owner instructed replacement with separate research notes, 2026-12-16",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "1622b9854a670b1f71a780fbe6b88fd94956093cccfeba48802d98c7a8c1f32a",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/4f49dfc8d22214fe6782c724dd24e04368bbde24/research-notes/m13-k5/r2.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "b7efeb7888f03af7c5b0c1c9f7ffe9b9ebf403f2ec98f4340d8ebed31fe620eb",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m13-k5/r3.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/blob/c1385f4cd7dae74b20d9c5e5f13a55bded38ec49/Article.en.tex",
+          "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m13-k5/r4.md",
+          "sha256": "54284b2cfd402fec18d17ec3e0fded876f969c4a077d5e95084594256fa34c45",
+          "label": "Research note / Научная заметка"
+        },
+        {
+          "label": "Полный текст заметки / Full note text",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6822b62a35f6b43565cc0140ed4a7f781646f69a/research-notes/m13-k5/r5.md",
+          "sha256": "b6d8817744ec5c7b898683ce7510e22f026487ae555fe1466b8d63de32492860"
+        }
+      ],
+      "article": "grid-domination-parameters",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "5,56% – 5,80%",
+          "en": "5.56% – 5.80%"
+        },
+        "summary": {
+          "ru": "Текущий интервал [111363/2002361,4/69]; предыдущая рабочая нижняя граница была 1293/23258. Новый геометрический результат не меняет этот интервал. В новом балансе положительный остаток возможен только у шести типов коротких прямых компонент.",
+          "en": "The current interval is [111363/2002361,4/69]; the previous working lower bound was 1293/23258. The new geometric result does not move these endpoints. In the new accounting, only six types of short straight components can have positive residual deficit."
+        },
+        "ref": 4
+      },
+      "note": {
+        "level": "result",
+        "ref": 4,
+        "ru": "Текущий интервал [111363/2002361,4/69]; предыдущая рабочая нижняя граница была 1293/23258. Новый геометрический результат не меняет этот интервал. В новом балансе положительный остаток возможен только у шести типов коротких прямых компонент.",
+        "en": "The current interval is [111363/2002361,4/69]; the previous working lower bound was 1293/23258. The new geometric result does not move these endpoints. In the new accounting, only six types of short straight components can have positive residual deficit."
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Какова минимальная плотность множества центров, если каждый покрывает себя и вершины ровно на манхэттенском расстоянии пять?",
+          "meaning": "Текущий интервал [111363/2002361,4/69]; предыдущая рабочая нижняя граница была 1293/23258. Новый геометрический результат не меняет этот интервал. В новом балансе положительный остаток возможен только у шести типов коротких прямых компонент.",
+          "method": "",
+          "next": "Компенсировать одновременно шесть оставшихся типов в произвольном покрытии либо построить покрытие плотности меньше 4/69."
+        },
+        "en": {
+          "question": "What is the minimum density of centres that cover themselves and the vertices at Manhattan distance exactly five?",
+          "meaning": "The current interval is [111363/2002361,4/69]; the previous working lower bound was 1293/23258. The new geometric result does not move these endpoints. In the new accounting, only six types of short straight components can have positive residual deficit.",
+          "method": "",
+          "next": "Pay for all six remaining types jointly in arbitrary covers, or construct a cover of density below 4/69."
+        },
+        "ref": 4,
+        "result_date": "2026-12-16"
+      },
+      "release_delta": {
+        "baseline_version": "3.0.1",
+        "baseline_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+        "baseline_ref": 2,
+        "result_ref": 3
+      },
+      "proof_outline": {
+        "ref": 4,
+        "ru": [
+          "Для допустимых разбиений остовный баланс компенсирует дефицит одних групп перекрытиями других, не расходуя один и тот же вклад дважды. Условие минимального расстояния между частями там больше не нужно.",
+          "Вместо фиксированной окрестности короткой компоненты учтены все точки, способные принудить дополнительное перекрытие. Для компоненты из двух центров оценка остатка упала с 7/2 до 3/2. Значение 4/69 точно для покрытий из минимальных и сплошных прямолинейных компонент, но не установлено для всех покрытий."
+        ],
+        "en": [
+          "For eligible partitions, a spanning-forest accounting pays deficits with overlaps elsewhere without spending a contribution twice. It no longer requires a minimum separation between pieces.",
+          "Taking every point that can force an extra overlap, rather than a fixed neighbourhood, lowers the two-centre residual bound from 7/2 to 3/2. The value 4/69 is sharp for covers made of minimum and contiguous straight components, but is not established for arbitrary covers."
+        ]
+      }
     }
   ]
 }

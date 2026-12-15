@@ -390,6 +390,138 @@
         "baseline_ref": 2,
         "result_ref": 3
       }
+    },
+    {
+      "id": "m20-f5",
+      "revision": 4,
+      "date": "2026-12-16",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Semimagic matrices over the five-element field",
+          "problem": "What is the largest minimum number of weighted permutation matrices over F₅ at order n=5k when every row and column sums to zero?",
+          "result": "The general interval stays [8k,8k+8]. A counterexample on the interaction graph K₂,₃ shows that individual cycles can meet the local condition even though no common choice exists for fixed reserves.",
+          "remaining": "Prove a universal joint reserve rule, or exhibit a configuration that actually requires more than 8k summands.",
+          "verification": "The mathematical argument states the assumptions, established result, and scope of computation.",
+          "scope": "Zero-line-sum F₅ family only."
+        },
+        "ru": {
+          "title": "Полумагические матрицы над полем из пяти элементов",
+          "problem": "Каково максимальное необходимое число взвешенных матриц перестановок над F₅ при порядке n=5k и нулевой сумме в каждой строке и каждом столбце?",
+          "result": "Общий интервал [8k,8k+8] сохранился. Построен контрпример к достаточности независимых циклов: на графе взаимодействий K₂,₃ отдельные циклы удовлетворяют локальному условию, но при фиксированных резервах единого согласованного выбора нет.",
+          "remaining": "Доказать универсальное правило совместного выбора резервов или выявить конфигурацию, которая действительно требует больше 8k слагаемых.",
+          "verification": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "scope": "Только семейство F₅ с нулевой суммой."
+        }
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m20-f5-affine",
+          "m20-f5-doubly-paired",
+          "m20-f5-zero-five"
+        ],
+        "formal": {
+          "ru": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "en": "The mathematical argument states the assumptions, established result, and scope of computation."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "This continues our work on minimal permutation-matrix support, extending from F₃ to other fields, groups and integers, or to the classification of extremizers.",
+          "ru": "Продолжение нашей работы о минимальном числе перестановочных матриц в разложении. От поля F₃ переходим к новым полям, группам и целочисленным коэффициентам либо к классификации достигающих матриц."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Leep–Myerson (1999)",
+            "url": "https://doi.org/10.2307/2589146"
+          }
+        ]
+      },
+      "article": "permutation-matrix-representations",
+      "publication_date": "2026-12-16",
+      "owner_approval": "Owner instructed replacement with separate research notes, 2026-12-16",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "0b2c8c2a0099c9da1bcb1a949217c51fc7ebc260795cbb4e4547584986c7bdaa",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-f5.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "849c0dc38caa3c2fa0ae630a4ed58f33c2a5dbc279903280b5123a2819d4bd13",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m20-f5/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/blob/4440c17965bc73518e8e4b0971a0711a3a028b38/README.md",
+          "sha256": "29bbe732256c937114b77e215df54c7fbd301b61fd9fdb5a7ed9f4d88c4e8ecd"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m20-f5/r3.md",
+          "sha256": "2c11165fec7fada1c39d859728875eae8d3716be89d600ba36309dd0fe6089a4",
+          "label": "Research note / Научная заметка"
+        },
+        {
+          "label": "Полный текст заметки / Full note text",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/85b43bcbbc5e4e890dc69df9f24f4f8580ff10c5/research-notes/m20-f5/r4.md",
+          "sha256": "081080482261f656b11b2fde6a2218fd868132ca0b34042084b36bcea14e25f3"
+        }
+      ],
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "8k ≤ β ≤ 8k+8",
+          "en": "8k ≤ β ≤ 8k+8"
+        },
+        "summary": {
+          "ru": "Общий интервал [8k,8k+8] сохранился. Построен контрпример к достаточности независимых циклов: на графе взаимодействий K₂,₃ отдельные циклы удовлетворяют локальному условию, но при фиксированных резервах единого согласованного выбора нет.",
+          "en": "The general interval stays [8k,8k+8]. A counterexample on the interaction graph K₂,₃ shows that individual cycles can meet the local condition even though no common choice exists for fixed reserves."
+        },
+        "ref": 4
+      },
+      "note": {
+        "level": "result",
+        "ref": 4,
+        "ru": "Общий интервал [8k,8k+8] сохранился. Построен контрпример к достаточности независимых циклов: на графе взаимодействий K₂,₃ отдельные циклы удовлетворяют локальному условию, но при фиксированных резервах единого согласованного выбора нет.",
+        "en": "The general interval stays [8k,8k+8]. A counterexample on the interaction graph K₂,₃ shows that individual cycles can meet the local condition even though no common choice exists for fixed reserves."
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Каково максимальное необходимое число взвешенных матриц перестановок над F₅ при порядке n=5k и нулевой сумме в каждой строке и каждом столбце?",
+          "meaning": "Общий интервал [8k,8k+8] сохранился. Построен контрпример к достаточности независимых циклов: на графе взаимодействий K₂,₃ отдельные циклы удовлетворяют локальному условию, но при фиксированных резервах единого согласованного выбора нет.",
+          "method": "",
+          "next": "Доказать универсальное правило совместного выбора резервов или выявить конфигурацию, которая действительно требует больше 8k слагаемых."
+        },
+        "en": {
+          "question": "What is the largest minimum number of weighted permutation matrices over F₅ at order n=5k when every row and column sums to zero?",
+          "meaning": "The general interval stays [8k,8k+8]. A counterexample on the interaction graph K₂,₃ shows that individual cycles can meet the local condition even though no common choice exists for fixed reserves.",
+          "method": "",
+          "next": "Prove a universal joint reserve rule, or exhibit a configuration that actually requires more than 8k summands."
+        },
+        "ref": 4,
+        "result_date": "2026-12-16"
+      },
+      "release_delta": {
+        "baseline_version": "1",
+        "baseline_commit": "4440c17965bc73518e8e4b0971a0711a3a028b38",
+        "baseline_ref": 2,
+        "result_ref": 3
+      },
+      "proof_outline": {
+        "ref": 4,
+        "ru": [
+          "Разные группы слагаемых могут использовать общий запас нейтральных добавлений, если клеточный ресурс не тратится дважды. Именно совместимость этих расходов не видна из отдельного изучения каждого цикла.",
+          "В контрпримере совместный выбор резервов восстанавливает допустимость. Адаптивный вариант сработал в 23 из 24 дополнительных контролей; оставшийся показывает ограничение этого способа, а не нижнюю границу исходной задачи."
+        ],
+        "en": [
+          "Groups of summands can share neutral additions if each cell resource is used only once. Joint feasibility of those expenditures cannot be read from one cycle at a time.",
+          "Choosing the reserves jointly rescues the counterexample. An adaptive variant succeeded in 23 of 24 additional controls. The remaining case limits that method without establishing a lower bound for the original problem."
+        ]
+      }
     }
   ]
 }

@@ -458,6 +458,152 @@
         "baseline_ref": 2,
         "result_ref": 3
       }
+    },
+    {
+      "id": "m20-groups",
+      "revision": 4,
+      "date": "2026-12-16",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Semimagic matrices over finite abelian groups",
+          "problem": "For each finite abelian group type, determine the maximum minimum support of a 4×4 semimagic matrix represented as a weighted sum of permutation matrices.",
+          "result": "For C₄×C₁₂, the interval [9,10] closes at exactly 9. Among groups of order below 170, the number of types with exact values rose from 255 to 256 of 324, leaving 68.",
+          "remaining": "Determine exact values for the remaining 68 types. Equality at 9 for C₄×C₁₂ does not automatically transfer to different groups.",
+          "verification": "The mathematical argument states the assumptions, established result, and scope of computation.",
+          "scope": "Order-four matrices; catalogue of finite abelian groups of order <170."
+        },
+        "ru": {
+          "title": "Полумагические матрицы над конечными абелевыми группами",
+          "problem": "Для каждого конечного абелева типа группы рассматривается максимальный размер минимальной опоры представления полумагической матрицы 4×4 как взвешенной суммы матриц перестановок.",
+          "result": "Для C₄×C₁₂ интервал [9,10] закрыт: точный максимум равен 9. Число типов с точными значениями выросло с 255 до 256 из 324 для групп порядка меньше 170; осталось 68 типов.",
+          "remaining": "Определить точные значения для оставшихся 68 типов. Равенство 9 для C₄×C₁₂ не переносится автоматически на другие группы.",
+          "verification": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "scope": "Матрицы порядка 4; каталог конечных абелевых групп порядка <170."
+        }
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m20-c4-cubed",
+          "m20-f125-four",
+          "m20-group-values-0-1",
+          "m20-group-values-1-1",
+          "m20-group-values-1-2",
+          "m20-group-values-1-3",
+          "m20-group-values-1-4",
+          "m20-group-values-2-1",
+          "m20-group-values-2-2",
+          "m20-group-values-2-3",
+          "m20-group-values-3-1",
+          "m20-group-values-3-2",
+          "m20-group-values-4-1",
+          "m20-group-values-5-1",
+          "m20-group-values-6-1",
+          "m20-group-values-7-1",
+          "m20-saturation170"
+        ],
+        "formal": {
+          "ru": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "en": "The mathematical argument states the assumptions, established result, and scope of computation."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "This continues our work on minimal permutation-matrix support, extending from F₃ to other fields, groups and integers, or to the classification of extremizers.",
+          "ru": "Продолжение нашей работы о минимальном числе перестановочных матриц в разложении. От поля F₃ переходим к новым полям, группам и целочисленным коэффициентам либо к классификации достигающих матриц."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Leep–Myerson (1999)",
+            "url": "https://doi.org/10.2307/2589146"
+          }
+        ]
+      },
+      "article": "permutation-matrix-representations",
+      "publication_date": "2026-12-16",
+      "owner_approval": "Owner instructed replacement with separate research notes, 2026-12-16",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "9705129e9bd9b62dc1d2a2ea097e8600f23117561b0a8bcff238e3f45f824aa5",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m20-groups.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "935d3d12e465df85fedcd0c4041b15c1861ad07922091bfb407c878559f09fd6",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m20-groups/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/blob/4440c17965bc73518e8e4b0971a0711a3a028b38/README.md",
+          "sha256": "29bbe732256c937114b77e215df54c7fbd301b61fd9fdb5a7ed9f4d88c4e8ecd"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m20-groups/r3.md",
+          "sha256": "761b41eae7721a53706a6d1a088634cdaa28286906de025be54e9a4197e2c599",
+          "label": "Research note / Научная заметка"
+        },
+        {
+          "label": "Полный текст заметки / Full note text",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6822b62a35f6b43565cc0140ed4a7f781646f69a/research-notes/m20-groups/r4.md",
+          "sha256": "dbb587ed1dc2029a547edb3a46150f9d01c9cc0174f133d4de3d8a6ef80cb146"
+        }
+      ],
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "C₄×C₁₂: ровно 9 · точные значения для 256 из 324 групп",
+          "en": "C₄×C₁₂: exactly 9 · exact values for 256 of 324 groups"
+        },
+        "summary": {
+          "ru": "Для C₄×C₁₂ интервал [9,10] закрыт: точный максимум равен 9. Число типов с точными значениями выросло с 255 до 256 из 324 для групп порядка меньше 170; осталось 68 типов.",
+          "en": "For C₄×C₁₂, the interval [9,10] closes at exactly 9. Among groups of order below 170, the number of types with exact values rose from 255 to 256 of 324, leaving 68."
+        },
+        "ref": 4
+      },
+      "note": {
+        "level": "result",
+        "ref": 4,
+        "ru": "Для C₄×C₁₂ интервал [9,10] закрыт: точный максимум равен 9. Число типов с точными значениями выросло с 255 до 256 из 324 для групп порядка меньше 170; осталось 68 типов.",
+        "en": "For C₄×C₁₂, the interval [9,10] closes at exactly 9. Among groups of order below 170, the number of types with exact values rose from 255 to 256 of 324, leaving 68."
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Для каждого конечного абелева типа группы рассматривается максимальный размер минимальной опоры представления полумагической матрицы 4×4 как взвешенной суммы матриц перестановок.",
+          "meaning": "Для C₄×C₁₂ интервал [9,10] закрыт: точный максимум равен 9. Число типов с точными значениями выросло с 255 до 256 из 324 для групп порядка меньше 170; осталось 68 типов.",
+          "method": "",
+          "next": "Определить точные значения для оставшихся 68 типов. Равенство 9 для C₄×C₁₂ не переносится автоматически на другие группы."
+        },
+        "en": {
+          "question": "For each finite abelian group type, determine the maximum minimum support of a 4×4 semimagic matrix represented as a weighted sum of permutation matrices.",
+          "meaning": "For C₄×C₁₂, the interval [9,10] closes at exactly 9. Among groups of order below 170, the number of types with exact values rose from 255 to 256 of 324, leaving 68.",
+          "method": "",
+          "next": "Determine exact values for the remaining 68 types. Equality at 9 for C₄×C₁₂ does not automatically transfer to different groups."
+        },
+        "ref": 4,
+        "result_date": "2026-12-16"
+      },
+      "release_delta": {
+        "baseline_version": "1",
+        "baseline_commit": "4440c17965bc73518e8e4b0971a0711a3a028b38",
+        "baseline_ref": 2,
+        "result_ref": 3
+      },
+      "proof_outline": {
+        "ref": 4,
+        "ru": [
+          "Предыдущая нижняя оценка 9 сохранена. Новая верхняя оценка покрывает все 933 орбиты, на которые сводится случай C₄×C₁₂. Проверены варианты со сдвигом и без него.",
+          "Вариант со сдвигом посетил меньше узлов, но занял больше времени. Число узлов не использовалось как доказательство или как показатель ускорения выполнения."
+        ],
+        "en": [
+          "The existing lower bound 9 is retained. The new upper bound covers all 933 orbits in the C₄×C₁₂ reduction. Both the shifted and unshifted variants were checked.",
+          "The shifted variant visited fewer nodes but took longer. Its node count is neither a proof nor a wall-time speedup."
+        ]
+      }
     }
   ]
 }

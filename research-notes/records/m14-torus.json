@@ -441,6 +441,152 @@
         "baseline_ref": 2,
         "result_ref": 3
       }
+    },
+    {
+      "id": "m14-torus",
+      "revision": 4,
+      "date": "2026-12-16",
+      "state": "research",
+      "visibility": "published",
+      "text": {
+        "en": {
+          "title": "Disjunctive domination on tori",
+          "problem": "What is the disjunctive domination number γ_d on C₂ₐ×Cₙ? An unselected vertex needs a selected neighbour or two selected vertices at distance two.",
+          "result": "The threshold for the sharp estimate at odd a fell from 169 to 15 and then 11. For odd a≥11 and n≥14, γ_d≥ceil(an/4+n/[4(a+2)]). If n=2b and k₀ is the least positive integer ≥b/(a+2) of parity b, k₀(a−2)≤b gives the exact value (ab+k₀)/2. This adds infinite families of widths 22 and 26.",
+          "remaining": "Exclude the residual bridges at width 18 and obtain formulas for the remaining parity classes and lengths without a compatible seam.",
+          "verification": "The mathematical argument states the assumptions, established result, and scope of computation.",
+          "scope": "Disjunctive domination on Cartesian products of cycles."
+        },
+        "ru": {
+          "title": "Дизъюнктивное доминирование на торах",
+          "problem": "Каково число дизъюнктивного доминирования γ_d на торе C₂ₐ×Cₙ? Невыбранная вершина должна иметь выбранного соседа либо две выбранные вершины на расстоянии два.",
+          "result": "Порог доказанной острой оценки для нечётного a снизился с 169 до 15 и затем до 11. При нечётном a≥11 и n≥14 имеем γ_d≥ceil(an/4+n/[4(a+2)]). При n=2b и k₀ — наименьшем положительном целом ≥b/(a+2) чётности b, условие k₀(a−2)≤b даёт точное значение (ab+k₀)/2. В частности, добавились бесконечные семейства ширин 22 и 26.",
+          "remaining": "Исключить остаточные мосты для ширины 18 и установить формулы для оставшихся классов чётности и длин без совместимого шва.",
+          "verification": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "scope": "Дизъюнктивное доминирование на декартовых произведениях циклов."
+        }
+      },
+      "portfolio": {
+        "status": "open",
+        "formal_stage": "open",
+        "children": [
+          "m14-affine-first",
+          "m14-affine-second",
+          "m14-even-square",
+          "m14-rounded-equality",
+          "m14-seams",
+          "m14-structural",
+          "m14-width10",
+          "m14-width5",
+          "m14-width6",
+          "m14-width7",
+          "m14-width8",
+          "m14-width9"
+        ],
+        "formal": {
+          "ru": "Условия, доказанный результат и область вычислительной проверки указаны в математическом аргументе.",
+          "en": "The mathematical argument states the assumptions, established result, and scope of computation."
+        }
+      },
+      "editorial": {
+        "background": {
+          "en": "The study continues disjunctive domination on Cartesian products of cycles, extending known exact families to general dimensions.",
+          "ru": "Исследование продолжает задачи о дизъюнктивном доминировании на декартовых произведениях циклов; известные точные семейства служат отправной точкой для общих размеров."
+        },
+        "ref": 0,
+        "citations": [
+          {
+            "label": "Цяо, Ся и Хун / Qiao–Xia–Hong",
+            "url": "https://arxiv.org/abs/2605.19497"
+          },
+          {
+            "label": "Дрюс, Харрис и Рэндольф / Drews–Harris–Randolph",
+            "url": "https://arxiv.org/abs/1711.11116"
+          }
+        ]
+      },
+      "publication_date": "2026-12-16",
+      "owner_approval": "Owner instructed replacement with separate research notes, 2026-12-16",
+      "evidence": [
+        {
+          "label": "Author research note / Авторская научная заметка",
+          "sha256": "b9179c48d9f4df363cc3686c4cf49932eeb5f5e0e4b72c7ffdc3715efa0d03cd",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/961691ea108cbab2524ec6a9df5db848c2c0a508/research-notes/m14-torus.md"
+        },
+        {
+          "label": "Author research update / Авторская научная заметка",
+          "sha256": "e2325ff01d984fb5e13bbdae98b8e3daf084af1bea0c1038070b76db3d4e35c8",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/835d785cc9564094cbf7d1bb4fd27aaa01f2e41a/research-notes/m14-torus/r2.md"
+        },
+        {
+          "label": "Published article / Опубликованная статья",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/blob/c1385f4cd7dae74b20d9c5e5f13a55bded38ec49/Article.en.tex",
+          "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd"
+        },
+        {
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/54703b759b7f0b7a930c43c08854b6da457f4f4e/research-notes/m14-torus/r3.md",
+          "sha256": "266ec85454a5212609a1b9f2cb52916d1d79a6133e3750f64215d28497965ba5",
+          "label": "Research note / Научная заметка"
+        },
+        {
+          "label": "Полный текст заметки / Full note text",
+          "url": "https://github.com/TimurAutomation/mathematical-proofs/blob/6822b62a35f6b43565cc0140ed4a7f781646f69a/research-notes/m14-torus/r4.md",
+          "sha256": "20a9a5181ad4eedbcd9841e3eed06974d61cdb4371ea7853e4b313bf36b955d1"
+        }
+      ],
+      "article": "grid-domination-parameters",
+      "topic": "toroidal-domination",
+      "highlight": {
+        "kind": "partial",
+        "value": {
+          "ru": "Точная формула при нечётных a≥11",
+          "en": "Exact formula for odd a≥11"
+        },
+        "summary": {
+          "ru": "Порог доказанной острой оценки для нечётного a снизился с 169 до 15 и затем до 11. При нечётном a≥11 и n≥14 имеем γ_d≥ceil(an/4+n/[4(a+2)]). При n=2b и k₀ — наименьшем положительном целом ≥b/(a+2) чётности b, условие k₀(a−2)≤b даёт точное значение (ab+k₀)/2. В частности, добавились бесконечные семейства ширин 22 и 26.",
+          "en": "The threshold for the sharp estimate at odd a fell from 169 to 15 and then 11. For odd a≥11 and n≥14, γ_d≥ceil(an/4+n/[4(a+2)]). If n=2b and k₀ is the least positive integer ≥b/(a+2) of parity b, k₀(a−2)≤b gives the exact value (ab+k₀)/2. This adds infinite families of widths 22 and 26."
+        },
+        "ref": 4
+      },
+      "note": {
+        "level": "result",
+        "ref": 4,
+        "ru": "Порог доказанной острой оценки для нечётного a снизился с 169 до 15 и затем до 11. При нечётном a≥11 и n≥14 имеем γ_d≥ceil(an/4+n/[4(a+2)]). При n=2b и k₀ — наименьшем положительном целом ≥b/(a+2) чётности b, условие k₀(a−2)≤b даёт точное значение (ab+k₀)/2. В частности, добавились бесконечные семейства ширин 22 и 26.",
+        "en": "The threshold for the sharp estimate at odd a fell from 169 to 15 and then 11. For odd a≥11 and n≥14, γ_d≥ceil(an/4+n/[4(a+2)]). If n=2b and k₀ is the least positive integer ≥b/(a+2) of parity b, k₀(a−2)≤b gives the exact value (ab+k₀)/2. This adds infinite families of widths 22 and 26."
+      },
+      "reader_brief": {
+        "ru": {
+          "question": "Каково число дизъюнктивного доминирования γ_d на торе C₂ₐ×Cₙ? Невыбранная вершина должна иметь выбранного соседа либо две выбранные вершины на расстоянии два.",
+          "meaning": "Порог доказанной острой оценки для нечётного a снизился с 169 до 15 и затем до 11. При нечётном a≥11 и n≥14 имеем γ_d≥ceil(an/4+n/[4(a+2)]). При n=2b и k₀ — наименьшем положительном целом ≥b/(a+2) чётности b, условие k₀(a−2)≤b даёт точное значение (ab+k₀)/2. В частности, добавились бесконечные семейства ширин 22 и 26.",
+          "method": "",
+          "next": "Исключить остаточные мосты для ширины 18 и установить формулы для оставшихся классов чётности и длин без совместимого шва."
+        },
+        "en": {
+          "question": "What is the disjunctive domination number γ_d on C₂ₐ×Cₙ? An unselected vertex needs a selected neighbour or two selected vertices at distance two.",
+          "meaning": "The threshold for the sharp estimate at odd a fell from 169 to 15 and then 11. For odd a≥11 and n≥14, γ_d≥ceil(an/4+n/[4(a+2)]). If n=2b and k₀ is the least positive integer ≥b/(a+2) of parity b, k₀(a−2)≤b gives the exact value (ab+k₀)/2. This adds infinite families of widths 22 and 26.",
+          "method": "",
+          "next": "Exclude the residual bridges at width 18 and obtain formulas for the remaining parity classes and lengths without a compatible seam."
+        },
+        "ref": 4,
+        "result_date": "2026-12-16"
+      },
+      "release_delta": {
+        "baseline_version": "3.0.1",
+        "baseline_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+        "baseline_ref": 2,
+        "result_ref": 3
+      },
+      "proof_outline": {
+        "ref": 4,
+        "ru": [
+          "Цена перехода между чистыми рядами складывается из совместных вкладов шва и соседних участков. Их носители считаются без двойного использования ресурса; конечная проверка отсекает оставшиеся геометрии малых разрывов.",
+          "При ширине 18 для всех n≥14 доказано γ_d≥ceil(9n/4+n/48). Конструкции дают точные значения 1000 для 18×440 и 1150 для 18×506. Если следующая сильная оценка для ширины 18 нарушается, контрпример должен содержать мост с не более чем 93 рядами определённого типа и носителем не более 98 рядов; это необходимое условие, а не устранение всех мостов."
+        ],
+        "en": [
+          "The transition between clean rows is priced jointly with the adjoining regions. Their contributions are not counted twice, and a finite check excludes the remaining low-gap geometries.",
+          "At width 18, γ_d≥ceil(9n/4+n/48) for all n≥14. Constructions give exact values 1000 at 18×440 and 1150 at 18×506. Failure of the next stronger width-18 estimate forces a bridge with at most 93 rows of the specified type and support of at most 98 rows. This is a necessary condition, not an exclusion of all such bridges."
+        ]
+      }
     }
   ]
 }
