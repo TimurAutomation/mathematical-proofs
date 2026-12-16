@@ -26,7 +26,7 @@ def abstract_md(raw,w,lang):
   marker='Abstract' if lang=='en' else 'Аннотация'
   m=re.search(re.escape(r'\bfseries '+marker+r'}\par\smallskip\noindent')+r'(.*?)\\par(?:\\smallskip(?:\\par)?)?\\endgroup\\smallskip',raw,re.S)
  assert m,(w,lang,'abstract')
- body=m[1].strip()
+ body=m[1].replace("\r\n", "\n").replace("\r", "\n").strip()
  for macro,value in re.findall(r'\\newcommand\{\\([A-Za-z]+)\}\{(\\frac\{\d+\}\{\d+\})\}',raw):
   body=re.sub(r'\\'+macro+r'(?![A-Za-z])',lambda _:value,body)
  body=re.sub(r'\\par\s*', '\n\n',body)
