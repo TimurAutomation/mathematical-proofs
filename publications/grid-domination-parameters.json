@@ -177,10 +177,28 @@
       "peer_review_status": "independent_peer_review_not_established",
       "assets": [
         {
+          "name": "Article.en.pdf",
+          "size": 199270,
+          "sha256": "c21c148bcd0abe69de0a793f26631a3b406bf8cce534e66c72f4b4a05e9974aa",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 87235,
+          "sha256": "7dc10c49930499ef6fc324e84a526e516accedbb99db076c35435fd9662ae8aa",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Article.en.tex"
+        },
+        {
           "name": "Grid-Domination-3.0.2-source-and-selected-checks.zip",
           "size": 198152,
           "sha256": "d01284b97a59fa4df17cb743dec7daaf33d25dc6b49f7cd3a85023a19b5a9bfa",
           "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Grid-Domination-3.0.2-source-and-selected-checks.zip"
+        },
+        {
+          "name": "Grid-Domination-Parameters-Source-3.0.1.zip",
+          "size": 42819172,
+          "sha256": "e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Grid-Domination-Parameters-Source-3.0.1.zip"
         },
         {
           "name": "LICENSE-APACHE-2.0.txt",
@@ -219,18 +237,6 @@
           "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/README.txt"
         },
         {
-          "name": "Article.en.pdf",
-          "size": 199270,
-          "sha256": "c21c148bcd0abe69de0a793f26631a3b406bf8cce534e66c72f4b4a05e9974aa",
-          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Article.en.pdf"
-        },
-        {
-          "name": "Article.en.tex",
-          "size": 87235,
-          "sha256": "7dc10c49930499ef6fc324e84a526e516accedbb99db076c35435fd9662ae8aa",
-          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Article.en.tex"
-        },
-        {
           "name": "Supplement.en.pdf",
           "size": 141656,
           "sha256": "9a6efe8e1744b685b7653023cac5bfe5d8b49ad25def6ea476599439999bec87",
@@ -241,37 +247,6 @@
           "size": 56144,
           "sha256": "ae06ad00fbf6eed73dbd42944ee67f6a92a4d8dd5e10fdd4c1140e034166f155",
           "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Supplement.en.tex"
-        },
-        {
-          "name": "LICENSE",
-          "size": 9160,
-          "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
-        },
-        {
-          "name": "LICENSING.md",
-          "size": 424,
-          "sha256": "7ce92aa8ac8fa035dd250b66b455efca5122c466ec1f5e480206b6108017894e"
-        },
-        {
-          "name": "THIRD-PARTY-NOTICES.md",
-          "size": 516,
-          "sha256": "fed74ad93839f4396916b884cb065ec8b393840bb28ac534008001916b81940a"
-        },
-        {
-          "name": "CITATION.cff",
-          "sha256": "654d5cbf1ed54fa5511fa44b4f7ad006e73b287bd713656296b470fff5f65a6e",
-          "size": 721
-        },
-        {
-          "name": "Article.en.md",
-          "sha256": "90a819acaf271ea8fc609315e0c456602df20c7fee6a28e74c20df7d98378d97",
-          "size": 18952
-        },
-        {
-          "name": "Grid-Domination-Parameters-Source-3.0.1.zip",
-          "size": 42819172,
-          "sha256": "e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
-          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Grid-Domination-Parameters-Source-3.0.1.zip"
         }
       ],
       "landing_status": "local_candidate_not_deployed",
@@ -556,6 +531,12 @@
           "size": 198152,
           "digest": "sha256:d01284b97a59fa4df17cb743dec7daaf33d25dc6b49f7cd3a85023a19b5a9bfa",
           "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Grid-Domination-3.0.2-source-and-selected-checks.zip"
+        },
+        {
+          "name": "Grid-Domination-Parameters-Source-3.0.1.zip",
+          "size": 42819172,
+          "digest": "sha256:e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Grid-Domination-Parameters-Source-3.0.1.zip"
         },
         {
           "name": "LICENSE-APACHE-2.0.txt",
