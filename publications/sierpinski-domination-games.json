@@ -7,9 +7,9 @@
     "w": "sierpinski-domination-games",
     "repo": "sierpinski-domination-games",
     "first": "2026-12-12",
-    "rev": "2026-12-13",
-    "version": "1.0.1",
-    "tag": "v1.0.1",
+    "rev": "2026-12-16",
+    "version": "1.0.2",
+    "tag": "v1.0.2",
     "reader": "Article.en.md",
     "pdfs": {
       "Article.en.pdf": "Article.en.pdf"
@@ -46,7 +46,7 @@
     "pdf_note": "The two scientific topics collect both sides of each game-value question. The seven principal numbered theorems have been reorganized; the full manuscript includes five supporting lemmas, finite and infinite-family bounds, and their proofs. No interval of positive width is asserted to be exact.",
     "change_text": "The revised edition reorganizes the seven principal theorems around ordinary and total games, adds scientific attribution and a software citation, and corrects typography, proof links and metadata. The theorem statements and numerical bounds are preserved, with reordered numbering. The proof of the stronger ordinary lower bounds clarifies the auxiliary star-factor deletion and leaf quantifiers. The distributed computational archive is unchanged.",
     "public": "2026-12-12",
-    "ref": "cb6751ca6176154a91a29d1867f507d75f602767",
+    "ref": "c59d69d0ce902aa64dad001551343ab608a90f92",
     "history": [
       [
         "v1",
@@ -57,9 +57,14 @@
         "1.0.1",
         "2026-12-13",
         "v1.0.1"
+      ],
+      [
+        "1.0.2",
+        "2026-12-16",
+        "v1.0.2"
       ]
     ],
-    "doi": "10.5281/zenodo.25152203",
+    "doi": "10.5281/zenodo.25259032",
     "topic_definitions": "For $S_p^n$, words in $\\{0,\\ldots,p-1\\}^n$ are adjacent at their first differing coordinate when the subsequent coordinates exchange the differing symbols. Dominator minimizes and Staller maximizes the number of legal moves. Write $g_D,g_S$ for ordinary (closed-neighborhood) game values and $t_D,t_S$ for total (open-neighborhood) game values, with the subscript identifying the starting player. Put $B=p^{n-2}$ and $C=p^{n-3}$ where used.\n\n#### Theorem 1 — Exact level-two values\n\nFor every $p\\ge3$,\n\n\n$$\ng_D(S_p^2)=g_S(S_p^2)=2p-2,\\qquad\nt_D(S_p^2)=t_S(S_p^2)=2p-1.\n$$\n\n\nFor every $p\\ge3,n\\ge2$, both total values are at most $2p^{n-1}-1$.\n\n[Theorem 1 in the article](Article.en.pdf#page=2).",
     "topic_aliases": {
       "level-two-values": "total-game-lower-bounds",
@@ -75,69 +80,147 @@
     "historical_sources": {
       "352a3b63081eefd9429b5513fb9e8ceb211923fc": [
         "Article.en.pdf"
+      ],
+      "cb6751ca6176154a91a29d1867f507d75f602767": [
+        "Article.en.pdf"
       ]
     }
   },
   "catalogue": {
     "id": "sierpinski-domination-games",
     "repository": "https://github.com/TimurAutomation/sierpinski-domination-games",
-    "release": "v1.0.1",
-    "doi": "10.5281/zenodo.25152203",
+    "release": "v1.0.2",
+    "doi": "10.5281/zenodo.25259032",
     "landing_url": "https://timurautomation.github.io/mathematical-proofs/sierpinski-domination-games/",
     "current_publication": {
-      "version": "1.0.1",
-      "release_tag": "v1.0.1",
-      "release_url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/tag/v1.0.1",
-      "source_commit": "cb6751ca6176154a91a29d1867f507d75f602767",
-      "doi": "10.5281/zenodo.25152203",
+      "version": "1.0.2",
+      "release_tag": "v1.0.2",
+      "release_url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/tag/v1.0.2",
+      "source_commit": "c59d69d0ce902aa64dad001551343ab608a90f92",
+      "doi": "10.5281/zenodo.25259032",
       "doi_status": "registered_findable",
       "release_status": "release",
       "first_manuscript_date": "2026-12-12",
       "first_public_article_date": "2026-12-12",
-      "revision_date": "2026-12-13",
+      "revision_date": "2026-12-16",
       "publication_status": "github_and_zenodo_public",
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/sierpinski-domination-games/",
       "peer_review_status": "independent_peer_review_not_established",
       "assets": [
         {
           "name": "Article.en-source.zip",
-          "size": 49221,
-          "sha256": "1c18e1363a12738205121afc7d4b3bc6b1f0ac1103709ef624a6ae38757f3c0d",
-          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.1/Article.en-source.zip"
+          "size": 55254,
+          "sha256": "5952995f24eab16a27c121795b4988180a0acc96be9208c92bd34f3780f47d19",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Article.en-source.zip"
         },
         {
           "name": "Article.en.pdf",
-          "size": 168348,
-          "sha256": "2598c2ad9b9f6737dd2a8bb85319d4c0ca7047d6562951fe3d5b498fbbc54e62",
-          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.1/Article.en.pdf"
+          "size": 404788,
+          "sha256": "3f7be44925f8bf594ac726cf92286fe5e43cf052eacde73fc01279e32f81d29a",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Article.en.pdf"
         },
         {
           "name": "Article.en.tex",
-          "size": 92015,
-          "sha256": "d2e731e0fff71db6e8a3cea6c6b1522d0e8494b7efdd8285a4fa5fb9f4e54cbe",
-          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.1/Article.en.tex"
+          "size": 106764,
+          "sha256": "9f8ddcb86cf299f9103c997f89d5c3c3a77d1f83f02298b103e17a0ec983e428",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Article.en.tex"
+        },
+        {
+          "name": "LICENSE-Apache-2.0.txt",
+          "size": 9160,
+          "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/LICENSE-Apache-2.0.txt"
+        },
+        {
+          "name": "LICENSE-CC-BY-4.0.txt",
+          "size": 17023,
+          "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/LICENSE-CC-BY-4.0.txt"
+        },
+        {
+          "name": "Marked-Port-Proof.zip",
+          "size": 4908,
+          "sha256": "92af272c9997458b6ab18f8ac2b4cfabfec9a52fe734aa8f107adaae69c270f9",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Marked-Port-Proof.zip"
         },
         {
           "name": "Proof-Material.zip",
           "size": 13830585,
           "sha256": "1c05842813f675a9a27a942b0a4aba7dcaddb4bbd37b8b278eee63ac557deb60",
-          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.1/Proof-Material.zip"
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Proof-Material.zip"
+        },
+        {
+          "name": "README.txt",
+          "size": 2368,
+          "sha256": "4409f2962b73091df1a02dbb85bc72d1e712edaa8c17bca7e3616aa5c96d8c68",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/README.txt"
         }
       ],
       "landing_status": "local_candidate_not_deployed",
-      "release_published_at": "2026-12-13T21:15:02Z",
+      "release_published_at": "2026-12-16T12:07:23Z",
       "archive_status": "public",
-      "doi_registered_utc": "2026-12-13T20:59:42.000Z",
+      "doi_registered_utc": "2026-12-16T12:05:55.000Z",
       "concept_doi": "10.5281/zenodo.25116633",
-      "doi_url": "https://doi.org/10.5281/zenodo.25152203",
-      "source_archive_sha256": "1c05842813f675a9a27a942b0a4aba7dcaddb4bbd37b8b278eee63ac557deb60",
-      "source_archive_name": "Proof-Material.zip"
+      "doi_url": "https://doi.org/10.5281/zenodo.25259032",
+      "source_archive_sha256": "5952995f24eab16a27c121795b4988180a0acc96be9208c92bd34f3780f47d19",
+      "source_archive_name": "Article.en-source.zip",
+      "proof_assurance": "pending exact reviewed draft",
+      "release_commit": "c59d69d0ce902aa64dad001551343ab608a90f92"
     },
     "historical_catalogue_record": {
       "initial_release": true,
       "release_scope": "Initial public article and supporting proof material."
     },
     "previous_publications": [
+      {
+        "version": "1.0.1",
+        "release_tag": "v1.0.1",
+        "release_url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/tag/v1.0.1",
+        "source_commit": "cb6751ca6176154a91a29d1867f507d75f602767",
+        "doi": "10.5281/zenodo.25152203",
+        "doi_status": "registered_findable",
+        "release_status": "release",
+        "first_manuscript_date": "2026-12-12",
+        "first_public_article_date": "2026-12-12",
+        "revision_date": "2026-12-13",
+        "publication_status": "github_and_zenodo_public",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/sierpinski-domination-games/",
+        "peer_review_status": "independent_peer_review_not_established",
+        "assets": [
+          {
+            "name": "Article.en-source.zip",
+            "size": 49221,
+            "sha256": "1c18e1363a12738205121afc7d4b3bc6b1f0ac1103709ef624a6ae38757f3c0d",
+            "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.1/Article.en-source.zip"
+          },
+          {
+            "name": "Article.en.pdf",
+            "size": 168348,
+            "sha256": "2598c2ad9b9f6737dd2a8bb85319d4c0ca7047d6562951fe3d5b498fbbc54e62",
+            "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.1/Article.en.pdf"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 92015,
+            "sha256": "d2e731e0fff71db6e8a3cea6c6b1522d0e8494b7efdd8285a4fa5fb9f4e54cbe",
+            "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.1/Article.en.tex"
+          },
+          {
+            "name": "Proof-Material.zip",
+            "size": 13830585,
+            "sha256": "1c05842813f675a9a27a942b0a4aba7dcaddb4bbd37b8b278eee63ac557deb60",
+            "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.1/Proof-Material.zip"
+          }
+        ],
+        "landing_status": "local_candidate_not_deployed",
+        "release_published_at": "2026-12-13T21:15:02Z",
+        "archive_status": "public",
+        "doi_registered_utc": "2026-12-13T20:59:42.000Z",
+        "concept_doi": "10.5281/zenodo.25116633",
+        "doi_url": "https://doi.org/10.5281/zenodo.25152203",
+        "source_archive_sha256": "1c05842813f675a9a27a942b0a4aba7dcaddb4bbd37b8b278eee63ac557deb60",
+        "source_archive_name": "Proof-Material.zip"
+      },
       {
         "version": "v1",
         "release_tag": "v1",
@@ -221,6 +304,62 @@
   },
   "history": [
     {
+      "tag": "v1.0.2",
+      "published_at": "2026-12-16T12:07:23Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/tag/v1.0.2",
+      "assets": [
+        {
+          "name": "Article.en-source.zip",
+          "size": 55254,
+          "digest": "sha256:5952995f24eab16a27c121795b4988180a0acc96be9208c92bd34f3780f47d19",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Article.en-source.zip"
+        },
+        {
+          "name": "Article.en.pdf",
+          "size": 404788,
+          "digest": "sha256:3f7be44925f8bf594ac726cf92286fe5e43cf052eacde73fc01279e32f81d29a",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 106764,
+          "digest": "sha256:9f8ddcb86cf299f9103c997f89d5c3c3a77d1f83f02298b103e17a0ec983e428",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Article.en.tex"
+        },
+        {
+          "name": "LICENSE-Apache-2.0.txt",
+          "size": 9160,
+          "digest": "sha256:8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/LICENSE-Apache-2.0.txt"
+        },
+        {
+          "name": "LICENSE-CC-BY-4.0.txt",
+          "size": 17023,
+          "digest": "sha256:d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/LICENSE-CC-BY-4.0.txt"
+        },
+        {
+          "name": "Marked-Port-Proof.zip",
+          "size": 4908,
+          "digest": "sha256:92af272c9997458b6ab18f8ac2b4cfabfec9a52fe734aa8f107adaae69c270f9",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Marked-Port-Proof.zip"
+        },
+        {
+          "name": "Proof-Material.zip",
+          "size": 13830585,
+          "digest": "sha256:1c05842813f675a9a27a942b0a4aba7dcaddb4bbd37b8b278eee63ac557deb60",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Proof-Material.zip"
+        },
+        {
+          "name": "README.txt",
+          "size": 2368,
+          "digest": "sha256:4409f2962b73091df1a02dbb85bc72d1e712edaa8c17bca7e3616aa5c96d8c68",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/README.txt"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.1",
       "published_at": "2026-12-13T21:15:02Z",
       "prerelease": false,
@@ -250,7 +389,46 @@
           "digest": "sha256:1c05842813f675a9a27a942b0a4aba7dcaddb4bbd37b8b278eee63ac557deb60",
           "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.1/Proof-Material.zip"
         }
-      ]
+      ],
+      "registration": {
+        "doi": "10.5281/zenodo.25152203",
+        "concept_doi": "10.5281/zenodo.25116633",
+        "state": "findable",
+        "registered_utc": "2026-12-13T20:59:42.000Z",
+        "version": "1.0.1",
+        "title": "Improved Bounds for Domination Games on Sierpinski Graphs",
+        "release_url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/tag/v1.0.1",
+        "doi_url": "https://doi.org/10.5281/zenodo.25152203",
+        "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25152203",
+        "archive_api": "https://zenodo.org/api/records/25152203",
+        "assets": [
+          {
+            "name": "Article.en-source.zip",
+            "size": 49221,
+            "sha256": "1c18e1363a12738205121afc7d4b3bc6b1f0ac1103709ef624a6ae38757f3c0d",
+            "zenodo_checksum": "md5:df336dd429ae388a3dc4f282cfdb3618"
+          },
+          {
+            "name": "Article.en.pdf",
+            "size": 168348,
+            "sha256": "2598c2ad9b9f6737dd2a8bb85319d4c0ca7047d6562951fe3d5b498fbbc54e62",
+            "zenodo_checksum": "md5:9515dbf4129a1bcd0fd86b3ac3a78864"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 92015,
+            "sha256": "d2e731e0fff71db6e8a3cea6c6b1522d0e8494b7efdd8285a4fa5fb9f4e54cbe",
+            "zenodo_checksum": "md5:62ee370fdab9307d64336581e1180f6c"
+          },
+          {
+            "name": "Proof-Material.zip",
+            "size": 13830585,
+            "sha256": "1c05842813f675a9a27a942b0a4aba7dcaddb4bbd37b8b278eee63ac557deb60",
+            "zenodo_checksum": "md5:4d750c836ac748176114708ffd79d328"
+          }
+        ],
+        "resource_type": "publication-preprint"
+      }
     },
     {
       "tag": "v1",
@@ -384,50 +562,74 @@
     }
   ],
   "registration": {
-    "doi": "10.5281/zenodo.25152203",
+    "doi": "10.5281/zenodo.25259032",
     "concept_doi": "10.5281/zenodo.25116633",
     "state": "findable",
-    "registered_utc": "2026-12-13T20:59:42.000Z",
-    "version": "1.0.1",
+    "registered_utc": "2026-12-16T12:05:55.000Z",
+    "version": "1.0.2",
     "title": "Improved Bounds for Domination Games on Sierpinski Graphs",
-    "release_url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/tag/v1.0.1",
-    "doi_url": "https://doi.org/10.5281/zenodo.25152203",
-    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25152203",
-    "archive_api": "https://zenodo.org/api/records/25152203",
+    "release_url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/tag/v1.0.2",
+    "doi_url": "https://doi.org/10.5281/zenodo.25259032",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25259032",
+    "archive_api": "https://zenodo.org/api/records/25259032",
+    "resource_type": "publication-preprint",
     "assets": [
       {
-        "name": "Article.en-source.zip",
-        "size": 49221,
-        "sha256": "1c18e1363a12738205121afc7d4b3bc6b1f0ac1103709ef624a6ae38757f3c0d",
-        "zenodo_checksum": "md5:df336dd429ae388a3dc4f282cfdb3618"
+        "name": "Article.en.tex",
+        "size": 106764,
+        "sha256": "9f8ddcb86cf299f9103c997f89d5c3c3a77d1f83f02298b103e17a0ec983e428",
+        "zenodo_checksum": "md5:fba7edee18f9ecd2c68fcdcc4836bb3c"
+      },
+      {
+        "name": "LICENSE-Apache-2.0.txt",
+        "size": 9160,
+        "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+        "zenodo_checksum": "md5:03a342c5768a9c78a9dde859e844dde9"
       },
       {
         "name": "Article.en.pdf",
-        "size": 168348,
-        "sha256": "2598c2ad9b9f6737dd2a8bb85319d4c0ca7047d6562951fe3d5b498fbbc54e62",
-        "zenodo_checksum": "md5:9515dbf4129a1bcd0fd86b3ac3a78864"
+        "size": 404788,
+        "sha256": "3f7be44925f8bf594ac726cf92286fe5e43cf052eacde73fc01279e32f81d29a",
+        "zenodo_checksum": "md5:3b621670ada8a73e0a56ea1aaec5635a"
       },
       {
-        "name": "Article.en.tex",
-        "size": 92015,
-        "sha256": "d2e731e0fff71db6e8a3cea6c6b1522d0e8494b7efdd8285a4fa5fb9f4e54cbe",
-        "zenodo_checksum": "md5:62ee370fdab9307d64336581e1180f6c"
+        "name": "Article.en-source.zip",
+        "size": 55254,
+        "sha256": "5952995f24eab16a27c121795b4988180a0acc96be9208c92bd34f3780f47d19",
+        "zenodo_checksum": "md5:de81fd9e5f602be32c3b63356154bc2c"
+      },
+      {
+        "name": "README.txt",
+        "size": 2368,
+        "sha256": "4409f2962b73091df1a02dbb85bc72d1e712edaa8c17bca7e3616aa5c96d8c68",
+        "zenodo_checksum": "md5:049faf35709884499b35280dbdfe2c38"
+      },
+      {
+        "name": "LICENSE-CC-BY-4.0.txt",
+        "size": 17023,
+        "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+        "zenodo_checksum": "md5:9b33bbd06fb58995fb0e299cd38d1838"
       },
       {
         "name": "Proof-Material.zip",
         "size": 13830585,
         "sha256": "1c05842813f675a9a27a942b0a4aba7dcaddb4bbd37b8b278eee63ac557deb60",
         "zenodo_checksum": "md5:4d750c836ac748176114708ffd79d328"
+      },
+      {
+        "name": "Marked-Port-Proof.zip",
+        "size": 4908,
+        "sha256": "92af272c9997458b6ab18f8ac2b4cfabfec9a52fe734aa8f107adaae69c270f9",
+        "zenodo_checksum": "md5:cff18a8cc043874ebc873c21eecd4264"
       }
-    ],
-    "resource_type": "publication-preprint"
+    ]
   },
   "status": {
-    "tag": "v1.0.1",
-    "version": "1.0.1",
+    "tag": "v1.0.2",
+    "version": "1.0.2",
     "verification": "computational",
     "development": "in_progress",
-    "basis": "Seven theorems, including exact values and improved bounds, with five supporting lemmas in the complete PDF. Four finite witnesses checked (502 nodes and 996 obligations); larger computations reuse existing checked evidence.",
+    "basis": "Retained the previous article. The marked-port theorem improves an upper bound; the two benchmark intervals are unchanged. Eighteen finite cases were replayed.",
     "publication_profile": "FULL"
   },
   "topics": [
@@ -438,8 +640,8 @@
       ],
       "title": "Ordinary domination game values on Sierpinski graphs",
       "context": "Both starting players on the standard Sierpinski word graphs. The exact level-two values are shared with the other scientific question; the current manuscript provides the stated bounds, finite exact values and proofs.",
-      "source_commit": "cb6751ca6176154a91a29d1867f507d75f602767",
-      "source_tag": "v1.0.1",
+      "source_commit": "c59d69d0ce902aa64dad001551343ab608a90f92",
+      "source_tag": "v1.0.2",
       "statement_hashes": [
         "27b99e4ea3ff491e2b01a96060f98e7e1c3e0fd61abd03627f131fce4cf00636"
       ],
@@ -452,10 +654,10 @@
       ],
       "title": "Total domination game values on Sierpinski graphs",
       "context": "Both starting players on the standard Sierpinski word graphs. The exact level-two values are shared with the other scientific question; the current manuscript provides the stated bounds, finite exact values and proofs.",
-      "source_commit": "cb6751ca6176154a91a29d1867f507d75f602767",
-      "source_tag": "v1.0.1",
+      "source_commit": "c59d69d0ce902aa64dad001551343ab608a90f92",
+      "source_tag": "v1.0.2",
       "statement_hashes": [
-        "ecb87d1b501052984887fcb15999aa062c9e486d7c2b6f4ff4c5e9a4737ec7e8"
+        "9b76c5097756091fdc1c2bdcbb05c5cb7e1fbb7e13e84ff3208afda58c5b07f3"
       ],
       "pdf_page": 2
     }

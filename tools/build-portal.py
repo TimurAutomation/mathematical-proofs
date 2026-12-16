@@ -195,6 +195,18 @@ if args.notes_drafts:
  assert all(n.get('visibility')=='draft' for n in draft_notes['notes'])
  NOTES={'schema':'research-notes/v1','notes':NOTES['notes']+draft_notes['notes']}
 TOPIC_SPEC=rd(G/'tools/portal-topics.json')
+def historical_note_result(result,config,history,work):
+ # The note pins a scientific version. Its native DOI version can differ from
+ # the GitHub tag, but both must resolve to the same exact historical source.
+ commit=result['commit'];version=result['version']
+ if commit not in config.get('historical_sources',{}):return False
+ if any(row['tag'].lstrip('vV')==version.lstrip('vV') for row in history):return True
+ previous=work.get('previous_publications',[])
+ for row in history:
+  reg=row.get('registration') or {}
+  if reg.get('version')!=version or not reg.get('doi'):continue
+  if any(w.get('source_commit')==commit and w.get('version')==version and w.get('release_tag')==row['tag'] and w.get('doi')==reg['doi'] for w in previous):return True
+ return False
 for rows in LIVE:
  e=rows[-1]
  if e.get('topic'):assert e['topic'] in {r['slug'] for r in TOPIC_SPEC.get(e.get('article'),[])}, 'unknown research topic'
@@ -202,7 +214,8 @@ for rows in LIVE:
   pr=e['publication_result'];c=C[e['article']]
   # Historical result pins remain valid as historical claims; a new article release must not wait for editorial review.
   e['publication_result_current']=pr['commit']==c['ref'] and pr['version']==c['version']
-  assert e['publication_result_current'] or pr['commit'] in c.get('historical_sources',{}) and any(v['tag'].lstrip('vV')==pr['version'].lstrip('vV') for v in H[e['article']]), ('unresolved published result identity',e['id'])
+  historical_catalogue=next(row for row in catalogue['projects'] if row['id']==c['repo'])
+  assert e['publication_result_current'] or historical_note_result(pr,c,H[e['article']],historical_catalogue), ('unresolved published result identity',e['id'])
  if e.get('release_delta'):
   d=e['release_delta'];c=C[e['article']]
   assert (d['baseline_commit']==c['ref'] and d['baseline_version']==c['version']) or d['baseline_commit'] in c.get('historical_sources',{}),('review update against actual public statement',e['id'])
