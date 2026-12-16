@@ -106,6 +106,18 @@
           "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Article.en-source.zip"
         },
         {
+          "name": "Article.en.pdf",
+          "size": 206564,
+          "sha256": "2886ff5ef6c2697091d7498bee67b40f75a1bdba79c7c63ee15cc1de6ba635ef",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 112391,
+          "sha256": "ab92b0a5615175a6968de531702e5d3c7ad422bd0180ef8dc59858b85822ffae",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Article.en.tex"
+        },
+        {
           "name": "Catalogue-revision-evidence.zip",
           "size": 217075,
           "sha256": "370616b18cb3cad29363d3522895d78b0331a22634d951f4c9ca68d4110322df",
@@ -130,43 +142,16 @@
           "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/NOTICE.txt"
         },
         {
+          "name": "Proof-materials.zip",
+          "size": 484427686,
+          "sha256": "11b142692d8ab9db99b403f5b9c10566ff3247a013f4120c8552fbb92dae206e",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Proof-materials.zip"
+        },
+        {
           "name": "README.txt",
           "size": 2317,
           "sha256": "1e05592e4f330a18ec31d8893ed31536a6e84daa1a434f4647cbb71860f8438a",
           "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/README.txt"
-        },
-        {
-          "name": "Article.en.pdf",
-          "size": 206564,
-          "sha256": "2886ff5ef6c2697091d7498bee67b40f75a1bdba79c7c63ee15cc1de6ba635ef",
-          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Article.en.pdf"
-        },
-        {
-          "name": "Article.en.tex",
-          "size": 112391,
-          "sha256": "ab92b0a5615175a6968de531702e5d3c7ad422bd0180ef8dc59858b85822ffae",
-          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Article.en.tex"
-        },
-        {
-          "name": "LICENSE.md",
-          "size": 548,
-          "sha256": "dacd0398d79c0cdc76a102c9ce303aebd87b7ad03ce33b910044b37e58349680"
-        },
-        {
-          "name": "CITATION.cff",
-          "sha256": "eb2617133bfef0f1f556cb42b5cb1ab1d71da52e66cb95066d884c72825ddc33",
-          "size": 656
-        },
-        {
-          "name": "README.md",
-          "sha256": "1e1457b74aabafa65886a92bc724872a0ccc5687ae21dd43bba54b4fb1fc3e1b",
-          "size": 12668
-        },
-        {
-          "name": "Proof-materials.zip",
-          "size": 484427686,
-          "sha256": "11b142692d8ab9db99b403f5b9c10566ff3247a013f4120c8552fbb92dae206e",
-          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.0/Proof-materials.zip"
         }
       ],
       "landing_status": "local_candidate_not_deployed",
@@ -290,6 +275,12 @@
           "size": 1085,
           "digest": "sha256:35b88cf5a021c7ce82bfbd33f587f3dd5d2c35528360d4dfdd8163902f082aca",
           "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/NOTICE.txt"
+        },
+        {
+          "name": "Proof-materials.zip",
+          "size": 484427686,
+          "digest": "sha256:11b142692d8ab9db99b403f5b9c10566ff3247a013f4120c8552fbb92dae206e",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Proof-materials.zip"
         },
         {
           "name": "README.txt",
