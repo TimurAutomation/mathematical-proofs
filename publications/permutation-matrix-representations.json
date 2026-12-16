@@ -7,9 +7,9 @@
     "w": "permutation-matrix-representations",
     "repo": "permutation-matrix-representations",
     "first": "2026-12-07",
-    "rev": "2026-12-13",
-    "version": "1",
-    "tag": "v1.0.0",
+    "rev": "2026-12-16",
+    "version": "1.0.1",
+    "tag": "v1.0.1",
     "reader": "README.md",
     "pdfs": {
       "Article.en.pdf": "Article.en.pdf"
@@ -30,7 +30,7 @@
     "summary": "Exact support distributions, diameter bounds, coefficient-group inclusion, and finite abelian saturation. Six unrestricted odd-order cases over the four-element field, the general five-element optimum, and the integer height problem remain open.",
     "evidence_text": "Analytic proofs and exhaustive computations over the stated finite domains. Supplementary certificates and reproduction instructions accompany the manuscript.",
     "ai_text": "This work was carried out with substantial assistance from GPT-6.2.",
-    "rights_text": "Original manuscript and research materials: CC BY 4.0. Third-party rights are retained.",
+    "rights_text": "CC BY 4.0 for the manuscript and other material under its existing terms. Apache 2.0 applies only to the six original scripts enumerated in APACHE-SCOPE.sha256; source ZIP notices document the scope.",
     "evidence_docs": [
       [
         "Article.en.tex",
@@ -46,60 +46,121 @@
     "pdf_note": "The full manuscript and supporting proof material.",
     "change_text": "Initial article version.",
     "public": "2026-12-13",
-    "ref": "4440c17965bc73518e8e4b0971a0711a3a028b38",
+    "ref": "4d998667f04551249271544e1557e474abb0f10f",
     "history": [
       [
         "1",
         "2026-12-13",
         "v1.0.0"
+      ],
+      [
+        "1.0.1",
+        "2026-12-16",
+        "v1.0.1"
       ]
     ],
-    "doi": "10.5281/zenodo.25115549",
+    "doi": "10.5281/zenodo.25259036",
     "reference_sources": {
       "egz": [
         "https://nonagon.org/ExLibris/sites/default/files/pdf/Erdos-Ginzburg-Ziv-Theorem-1961.pdf"
       ]
     },
-    "topic_definitions": "A semi-magic square $A$ over an abelian group $G$ has a common row and column sum. The minimum number of distinct permutation matrices with nonzero coefficients needed to represent $A$ is $\\beta_G(A)$. The diameter $M_G(n)$ is the maximum of this minimum over semi-magic squares of order $n$."
+    "topic_definitions": "A semi-magic square $A$ over an abelian group $G$ has a common row and column sum. The minimum number of distinct permutation matrices with nonzero coefficients needed to represent $A$ is $\\beta_G(A)$. The diameter $M_G(n)$ is the maximum of this minimum over semi-magic squares of order $n$.",
+    "historical_sources": {
+      "4440c17965bc73518e8e4b0971a0711a3a028b38": [
+        "Article.en.pdf"
+      ]
+    }
   },
   "catalogue": {
     "id": "permutation-matrix-representations",
     "repository": "https://github.com/TimurAutomation/permutation-matrix-representations",
-    "release": "v1.0.0",
-    "doi": "10.5281/zenodo.25115549",
+    "release": "v1.0.1",
+    "doi": "10.5281/zenodo.25259036",
     "landing_url": "https://timurautomation.github.io/mathematical-proofs/permutation-matrix-representations/",
     "current_publication": {
-      "version": "1",
-      "release_tag": "v1.0.0",
-      "release_url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/tag/v1.0.0",
-      "source_commit": "4440c17965bc73518e8e4b0971a0711a3a028b38",
-      "doi": "10.5281/zenodo.25115549",
+      "version": "1.0.1",
+      "release_tag": "v1.0.1",
+      "release_url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/tag/v1.0.1",
+      "source_commit": "4d998667f04551249271544e1557e474abb0f10f",
+      "doi": "10.5281/zenodo.25259036",
       "doi_status": "registered_findable",
       "release_status": "release",
       "first_manuscript_date": "2026-12-07",
       "first_public_article_date": "2026-12-13",
-      "revision_date": "2026-12-13",
+      "revision_date": "2026-12-16",
       "publication_status": "github_and_zenodo_public",
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/permutation-matrix-representations/",
       "peer_review_status": "independent_peer_review_not_established",
       "assets": [
         {
+          "name": "APACHE-SCOPE.sha256",
+          "size": 686,
+          "sha256": "756fd6ca2f755a95fc4b627d1e1d835e56400c4d0a9b5333c4ac0bc7c64552a6",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/APACHE-SCOPE.sha256"
+        },
+        {
           "name": "Article.en-source.zip",
-          "size": 247655,
-          "sha256": "6a7a08a182202cc6a35128e548cf2ad05fcd1d5b018cf9eb9738b750c355b176",
-          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.0/Article.en-source.zip"
+          "size": 258548,
+          "sha256": "91cfcb937c5a6259a46b25ba7b38d287897c9c773e479daa463cc6a8ed6e0d36",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Article.en-source.zip"
+        },
+        {
+          "name": "Catalogue-revision-evidence.zip",
+          "size": 217075,
+          "sha256": "370616b18cb3cad29363d3522895d78b0331a22634d951f4c9ca68d4110322df",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Catalogue-revision-evidence.zip"
+        },
+        {
+          "name": "LICENSE-APACHE-2.0.txt",
+          "size": 10280,
+          "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/LICENSE-APACHE-2.0.txt"
+        },
+        {
+          "name": "LICENSE-CC-BY-4.0.txt",
+          "size": 17023,
+          "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/LICENSE-CC-BY-4.0.txt"
+        },
+        {
+          "name": "NOTICE.txt",
+          "size": 1085,
+          "sha256": "35b88cf5a021c7ce82bfbd33f587f3dd5d2c35528360d4dfdd8163902f082aca",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/NOTICE.txt"
+        },
+        {
+          "name": "README.txt",
+          "size": 2317,
+          "sha256": "1e05592e4f330a18ec31d8893ed31536a6e84daa1a434f4647cbb71860f8438a",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/README.txt"
         },
         {
           "name": "Article.en.pdf",
-          "size": 203537,
-          "sha256": "492db11a5fc781ae59eab7de51fe589cb2a073b41f1effc6bb32d545e4c9db3a",
-          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.0/Article.en.pdf"
+          "size": 206564,
+          "sha256": "2886ff5ef6c2697091d7498bee67b40f75a1bdba79c7c63ee15cc1de6ba635ef",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Article.en.pdf"
         },
         {
           "name": "Article.en.tex",
-          "size": 108114,
-          "sha256": "10f4de33a7485204ebbbca6f7181b4c74f4ffd557fbe13d8375f7f78a7bd79a9",
-          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.0/Article.en.tex"
+          "size": 112391,
+          "sha256": "ab92b0a5615175a6968de531702e5d3c7ad422bd0180ef8dc59858b85822ffae",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Article.en.tex"
+        },
+        {
+          "name": "LICENSE.md",
+          "size": 548,
+          "sha256": "dacd0398d79c0cdc76a102c9ce303aebd87b7ad03ce33b910044b37e58349680"
+        },
+        {
+          "name": "CITATION.cff",
+          "sha256": "eb2617133bfef0f1f556cb42b5cb1ab1d71da52e66cb95066d884c72825ddc33",
+          "size": 656
+        },
+        {
+          "name": "README.md",
+          "sha256": "1e1457b74aabafa65886a92bc724872a0ccc5687ae21dd43bba54b4fb1fc3e1b",
+          "size": 12668
         },
         {
           "name": "Proof-materials.zip",
@@ -109,21 +170,135 @@
         }
       ],
       "landing_status": "local_candidate_not_deployed",
-      "release_published_at": "2026-12-13T20:56:20Z",
+      "release_published_at": "2026-12-16T12:07:56Z",
       "archive_status": "public",
-      "source_archive_sha256": "6a7a08a182202cc6a35128e548cf2ad05fcd1d5b018cf9eb9738b750c355b176",
+      "source_archive_sha256": "91cfcb937c5a6259a46b25ba7b38d287897c9c773e479daa463cc6a8ed6e0d36",
       "source_archive_name": "Article.en-source.zip",
-      "doi_registered_utc": "2026-12-13T20:53:06.000Z",
+      "doi_registered_utc": "2026-12-16T12:05:58.000Z",
       "concept_doi": "10.5281/zenodo.25115548",
-      "doi_url": "https://doi.org/10.5281/zenodo.25115549"
+      "doi_url": "https://doi.org/10.5281/zenodo.25259036",
+      "proof_assurance": "pending exact reviewed draft",
+      "release_commit": "4d998667f04551249271544e1557e474abb0f10f"
     },
     "historical_catalogue_record": {
       "initial_release": true,
       "release_scope": "Initial public article and supporting proof materials, with registered Zenodo version."
     },
-    "previous_publications": []
+    "previous_publications": [
+      {
+        "version": "1",
+        "release_tag": "v1.0.0",
+        "release_url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/tag/v1.0.0",
+        "source_commit": "4440c17965bc73518e8e4b0971a0711a3a028b38",
+        "doi": "10.5281/zenodo.25115549",
+        "doi_status": "registered_findable",
+        "release_status": "release",
+        "first_manuscript_date": "2026-12-07",
+        "first_public_article_date": "2026-12-13",
+        "revision_date": "2026-12-13",
+        "publication_status": "github_and_zenodo_public",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/permutation-matrix-representations/",
+        "peer_review_status": "independent_peer_review_not_established",
+        "assets": [
+          {
+            "name": "Article.en-source.zip",
+            "size": 247655,
+            "sha256": "6a7a08a182202cc6a35128e548cf2ad05fcd1d5b018cf9eb9738b750c355b176",
+            "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.0/Article.en-source.zip"
+          },
+          {
+            "name": "Article.en.pdf",
+            "size": 203537,
+            "sha256": "492db11a5fc781ae59eab7de51fe589cb2a073b41f1effc6bb32d545e4c9db3a",
+            "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.0/Article.en.pdf"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 108114,
+            "sha256": "10f4de33a7485204ebbbca6f7181b4c74f4ffd557fbe13d8375f7f78a7bd79a9",
+            "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.0/Article.en.tex"
+          },
+          {
+            "name": "Proof-materials.zip",
+            "size": 484427686,
+            "sha256": "11b142692d8ab9db99b403f5b9c10566ff3247a013f4120c8552fbb92dae206e",
+            "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.0/Proof-materials.zip"
+          }
+        ],
+        "landing_status": "local_candidate_not_deployed",
+        "release_published_at": "2026-12-13T20:56:20Z",
+        "archive_status": "public",
+        "source_archive_sha256": "6a7a08a182202cc6a35128e548cf2ad05fcd1d5b018cf9eb9738b750c355b176",
+        "source_archive_name": "Article.en-source.zip",
+        "doi_registered_utc": "2026-12-13T20:53:06.000Z",
+        "concept_doi": "10.5281/zenodo.25115548",
+        "doi_url": "https://doi.org/10.5281/zenodo.25115549"
+      }
+    ]
   },
   "history": [
+    {
+      "tag": "v1.0.1",
+      "published_at": "2026-12-16T12:07:56Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/tag/v1.0.1",
+      "assets": [
+        {
+          "name": "APACHE-SCOPE.sha256",
+          "size": 686,
+          "digest": "sha256:756fd6ca2f755a95fc4b627d1e1d835e56400c4d0a9b5333c4ac0bc7c64552a6",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/APACHE-SCOPE.sha256"
+        },
+        {
+          "name": "Article.en-source.zip",
+          "size": 258548,
+          "digest": "sha256:91cfcb937c5a6259a46b25ba7b38d287897c9c773e479daa463cc6a8ed6e0d36",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Article.en-source.zip"
+        },
+        {
+          "name": "Article.en.pdf",
+          "size": 206564,
+          "digest": "sha256:2886ff5ef6c2697091d7498bee67b40f75a1bdba79c7c63ee15cc1de6ba635ef",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 112391,
+          "digest": "sha256:ab92b0a5615175a6968de531702e5d3c7ad422bd0180ef8dc59858b85822ffae",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Article.en.tex"
+        },
+        {
+          "name": "Catalogue-revision-evidence.zip",
+          "size": 217075,
+          "digest": "sha256:370616b18cb3cad29363d3522895d78b0331a22634d951f4c9ca68d4110322df",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/Catalogue-revision-evidence.zip"
+        },
+        {
+          "name": "LICENSE-APACHE-2.0.txt",
+          "size": 10280,
+          "digest": "sha256:074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/LICENSE-APACHE-2.0.txt"
+        },
+        {
+          "name": "LICENSE-CC-BY-4.0.txt",
+          "size": 17023,
+          "digest": "sha256:d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/LICENSE-CC-BY-4.0.txt"
+        },
+        {
+          "name": "NOTICE.txt",
+          "size": 1085,
+          "digest": "sha256:35b88cf5a021c7ce82bfbd33f587f3dd5d2c35528360d4dfdd8163902f082aca",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/NOTICE.txt"
+        },
+        {
+          "name": "README.txt",
+          "size": 2317,
+          "digest": "sha256:1e05592e4f330a18ec31d8893ed31536a6e84daa1a434f4647cbb71860f8438a",
+          "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.1/README.txt"
+        }
+      ]
+    },
     {
       "tag": "v1.0.0",
       "published_at": "2026-12-13T20:56:20Z",
@@ -154,53 +329,128 @@
           "digest": "sha256:11b142692d8ab9db99b403f5b9c10566ff3247a013f4120c8552fbb92dae206e",
           "url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/download/v1.0.0/Proof-materials.zip"
         }
-      ]
+      ],
+      "registration": {
+        "doi": "10.5281/zenodo.25115549",
+        "concept_doi": "10.5281/zenodo.25115548",
+        "state": "findable",
+        "registered_utc": "2026-12-13T20:53:06.000Z",
+        "version": "1",
+        "title": "Permutation Matrix Representations over Fields and Abelian Groups",
+        "release_url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/tag/v1.0.0",
+        "doi_url": "https://doi.org/10.5281/zenodo.25115549",
+        "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25115549",
+        "archive_api": "https://zenodo.org/api/records/25115549",
+        "assets": [
+          {
+            "name": "Article.en-source.zip",
+            "size": 247655,
+            "sha256": "6a7a08a182202cc6a35128e548cf2ad05fcd1d5b018cf9eb9738b750c355b176",
+            "zenodo_checksum": "md5:5325cc7e83ee21bb4a5fc90b0b54cb14"
+          },
+          {
+            "name": "Article.en.pdf",
+            "size": 203537,
+            "sha256": "492db11a5fc781ae59eab7de51fe589cb2a073b41f1effc6bb32d545e4c9db3a",
+            "zenodo_checksum": "md5:625840c44fd4dacdace28658fc65fabb"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 108114,
+            "sha256": "10f4de33a7485204ebbbca6f7181b4c74f4ffd557fbe13d8375f7f78a7bd79a9",
+            "zenodo_checksum": "md5:56557d2dcb17d90ac124e1dfd6406c08"
+          },
+          {
+            "name": "Proof-materials.zip",
+            "size": 484427686,
+            "sha256": "11b142692d8ab9db99b403f5b9c10566ff3247a013f4120c8552fbb92dae206e",
+            "zenodo_checksum": "md5:aa4f387feb2a196da0fb9d38520b9576"
+          }
+        ]
+      }
     }
   ],
   "registration": {
-    "doi": "10.5281/zenodo.25115549",
+    "doi": "10.5281/zenodo.25259036",
     "concept_doi": "10.5281/zenodo.25115548",
     "state": "findable",
-    "registered_utc": "2026-12-13T20:53:06.000Z",
-    "version": "1",
+    "registered_utc": "2026-12-16T12:05:58.000Z",
+    "version": "1.0.1",
     "title": "Permutation Matrix Representations over Fields and Abelian Groups",
-    "release_url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/tag/v1.0.0",
-    "doi_url": "https://doi.org/10.5281/zenodo.25115549",
-    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25115549",
-    "archive_api": "https://zenodo.org/api/records/25115549",
+    "release_url": "https://github.com/TimurAutomation/permutation-matrix-representations/releases/tag/v1.0.1",
+    "doi_url": "https://doi.org/10.5281/zenodo.25259036",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25259036",
+    "archive_api": "https://zenodo.org/api/records/25259036",
+    "resource_type": "publication-preprint",
     "assets": [
       {
-        "name": "Article.en-source.zip",
-        "size": 247655,
-        "sha256": "6a7a08a182202cc6a35128e548cf2ad05fcd1d5b018cf9eb9738b750c355b176",
-        "zenodo_checksum": "md5:5325cc7e83ee21bb4a5fc90b0b54cb14"
-      },
-      {
-        "name": "Article.en.pdf",
-        "size": 203537,
-        "sha256": "492db11a5fc781ae59eab7de51fe589cb2a073b41f1effc6bb32d545e4c9db3a",
-        "zenodo_checksum": "md5:625840c44fd4dacdace28658fc65fabb"
-      },
-      {
         "name": "Article.en.tex",
-        "size": 108114,
-        "sha256": "10f4de33a7485204ebbbca6f7181b4c74f4ffd557fbe13d8375f7f78a7bd79a9",
-        "zenodo_checksum": "md5:56557d2dcb17d90ac124e1dfd6406c08"
+        "size": 112391,
+        "sha256": "ab92b0a5615175a6968de531702e5d3c7ad422bd0180ef8dc59858b85822ffae",
+        "zenodo_checksum": "md5:6c12400b5eca67c7a291551ac2499163"
+      },
+      {
+        "name": "Catalogue-revision-evidence.zip",
+        "size": 217075,
+        "sha256": "370616b18cb3cad29363d3522895d78b0331a22634d951f4c9ca68d4110322df",
+        "zenodo_checksum": "md5:a2926fb39f2f65a1ba38671918d75df5"
+      },
+      {
+        "name": "README.txt",
+        "size": 2317,
+        "sha256": "1e05592e4f330a18ec31d8893ed31536a6e84daa1a434f4647cbb71860f8438a",
+        "zenodo_checksum": "md5:bc588001779a066093f820b24effec72"
+      },
+      {
+        "name": "APACHE-SCOPE.sha256",
+        "size": 686,
+        "sha256": "756fd6ca2f755a95fc4b627d1e1d835e56400c4d0a9b5333c4ac0bc7c64552a6",
+        "zenodo_checksum": "md5:16ba341efa09df852af2340dcedc0f1e"
+      },
+      {
+        "name": "LICENSE-APACHE-2.0.txt",
+        "size": 10280,
+        "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+        "zenodo_checksum": "md5:c846ebb396f8b174b10ded4771514fcc"
+      },
+      {
+        "name": "LICENSE-CC-BY-4.0.txt",
+        "size": 17023,
+        "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+        "zenodo_checksum": "md5:9b33bbd06fb58995fb0e299cd38d1838"
+      },
+      {
+        "name": "NOTICE.txt",
+        "size": 1085,
+        "sha256": "35b88cf5a021c7ce82bfbd33f587f3dd5d2c35528360d4dfdd8163902f082aca",
+        "zenodo_checksum": "md5:7904d89b6c56ce888c5356b7f987a53f"
+      },
+      {
+        "name": "Article.en-source.zip",
+        "size": 258548,
+        "sha256": "91cfcb937c5a6259a46b25ba7b38d287897c9c773e479daa463cc6a8ed6e0d36",
+        "zenodo_checksum": "md5:3d516a50700517c1d094c0fe490e7699"
       },
       {
         "name": "Proof-materials.zip",
         "size": 484427686,
         "sha256": "11b142692d8ab9db99b403f5b9c10566ff3247a013f4120c8552fbb92dae206e",
         "zenodo_checksum": "md5:aa4f387feb2a196da0fb9d38520b9576"
+      },
+      {
+        "name": "Article.en.pdf",
+        "size": 206564,
+        "sha256": "2886ff5ef6c2697091d7498bee67b40f75a1bdba79c7c63ee15cc1de6ba635ef",
+        "zenodo_checksum": "md5:e07e2313c541792402c5b8e2d51116f7"
       }
     ]
   },
   "status": {
-    "tag": "v1.0.0",
-    "version": "1",
+    "tag": "v1.0.1",
+    "version": "1.0.1",
     "verification": "computational",
     "development": "in_progress",
-    "basis": "Analytic proofs and exhaustive computations over the stated finite domains. Supplementary certificates and reproduction instructions accompany the manuscript.",
+    "basis": "Retained the original catalogue and resolved six additional exact entries, with independent certificate replay: 256 of 324 entries are now exact.",
     "publication_profile": "FULL"
   },
   "topics": [
@@ -212,8 +462,8 @@
       ],
       "title": "Permutation-support distribution",
       "context": "How many distinct semi-magic matrices have a given minimum permutation support? Exact support-two counts for every sum and the full order-three distribution answer this counting question.",
-      "source_commit": "4440c17965bc73518e8e4b0971a0711a3a028b38",
-      "source_tag": "v1.0.0",
+      "source_commit": "4d998667f04551249271544e1557e474abb0f10f",
+      "source_tag": "v1.0.1",
       "statement_hashes": [
         "be5bf1fb06f5f7466132ba5719d90e46a24b306c87fc67a91f0f1fcc71f38d0d",
         "9e5d2a9060657da466142f65a7e3ec80b88fd6ccc9d86488b81ca08fe22d7f88"
@@ -234,18 +484,18 @@
       ],
       "title": "Maximum permutation support over finite fields and abelian groups",
       "context": "How large can the minimum number of permutation matrices be, for a given matrix order and finite coefficient group? The results give exact ranges over F4, lower and upper bounds over F5, exact restricted families and structural reductions, and saturation and classification at order four. The remaining F4, F5 and finite-catalogue cases are explicitly open.",
-      "source_commit": "4440c17965bc73518e8e4b0971a0711a3a028b38",
-      "source_tag": "v1.0.0",
+      "source_commit": "4d998667f04551249271544e1557e474abb0f10f",
+      "source_tag": "v1.0.1",
       "statement_hashes": [
         "feb0105afddb8e7b229c50f3c91efeb16c2dbab92d9558d8493a12895fdae1a5",
-        "e2592cf1153d80178b872652480a1aa7c1442034905ca62ecdf1d18753d8d4d1",
+        "4c3c61c6f1e44a95936e04440590e10e041b6d1f56b209d7e42eb14c2e523096",
         "cc0d67e23506b54f73ce4b3aa9fa26ddea6b11d58c5b66d7657496ab9b0a3583",
         "5bed19b49f81d922c627f24f553dd9edaa9664def3d8d6d15bcff41b73950544",
-        "8a9f09b8d7e37bc1b21e379f7e93d02f85ccced754222565da104c09f4b000c5",
-        "d26cbecf176d0d6de434aa73204b2f658a8fa3fb0b69bf7b6a10c4a1f823fd60",
-        "d467082d090c9f77ff0ee4e712a8a7d956bb9fd371e2c76d2010442b96c8f43c",
-        "8bc4c4ea8b13b810dc15a1191d1a276cf0c4fa0be50567a177a589a549f88049",
-        "198a911189b0c9c0ee3dc66639b50a470d2fb864fe98cd12f3e6f0062faac2f0"
+        "e6f4741d79ecf944933b167a96956e77b97649108e2f1fcf1ecb27eda63a4a9a",
+        "1bed566b3b65769b5d3a9a1b165f3eeae635f8cb740021a44c00348d530f936a",
+        "254ea2904646db36964c106949913e33a9ebd78999af6a5eddb1674c2d118e5b",
+        "d4b621974b221f7b62b70b9f6a475b1487e661efebd99ab65ff6176a654a3bb2",
+        "37f06847fed441f5d8f9efe4a895c36850ebb227e45a7ec4523abf8d870d67b2"
       ]
     },
     {
@@ -257,8 +507,8 @@
       ],
       "title": "Coefficient-group inclusion and extensions",
       "context": "How does minimum permutation support change when the coefficient group changes? Universal small-order preservation, its sharp failure at larger orders, and stochastic bounds for extensions address this comparison.",
-      "source_commit": "4440c17965bc73518e8e4b0971a0711a3a028b38",
-      "source_tag": "v1.0.0",
+      "source_commit": "4d998667f04551249271544e1557e474abb0f10f",
+      "source_tag": "v1.0.1",
       "statement_hashes": [
         "5ab420b1507f35c2f8ef5a685337b39336629b1457a952e16d08cfc6ec6d15b9",
         "d6b20c526f2cabffd1b15e249fd8dc9cc1a29b1ddb3495d7a1efcf2c8cfc862d",
@@ -272,10 +522,10 @@
       ],
       "title": "Integer extremal problem",
       "context": "What is the least entry height of an integer order-four semi-magic square requiring ten permutation matrices? Height 48 is attained and is optimal in the repeated-line subclass; the unrestricted minimum remains open.",
-      "source_commit": "4440c17965bc73518e8e4b0971a0711a3a028b38",
-      "source_tag": "v1.0.0",
+      "source_commit": "4d998667f04551249271544e1557e474abb0f10f",
+      "source_tag": "v1.0.1",
       "statement_hashes": [
-        "7d05197aa0999dd30761b9fb88e4a182ee5f29c22c512a9fddbbe6f070f9d723"
+        "ad9c6e97559afc654ac16cf73f5987bae754cde075e56008fd8f6700e059adb4"
       ]
     }
   ]
