@@ -150,6 +150,18 @@
       "source_archive_sha256": "c4ec7edad69ca0840b0663c5d3760201ae0de3f96df00a0f46a72bba1ed85a73",
       "assets": [
         {
+          "name": "Article.en.pdf",
+          "size": 141296,
+          "sha256": "c85046be69707e97e4ee4ae92b28b7e22395d5692aa748a15f680feec5b5c9f1",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 51989,
+          "sha256": "1d014d09ef353cd82c22adcf8346746835c69f63ac78a967d4155f35bd49dc78",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Article.en.tex"
+        },
+        {
           "name": "Article.ru.pdf",
           "size": 220482,
           "sha256": "805983efa909750080b20c332f3529469f1d24a200f27231b34d2c6a579184b6",
@@ -174,6 +186,18 @@
           "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/LICENSE-CC-BY-4.0.txt"
         },
         {
+          "name": "Myerson-Proof-Exports-v4.zip",
+          "size": 50060915,
+          "sha256": "28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Myerson-Proof-Exports-v4.zip"
+        },
+        {
+          "name": "Myerson-Source-v4.0.1.zip",
+          "size": 1770427,
+          "sha256": "3c7fbf4fc2ac1ea1f9a1b81fdfaf789e4708c363671c4fa0f397594370b75b95",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Myerson-Source-v4.0.1.zip"
+        },
+        {
           "name": "Myerson-Source-v4.0.2.zip",
           "size": 1871773,
           "sha256": "c4ec7edad69ca0840b0663c5d3760201ae0de3f96df00a0f46a72bba1ed85a73",
@@ -184,18 +208,6 @@
           "size": 1323,
           "sha256": "ba00cbc2ecb23b06bfa3c52c5fc7ede767a0e6b553c0256fb0a528a82e02a93c",
           "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/README.txt"
-        },
-        {
-          "name": "Article.en.pdf",
-          "size": 141296,
-          "sha256": "c85046be69707e97e4ee4ae92b28b7e22395d5692aa748a15f680feec5b5c9f1",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Article.en.pdf"
-        },
-        {
-          "name": "Article.en.tex",
-          "size": 51989,
-          "sha256": "1d014d09ef353cd82c22adcf8346746835c69f63ac78a967d4155f35bd49dc78",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Article.en.tex"
         },
         {
           "name": "Supplement.en.pdf",
@@ -220,73 +232,6 @@
           "size": 323646,
           "sha256": "af0f0fcad28ae5916f6c217b3a25c6ba82db5e7ba2df8fe307ebb787f9e4b0b7",
           "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Supplement.ru.tex"
-        },
-        {
-          "name": "LICENSE",
-          "size": 10280,
-          "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
-        },
-        {
-          "name": "LICENSE-ARTICLE.txt",
-          "size": 17023,
-          "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
-        },
-        {
-          "name": "LICENSING.md",
-          "size": 823,
-          "sha256": "1bac63eb437830ba28476cbd4ac334b41494205d4e71f4094ea91c688c506c80"
-        },
-        {
-          "name": "THIRD-PARTY-NOTICES.md",
-          "size": 3304,
-          "sha256": "066a9f9d1c9849cb3bf80f77d87cb84f5c2a3eed780139b0f1f098223c533917"
-        },
-        {
-          "name": "CITATION.cff",
-          "sha256": "928ed4cb18273f40c3800a5789d8111000cac9795db1245619ec8f0950436897",
-          "size": 2119
-        },
-        {
-          "name": "README.en.md",
-          "sha256": "482bc5b1511ccff2ffef3ae905238f5167ef3ed2761e5d7e95214a12f8ec6840",
-          "size": 9585
-        },
-        {
-          "name": "reader.ru.md",
-          "sha256": "496b427787ed4043864cc1ff644f3326258de59b2a802e95defc8bb98dd51876",
-          "size": 17914
-        },
-        {
-          "name": "reader.es.md",
-          "sha256": "425011d7ff689af1368b590a55a5ba30d98bced9c46197950b28575d632d49bd",
-          "size": 10691
-        },
-        {
-          "name": "reader.ja.md",
-          "sha256": "717651dfff83b67e4034052eb7eaaab2fc02ab3cb2d80117add2f3c9985d0508",
-          "size": 10769
-        },
-        {
-          "name": "reader.zh-Hans.md",
-          "sha256": "0f2bd44d237a2147939a46af7bc632bea5a88fbe32a9ad4dd68c4693318437c7",
-          "size": 9045
-        },
-        {
-          "name": "reader.zh-Hant.md",
-          "sha256": "52d1b35664fb769a89ceca989b51488071a9c74553a3dcc8e5e164926a8498f1",
-          "size": 9138
-        },
-        {
-          "name": "Myerson-Source-v4.0.1.zip",
-          "size": 1770427,
-          "sha256": "3c7fbf4fc2ac1ea1f9a1b81fdfaf789e4708c363671c4fa0f397594370b75b95",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Myerson-Source-v4.0.1.zip"
-        },
-        {
-          "name": "Myerson-Proof-Exports-v4.zip",
-          "size": 50060915,
-          "sha256": "28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Myerson-Proof-Exports-v4.zip"
         }
       ],
       "publication_status": "github_and_zenodo_public",
@@ -606,6 +551,18 @@
           "size": 17023,
           "digest": "sha256:d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
           "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/LICENSE-CC-BY-4.0.txt"
+        },
+        {
+          "name": "Myerson-Proof-Exports-v4.zip",
+          "size": 50060915,
+          "digest": "sha256:28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Myerson-Proof-Exports-v4.zip"
+        },
+        {
+          "name": "Myerson-Source-v4.0.1.zip",
+          "size": 1770427,
+          "digest": "sha256:3c7fbf4fc2ac1ea1f9a1b81fdfaf789e4708c363671c4fa0f397594370b75b95",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Myerson-Source-v4.0.1.zip"
         },
         {
           "name": "Myerson-Source-v4.0.2.zip",
