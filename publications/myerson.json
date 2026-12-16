@@ -8,11 +8,11 @@
     "repo": "myerson-permutation-matrix-support",
     "first": "2026-12-03",
     "public": "2026-12-03",
-    "rev": "2026-12-13",
-    "version": "4.0.1",
-    "tag": "v4.0.1",
+    "rev": "2026-12-16",
+    "version": "4.0.2",
+    "tag": "v4.0.2",
     "oldref": "b1d1a4f1acd0dc540c913b27926575a30f75965c",
-    "ref": "c187aaaf010a0594ae7f73ba41d02bddf84d0ac7",
+    "ref": "443153129f2aac575687be12e32001c6673742a8",
     "reader": "translations/README.{}.md",
     "pdfs": {
       "Article.en.pdf": "Article.en.pdf",
@@ -56,6 +56,11 @@
         "4.0.1",
         "2026-12-13",
         "v4.0.1"
+      ],
+      [
+        "4.0.2",
+        "2026-12-16",
+        "v4.0.2"
       ]
     ],
     "historical_sources": {
@@ -114,104 +119,139 @@
         "source-lock.json",
         "verification-summary.json",
         "verification/comparator-exact-support.json"
+      ],
+      "c187aaaf010a0594ae7f73ba41d02bddf84d0ac7": [
+        "Article.en.pdf",
+        "translations/Article.ru.pdf",
+        "Supplement.en.pdf",
+        "translations/Supplement.ru.pdf"
       ]
     },
-    "doi": "10.5281/zenodo.25166345",
-    "statement_count": 12,
-    "topic_definitions": "A semi-magic matrix over the three-element field has a common row and column sum. The support size is the number of distinct permutation matrices with nonzero coefficients in a field representation. The worst-case support is the maximum of this minimum over all semi-magic matrices of a fixed order. A line means a row or column; signed lists count positive and negative permutation occurrences."
+    "doi": "10.5281/zenodo.25262539",
+    "statement_count": 15,
+    "topic_definitions": "A semi-magic matrix over the three-element field has a common row and column sum. The support size is the number of distinct permutation matrices with nonzero coefficients in a field representation. The worst-case support is the maximum of this minimum over all semi-magic matrices of a fixed order. A line means a row or column; signed lists count positive and negative permutation occurrences.",
+    "manuscript_source": "Article.en.tex",
+    "reference_count": 10,
+    "discipline": "Combinatorics: permutation-matrix support",
+    "summary": "At orders n = 3k+2, k >= 2, matrices with zero common sum and no more than four entirely nonzero rows and columns in total have beta(A) <= 4k+2; hence extremizers in this class have at least five such lines. The new result has a classical proof in the supplement and is not included in the existing formal verification."
   },
   "catalogue": {
     "id": "myerson-permutation-matrix-support",
     "repository": "https://github.com/TimurAutomation/myerson-permutation-matrix-support",
-    "release": "v4.0.1",
-    "doi": "10.5281/zenodo.25166345",
+    "release": "v4.0.2",
+    "doi": "10.5281/zenodo.25262539",
     "landing_url": "https://timurautomation.github.io/mathematical-proofs/myerson/",
     "current_publication": {
-      "version": "4.0.1",
-      "revision_date": "2026-12-13",
-      "release_tag": "v4.0.1",
+      "version": "4.0.2",
+      "revision_date": "2026-12-16",
+      "release_tag": "v4.0.2",
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/myerson/",
-      "doi": "10.5281/zenodo.25166345",
-      "source_archive_sha256": "3c7fbf4fc2ac1ea1f9a1b81fdfaf789e4708c363671c4fa0f397594370b75b95",
+      "doi": "10.5281/zenodo.25262539",
+      "source_archive_sha256": "c4ec7edad69ca0840b0663c5d3760201ae0de3f96df00a0f46a72bba1ed85a73",
       "assets": [
         {
           "name": "Article.en.pdf",
-          "size": 133907,
-          "sha256": "1cd7593b5ec619f24599302630552770958d6ab9bda30a8cfcf6d81168545364",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Article.en.pdf"
+          "size": 141296,
+          "sha256": "c85046be69707e97e4ee4ae92b28b7e22395d5692aa748a15f680feec5b5c9f1",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Article.en.pdf"
         },
         {
           "name": "Article.en.tex",
-          "size": 47780,
-          "sha256": "17e0bb56766510c3a3831eb6a741345ffdc7f25564932c5232108becd78894d1",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Article.en.tex"
+          "size": 51989,
+          "sha256": "1d014d09ef353cd82c22adcf8346746835c69f63ac78a967d4155f35bd49dc78",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Article.en.tex"
         },
         {
           "name": "Article.ru.pdf",
-          "size": 212570,
-          "sha256": "9c63c00e0a1ec80ca664bc8d003efc3120ad6e351943ed5012730ea7587020fe",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Article.ru.pdf"
+          "size": 220482,
+          "sha256": "805983efa909750080b20c332f3529469f1d24a200f27231b34d2c6a579184b6",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Article.ru.pdf"
         },
         {
           "name": "Article.ru.tex",
-          "size": 75433,
-          "sha256": "da02d98d063950a3da47f72f98dd037d93944bfc8cb0daa7aaa51fcbdc1a3c9a",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Article.ru.tex"
+          "size": 81906,
+          "sha256": "ae956c2b76e9f746c47bf630e4e4026900edbc9f739dd3256ed2ec6b1501b77a",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Article.ru.tex"
+        },
+        {
+          "name": "LICENSE-APACHE-2.0.txt",
+          "size": 10280,
+          "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/LICENSE-APACHE-2.0.txt"
+        },
+        {
+          "name": "LICENSE-CC-BY-4.0.txt",
+          "size": 17023,
+          "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/LICENSE-CC-BY-4.0.txt"
         },
         {
           "name": "Myerson-Proof-Exports-v4.zip",
           "size": 50060915,
           "sha256": "28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Myerson-Proof-Exports-v4.zip"
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Myerson-Proof-Exports-v4.zip"
         },
         {
           "name": "Myerson-Source-v4.0.1.zip",
           "size": 1770427,
           "sha256": "3c7fbf4fc2ac1ea1f9a1b81fdfaf789e4708c363671c4fa0f397594370b75b95",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Myerson-Source-v4.0.1.zip"
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Myerson-Source-v4.0.1.zip"
+        },
+        {
+          "name": "Myerson-Source-v4.0.2.zip",
+          "size": 1871773,
+          "sha256": "c4ec7edad69ca0840b0663c5d3760201ae0de3f96df00a0f46a72bba1ed85a73",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Myerson-Source-v4.0.2.zip"
+        },
+        {
+          "name": "README.txt",
+          "size": 1323,
+          "sha256": "ba00cbc2ecb23b06bfa3c52c5fc7ede767a0e6b553c0256fb0a528a82e02a93c",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/README.txt"
         },
         {
           "name": "Supplement.en.pdf",
-          "size": 317206,
-          "sha256": "aaefb8edd955824d1b5095d5eb7c719ac160649dea261f14e37b4f6e9c78a659",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Supplement.en.pdf"
+          "size": 347117,
+          "sha256": "927d9a4e2f5fc304dd0f0ce8c10b49c912964abcd978ff9514ccc42c4c298f55",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Supplement.en.pdf"
         },
         {
           "name": "Supplement.en.tex",
-          "size": 165868,
-          "sha256": "4853614a6974f3cdd6b9c76874519d7753dbcf8f2435ba8bf6c9ef6d0b126abb",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Supplement.en.tex"
+          "size": 187022,
+          "sha256": "5dc1c0aa681197144962e3410b0a07737292d0c94db0bb80880d197353b01f4a",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Supplement.en.tex"
         },
         {
           "name": "Supplement.ru.pdf",
-          "size": 406150,
-          "sha256": "d857f40ec187f7049c41d6ad099741aa46abfd83505acc6386a4bbc594b3dc57",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Supplement.ru.pdf"
+          "size": 436792,
+          "sha256": "8b498164deaa9dc4dcc9156f68d8ababe3d2286d895eddda6ba0608adaacd653",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Supplement.ru.pdf"
         },
         {
           "name": "Supplement.ru.tex",
-          "size": 290358,
-          "sha256": "1c10caacbd3912236ee22113e6df56c2a93457273a6dffd6605ff1c91466c118",
-          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Supplement.ru.tex"
+          "size": 323646,
+          "sha256": "af0f0fcad28ae5916f6c217b3a25c6ba82db5e7ba2df8fe307ebb787f9e4b0b7",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Supplement.ru.tex"
         }
       ],
       "publication_status": "github_and_zenodo_public",
       "doi_status": "registered_findable",
-      "source_archive_name": "Myerson-Source-v4.0.1.zip",
-      "release_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4.0.1",
-      "release_commit": "c187aaaf010a0594ae7f73ba41d02bddf84d0ac7",
+      "source_archive_name": "Myerson-Source-v4.0.2.zip",
+      "release_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4.0.2",
+      "release_commit": "443153129f2aac575687be12e32001c6673742a8",
       "release_status": "release",
       "first_manuscript_date": "2026-12-03",
       "first_public_article_date": "2026-12-03",
       "concept_doi": "10.5281/zenodo.24794301",
-      "doi_url": "https://doi.org/10.5281/zenodo.25166345",
+      "doi_url": "https://doi.org/10.5281/zenodo.25262539",
       "archive_status": "public",
       "peer_review_status": "independent_peer_review_not_established",
-      "source_commit": "c187aaaf010a0594ae7f73ba41d02bddf84d0ac7",
+      "source_commit": "443153129f2aac575687be12e32001c6673742a8",
       "landing_status": "local_candidate_not_deployed",
-      "release_published_at": "2026-12-13T21:30:26Z",
+      "release_published_at": "2026-12-16T12:08:35Z",
       "release_date_timezone_offset_minutes": 180,
-      "doi_registered_utc": "2026-12-13T21:08:38.000Z"
+      "doi_registered_utc": "2026-12-16T12:06:03.000Z",
+      "proof_assurance": "pending exact reviewed draft"
     },
     "historical_catalogue_record": {
       "id": "myerson-permutation-matrix-support",
@@ -250,6 +290,93 @@
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/myerson/"
     },
     "previous_publications": [
+      {
+        "version": "4.0.1",
+        "revision_date": "2026-12-13",
+        "release_tag": "v4.0.1",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/myerson/",
+        "doi": "10.5281/zenodo.25166345",
+        "source_archive_sha256": "3c7fbf4fc2ac1ea1f9a1b81fdfaf789e4708c363671c4fa0f397594370b75b95",
+        "assets": [
+          {
+            "name": "Article.en.pdf",
+            "size": 133907,
+            "sha256": "1cd7593b5ec619f24599302630552770958d6ab9bda30a8cfcf6d81168545364",
+            "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Article.en.pdf"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 47780,
+            "sha256": "17e0bb56766510c3a3831eb6a741345ffdc7f25564932c5232108becd78894d1",
+            "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Article.en.tex"
+          },
+          {
+            "name": "Article.ru.pdf",
+            "size": 212570,
+            "sha256": "9c63c00e0a1ec80ca664bc8d003efc3120ad6e351943ed5012730ea7587020fe",
+            "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Article.ru.pdf"
+          },
+          {
+            "name": "Article.ru.tex",
+            "size": 75433,
+            "sha256": "da02d98d063950a3da47f72f98dd037d93944bfc8cb0daa7aaa51fcbdc1a3c9a",
+            "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Article.ru.tex"
+          },
+          {
+            "name": "Myerson-Proof-Exports-v4.zip",
+            "size": 50060915,
+            "sha256": "28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5",
+            "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Myerson-Proof-Exports-v4.zip"
+          },
+          {
+            "name": "Myerson-Source-v4.0.1.zip",
+            "size": 1770427,
+            "sha256": "3c7fbf4fc2ac1ea1f9a1b81fdfaf789e4708c363671c4fa0f397594370b75b95",
+            "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Myerson-Source-v4.0.1.zip"
+          },
+          {
+            "name": "Supplement.en.pdf",
+            "size": 317206,
+            "sha256": "aaefb8edd955824d1b5095d5eb7c719ac160649dea261f14e37b4f6e9c78a659",
+            "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Supplement.en.pdf"
+          },
+          {
+            "name": "Supplement.en.tex",
+            "size": 165868,
+            "sha256": "4853614a6974f3cdd6b9c76874519d7753dbcf8f2435ba8bf6c9ef6d0b126abb",
+            "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Supplement.en.tex"
+          },
+          {
+            "name": "Supplement.ru.pdf",
+            "size": 406150,
+            "sha256": "d857f40ec187f7049c41d6ad099741aa46abfd83505acc6386a4bbc594b3dc57",
+            "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Supplement.ru.pdf"
+          },
+          {
+            "name": "Supplement.ru.tex",
+            "size": 290358,
+            "sha256": "1c10caacbd3912236ee22113e6df56c2a93457273a6dffd6605ff1c91466c118",
+            "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Supplement.ru.tex"
+          }
+        ],
+        "publication_status": "github_and_zenodo_public",
+        "doi_status": "registered_findable",
+        "source_archive_name": "Myerson-Source-v4.0.1.zip",
+        "release_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4.0.1",
+        "release_commit": "c187aaaf010a0594ae7f73ba41d02bddf84d0ac7",
+        "release_status": "release",
+        "first_manuscript_date": "2026-12-03",
+        "first_public_article_date": "2026-12-03",
+        "concept_doi": "10.5281/zenodo.24794301",
+        "doi_url": "https://doi.org/10.5281/zenodo.25166345",
+        "archive_status": "public",
+        "peer_review_status": "independent_peer_review_not_established",
+        "source_commit": "c187aaaf010a0594ae7f73ba41d02bddf84d0ac7",
+        "landing_status": "local_candidate_not_deployed",
+        "release_published_at": "2026-12-13T21:30:26Z",
+        "release_date_timezone_offset_minutes": 180,
+        "doi_registered_utc": "2026-12-13T21:08:38.000Z"
+      },
       {
         "version": "4",
         "revision_date": "2026-12-12",
@@ -384,6 +511,98 @@
   },
   "history": [
     {
+      "tag": "v4.0.2",
+      "published_at": "2026-12-16T12:08:35Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4.0.2",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 141296,
+          "digest": "sha256:c85046be69707e97e4ee4ae92b28b7e22395d5692aa748a15f680feec5b5c9f1",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 51989,
+          "digest": "sha256:1d014d09ef353cd82c22adcf8346746835c69f63ac78a967d4155f35bd49dc78",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Article.en.tex"
+        },
+        {
+          "name": "Article.ru.pdf",
+          "size": 220482,
+          "digest": "sha256:805983efa909750080b20c332f3529469f1d24a200f27231b34d2c6a579184b6",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Article.ru.pdf"
+        },
+        {
+          "name": "Article.ru.tex",
+          "size": 81906,
+          "digest": "sha256:ae956c2b76e9f746c47bf630e4e4026900edbc9f739dd3256ed2ec6b1501b77a",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Article.ru.tex"
+        },
+        {
+          "name": "LICENSE-APACHE-2.0.txt",
+          "size": 10280,
+          "digest": "sha256:074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/LICENSE-APACHE-2.0.txt"
+        },
+        {
+          "name": "LICENSE-CC-BY-4.0.txt",
+          "size": 17023,
+          "digest": "sha256:d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/LICENSE-CC-BY-4.0.txt"
+        },
+        {
+          "name": "Myerson-Proof-Exports-v4.zip",
+          "size": 50060915,
+          "digest": "sha256:28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Myerson-Proof-Exports-v4.zip"
+        },
+        {
+          "name": "Myerson-Source-v4.0.1.zip",
+          "size": 1770427,
+          "digest": "sha256:3c7fbf4fc2ac1ea1f9a1b81fdfaf789e4708c363671c4fa0f397594370b75b95",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Myerson-Source-v4.0.1.zip"
+        },
+        {
+          "name": "Myerson-Source-v4.0.2.zip",
+          "size": 1871773,
+          "digest": "sha256:c4ec7edad69ca0840b0663c5d3760201ae0de3f96df00a0f46a72bba1ed85a73",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Myerson-Source-v4.0.2.zip"
+        },
+        {
+          "name": "README.txt",
+          "size": 1323,
+          "digest": "sha256:ba00cbc2ecb23b06bfa3c52c5fc7ede767a0e6b553c0256fb0a528a82e02a93c",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/README.txt"
+        },
+        {
+          "name": "Supplement.en.pdf",
+          "size": 347117,
+          "digest": "sha256:927d9a4e2f5fc304dd0f0ce8c10b49c912964abcd978ff9514ccc42c4c298f55",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Supplement.en.pdf"
+        },
+        {
+          "name": "Supplement.en.tex",
+          "size": 187022,
+          "digest": "sha256:5dc1c0aa681197144962e3410b0a07737292d0c94db0bb80880d197353b01f4a",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Supplement.en.tex"
+        },
+        {
+          "name": "Supplement.ru.pdf",
+          "size": 436792,
+          "digest": "sha256:8b498164deaa9dc4dcc9156f68d8ababe3d2286d895eddda6ba0608adaacd653",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Supplement.ru.pdf"
+        },
+        {
+          "name": "Supplement.ru.tex",
+          "size": 323646,
+          "digest": "sha256:af0f0fcad28ae5916f6c217b3a25c6ba82db5e7ba2df8fe307ebb787f9e4b0b7",
+          "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.2/Supplement.ru.tex"
+        }
+      ]
+    },
+    {
       "tag": "v4.0.1",
       "published_at": "2026-12-13T21:30:26Z",
       "calendar_date": "2026-12-14",
@@ -450,7 +669,81 @@
           "size": 290358,
           "url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/download/v4.0.1/Supplement.ru.tex"
         }
-      ]
+      ],
+      "registration": {
+        "doi": "10.5281/zenodo.25166345",
+        "concept_doi": "10.5281/zenodo.24794301",
+        "state": "findable",
+        "registered_utc": "2026-12-13T21:08:38.000Z",
+        "version": "4.0.1",
+        "title": "Sharp permutation-matrix support of semi-magic matrices over the field of three elements",
+        "release_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4.0.1",
+        "doi_url": "https://doi.org/10.5281/zenodo.25166345",
+        "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25166345",
+        "archive_api": "https://zenodo.org/api/records/25166345",
+        "assets": [
+          {
+            "name": "Article.en.pdf",
+            "size": 133907,
+            "sha256": "1cd7593b5ec619f24599302630552770958d6ab9bda30a8cfcf6d81168545364",
+            "zenodo_checksum": "md5:2e957fe43f5d4f290a290f0ee592bf85"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 47780,
+            "sha256": "17e0bb56766510c3a3831eb6a741345ffdc7f25564932c5232108becd78894d1",
+            "zenodo_checksum": "md5:cb367c7d0b7b32d0a7594968938f09a9"
+          },
+          {
+            "name": "Article.ru.pdf",
+            "size": 212570,
+            "sha256": "9c63c00e0a1ec80ca664bc8d003efc3120ad6e351943ed5012730ea7587020fe",
+            "zenodo_checksum": "md5:20a92b0a695dfa34c41ed5cc0fb19afc"
+          },
+          {
+            "name": "Article.ru.tex",
+            "size": 75433,
+            "sha256": "da02d98d063950a3da47f72f98dd037d93944bfc8cb0daa7aaa51fcbdc1a3c9a",
+            "zenodo_checksum": "md5:7b5ec87b798724993369c8d94b8f476b"
+          },
+          {
+            "name": "Myerson-Proof-Exports-v4.zip",
+            "size": 50060915,
+            "sha256": "28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5",
+            "zenodo_checksum": "md5:d5faeabb4e5a367c78861836d5fe5036"
+          },
+          {
+            "name": "Myerson-Source-v4.0.1.zip",
+            "size": 1770427,
+            "sha256": "3c7fbf4fc2ac1ea1f9a1b81fdfaf789e4708c363671c4fa0f397594370b75b95",
+            "zenodo_checksum": "md5:d7472290585820ef2c8123041e013737"
+          },
+          {
+            "name": "Supplement.en.pdf",
+            "size": 317206,
+            "sha256": "aaefb8edd955824d1b5095d5eb7c719ac160649dea261f14e37b4f6e9c78a659",
+            "zenodo_checksum": "md5:cc7500e35f79d472404afd4f11d726d6"
+          },
+          {
+            "name": "Supplement.en.tex",
+            "size": 165868,
+            "sha256": "4853614a6974f3cdd6b9c76874519d7753dbcf8f2435ba8bf6c9ef6d0b126abb",
+            "zenodo_checksum": "md5:a2a608cdedc55cee8f41bf8d246c5233"
+          },
+          {
+            "name": "Supplement.ru.pdf",
+            "size": 406150,
+            "sha256": "d857f40ec187f7049c41d6ad099741aa46abfd83505acc6386a4bbc594b3dc57",
+            "zenodo_checksum": "md5:77925b50b1ca7d3211cb0b3c783d938a"
+          },
+          {
+            "name": "Supplement.ru.tex",
+            "size": 290358,
+            "sha256": "1c10caacbd3912236ee22113e6df56c2a93457273a6dffd6605ff1c91466c118",
+            "zenodo_checksum": "md5:5b5588b044828390a605c5bcad53833c"
+          }
+        ]
+      }
     },
     {
       "tag": "v4",
@@ -659,46 +952,89 @@
     }
   ],
   "registration": {
-    "doi": "10.5281/zenodo.25166345",
+    "doi": "10.5281/zenodo.25262539",
     "concept_doi": "10.5281/zenodo.24794301",
     "state": "findable",
-    "registered_utc": "2026-12-13T21:08:38.000Z",
-    "version": "4.0.1",
+    "registered_utc": "2026-12-16T12:06:03.000Z",
+    "version": "4.0.2",
     "title": "Sharp permutation-matrix support of semi-magic matrices over the field of three elements",
-    "release_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4.0.1",
-    "doi_url": "https://doi.org/10.5281/zenodo.25166345",
-    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25166345",
-    "archive_api": "https://zenodo.org/api/records/25166345",
+    "release_url": "https://github.com/TimurAutomation/myerson-permutation-matrix-support/releases/tag/v4.0.2",
+    "doi_url": "https://doi.org/10.5281/zenodo.25262539",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25262539",
+    "archive_api": "https://zenodo.org/api/records/25262539",
+    "resource_type": "publication-preprint",
     "assets": [
       {
-        "name": "Article.en.pdf",
-        "size": 133907,
-        "sha256": "1cd7593b5ec619f24599302630552770958d6ab9bda30a8cfcf6d81168545364",
-        "zenodo_checksum": "md5:2e957fe43f5d4f290a290f0ee592bf85"
+        "name": "Supplement.en.pdf",
+        "size": 347117,
+        "sha256": "927d9a4e2f5fc304dd0f0ce8c10b49c912964abcd978ff9514ccc42c4c298f55",
+        "zenodo_checksum": "md5:766d2c53864881158f3764efbae94efc"
+      },
+      {
+        "name": "Supplement.en.tex",
+        "size": 187022,
+        "sha256": "5dc1c0aa681197144962e3410b0a07737292d0c94db0bb80880d197353b01f4a",
+        "zenodo_checksum": "md5:a40a483803d6b3e4629dfef14f94608e"
+      },
+      {
+        "name": "Supplement.ru.pdf",
+        "size": 436792,
+        "sha256": "8b498164deaa9dc4dcc9156f68d8ababe3d2286d895eddda6ba0608adaacd653",
+        "zenodo_checksum": "md5:31e40d1903a1bae869f9643828ce6f46"
       },
       {
         "name": "Article.en.tex",
-        "size": 47780,
-        "sha256": "17e0bb56766510c3a3831eb6a741345ffdc7f25564932c5232108becd78894d1",
-        "zenodo_checksum": "md5:cb367c7d0b7b32d0a7594968938f09a9"
+        "size": 51989,
+        "sha256": "1d014d09ef353cd82c22adcf8346746835c69f63ac78a967d4155f35bd49dc78",
+        "zenodo_checksum": "md5:20d49b793c7c4fe8dfbf50efd0cd9a81"
+      },
+      {
+        "name": "Supplement.ru.tex",
+        "size": 323646,
+        "sha256": "af0f0fcad28ae5916f6c217b3a25c6ba82db5e7ba2df8fe307ebb787f9e4b0b7",
+        "zenodo_checksum": "md5:898670d1944c7ad1b2280191973bb2f0"
+      },
+      {
+        "name": "Article.en.pdf",
+        "size": 141296,
+        "sha256": "c85046be69707e97e4ee4ae92b28b7e22395d5692aa748a15f680feec5b5c9f1",
+        "zenodo_checksum": "md5:a23fa1c86a1ef97c6c096eebe0e5860d"
       },
       {
         "name": "Article.ru.pdf",
-        "size": 212570,
-        "sha256": "9c63c00e0a1ec80ca664bc8d003efc3120ad6e351943ed5012730ea7587020fe",
-        "zenodo_checksum": "md5:20a92b0a695dfa34c41ed5cc0fb19afc"
+        "size": 220482,
+        "sha256": "805983efa909750080b20c332f3529469f1d24a200f27231b34d2c6a579184b6",
+        "zenodo_checksum": "md5:07dcc1ed5aebc5a10bfa0dba5c07a8d6"
+      },
+      {
+        "name": "LICENSE-CC-BY-4.0.txt",
+        "size": 17023,
+        "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+        "zenodo_checksum": "md5:9b33bbd06fb58995fb0e299cd38d1838"
+      },
+      {
+        "name": "LICENSE-APACHE-2.0.txt",
+        "size": 10280,
+        "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+        "zenodo_checksum": "md5:c846ebb396f8b174b10ded4771514fcc"
       },
       {
         "name": "Article.ru.tex",
-        "size": 75433,
-        "sha256": "da02d98d063950a3da47f72f98dd037d93944bfc8cb0daa7aaa51fcbdc1a3c9a",
-        "zenodo_checksum": "md5:7b5ec87b798724993369c8d94b8f476b"
+        "size": 81906,
+        "sha256": "ae956c2b76e9f746c47bf630e4e4026900edbc9f739dd3256ed2ec6b1501b77a",
+        "zenodo_checksum": "md5:12c45323882f161cdeed3c083d5f605a"
       },
       {
-        "name": "Myerson-Proof-Exports-v4.zip",
-        "size": 50060915,
-        "sha256": "28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5",
-        "zenodo_checksum": "md5:d5faeabb4e5a367c78861836d5fe5036"
+        "name": "Myerson-Source-v4.0.2.zip",
+        "size": 1871773,
+        "sha256": "c4ec7edad69ca0840b0663c5d3760201ae0de3f96df00a0f46a72bba1ed85a73",
+        "zenodo_checksum": "md5:90824f08327aad69de17a0778b885806"
+      },
+      {
+        "name": "README.txt",
+        "size": 1323,
+        "sha256": "ba00cbc2ecb23b06bfa3c52c5fc7ede767a0e6b553c0256fb0a528a82e02a93c",
+        "zenodo_checksum": "md5:859b01940e95ccc17f9637f2e44b2997"
       },
       {
         "name": "Myerson-Source-v4.0.1.zip",
@@ -707,37 +1043,19 @@
         "zenodo_checksum": "md5:d7472290585820ef2c8123041e013737"
       },
       {
-        "name": "Supplement.en.pdf",
-        "size": 317206,
-        "sha256": "aaefb8edd955824d1b5095d5eb7c719ac160649dea261f14e37b4f6e9c78a659",
-        "zenodo_checksum": "md5:cc7500e35f79d472404afd4f11d726d6"
-      },
-      {
-        "name": "Supplement.en.tex",
-        "size": 165868,
-        "sha256": "4853614a6974f3cdd6b9c76874519d7753dbcf8f2435ba8bf6c9ef6d0b126abb",
-        "zenodo_checksum": "md5:a2a608cdedc55cee8f41bf8d246c5233"
-      },
-      {
-        "name": "Supplement.ru.pdf",
-        "size": 406150,
-        "sha256": "d857f40ec187f7049c41d6ad099741aa46abfd83505acc6386a4bbc594b3dc57",
-        "zenodo_checksum": "md5:77925b50b1ca7d3211cb0b3c783d938a"
-      },
-      {
-        "name": "Supplement.ru.tex",
-        "size": 290358,
-        "sha256": "1c10caacbd3912236ee22113e6df56c2a93457273a6dffd6605ff1c91466c118",
-        "zenodo_checksum": "md5:5b5588b044828390a605c5bcad53833c"
+        "name": "Myerson-Proof-Exports-v4.zip",
+        "size": 50060915,
+        "sha256": "28b0abfea03b50750add970210881908cfbf987be219fbca647b974adef196b5",
+        "zenodo_checksum": "md5:d5faeabb4e5a367c78861836d5fe5036"
       }
     ]
   },
   "status": {
-    "tag": "v4.0.1",
-    "version": "4.0.1",
+    "tag": "v4.0.2",
+    "version": "4.0.2",
     "verification": "lean",
     "development": "verified_scope",
-    "basis": "Exact 142 locked Lean source files and retained independently verified proof exports. Fresh clean archive Linux reproduction not asserted.",
+    "basis": "Retained the prior formal package. The new four-line obstruction is established by the classical proof of Theorem 13 in Appendix D; it is not claimed to be Lean-formalized.",
     "publication_profile": "FULL"
   },
   "topics": [
@@ -757,12 +1075,15 @@
         9,
         10,
         11,
-        12
+        12,
+        13,
+        14,
+        15
       ],
-      "source_commit": "c187aaaf010a0594ae7f73ba41d02bddf84d0ac7",
-      "source_tag": "v4.0.1",
+      "source_commit": "443153129f2aac575687be12e32001c6673742a8",
+      "source_tag": "v4.0.2",
       "statement_hashes": [
-        "4de93ebace3d687314b06edc7169cd289fad53e30391ea80d117a763e1af588f",
+        "1397e9afdc71e428d420e117d26f7fe1191125af84a86d399017303d1ae118dc",
         "fd39c6c74b5a31b1ac8b7dc3fac2eb216960d5c2e13502b1c777351d0d85bf8e",
         "90239d0042e0ecec5bf0c2d1fb374891082a311b73422a93c4c8494d7dd24a81",
         "d7bb3feb908840b57ed5122ae87a1b0e5a757f7d4f63e07d1e53a70db2f5cd92",
@@ -773,7 +1094,10 @@
         "cd4cc56475c013b979deddfdea8300d0026248b65f57da1440b65b02b36044ec",
         "c5911f2822ed3419df2d52a130e5004eb804d8830781b34300a9a19fe548b2b1",
         "309c08d2ae73c8454c326d9d7a9c4eed7b835edab55284fe84fa495c58699560",
-        "e4d41525754a5486bcb8ff844750ae2de820d476e574f6bcee42cdd1436b012a"
+        "e1c183022b7bbdf7c24451fe437290a2eedb92a48109457da559727e8a026ff2",
+        "7cd802cd85b464d81737cdda3da3f3535f8a07f6a59f953002eb4d3472353ebc",
+        "e88f4950cbe38c91557be4a32cb1764b1d6761955c479f2d860daecf33015844",
+        "0437a7f9cc88e181aadba84a7ccb47c012c4465a6dee0da182a8c47d4b04917e"
       ]
     }
   ]
