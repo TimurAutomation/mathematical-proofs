@@ -114,10 +114,16 @@
           "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Article.en-source.zip"
         },
         {
-          "name": "README.txt",
-          "size": 2368,
-          "sha256": "4409f2962b73091df1a02dbb85bc72d1e712edaa8c17bca7e3616aa5c96d8c68",
-          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/README.txt"
+          "name": "Article.en.pdf",
+          "size": 404788,
+          "sha256": "3f7be44925f8bf594ac726cf92286fe5e43cf052eacde73fc01279e32f81d29a",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 106764,
+          "sha256": "9f8ddcb86cf299f9103c997f89d5c3c3a77d1f83f02298b103e17a0ec983e428",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Article.en.tex"
         },
         {
           "name": "LICENSE-Apache-2.0.txt",
@@ -132,48 +138,22 @@
           "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/LICENSE-CC-BY-4.0.txt"
         },
         {
-          "name": "Article.en.pdf",
-          "size": 404788,
-          "sha256": "3f7be44925f8bf594ac726cf92286fe5e43cf052eacde73fc01279e32f81d29a",
-          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Article.en.pdf"
-        },
-        {
-          "name": "Article.en.tex",
-          "size": 106764,
-          "sha256": "9f8ddcb86cf299f9103c997f89d5c3c3a77d1f83f02298b103e17a0ec983e428",
-          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Article.en.tex"
-        },
-        {
           "name": "Marked-Port-Proof.zip",
           "size": 4908,
           "sha256": "92af272c9997458b6ab18f8ac2b4cfabfec9a52fe734aa8f107adaae69c270f9",
           "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Marked-Port-Proof.zip"
         },
         {
-          "name": "LICENSE",
-          "size": 9160,
-          "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
-        },
-        {
-          "name": "LICENSING.md",
-          "size": 751,
-          "sha256": "a1c6447811228669b08daed1b1b52cdb0a998adb56214a0c41bfc39e0d444086"
-        },
-        {
-          "name": "CITATION.cff",
-          "sha256": "ad2f9f13fac2e11b3cb6efea4a26e07415b42ec4977a88170b8aea18c3be27c6",
-          "size": 1180
-        },
-        {
-          "name": "Article.en.md",
-          "sha256": "fae578d470363a8f6b2633b314b52e37602c859c53f36710d81c21895c47fcb1",
-          "size": 10195
-        },
-        {
           "name": "Proof-Material.zip",
           "size": 13830585,
           "sha256": "1c05842813f675a9a27a942b0a4aba7dcaddb4bbd37b8b278eee63ac557deb60",
-          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.1/Proof-Material.zip"
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Proof-Material.zip"
+        },
+        {
+          "name": "README.txt",
+          "size": 2368,
+          "sha256": "4409f2962b73091df1a02dbb85bc72d1e712edaa8c17bca7e3616aa5c96d8c68",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/README.txt"
         }
       ],
       "landing_status": "local_candidate_not_deployed",
@@ -364,6 +344,12 @@
           "size": 4908,
           "digest": "sha256:92af272c9997458b6ab18f8ac2b4cfabfec9a52fe734aa8f107adaae69c270f9",
           "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Marked-Port-Proof.zip"
+        },
+        {
+          "name": "Proof-Material.zip",
+          "size": 13830585,
+          "digest": "sha256:1c05842813f675a9a27a942b0a4aba7dcaddb4bbd37b8b278eee63ac557deb60",
+          "url": "https://github.com/TimurAutomation/sierpinski-domination-games/releases/download/v1.0.2/Proof-Material.zip"
         },
         {
           "name": "README.txt",
