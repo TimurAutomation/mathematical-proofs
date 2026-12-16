@@ -8,10 +8,10 @@
     "repo": "grid-domination-parameters",
     "first": "2026-12-10",
     "public": "2026-12-10",
-    "rev": "2026-12-13",
-    "version": "3.0.1",
-    "tag": "v3.0.1",
-    "ref": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+    "rev": "2026-12-16",
+    "version": "3.0.2",
+    "tag": "v3.0.2",
+    "ref": "8463dd807b34615b59c11fbd5cc0d11e7493db19",
     "reader": "Article.en.tex",
     "pdfs": {
       "Article.en.pdf": "Article.en.pdf",
@@ -21,7 +21,7 @@
     "languages": [
       "en"
     ],
-    "statement_count": 25,
+    "statement_count": 31,
     "reference_count": 18,
     "msc": [
       "05C69",
@@ -104,6 +104,11 @@
         "v3.0.1",
         "2026-12-13",
         "v3.0.1"
+      ],
+      [
+        "3.0.2",
+        "2026-12-16",
+        "v3.0.2"
       ]
     ],
     "historical_sources": {
@@ -130,6 +135,10 @@
       "04ed148188c2d4c13e42d52ad4a86b44b4b8678c": [
         "Article.en.pdf",
         "Technical-Supplement.en.pdf"
+      ],
+      "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49": [
+        "Article.en.pdf",
+        "Supplement.en.pdf"
       ]
     },
     "topic_definitions": "The article considers four different covering models on grid graphs. The object, objective, and domain of each model are given in the individual question below.",
@@ -138,280 +147,191 @@
       "reception-and-feasibility": "broadcast-densities",
       "finite-rectangular-broadcasts": "broadcast-densities"
     },
-    "tex_reader": {
-      "environment_count": 22,
-      "pdf": "Article.en.pdf",
-      "untitled": {},
-      "literal_replacements": [
-        [
-          "\\ind",
-          "\\mathbf{1}"
-        ],
-        [
-          "\\ball",
-          "B"
-        ],
-        [
-          "\\capB",
-          "\\cap B"
-        ],
-        [
-          "\\cite[Conjecture 6.2]{CH2026}",
-          "Cervantes and Harris, Conjecture 6.2"
-        ],
-        [
-          "Theorem \\ref{thm:integer-packing}",
-          "the two-axis rational packing theorem"
-        ],
-        [
-          "13--17",
-          "13–17"
-        ],
-        [
-          "~",
-          " "
-        ],
-        [
-          "\\setlength{\\abovedisplayskip}{4pt}\\setlength{\\belowdisplayskip}{4pt}\\setlength{\\abovedisplayshortskip}{2pt}\\setlength{\\belowdisplayshortskip}{3pt}",
-          ""
-        ],
-        [
-          "\\par\\RestoreOpening",
-          ""
-        ],
-        [
-          "\\ref{lem:metric}",
-          "1"
-        ],
-        [
-          "\\ref{lem:retraction}",
-          "2"
-        ],
-        [
-          "\\ref{thm:radius}",
-          "3"
-        ],
-        [
-          "\\ref{lem:ball}",
-          "4"
-        ],
-        [
-          "\\ref{thm:capacity}",
-          "5"
-        ],
-        [
-          "\\ref{thm:finite-feasibility}",
-          "6"
-        ],
-        [
-          "\\ref{thm:infinite-capacity}",
-          "7"
-        ],
-        [
-          "\\ref{thm:figures}",
-          "8"
-        ],
-        [
-          "\\ref{thm:density22}",
-          "9"
-        ],
-        [
-          "\\ref{thm:density31}",
-          "10"
-        ],
-        [
-          "\\ref{thm:density32}",
-          "11"
-        ],
-        [
-          "\\ref{thm:density41}",
-          "12"
-        ],
-        [
-          "\\ref{thm:finite-transfers}",
-          "13"
-        ],
-        [
-          "\\ref{thm:integer-packing}",
-          "18"
-        ],
-        [
-          "\\ref{thm:period}",
-          "19"
-        ],
-        [
-          "\\ref{thm:density33}",
-          "14"
-        ],
-        [
-          "\\ref{thm:distance-six}",
-          "15"
-        ],
-        [
-          "\\ref{thm:torus-residue}",
-          "16"
-        ],
-        [
-          "\\ref{thm:torus-families}",
-          "17"
-        ],
-        [
-          "\\ref{thm:threshold}",
-          "20"
-        ],
-        [
-          "\\ref{thm:rect-two-exact}",
-          "21"
-        ],
-        [
-          "\\ref{thm:signed-bound}",
-          "22"
-        ]
-      ],
-      "math_macros": {
-        "Z": "\\mathbb{Z}",
-        "N": "\\mathbb{N}"
-      },
-      "proof_spans": [
-        {
-          "statement_title": "Exact threshold characterization of integer-demand domination on rectangles",
-          "start": "\\gamma_{r+kd}=",
-          "end": "\\]",
-          "intro": "With the finite compatible pattern set and earliest thresholds defined in the proof, the exact law is",
-          "outro": "See the article for the precise definitions of the gap and threshold."
-        }
-      ],
-      "result_spans": [
-        {
-          "title": "Exact demand-three domination in five residue classes",
-          "start": "For demand three, in the five residue classes",
-          "end": "\\par\\textbf{Twelve exact fixed-width integer-demand families.}",
-          "page": 22,
-          "appendix_page": 12,
-          "replacements": [
-            [
-              "Appendix \\ref{app:demand-table}",
-              "Appendix B"
-            ],
-            [
-              "Appendix~\\ref{app:demand-table}",
-              "Appendix B"
-            ]
-          ],
-          "appendix_pdf": "Supplement.en.pdf"
-        },
-        {
-          "title": "Twelve exact fixed-width integer-demand families",
-          "start": "Fixed widths and fixed demands also admit",
-          "end": "\\textbf{Exact residue laws for 38 fixed rectangles.}",
-          "page": 22,
-          "appendix_page": 12,
-          "replacements": [
-            [
-              "Appendix \\ref{app:demand-table}",
-              "Appendix B"
-            ],
-            [
-              "Appendix~\\ref{app:demand-table}",
-              "Appendix B"
-            ]
-          ],
-          "appendix_pdf": "Supplement.en.pdf"
-        },
-        {
-          "title": "Exact residue laws for 38 fixed rectangles",
-          "start": "For fixed dimensions there are 38",
-          "end": "The general simultaneous dimension-and-demand classification remains open.",
-          "page": 22,
-          "appendix_page": 12,
-          "replacements": [
-            [
-              "Appendix \\ref{app:demand-table}",
-              "Appendix B"
-            ],
-            [
-              "Appendix~\\ref{app:demand-table}",
-              "Appendix B"
-            ]
-          ],
-          "appendix_pdf": "Supplement.en.pdf"
-        }
-      ]
-    },
-    "doi": "10.5281/zenodo.25151798",
+    "doi": "10.5281/zenodo.25259027",
     "docs": [
       [
         "README.md",
         0
       ]
-    ]
+    ],
+    "tex_reader": {
+      "pdf": "Article.en.pdf",
+      "reviewed_projection": {
+        "source_commit": "8463dd807b34615b59c11fbd5cc0d11e7493db19",
+        "source_text_sha256": "fe6380eb6bffd3effe8423a5ff5cf65db4af4f586fd9f20bab57d19f7b60a9b6",
+        "article_pdf_sha256": "c21c148bcd0abe69de0a793f26631a3b406bf8cce534e66c72f4b4a05e9974aa",
+        "supplement_pdf": "Supplement.en.pdf",
+        "supplement_pdf_sha256": "9a6efe8e1744b685b7653023cac5bfe5d8b49ad25def6ea476599439999bec87",
+        "projection_sha256": "90a819acaf271ea8fc609315e0c456602df20c7fee6a28e74c20df7d98378d97",
+        "markdown": "# Exact Densities and Domination Numbers on Grid Graphs\n\n## Abstract\n\nWe study four local covering models on grid graphs. On the truncated square tiling we retain the exact unrestricted broadcast densities 1/2, 1/8, 1/6, and 1/16 for parameter pairs (2,2),(3,1),(3,2),(4,1), the rectangular radius formula and boundary estimates, and give a (3,3) construction of density 11/45. For exact-distance domination on the ordinary square grid we give the unrestricted distance-six value 5/101 by additive component compensation and finite exact checks. For disjunctive domination on Cartesian tori we derive a finite affine-residue formula and evaluate infinite families of widths and seam offsets. For integer-demand domination of path rectangles we give an active-face threshold law, an exact demand-two classification for both dimensions at least eleven, exact residue laws for 38 fixed rectangles at all demands at least three, and twelve all-length families. Exact corner repair and signed collars of arbitrary admissible depth give new upper constructions. The general simultaneous dimension-and-demand classification and several unrestricted density questions remain open. The earlier broadcast and demand-bound results retain their machine-checked proof materials; the additional arguments use mathematical proofs and exact finite certificates.\n\n**Keywords:** broadcast domination, exact-distance domination, disjunctive domination, integer domination, grid graphs, density.\n\n## Main results\n\n### 1. Lemma 1 — Exact distance formula on the truncated square tiling\n\n[Statement and proof in the article](Article.en.pdf#page=3).\n\nThe distance to $(x,y,a)$ is $c(0,a)$ when $X=Y=0$. Otherwise, it is\n\n\n\n$$\n\n\n D(x,y,a)=\n\n \\begin{cases}\n\n 3X+Y-2+c(0,h)+c(\\bar h,a),&X>Y,\\\\\n\n 3Y+X-2+c(0,v)+c(\\bar v,a),&Y>X,\\\\\n\n 4X-1+\\min\\{c(0,h)+c(\\bar v,a),\\\\\n\n \\hspace{35mm}c(0,v)+c(\\bar h,a)\\},&X=Y>0 .\n\n \\end{cases}\n\n\n$$\n\n### 2. Lemma 2 — Isometric retraction onto truncated-square rectangles\n\n[Statement and proof in the article](Article.en.pdf#page=3).\n\nThe distance between any two retained vertices of $H_{m,n}$ equals their distance in $H$.\n\n### 3. Theorem 3 — Exact radius of finite truncated-square grids\n\n[Statement and proof in the article](Article.en.pdf#page=4).\n\nFor $1\\le m\\le n$, put $A=\\lceil n/2\\rceil$ and $B=\\lceil m/2\\rceil$. Then\n\n\n\n$$\n\n\n \\operatorname{rad}(H_{m,n})=\n\n \\begin{cases}\n\n 3A+B-(n\\bmod2),& A>B,\\\\\n\n 4A+\\mathbf{1}_{\\{m,n\\ {\\rm even}\\}},& A=B.\n\n \\end{cases}\n\n\n$$\n\n\n\nFor $m>n$, exchange the dimensions. For every $t,r\\ge1$ a one-tower broadcast exists if and only if $t\\ge r+\\operatorname{rad}(H_{m,n})$; equivalently the feasible minimum is one exactly at this threshold.\n\n### 4. Lemma 4 — Exact ball cardinalities on the truncated square tiling\n\n[Statement and proof in the article](Article.en.pdf#page=5).\n\nFor $s\\ge0$,\n\n\n\n$$\n\n\n B_s=\\left\\lfloor\\frac{4s^2+4s+5}{3}\\right\\rfloor.\n\n\n$$\n\n### 5. Theorem 5 — Lower bounds for broadcast domination on finite truncated-square grids\n\n[Statement and proof in the article](Article.en.pdf#page=5).\n\nFor all feasible positive parameters on $G=H_{m,n}$,\n\n\n\n$$\n\n\n \\gamma_{t,r}(G)\\ge\n\n \\left\\lceil\\frac{rN}{K_G(t,r)}\\right\\rceil\n\n \\ge\\left\\lceil\\frac{rN}{K(t,r)}\\right\\rceil .\n\n\n$$\n\n\n\nThe infinite single-tower capacity $K$ is attained as a finite maximum when the rectangle contains an entire radius-$t-1$ ball, for example when both dimensions are at least $2t$. If $t,r>1$, the real bound $rN/K$ strictly exceeds $N/B_{t-1}$. Strict improvement of the rounded bounds is ensured by\n\n\n\n$$\n\n\n N(rB_{t-1}-K)\\ge K B_{t-1}.\n\n\n$$\n\n### 6. Theorem 6 — Feasibility of broadcasts on finite truncated-square grids\n\n[Statement and proof in the article](Article.en.pdf#page=6).\n\nA finite broadcast exists exactly when $\\min_u S(u)\\ge r$. In that case, if $L=\\varnothing$ then $\\gamma_{t,r}(G)=N$. Otherwise, define\n\n$M=\\max_{v\\in L}|L\\cap B_{2t-2}^G(v)|$. Then\n\n\n\n$$\n\n\n \\left\\lceil\\frac{rN}{K_G(t,r)}\\right\\rceil\n\n \\le \\gamma_{t,r}(G)\\le N-\\left\\lceil\\frac{|L|}{M}\\right\\rceil .\n\n\n$$\n\n### 7. Theorem 7 — Feasibility and density lower bounds for infinite truncated-square broadcasts\n\n[Statement and proof in the article](Article.en.pdf#page=6).\n\nOn $H$, feasibility for positive $t,r$ is equivalent to\n\n$r\\le\\sum_{s=0}^{t-1}B_s$. For every feasible set,\n\n\n\n$$\n\n\n \\liminf_{\\ell\\to\\infty}\\frac{|T\\cap F_\\ell|}{|F_\\ell|}\n\n \\ge\\frac{r}{K(t,r)}.\n\n\n$$\n\n\n\nIn particular $\\delta_{t,1}\\ge1/B_{t-1}$ for every $t\\ge2$, proving the corresponding density lower bound in Cervantes and Harris, Conjecture 6.2. For $t=2,r=1$ equality is attained at $1/4$. For feasible $t,r>1$ the real lower bound strictly improves the volume bound.\n\n### 8. Theorem 8 — Periodic broadcast density bounds at strength four\n\n[Statement and proof in the article](Article.en.pdf#page=7).\n\nThere exist $(4,2)$, $(4,3)$, and $(4,4)$ broadcasts of densities $9/80$, $1/7$, and $1/6$, respectively.\n\n### 9. Theorem 9 — Exact (2,2) broadcast density on the truncated square tiling\n\n[Statement and proof in the article](Article.en.pdf#page=7).\n\n$\\delta_{2,2}(H)=1/2$.\n\n### 10. Theorem 10 — Exact (3,1) broadcast density on the truncated square tiling\n\n[Statement and proof in the article](Article.en.pdf#page=8).\n\n$\\delta_{3,1}(H)=1/8$.\n\n### 11. Theorem 11 — Exact (3,2) broadcast density on the truncated square tiling\n\n[Statement and proof in the article](Article.en.pdf#page=8).\n\n$\\delta_{3,2}(H)=1/6$.\n\n### 12. Theorem 12 — Exact (4,1) broadcast density on the truncated square tiling\n\n[Statement and proof in the article](Article.en.pdf#page=10).\n\n$\\delta_{4,1}(H)=1/16$.\n\n### 13. Theorem 13 — Broadcast domination upper bounds on finite truncated-square grids\n\n[Statement and proof in the article](Article.en.pdf#page=12).\n\nFor every $m,n\\ge1$,\n\n\n\n$$\n\\begin{aligned}\n\n \\gamma_{2,1}(H_{m,n})&\\le mn+m+n,\\\\\n\n \\gamma_{3,1}(H_{m,n})&\\le\n\n \\min\\left\\{\\left\\lfloor\\frac{N+2b}{8}\\right\\rfloor,\n\n \\left\\lfloor\\frac{(m+1)(n+1)}2\\right\\rfloor\\right\\},\\\\\n\n \\gamma_{3,2}(H_{m,n})&\\le\n\n \\min\\left\\{\\left\\lfloor\\frac{N+2b}{6}\\right\\rfloor,mn+m+n\\right\\},\\\\\n\n \\gamma_{4,1}(H_{m,n})&\\le\n\n \\min\\left\\{\\left\\lfloor\\frac{N+4b}{12}\\right\\rfloor,\n\n U(m,n),U(n,m)\\right\\},\n\n\\end{aligned}\n$$\n\n\n\nwhere $U(m,n)=(\\lfloor n/2\\rfloor+1)(\\lceil m/2\\rceil+1)$.\n\nThe third upper bound is strictly smaller than $mn+m+n$ whenever $mn>4$.\n\n### 14. Theorem 14 — Upper bound for (3,3) broadcast density on the truncated square tiling\n\n[Statement and proof in the article](Article.en.pdf#page=13).\n\nFor the unrestricted $(3,3)$ broadcast density on the truncated square tiling,\n\n\n\n$$\n\n\n \\delta_{3,3}(H)\\leq \\frac{11}{45}<\\frac14.\n\n\n$$\n\n### 15. Theorem 15 — Exact distance-six domination on the square grid\n\n[Statement and proof in the article](Article.en.pdf#page=14).\n\nThe unrestricted exact-distance density satisfies $\\delta_6^{\\mathrm{ex}}=5/101$.\n\n### 16. Theorem 16 — Affine-residue law for disjunctive domination on Cartesian tori\n\n[Statement and proof in the article](Article.en.pdf#page=16).\n\nFix the width $m$ and use the finite directed graph described below, with $S$ states. If $B(v,l)$ is the least weight of a closed walk of length $l$ at $v$ (and $B(v,0)=0$), then for every $n\\ge5$,\n\n\n\n$$\n\n\n g(m,n)=\n\n \\min_{\\substack{v,\\ 1\\le d\\le S\\\\\n\n 0\\le l\\le\\min(n,Sd-1)\\\\l\\equiv n\\pmod d}}\n\n \\left(B(v,l)+\\frac{n-l}{d}B(v,d)\\right),\n\n\n$$\n\n\n\nomitting infinite entries. Only the finite bank $l\\le S^2$ is needed.\n\n### 17. Theorem 17 — Exact disjunctive domination numbers of Cartesian tori\n\n[Statement and proof in the article](Article.en.pdf#page=17).\n\nTransposition is allowed. For the indicated widths, the following exact values hold ($n\\ge5$, except width eight where $n\\ge8$). Brackets denote indicators.\n\n\n\n$$\n\n\n\\begin{array}{c|l}\n\nm&g(m,n)\\\\ \\hline\n\n5&(2n+d_{n\\bmod15})/3\\\\\n\n6&\\lceil4n/5\\rceil+[n\\bmod10\\in\\{1,5\\}]\\\\\n\n7&n\\\\\n\n8&n+[n\\not\\equiv0\\pmod4]+[n\\bmod8=6]\\\\\n\n9&\\lceil6n/5\\rceil+[n\\in\\{5,10,14\\}]\\\\\n\n10&\\lceil9n/7\\rceil+[n\\bmod14\\in\\{3,5,7,9,13\\},\\,n\\ne5]\n\n\\end{array}\n\n\n$$\n\n\n\nHere $(d_0,\\ldots,d_{14})=(0,4,2,3,4,2,3,1,2,3,1,2,3,4,2)$.\n\nEven squares of side $m\\ge6$ have value $\\lceil m^2/8\\rceil$. For odd $a,b\\ge3$, rounded-area equality on $C_{2a}\\times C_{2b}$ holds exactly when $a=b$ or $|a-b|=2$. In particular the following evaluated affine families are exact for odd $a\\ge3$:\n\n\n\n$$\n\n\n g(2a,2a+8)=\\frac{a(a+4)+3}{2},\\qquad\n\n g(2a,4a+12)=a(a+3)+2.\n\n\n$$\n\n\n\nFor $b=ka+2j$, $-k\\le j\\le k$, the value is $(ab+k)/2$ for $k=2,3$ and odd $a\\ge5$, and for $k=4$ and odd $a\\ge7$. For $k\\ge5$ it is also exact for odd $a\\ge7$ satisfying\n\n\n\n$$\n\n\n 4k<a+6,\\qquad 146k<(k+18)a+252 .\n\n\n$$\n\n### 18. Theorem 18 — Fractional and integer-demand lower bounds on rectangular grids\n\n[Statement and proof in the article](Article.en.pdf#page=19).\n\nFor all $m,n\\ge3$ and every integer $q\\ge0$,\n\n\n\n$$\n\n\n \\Gamma_q(P_m\\times P_n)\\ge\\lceil q\\mathcal L(m,n)\\rceil .\n\n\n$$\n\n\n\nFor $\\min(m,n)\\ge11$,\n\n$\\mathcal L(m,n)-\\mathcal H(m,n)>42/275$. If $\\min(m,n)\\ge15$, then\n\n\n\n$$\n\n\n \\lceil 2\\mathcal L(m,n)\\rceil>\\lceil2\\mathcal H(m,n)\\rceil .\n\n\n$$\n\n### 19. Theorem 19 — Eventual periodicity of integer-demand domination on rectangles\n\n[Statement and proof in the article](Article.en.pdf#page=20).\n\nFix a rectangle $G=P_m\\times P_n$ with $m,n\\ge3$. Let\n\n\n\n$$\n\n\n \\rho=\\min\\{\\mathbf1^{\\top}z:z\\ge0,\\ \\mathcal Az\\ge\\mathbf1\\}.\n\n\n$$\n\n\n\nThe fractional optimum is rational and attained by a rational vector. For any rational optimum $z$ and positive integer $d$ such that $dz$ is integral, put $w=d\\rho$. Then\n\n\n\n$$\n\n\n \\Gamma_{td}(G)=tw\\quad(t\\in\\mathbb{Z}_{\\ge0}),\\qquad\n\n \\Gamma_{q+d}(G)=\\Gamma_q(G)+w\\quad(q\\ge Q)\n\n\n$$\n\n\n\nfor some integer $Q$ depending on the fixed graph and denominator. In addition, the lower bound of the two-axis rational packing theorem holds at every demand.\n\n### 20. Theorem 20 — Exact threshold characterization of integer-demand domination on rectangles\n\n[Statement and proof in the article](Article.en.pdf#page=21).\n\nLet $v,y$ be rational strictly complementary optimal primal and dual solutions for demand one, and $\\rho=\\mathbf1^Tv=\\mathbf1^Ty$. Put\n\n\n\n$$\n\n\n I=\\{i:y_i>0\\},\\quad J=\\{j:v_j>0\\},\\quad\n\n d v_J=w\\in\\mathbb Z_{>0}^{J}\n\n\n$$\n\n\n\nfor a positive common denominator $d$. For each $q=r+kd$ with $0\\le r<d$, the following finite bank determines $\\gamma_q$ exactly.\n\nWith the finite compatible pattern set and earliest thresholds defined in the proof, the exact law is\n\n$$\n\\gamma_{r+kd}=(r+kd)\\rho+\n\n       \\min_{\\substack{(s,t):\\,c(s,t)\\le G_r\\\\K_{\\min}(s,t)\\le k}}c(s,t).\n$$\n\nSee the article for the precise definitions of the gap and threshold.\n\n### 21. Theorem 21 — Exact integer 2-domination of large rectangular grids\n\n[Statement and proof in the article](Article.en.pdf#page=22).\n\nFor $11\\le m\\le n$, put\n\n$U=\\lfloor(2mn+2m+2n)/5\\rfloor-[m\\equiv n\\equiv4\\pmod5]$.\n\nThe exact value of $\\gamma_2(P_m\\times P_n)$ is\n\n\n\n$$\n\n\n\\begin{cases}\n\n\\lfloor24n/5\\rfloor+4-[n\\in E_{11}],&m=11,\\\\\n\n\\lfloor26n/5\\rfloor+4-[n=21],&m=12,\\\\\n\nU-[n\\in E_m],&13\\le m\\le17,\\\\\n\nU,&m\\ge18,\n\n\\end{cases}\n\n\n$$\n\n\n\nwhere\n\n\n\n$$\n\n\n\\begin{array}{c|l}\n\n11&14,15,17,19,20,24,25,29\\\\\n\n13&13,15,18,20\\\\\n\n14&15,17,22\\\\\n\n15&15,20,21\\\\\n\n16&16,17,19\\\\\n\n17&17\n\n\\end{array}\n\n\n$$\n\n\n\nlists the sets $E_m$. The transpose covers $n<m$.\n\n### 22. Theorem 22 — Integer-demand domination upper bounds on large rectangles\n\n[Statement and proof in the article](Article.en.pdf#page=23).\n\nFor $m,n\\ge8$, write $t=4a+5b+3c\\ge3$ with nonnegative integers $a,b,c$. Define\n\n\n\n$$\n\\begin{aligned}\n\n U_3&=3mn+2\\left\\lfloor(14m+40)/15\\right\\rfloor\n\n          +2\\left\\lfloor(14n+40)/15\\right\\rfloor,\\\\\n\n U_4&=4mn+2\\left\\lfloor(6m+18)/5\\right\\rfloor\n\n          +2\\left\\lfloor(6n+18)/5\\right\\rfloor,\\\\\n\n U_5&=5mn+2\\left\\lfloor(15m+42)/10\\right\\rfloor\n\n          +2\\left\\lfloor(15n+42)/10\\right\\rfloor.\n\n\\end{aligned}\n$$\n\n\n\nThen $\\gamma_{5t}\\le aU_4+bU_5+cU_3$. In particular this gives an improved constructive perimeter coefficient for multiples of five.\n\n### 23. Exact demand-three domination in five residue classes\n\n[Statement and proof in the article](Article.en.pdf#page=22) · [Evaluated residue tables](Supplement.en.pdf#page=12).\n\nFor demand three, in the five residue classes\n\n\n\n$$\n\n\n (m,n)\\bmod5\\in\\{(1,4),(2,4),(4,1),(4,2),(4,4)\\},\n\n \\qquad m,n\\ge14 ,\n\n\n$$\n\n\n\nthe exact value is $\\lceil(3mn+2(m+n)+4)/5\\rceil$. Other residue classes are not covered by this statement.\n\n### 24. Twelve exact fixed-width integer-demand families\n\n[Statement and proof in the article](Article.en.pdf#page=22) · [Evaluated residue tables](Supplement.en.pdf#page=12).\n\nFixed widths and fixed demands also admit twelve all-length evaluations: width three with demands $3,\\ldots,10$, width four with demands $3,\\ldots,5$, and width five with demand three. The recurrence retains the last two physical column profiles, closes the middle receiver inequalities on appending a column, and uses an equality of complete normalized state vectors to propagate the eventual law.\n\n### 25. Exact residue laws for 38 fixed rectangles\n\n[Statement and proof in the article](Article.en.pdf#page=22) · [Evaluated residue tables](Supplement.en.pdf#page=12).\n\nFor fixed dimensions there are 38 distinct evaluated unordered pairs for all integer $q\\ge3$. The table in Appendix B of the companion supplement gives their exact residue corrections. Their proof consists of exact lower potentials on the integer-image quotient and literal feasible base seeds, followed by addition of a nonnegative perfect demand ray. Exceptional finite prefixes are not inferred from large demands. The accompanying finite banks, including both correction arrays for periods 131 and 419, are necessary for the evaluated claims.\n\n### 26. Long tori: exact values in the stated seam range\n\n[Statement and proof in the article](Article.en.pdf#page=24) · [Evaluated residue tables](Supplement.en.pdf#page=15).\n\nLet $\\gamma_d$ denote the unrestricted disjunctive domination number as above. If $a\\ge11$ is odd and $n\\ge14$, then\n\n\n$$\n\n\\gamma_d(C_{2a}\\square C_n)\\ge\n \\left\\lceil an/4+n/[4(a+2)]\\right\\rceil .\n\n$$\n\n\nFor $n=2b$, let $k_0$ be the least positive integer at least $b/(a+2)$ congruent to $b$ modulo two. If $k_0(a-2)\\le b$, the lower bound is attained and the value is $(ab+k_0)/2$. In particular the condition holds for $b\\ge(a-1)(a-2)/2$. This gives exact values at arbitrarily large aspect ratios, including widths $22$ and $26$. At width $18$ the separately proved lower bound is $\\lceil9n/4+n/48\\rceil$; it yields, for example, $\\gamma_d(C_{18}\\square C_{440})=1000$ and $\\gamma_d(C_{18}\\square C_{506})=1150$. The sharp denominator $44$ at width $18$ remains open.\n\n### 27. Strict fixed-demand perimeter correction and joint repair\n\n[Statement and proof in the article](Article.en.pdf#page=24) · [Evaluated residue tables](Supplement.en.pdf#page=16).\n\nFor the integer closed-neighbourhood demand problem on $P_m\\square P_n$, fix a positive integer $q$, choose a prime $p\\ge7$ with $p>q$, and put $W=14p+48$. Then\n\n\n$$\n\n\\liminf_{\\min(m,n)\\to\\infty}\n\\frac{\\gamma_q(P_m\\square P_n)-qmn/5}{m+n}\n\\ \\ge\\ \\frac{q(5-\\sqrt5)}{25}+\\frac{2}{15W}.\n\n$$\n\n\nThus the fractional perimeter coefficient cannot be the exact fixed-demand integer coefficient. This is a lower bound, not a determination of the sharp coefficient. Proofs and finite certificates for these additions are described in the companion supplement.\n\\paragraph{Joint repair of signed collars.} For demands $q=20,25$ the four periodic families in the supplement give strict upper improvements of four units over separate ghost repairs, uniformly as either side is lengthened by a whole collar period. The resulting bounds are constructive, not optimality claims.\n\n### 28. Width fourteen: unrestricted lower bound\n\n[Statement and proof in the article](Article.en.pdf#page=24) · [Companion proof](Supplement.en.pdf#page=15).\n\nAt width $14$ a separate bridge estimate gives the unrestricted lower bound $\\gamma_d(C_{14}\\square C_n)\\ge\\lceil7n/4+n/60\\rceil$ for all $n\\ge14$. Exactness at width $14$ is not asserted.\n\n### 29. Exact corner repair and finite collar classes\n\n[Statement and proof in the article](Article.en.pdf#page=25) · [Companion proof](Supplement.en.pdf#page=17).\n\nThese results concern the original open rectangle, not a periodic rectangle. For the depth-three profiles of Theorem 22, each corner has at most five deficient receivers: the corner and the first two positions on each of its arms. Write their positive deficits, in the order $(0,0),(0,1),(0,2),(1,0),(2,0)$, as $a,b,c,d,e$. The exact minimum nonnegative repair mass at that corner is\n\n\n\n$$\n\n\n R=\\max\\{a,b+e,d+c,c+e\\}.\n\n\n$$\n\n\n\nThe supplement gives the constructive primal and dual proof, the simultaneous four-phase minimization, and its residue replay. There are 190 unordered phase-optimized residue cases for demands $15,20,25$ (periods $15,5,10$). On a full block of tested representative dimensions, 37 of these improve the implemented retained upper envelope, including its best pointwise repair and demand partitions: for example, the upper bound changes from $2132$ to $2128$ for $q=15$ on $26\\times26$, and from $2566$ to $2564$ for $q=25$ on $22\\times22$. The exact common dual on all 465 unordered classes modulo the common period $30$ proves that stacking any number of the three old layers with a shared repair cannot improve on adding their individually optimized masses. This exactness is inside that collar class, not for all covers.\n\n### 30. Theorem 23 — Uniform odd-depth collars\n\n[Statement and proof in the article](Article.en.pdf#page=25) · [Companion proof](Supplement.en.pdf#page=18).\n\nSet $D_0=1$, $D_1=3$, and $D_j=3D_{j-1}-D_{j-2}$. For odd $h\\ge1$ put $t=D_h$, $q=5t$, and\n\n\n\n$$\n\n\n S_h=\\left\\lceil(5-\\sqrt5)t/10\\right\\rceil,\\qquad\n\n R_h=2D_{h-1}+2\\!\\!\\sum_{\\substack{j\\ge1\\\\4j<h}}\\!D_{h-1-4j}.\n\n\n$$\n\n\n\nIf $\\min(m,n)\\ge2h+2$, then\n\n\n\n$$\n\n\n \\gamma_q(P_m\\square P_n)\\le t mn+2S_h(m+n)+4R_h .\n\n\n$$\n\n\n\nThe side price $S_h$ is exact among integral row-constant finite-support corrections on baseline $t$ in a half-plane. The repair $R_h$ is exact for this fixed raw corner.\n\n### 31. Theorem 24 — Periodic impulse collars\n\n[Statement and proof in the article](Article.en.pdf#page=25) · [Companion proof](Supplement.en.pdf#page=19).\n\nTake $(L,h)$ from the following set: $L=3$ and $h$ odd; $L=2,4$ and $h\\equiv5\\pmod6$; or $L=5$ and $h\\equiv9\\pmod{10}$, with $h\\ge1$. For $t=D_h/L$ and demand $5t$, there is an integral $L$-periodic half-plane correction of mass $S_h^\\ast=\\lceil(5-\\sqrt5)D_h/10\\rceil$ per period, optimal among finite-support corrections of that same period and baseline. For $\\min(m,n)\\ge2h+2$, four independently phased copies give feasible open-rectangle upper constructions after exact minimum local corner repair. Extending either dimension by $L$ increases their optimized excess above $t mn$ by $2S_h^\\ast$.\n\n## Source note\n\nStatements projected from the exact full review manuscript. The article and supplement give complete proofs and scope.\n"
+      }
+    }
   },
   "catalogue": {
     "id": "grid-domination-parameters",
     "repository": "https://github.com/TimurAutomation/grid-domination-parameters",
-    "release": "v3.0.1",
-    "doi": "10.5281/zenodo.25151798",
+    "release": "v3.0.2",
+    "doi": "10.5281/zenodo.25259027",
     "landing_url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
     "current_publication": {
-      "version": "3.0.1",
-      "release_tag": "v3.0.1",
-      "release_url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v3.0.1",
-      "source_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
-      "doi": "10.5281/zenodo.25151798",
+      "version": "3.0.2",
+      "release_tag": "v3.0.2",
+      "release_url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v3.0.2",
+      "source_commit": "8463dd807b34615b59c11fbd5cc0d11e7493db19",
+      "doi": "10.5281/zenodo.25259027",
       "doi_status": "registered_findable",
-      "release_status": "prerelease",
+      "release_status": "release",
       "first_manuscript_date": "2026-12-10",
       "first_public_article_date": "2026-12-10",
-      "revision_date": "2026-12-13",
+      "revision_date": "2026-12-16",
       "publication_status": "github_and_zenodo_public",
       "landing_url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
       "peer_review_status": "independent_peer_review_not_established",
       "assets": [
         {
           "name": "Article.en.pdf",
-          "size": 182863,
-          "sha256": "b10647a6f9beb92769dcf8d85a26d3330b661137e3964a1190ae808c7386d8cd",
-          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Article.en.pdf"
+          "size": 199270,
+          "sha256": "c21c148bcd0abe69de0a793f26631a3b406bf8cce534e66c72f4b4a05e9974aa",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Article.en.pdf"
         },
         {
           "name": "Article.en.tex",
-          "size": 81178,
-          "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd",
-          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Article.en.tex"
+          "size": 87235,
+          "sha256": "7dc10c49930499ef6fc324e84a526e516accedbb99db076c35435fd9662ae8aa",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Article.en.tex"
+        },
+        {
+          "name": "Grid-Domination-3.0.2-source-and-selected-checks.zip",
+          "size": 198152,
+          "sha256": "d01284b97a59fa4df17cb743dec7daaf33d25dc6b49f7cd3a85023a19b5a9bfa",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Grid-Domination-3.0.2-source-and-selected-checks.zip"
         },
         {
           "name": "Grid-Domination-Parameters-Source-3.0.1.zip",
           "size": 42819172,
           "sha256": "e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
-          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Grid-Domination-Parameters-Source-3.0.1.zip"
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Grid-Domination-Parameters-Source-3.0.1.zip"
+        },
+        {
+          "name": "LICENSE-APACHE-2.0.txt",
+          "size": 9160,
+          "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/LICENSE-APACHE-2.0.txt"
+        },
+        {
+          "name": "LICENSE-CC-BY-4.0.txt",
+          "size": 17023,
+          "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/LICENSE-CC-BY-4.0.txt"
+        },
+        {
+          "name": "LICENSES-AND-NOTICES.txt",
+          "size": 1320,
+          "sha256": "71a6da60d9300d93ba5fceb762c30f6e3ebc4e15ad14dffa73b7f739d91a916c",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/LICENSES-AND-NOTICES.txt"
+        },
+        {
+          "name": "Long-Torus-Proof-Annex.zip",
+          "size": 18555,
+          "sha256": "e9cc144c8c30d7f9ac7602ad5898651af6447f96445a5ae7b76451cf4a7d1355",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Long-Torus-Proof-Annex.zip"
+        },
+        {
+          "name": "Long-Torus-Small-Gap-and-Marked-Path-Replay.zip",
+          "size": 30205,
+          "sha256": "6f3eab00beebbf1ca1fba99bb4f192b0884688d3eb48fce69a7018ea9ee81ddb",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Long-Torus-Small-Gap-and-Marked-Path-Replay.zip"
+        },
+        {
+          "name": "README.txt",
+          "size": 2566,
+          "sha256": "2d98d09bf32c5a5b4383fdbb0d1ce12d038dd28fa8856a68b98ec4032033324d",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/README.txt"
         },
         {
           "name": "Supplement.en.pdf",
-          "size": 105905,
-          "sha256": "695cbffc96de8d5914387bc9274a10267e8d8f8c522f50e9b7bbcca69ead986a",
-          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Supplement.en.pdf"
+          "size": 141656,
+          "sha256": "9a6efe8e1744b685b7653023cac5bfe5d8b49ad25def6ea476599439999bec87",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Supplement.en.pdf"
         },
         {
           "name": "Supplement.en.tex",
-          "size": 37696,
-          "sha256": "67f63dad795ba7d3a663bfbf726354edf15611564debc04dd9df9a1c3b5e71cc",
-          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Supplement.en.tex"
+          "size": 56144,
+          "sha256": "ae06ad00fbf6eed73dbd42944ee67f6a92a4d8dd5e10fdd4c1140e034166f155",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Supplement.en.tex"
         }
       ],
       "landing_status": "local_candidate_not_deployed",
-      "release_published_at": "2026-12-13T20:56:22Z",
-      "doi_url": "https://doi.org/10.5281/zenodo.25151798",
+      "release_published_at": "2026-12-16T12:06:56Z",
+      "doi_url": "https://doi.org/10.5281/zenodo.25259027",
       "concept_doi": "10.5281/zenodo.25020019",
-      "doi_registered_utc": "2026-12-13T20:51:11.000Z",
+      "doi_registered_utc": "2026-12-16T12:05:51.000Z",
       "archive_status": "public",
-      "source_archive_sha256": "e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
-      "source_archive_name": "Grid-Domination-Parameters-Source-3.0.1.zip"
+      "source_archive_sha256": "d01284b97a59fa4df17cb743dec7daaf33d25dc6b49f7cd3a85023a19b5a9bfa",
+      "source_archive_name": "Grid-Domination-3.0.2-source-and-selected-checks.zip",
+      "proof_assurance": "pending exact reviewed draft",
+      "release_commit": "8463dd807b34615b59c11fbd5cc0d11e7493db19"
     },
     "historical_catalogue_record": {
       "initial_release": true,
       "release_scope": "Initial GitHub release; complete article and formal source archive."
     },
     "previous_publications": [
+      {
+        "version": "3.0.1",
+        "release_tag": "v3.0.1",
+        "release_url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v3.0.1",
+        "source_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
+        "doi": "10.5281/zenodo.25151798",
+        "doi_status": "registered_findable",
+        "release_status": "prerelease",
+        "first_manuscript_date": "2026-12-10",
+        "first_public_article_date": "2026-12-10",
+        "revision_date": "2026-12-13",
+        "publication_status": "github_and_zenodo_public",
+        "landing_url": "https://timurautomation.github.io/mathematical-proofs/grid-domination-parameters/",
+        "peer_review_status": "independent_peer_review_not_established",
+        "assets": [
+          {
+            "name": "Article.en.pdf",
+            "size": 182863,
+            "sha256": "b10647a6f9beb92769dcf8d85a26d3330b661137e3964a1190ae808c7386d8cd",
+            "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Article.en.pdf"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 81178,
+            "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd",
+            "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Article.en.tex"
+          },
+          {
+            "name": "Grid-Domination-Parameters-Source-3.0.1.zip",
+            "size": 42819172,
+            "sha256": "e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
+            "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Grid-Domination-Parameters-Source-3.0.1.zip"
+          },
+          {
+            "name": "Supplement.en.pdf",
+            "size": 105905,
+            "sha256": "695cbffc96de8d5914387bc9274a10267e8d8f8c522f50e9b7bbcca69ead986a",
+            "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Supplement.en.pdf"
+          },
+          {
+            "name": "Supplement.en.tex",
+            "size": 37696,
+            "sha256": "67f63dad795ba7d3a663bfbf726354edf15611564debc04dd9df9a1c3b5e71cc",
+            "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Supplement.en.tex"
+          }
+        ],
+        "landing_status": "local_candidate_not_deployed",
+        "release_published_at": "2026-12-13T20:56:22Z",
+        "doi_url": "https://doi.org/10.5281/zenodo.25151798",
+        "concept_doi": "10.5281/zenodo.25020019",
+        "doi_registered_utc": "2026-12-13T20:51:11.000Z",
+        "archive_status": "public",
+        "source_archive_sha256": "e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
+        "source_archive_name": "Grid-Domination-Parameters-Source-3.0.1.zip"
+      },
       {
         "version": "v3",
         "release_tag": "v3",
@@ -601,6 +521,86 @@
   },
   "history": [
     {
+      "tag": "v3.0.2",
+      "published_at": "2026-12-16T12:06:56Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v3.0.2",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 199270,
+          "digest": "sha256:c21c148bcd0abe69de0a793f26631a3b406bf8cce534e66c72f4b4a05e9974aa",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "size": 87235,
+          "digest": "sha256:7dc10c49930499ef6fc324e84a526e516accedbb99db076c35435fd9662ae8aa",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Article.en.tex"
+        },
+        {
+          "name": "Grid-Domination-3.0.2-source-and-selected-checks.zip",
+          "size": 198152,
+          "digest": "sha256:d01284b97a59fa4df17cb743dec7daaf33d25dc6b49f7cd3a85023a19b5a9bfa",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Grid-Domination-3.0.2-source-and-selected-checks.zip"
+        },
+        {
+          "name": "Grid-Domination-Parameters-Source-3.0.1.zip",
+          "size": 42819172,
+          "digest": "sha256:e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Grid-Domination-Parameters-Source-3.0.1.zip"
+        },
+        {
+          "name": "LICENSE-APACHE-2.0.txt",
+          "size": 9160,
+          "digest": "sha256:8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/LICENSE-APACHE-2.0.txt"
+        },
+        {
+          "name": "LICENSE-CC-BY-4.0.txt",
+          "size": 17023,
+          "digest": "sha256:d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/LICENSE-CC-BY-4.0.txt"
+        },
+        {
+          "name": "LICENSES-AND-NOTICES.txt",
+          "size": 1320,
+          "digest": "sha256:71a6da60d9300d93ba5fceb762c30f6e3ebc4e15ad14dffa73b7f739d91a916c",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/LICENSES-AND-NOTICES.txt"
+        },
+        {
+          "name": "Long-Torus-Proof-Annex.zip",
+          "size": 18555,
+          "digest": "sha256:e9cc144c8c30d7f9ac7602ad5898651af6447f96445a5ae7b76451cf4a7d1355",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Long-Torus-Proof-Annex.zip"
+        },
+        {
+          "name": "Long-Torus-Small-Gap-and-Marked-Path-Replay.zip",
+          "size": 30205,
+          "digest": "sha256:6f3eab00beebbf1ca1fba99bb4f192b0884688d3eb48fce69a7018ea9ee81ddb",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Long-Torus-Small-Gap-and-Marked-Path-Replay.zip"
+        },
+        {
+          "name": "README.txt",
+          "size": 2566,
+          "digest": "sha256:2d98d09bf32c5a5b4383fdbb0d1ce12d038dd28fa8856a68b98ec4032033324d",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/README.txt"
+        },
+        {
+          "name": "Supplement.en.pdf",
+          "size": 141656,
+          "digest": "sha256:9a6efe8e1744b685b7653023cac5bfe5d8b49ad25def6ea476599439999bec87",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Supplement.en.pdf"
+        },
+        {
+          "name": "Supplement.en.tex",
+          "size": 56144,
+          "digest": "sha256:ae06ad00fbf6eed73dbd42944ee67f6a92a4d8dd5e10fdd4c1140e034166f155",
+          "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.2/Supplement.en.tex"
+        }
+      ]
+    },
+    {
       "tag": "v3.0.1",
       "published_at": "2026-12-13T20:56:22Z",
       "prerelease": true,
@@ -636,7 +636,51 @@
           "digest": "sha256:67f63dad795ba7d3a663bfbf726354edf15611564debc04dd9df9a1c3b5e71cc",
           "url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/download/v3.0.1/Supplement.en.tex"
         }
-      ]
+      ],
+      "registration": {
+        "doi": "10.5281/zenodo.25151798",
+        "concept_doi": "10.5281/zenodo.25020019",
+        "state": "findable",
+        "registered_utc": "2026-12-13T20:51:11.000Z",
+        "version": "3.0.1",
+        "title": "Exact Densities and Domination Numbers on Grid Graphs",
+        "release_url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v3.0.1",
+        "doi_url": "https://doi.org/10.5281/zenodo.25151798",
+        "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25151798",
+        "archive_api": "https://zenodo.org/api/records/25151798",
+        "assets": [
+          {
+            "name": "Article.en.pdf",
+            "size": 182863,
+            "sha256": "b10647a6f9beb92769dcf8d85a26d3330b661137e3964a1190ae808c7386d8cd",
+            "zenodo_checksum": "md5:4b910e909b69963e83f675e90324e37a"
+          },
+          {
+            "name": "Article.en.tex",
+            "size": 81178,
+            "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd",
+            "zenodo_checksum": "md5:75be40132867855c4adf4571a9d305b8"
+          },
+          {
+            "name": "Grid-Domination-Parameters-Source-3.0.1.zip",
+            "size": 42819172,
+            "sha256": "e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
+            "zenodo_checksum": "md5:da8d7aef15895535b3a7ca7569d982cd"
+          },
+          {
+            "name": "Supplement.en.pdf",
+            "size": 105905,
+            "sha256": "695cbffc96de8d5914387bc9274a10267e8d8f8c522f50e9b7bbcca69ead986a",
+            "zenodo_checksum": "md5:a5fe9c71e4e3736a4e5b8973919ea11c"
+          },
+          {
+            "name": "Supplement.en.tex",
+            "size": 37696,
+            "sha256": "67f63dad795ba7d3a663bfbf726354edf15611564debc04dd9df9a1c3b5e71cc",
+            "zenodo_checksum": "md5:b7950b7fdd93cb6ddf8f87e709541019"
+          }
+        ]
+      }
     },
     {
       "tag": "v3",
@@ -812,55 +856,98 @@
     }
   ],
   "registration": {
-    "doi": "10.5281/zenodo.25151798",
+    "doi": "10.5281/zenodo.25259027",
     "concept_doi": "10.5281/zenodo.25020019",
     "state": "findable",
-    "registered_utc": "2026-12-13T20:51:11.000Z",
-    "version": "3.0.1",
+    "registered_utc": "2026-12-16T12:05:51.000Z",
+    "version": "3.0.2",
     "title": "Exact Densities and Domination Numbers on Grid Graphs",
-    "release_url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v3.0.1",
-    "doi_url": "https://doi.org/10.5281/zenodo.25151798",
-    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25151798",
-    "archive_api": "https://zenodo.org/api/records/25151798",
+    "release_url": "https://github.com/TimurAutomation/grid-domination-parameters/releases/tag/v3.0.2",
+    "doi_url": "https://doi.org/10.5281/zenodo.25259027",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25259027",
+    "archive_api": "https://zenodo.org/api/records/25259027",
+    "resource_type": "publication-preprint",
     "assets": [
       {
+        "name": "Grid-Domination-3.0.2-source-and-selected-checks.zip",
+        "size": 198152,
+        "sha256": "d01284b97a59fa4df17cb743dec7daaf33d25dc6b49f7cd3a85023a19b5a9bfa",
+        "zenodo_checksum": "md5:80f71dc2e93328cd53d1d6c90cea6c48"
+      },
+      {
+        "name": "LICENSE-APACHE-2.0.txt",
+        "size": 9160,
+        "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+        "zenodo_checksum": "md5:03a342c5768a9c78a9dde859e844dde9"
+      },
+      {
+        "name": "LICENSE-CC-BY-4.0.txt",
+        "size": 17023,
+        "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+        "zenodo_checksum": "md5:9b33bbd06fb58995fb0e299cd38d1838"
+      },
+      {
+        "name": "Long-Torus-Proof-Annex.zip",
+        "size": 18555,
+        "sha256": "e9cc144c8c30d7f9ac7602ad5898651af6447f96445a5ae7b76451cf4a7d1355",
+        "zenodo_checksum": "md5:323dde2ad61165bdfd88edaef92dd305"
+      },
+      {
+        "name": "Long-Torus-Small-Gap-and-Marked-Path-Replay.zip",
+        "size": 30205,
+        "sha256": "6f3eab00beebbf1ca1fba99bb4f192b0884688d3eb48fce69a7018ea9ee81ddb",
+        "zenodo_checksum": "md5:9a1878871963053a7244707def9c7968"
+      },
+      {
         "name": "Article.en.pdf",
-        "size": 182863,
-        "sha256": "b10647a6f9beb92769dcf8d85a26d3330b661137e3964a1190ae808c7386d8cd",
-        "zenodo_checksum": "md5:4b910e909b69963e83f675e90324e37a"
+        "size": 199270,
+        "sha256": "c21c148bcd0abe69de0a793f26631a3b406bf8cce534e66c72f4b4a05e9974aa",
+        "zenodo_checksum": "md5:25ba1a99db18628a10cb24c08f4d6c67"
       },
       {
         "name": "Article.en.tex",
-        "size": 81178,
-        "sha256": "37d2d552b7444a06ba9385e0dd55355f43a4379a3fe0c41888782760673bbcdd",
-        "zenodo_checksum": "md5:75be40132867855c4adf4571a9d305b8"
+        "size": 87235,
+        "sha256": "7dc10c49930499ef6fc324e84a526e516accedbb99db076c35435fd9662ae8aa",
+        "zenodo_checksum": "md5:7dae22703ad4876c05ef085ec0bb6880"
+      },
+      {
+        "name": "Supplement.en.tex",
+        "size": 56144,
+        "sha256": "ae06ad00fbf6eed73dbd42944ee67f6a92a4d8dd5e10fdd4c1140e034166f155",
+        "zenodo_checksum": "md5:e1e5b5905b362451927f37c3b6789508"
+      },
+      {
+        "name": "Supplement.en.pdf",
+        "size": 141656,
+        "sha256": "9a6efe8e1744b685b7653023cac5bfe5d8b49ad25def6ea476599439999bec87",
+        "zenodo_checksum": "md5:ad2fc2ba77081e8d8a6c0e9275ec3082"
+      },
+      {
+        "name": "LICENSES-AND-NOTICES.txt",
+        "size": 1320,
+        "sha256": "71a6da60d9300d93ba5fceb762c30f6e3ebc4e15ad14dffa73b7f739d91a916c",
+        "zenodo_checksum": "md5:76271fa512d8aae017148f34b4dc1bc2"
+      },
+      {
+        "name": "README.txt",
+        "size": 2566,
+        "sha256": "2d98d09bf32c5a5b4383fdbb0d1ce12d038dd28fa8856a68b98ec4032033324d",
+        "zenodo_checksum": "md5:7f06e57590803d0a76e7784025405cb6"
       },
       {
         "name": "Grid-Domination-Parameters-Source-3.0.1.zip",
         "size": 42819172,
         "sha256": "e2dd51901b43082e5fa9dc3304684cf689b666999b699b5d3fd388f870da3557",
         "zenodo_checksum": "md5:da8d7aef15895535b3a7ca7569d982cd"
-      },
-      {
-        "name": "Supplement.en.pdf",
-        "size": 105905,
-        "sha256": "695cbffc96de8d5914387bc9274a10267e8d8f8c522f50e9b7bbcca69ead986a",
-        "zenodo_checksum": "md5:a5fe9c71e4e3736a4e5b8973919ea11c"
-      },
-      {
-        "name": "Supplement.en.tex",
-        "size": 37696,
-        "sha256": "67f63dad795ba7d3a663bfbf726354edf15611564debc04dd9df9a1c3b5e71cc",
-        "zenodo_checksum": "md5:b7950b7fdd93cb6ddf8f87e709541019"
       }
     ]
   },
   "status": {
-    "tag": "v3.0.1",
-    "version": "3.0.1",
+    "tag": "v3.0.2",
+    "version": "3.0.2",
     "verification": "computational",
     "development": "in_progress",
-    "basis": "Retained verified earlier proof results; additional analytical proofs and exact finite certificates.",
+    "basis": "Retained prior proof results plus exact long-torus and fixed-demand results. The new results include analytical proofs and independently replayed finite certificates.",
     "publication_profile": "FULL"
   },
   "topics": [
@@ -885,23 +972,23 @@
       ],
       "context": "What are the minimum broadcast densities and finite rectangular domination bounds on the 4.8.8 tiling? Four exact unrestricted densities are 1/2, 1/8, 1/6 and 1/16 for (2,2), (3,1), (3,2) and (4,1), respectively. The (3,3) construction gives the upper bound 11/45, not an exact value. The same topic contains the general feasibility, radius and capacity results supporting these conclusions.",
       "pdf_page": 7,
-      "source_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
-      "source_tag": "v3.0.1",
+      "source_commit": "8463dd807b34615b59c11fbd5cc0d11e7493db19",
+      "source_tag": "v3.0.2",
       "statement_hashes": [
         "044e6edb11f393d0a079d06cef237a800f145f44a5d32f2ed0560d54bba3ce21",
         "a21a79f4f406e78152169640ccb9fc0668f8d9e93d3889d4385676b01ac3144d",
         "c8a1f4ac9daef4638537a7d63e9d935d5098c563ab1aff9f4e25ca8311ad98e5",
         "89535e34ba335e8256d0654d9b18c8207e8c1ce56b52c1cef92027902e606703",
-        "9249084706701713f6661c97b47b875d2774e2de1122dd3a25b5b13a26f094dd",
+        "2c5213db94aa153fc431a9ac4e7d58da6adcb3c3daccf7589716955c290fefec",
         "276d0d328033867d1fa2f0f7dd8ee48bd7eac97087eb8b7d159dd823f9a6ca2d",
-        "4205fda3c1de9b032bff1800c63777663caad26d3bdb0f60f9768277751e7b77",
-        "da891157de13cd716e5f87d9e0bfd695674785d8eb4cf81f932c885a7a571993",
-        "daa078fe9f8ef0e3b1ca4795c8554fa923a9d89d8087bd4f49ce131b8f475c5c",
-        "2229045350ce232953c9b9d8e407388bedfb529a923733cd3bfd0c2214cc9875",
-        "6d5b8a63c30f492a0d035d72552d8271cd2bc265bdf24aae913435269d2e7bbf",
-        "fc23d940a36b214a7b1d269b44ff44068a1a4d785e1a13b89ed42aaf0d20fed6",
+        "cffb3f9457ac85a9702f5a8c825d84081f8ca765280920bf396b5220df5a51d6",
+        "0a47ff9aad01d05f9e72af03caa1088816d5909c55119d4f275cfbcfd3cc31c6",
+        "78812be196d6b41a03552ffad7f201f4678dec21d332f34260e13013c31ff0bc",
+        "61a2eba0c5d548a963688a41ef6dbe78260f63108162c1ad4b30cf4b5b2d68f7",
+        "952217b58af418672c58fc20a9265f1ab883e62f570a913b640070afa731d4a0",
+        "5368a2a4ff475f98ac75b9c4942e239781b4bc5c9da91139432e5087dfef203a",
         "dbd06ae1ddb2f28fcc0d78edee329f6934c43b911ce606a08eecbcbf3553251c",
-        "d174e93d468ce8c0ff0184aaa098179a046a2e9490a7608991c8349e0cd4ebe6"
+        "6e2d86d19058afe7a6969d595539be43c6ad52fba2cb4eb18d6d9e52abb5261a"
       ],
       "definitions": "On the port graph of the truncated square tiling, a tower at graph distance $d$ contributes $(t-d)_+$, and reception at each vertex must be at least $r$. Towers are a binary set. The minimum cardinality is $\\gamma_{t,r}(G)$. Unrestricted density is measured on face windows, not only periodic sets. Rectangular subgraphs are induced unions of octagonal faces."
     },
@@ -913,8 +1000,8 @@
       ],
       "context": "What is the minimum unrestricted density of a set covering every vertex by itself or by a center at Manhattan distance exactly six? The exact value is 5/101. Upper and lower arguments belong to this single result.",
       "pdf_page": 14,
-      "source_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
-      "source_tag": "v3.0.1",
+      "source_commit": "8463dd807b34615b59c11fbd5cc0d11e7493db19",
+      "source_tag": "v3.0.2",
       "statement_hashes": [
         "063cc4dd0518f8ba62917353f89c6647cb632b9ce942675031e2a26336be85ee"
       ],
@@ -925,15 +1012,19 @@
       "title": "Disjunctive domination on Cartesian tori",
       "results": [
         17,
-        16
+        16,
+        26,
+        28
       ],
       "context": "What is the minimum disjunctive domination number of a Cartesian torus? The paper gives a finite exact affine-residue formula and explicit values for widths five through ten and the stated infinite square and affine families. These are one covering problem, with exact evaluations and their structural law.",
       "pdf_page": 17,
-      "source_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
-      "source_tag": "v3.0.1",
+      "source_commit": "8463dd807b34615b59c11fbd5cc0d11e7493db19",
+      "source_tag": "v3.0.2",
       "statement_hashes": [
-        "a2ac62aa8c53c97a5f7c25f1f3a38ed2f55b29eef661df948c7de05a08da1af6",
-        "c07e37e156617a1cb5c981ab7f1bd72152d10d8b610f6cd07b6a0bce94af814b"
+        "eae6c1d036eb958107d4a3f76c13a9deef75921db64eb07261d7c0dc33128dae",
+        "3a5138dddce43d21bd819c3fd9c4ddd24d44a6a8647e10068b04cc16f6afb677",
+        "f4686779b5e8a25abdbce1deb0d3525469d5409863e6e0050ba3b252c8182baf",
+        "cca2dd54724f55be218407ad21ae7ada0e5dc43a9fceeaad7ff07613c4fc7538"
       ],
       "definitions": "Let $g(m,n)$ be the minimum size of a subset of $C_m\\times C_n$, $m,n\\ge5$, such that each vertex is selected, has a selected neighbor, or has at least two distinct selected vertices at distance two. Each evaluated family has its own stated range."
     },
@@ -948,21 +1039,29 @@
         19,
         20,
         18,
-        22
+        22,
+        27,
+        29,
+        30,
+        31
       ],
       "context": "What is the minimum total nonnegative integer vertex weight meeting a prescribed closed-neighborhood demand on a path rectangle? The paper classifies demand two for both dimensions at least eleven, gives exact compatible demand-three families, 38 fixed-rectangle residue laws and twelve all-length evaluations, together with the general scaling, threshold and packing results. The unrestricted joint classification remains open.",
       "pdf_page": 22,
-      "source_commit": "c1385f4cd7dae74b20d9c5e5f13a55bded38ec49",
-      "source_tag": "v3.0.1",
+      "source_commit": "8463dd807b34615b59c11fbd5cc0d11e7493db19",
+      "source_tag": "v3.0.2",
       "statement_hashes": [
-        "3ea6d3480ee033fd0e30ffcb61f8009c3c32080a00af576315cebdfda9cd234a",
-        "6aa756d2240e7ed9231f0207f7a3a1cf76ab762366cbd12e2b0a9377671cbdce",
+        "28d578390b1115cc691bbd46023c2ded79a6332494b28416afdf1058c41dbd3f",
+        "bac91f797fc1f7394a9761da30aeee4a93af8ca879a17c102601cbacf9227c56",
         "1e4af60d0a66ec523eb4486e3f86dc4e74fe317d19fce8c28d046ad366429a76",
         "15e917e52f2537e45791130e5e77de86018b1c46de66c611bd603ea4f8148864",
-        "7a50bb2d0bc767d1998299188e0756c20f06e9754e7a8088bf16bd64beccbcf6",
-        "45321c6b3fc0cebed3218c36e325cbe7421804243cd78468be3984df7c0a2141",
-        "a28ab1f4c0db5086590a0b4bbaf95f0c92520977b354353cfda209a91a3a6ecf",
-        "e9d069535c09572922ba01aeca08ab81f8d98977a6001ec7b9b7be1c79e1011b"
+        "14c8f4c092b5d2828bff84514a968dcd4cd714176fb001de3988d53a5a109dc0",
+        "851804985e18952d5e1c5c15ba44e6a394d83638ef026ef95287fd43c4612cd5",
+        "c81cd550485354dcbb50725057ca4f32c29e18ac4e4cfbdb0f787421e358b1f7",
+        "722d5eff41564533796c466d718bcb9e389ea147b9e9658ebf12d21f4882d5f9",
+        "9034ef9c67dd0a15d7d897077918c63bc2d13df33d8f11f9d5aacb338a0ff722",
+        "964427980850bcc47f721d37c20f76bd5270deec5b568f423b3b0bc7fd1b7fd7",
+        "4fcd655be7b708c50c9b04120e05cfda94fe4c0f777895ca9273a740e0b83ae2",
+        "c9511d34b0d4aa49e6c27f102a50a5a43d6d260a0bd12fa99091f16bcb5aa4d5"
       ],
       "definitions": "On $G=P_m\\times P_n$, integer vertex weights are nonnegative, and their sum on each closed neighborhood is at least the integer demand $q$. The objective is the minimum total weight $\\Gamma_q(G)$. Each evaluated law is restricted to its own dimensions, demands and residue classes."
     }
