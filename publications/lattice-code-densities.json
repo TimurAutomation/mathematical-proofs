@@ -481,6 +481,7 @@
     }
   ],
   "registration": {
+    "resource_type": "publication",
     "doi": "10.5281/zenodo.25166040",
     "concept_doi": "10.5281/zenodo.25118663",
     "state": "findable",

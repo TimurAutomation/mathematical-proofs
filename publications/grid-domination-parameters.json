@@ -1144,7 +1144,7 @@
     "doi_url": "https://doi.org/10.5281/zenodo.25299598",
     "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25299598",
     "archive_api": "https://zenodo.org/api/records/25299598",
-    "resource_type": "publication-preprint",
+    "resource_type": "publication",
     "assets": [
       {
         "name": "Article.en.pdf",
