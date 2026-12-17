@@ -25,6 +25,10 @@ def abstract_md(raw,w,lang):
  else:
   marker='Abstract' if lang=='en' else 'Аннотация'
   m=re.search(re.escape(r'\bfseries '+marker+r'}\par\smallskip\noindent')+r'(.*?)\\par(?:\\smallskip(?:\\par)?)?\\endgroup\\smallskip',raw,re.S)
+  if not m:
+   # FULL title-page style: one explicitly labelled item, bounded by its list.
+   label=re.escape(r'\textbf{'+marker+r'}\par\smallskip')
+   m=re.search(r'(?m)^\s*\\item\s+\\fontsize\{[0-9.]+\}\{[0-9.]+\}\\selectfont\s+'+label+r'\s*(.*?)^\\end\{list\}\s*$',raw,re.S)
  assert m,(w,lang,'abstract')
  body=m[1].replace("\r\n", "\n").replace("\r", "\n").strip()
  for macro,value in re.findall(r'\\newcommand\{\\([A-Za-z]+)\}\{(\\frac\{\d+\}\{\d+\})\}',raw):
@@ -100,7 +104,7 @@ def keywords(raw):
  """Accept the published semicolon list and the canonical comma-separated SHORT list."""
  k=re.search(r'\\textbf\{(?:Keywords[.:]|Ключевые слова[.:])\}\s*([^\n\\]+?)\.\s*(?:\\par|\\\\\s*\\textbf\{MSC2020[.:]\})',raw)
  if not k:return None
- words=[x.strip() for x in re.split(r';|,(?=\s)' if re.search(r'\\begin\{abstract\}',raw) else r';',k[1])]
+ words=[x.strip() for x in re.split(r';|,(?=\s)' if re.search(r'\\begin\{abstract\}|\\footnotetext\{\\textbf\{Keywords[.:]\}',raw) else r';',k[1])]
  assert all(0<len(x)<110 and '\\' not in x for x in words)
  return words
 def load(c,text):
