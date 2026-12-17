@@ -333,8 +333,49 @@ def packing_package_references(c,meta,lang,cur):
  count=len(meta['references'])
  return '<h3>References</h3><p class="source-note">'+str(count)+' references in the article (first '+str(count)+'), '+str(len(rows))+' distinct sources across the article and both supplements.</p><ol class="resource-list scholarly-references" lang="en">'+''.join('<li data-reference-key="'+E(x['key'])+'">'+E(x['text'])+' · '+' · '.join(link(cur,u,scholarly.reference_label(u,i,len(x['urls']))) for i,u in enumerate(x['urls']))+' <small>('+E(', '.join(x['appears']))+')</small></li>' for x in rows.values())+'</ol>'
 
-def packing_proof_list(c,cur,topic):
- rows=c.get('packing_proof_routes',{}).get('groups',{}).get(topic,[])
+def myerson_named_proof_page(c,ref,pdf,name):
+ # Current PDFs carry named PDF destinations, not HTML element IDs. Extract
+ # the physical pages from the exact PDF bytes rather than guessing offsets.
+ if c['slug']!='myerson' or ref!=c['ref'] or not re.fullmatch(r'Supplement\.(?:en|ru)\.pdf',pdf):
+  return None
+ names=('full-line-proof','mixed-row-proof','inverse-line-proof')
+ if name not in names:return None
+ return myerson_proof_pages(c,pdf)[name]
+
+def myerson_proof_pages(c,pdf):
+ pages=c.setdefault('companion_pdf_page_cache',{})
+ if pdf not in pages:
+  reader=PdfReader(D/pdf_link(c,pdf))
+  names=('full-line-proof','mixed-row-proof','inverse-line-proof')
+  pages[pdf]={}
+  for name in names:
+   dest=reader.named_destinations.get(name)
+   assert dest is not None,(c['slug'],c['ref'],pdf,name,'missing proof destination')
+   page=reader.get_destination_page_number(dest)+1
+   assert 1<=page<=len(reader.pages),(c['slug'],pdf,name,page)
+   pages[pdf][name]=page
+ return pages[pdf]
+
+def companion_proof_rows(c,topic,lang='en'):
+ if c['slug']=='myerson' and topic=='Sharp permutation-matrix support over the three-element field':
+  pdf='Supplement.ru.pdf' if lang=='ru' else 'Supplement.en.pdf'
+  pages=myerson_proof_pages(c,pdf)
+  labels=(('Доказательство для целой строки','Доказательство для смешанной строки','Доказательство для обратной строки') if lang=='ru' else
+          ('Full-line proof','Mixed-row proof','Inverse-line proof'))
+  return [(pdf_link(c,pdf)+'#page='+str(page),label+' ('+str(page)+')') for label,page in zip(labels,pages.values(),strict=True)]
+ if c['slug']=='grid-domination-parameters' and c['ref']=='7c66e74731fb1315a2f1aa4ddc5fad7de32705f6':
+  # Verified physical section openings in v3.0.3. Distance six is not
+  # proved in this supplement; its primary Article and source links stay.
+  targets={
+   'Broadcast domination on the truncated square tiling':[(2,'Corner-transfer certificate'),(6,'Unrestricted density and directed credits'),(8,'Explicit Boolean certificates')],
+   'Disjunctive domination on Cartesian tori':[(15,'Long-torus proof and finite certificate summary')],
+   'Integer-demand domination on path rectangles':[(10,'Open-rectangle estimates'),(16,'Fixed-demand perimeter'),(17,'Exact corner repairs and arbitrary-depth signed collars'),(19,'Periodic check and recurrence')],
+  }
+  return [(pdf_link(c,'Supplement.en.pdf')+'#page='+str(p),label+' (p. '+str(p)+')') for p,label in targets.get(topic,[])]
+ return []
+
+def packing_proof_list(c,cur,topic,lang='en'):
+ rows=c.get('packing_proof_routes',{}).get('groups',{}).get(topic,[]) or companion_proof_rows(c,topic,lang)
  return listlinks(cur,rows) if rows else ''
 
 math=[];pending={};generated={};reader_stats=[];link_notes=[]
@@ -359,6 +400,12 @@ def resolve(c,ref,name,cur,url,lang):
                                            '/TimurAutomation/'+c['repo']+'/blob/HEAD/Proofs.md'))):
   return relative(cur,proof)
  if u.scheme in ('http','https'):
+  # Some public readers carry their own canonical Pages URL rather than a relative PDF path.
+  canonical=urllib.parse.urlsplit(site+c['slug']+'/')
+  if u.netloc==canonical.netloc and u.path.startswith(canonical.path):
+   pdf=u.path.removeprefix(canonical.path)
+   page=myerson_named_proof_page(c,ref,pdf,u.fragment)
+   if page:return relative(cur,pdf_link(c,pdf))+'#page='+str(page)
   if u.netloc=='doi.org' and u.path.strip('/') in (c.get('doi'),c.get('reserved_doi')):
    return c['registration']['doi_url'] if c.get('registration') else relative(cur,route(lang,c['slug']))+'#citation'
   prefix='/TimurAutomation/'+c['repo']+'/'
@@ -381,7 +428,8 @@ def resolve(c,ref,name,cur,url,lang):
    old=next((q for q in (D/c['slug']/'history').rglob('*.pdf') if blobsha(q.read_bytes())==expected),None)
    if old:return relative(cur,old.relative_to(D).as_posix())+('#'+u.fragment if u.fragment else '')
    link_notes.append((cur,path,'historical pdf'));return c['url']+'/blob/'+ref+'/'+path+('#'+u.fragment if u.fragment else '')
-  return relative(cur,dst)+('#'+u.fragment if u.fragment else '')
+  page=myerson_named_proof_page(c,ref,c['pdfs'][path],u.fragment)
+  return relative(cur,dst)+('#page='+str(page) if page else '#'+u.fragment if u.fragment else '')
  tree=trees[(c['w'],ref)]
  if path not in tree and not path.endswith('/') and any(x.startswith(path+'/') for x in tree):
   return c['url']+'/tree/'+ref+'/'+path+('#'+u.fragment if u.fragment else '')
@@ -700,6 +748,14 @@ def paper(lang,slug,c):
  if c.get('packing_proof_routes'):
   docs=[(pdf_link(c,n),label) if n in c['pdfs'] else (u,label) for (n,_),(u,label) in zip(c['evidence_docs'],docs,strict=True)]
   direct_proofs='<h3>Full proofs in the supplements</h3>'+''.join('<details><summary>'+E(title)+'</summary>'+packing_proof_list(c,cur,title)+'</details>' for title in c['packing_proof_routes']['groups'])
+ elif c['slug'] in ('grid-domination-parameters','myerson'):
+  if c['slug']=='grid-domination-parameters':
+   docs=[(pdf_link(c,c['pdfs'][n]),label) if n in c['pdfs'] else (u,label) for (n,_),(u,label) in zip(c['evidence_docs'],docs,strict=True)]
+  topics=[row['title'] for row in TOPIC_PAGES if row['work']==slug]
+  groups=[(title,packing_proof_list(c,cur,title,lang)) for title in topics]
+  if c['slug']=='myerson' and lang=='ru': heading='Полные доказательства в приложении'
+  else:heading='Full proofs in the supplement'
+  direct_proofs='<h3>'+E(heading)+'</h3>'+''.join('<details><summary>'+E(title)+'</summary>'+body+'</details>' for title,body in groups if body) if any(body for _,body in groups) else ''
  else:direct_proofs=''
  related=c['related'] if c.get('english_only') else [ [('https://mathoverflow.net/a/499014','Myerson'),('https://doi.org/10.2307/2589146','Leep–Myerson (1999)'),('https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf','Öztürk (2026)')], [('https://oeis.org/A291775','OEIS A291775'),('https://github.com/lefttosolve2/open-math-agents/pull/77207','Left to Solve'),('https://isitsolved.com/journal/2611.00403/the-domination-number-of-the-finite-sierpinski-carpet-graph','IIS:2611.00403')], [('https://arxiv.org/abs/2610.32192v4','Sampaio'),('https://doi.org/10.5281/zenodo.24136377','Tsujimura'),('https://doi.org/10.3233/FI-242186','Salo–Törmä')] ][i]
  if c['w']=='M7' and c.get('m7_reader'):
