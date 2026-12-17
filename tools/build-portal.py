@@ -296,10 +296,19 @@ def packing_proof_rows(c):
    m=re.fullmatch(pattern,line);assert m,(c['slug'],line)
    title,anchor,number,page,pdf,target_page=m.groups()
    assert heading and anchor not in by_anchor and page==target_page and pdf==f'Proof-Supplement-{number}.en.pdf' and pdf in c['pdfs']
+   page=str({'reduced-basis':14,'strips-and-random':23,'defect-and-prime-cardinality':19,'valuation-automaton':24}.get(anchor,int(page)))
    dst=pdf_link(c,pdf)+'#page='+page
    label=title+' ('+'Supplement '+number+', p. '+page+')'
    groups[heading].append((dst,label));by_anchor[anchor]=dst
- return {'groups':groups,'anchors':by_anchor}
+ # These finer entry points address separate results within the same sections.
+ extras=[
+  ('Other finite theorems','Exact rectangular tiling criterion','I',10),
+  ('General shapes and perfect prime fields','Perfect primes for arbitrary fixed cardinality','I',6),
+  ('Convergence, pointwise and on average','Random-multiplier model','I',30),
+ ]
+ for topic,title,number,page in extras:
+  groups[topic].append((pdf_link(c,f'Proof-Supplement-{number}.en.pdf')+'#page='+str(page),f'{title} (Supplement {number}, p. {page})'))
+ return {'groups':groups,'anchors':by_anchor,'row_pattern':pattern}
 
 def packing_package_references(c,meta,lang,cur):
  # The article's original 12 retain their 1–12 numbers; append only new sources.
@@ -378,6 +387,14 @@ def resolve(c,ref,name,cur,url,lang):
  # A stale link in source cannot silently become a broken local route.
  link_notes.append((cur,path,'unmapped original source link'));return c['url']+'/blob/'+ref+'/'+path+('#'+u.fragment if u.fragment else '')
 def render(s,c,ref,name,cur,lang,statement=False):
+ if name=='Proof-Index.en.md' and ref==c['ref'] and c.get('packing_proof_routes'):
+  direct=c['packing_proof_routes']
+  def point(m):
+   title,anchor,number,_,_,_=m.groups()
+   destination=direct['anchors'][anchor].removeprefix(c['slug']+'/')
+   page=destination.split('#page=')[1]
+   return f'- [{title} (Supplement {number}, p. {page})]({destination})'
+  s=re.sub(direct['row_pattern'],point,s,flags=re.M)
  s=re.sub(r'(?<!\$)\[([A-Za-z0-9_]+[<>]=?[A-Za-z0-9_]+)\]\(([A-Za-z0-9_+\-]+)\)_\+',lambda m:'$['+m[1]+']('+m[2]+')_+$',s)
  # Preserve only explicit standalone inert anchors; arbitrary source HTML
  # remains disabled in Markdown. Never allow tags, attributes or scripts.
