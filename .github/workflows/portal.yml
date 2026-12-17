@@ -37,7 +37,7 @@ jobs:
           HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
           git merge-base --is-ancestor "$BASE" "$HEAD_SHA"
-          python -B tools/portal-scope.py --base "$BASE" --head "$HEAD_SHA" --branch "$HEAD_BRANCH"
+          python -B tools/portal-scope.py --base "$BASE" --head "$HEAD_SHA" --branch "$HEAD_BRANCH" --verify-native
           python -B tools/portal-live-pr-qa.py --base "$BASE" --verify-public-bytes
       - name: Install pinned renderer
         run: |

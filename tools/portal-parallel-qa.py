@@ -136,3 +136,32 @@ denied(lambda:scope.check_paths(_split,_d+[('M','tools/portal-scope.py')]))
 denied(lambda:scope.check_paths(_split,_d+[('A','research-notes/unrelated/r1.md')]))
 denied(lambda:scope.check_paths(_split,_d+[('M','research-notes/m12-q633/r3.md')]))
 denied(lambda:scope.check_paths(_split,_d+[('D','research-notes/records/m12-q633.json')]))
+
+
+# Rehearse the coordinated type-only scope against actual published records.
+real_types=('domination','identifying-codes','optimal-periodic-domination','permutation-matrix-representations','recursive-perforated-graphs','sierpinski-domination-games')
+old_types=copy.deepcopy(works)
+for k in real_types:
+    r=old_types[k]['registration']
+    if r.get('resource_type')=='publication':
+        r['resource_type']='publication-preprint'
+new_types=copy.deepcopy(old_types)
+for k in real_types:new_types[k]['registration']['resource_type']='publication'
+type_paths=[('M','publications/'+k+'.json') for k in real_types]
+assert set(scope.type_sync_registrations(old_types,new_types,set(real_types)))==set(real_types)
+scope.check_paths(scope.TYPE_SYNC,type_paths)
+denied(lambda:scope.check_paths('portal/other-metadata',type_paths))
+for bad in [('A','publications/myerson.json'),('M','publications/multiplicative-triple-packings.json'),('M','tools/portal-scope.py'),('M','docs/index.html')]:
+    denied(lambda:scope.check_paths(scope.TYPE_SYNC,type_paths+[bad]))
+for key in ('doi','title','release_url','registered_utc','concept_doi'):
+    bad=copy.deepcopy(new_types);bad[real_types[0]]['registration'][key]='altered'
+    denied(lambda:scope.type_sync_registrations(old_types,bad,set(real_types)))
+for key in ('sha256','zenodo_checksum','size'):
+    bad=copy.deepcopy(new_types);bad[real_types[0]]['registration']['assets'][0][key]='altered'
+    denied(lambda:scope.type_sync_registrations(old_types,bad,set(real_types)))
+for key in ('history','topics','catalogue','config'):
+    bad=copy.deepcopy(new_types);bad[real_types[0]][key]=None
+    denied(lambda:scope.type_sync_registrations(old_types,bad,set(real_types)))
+old_unconfirmed=copy.deepcopy(old_types);old_unconfirmed[real_types[0]]['registration']['state']='draft'
+denied(lambda:scope.type_sync_registrations(old_unconfirmed,new_types,set(real_types)))
+print('PASS coordinated Publication type-only scope on six real registration manifests; all unrelated mutations rejected')

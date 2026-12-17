@@ -4,6 +4,8 @@ from pathlib import Path
 G=Path(__file__).resolve().parents[1]
 source=importlib.import_module('portal-source')
 live=importlib.import_module('portal-live')
+TYPE_SYNC='portal/publication-native-type-sync-20261217'
+TYPE_WORKS=frozenset(('domination','grid-domination-parameters','hexagonal-strip-locating-domination','identifying-codes','lattice-code-densities','myerson','optimal-periodic-domination','permutation-matrix-representations','recursive-perforated-graphs','sierpinski-domination-games'))
 SLUG=r'[a-z0-9][a-z0-9-]{0,100}'
 PRIVATE=re.compile(r'(?i)OptimaV2|docs[/\\]handoffs|portal-stable-evidence|original_path|queue_tags|(?:proof|note)-source\.html')
 GENERATED={'research-index.json','portal-build-manifest.json','tools/portal-notes.json','tools/portal-release-history.json','tools/portal-doi-registration.json','tools/portal-research-status.json','tools/portal-topics.json','tools/portal-english-works.json','README.md','RESEARCH-INDEX.md','assets/research-overview.svg'}
@@ -31,6 +33,11 @@ def delta(base,head):
     raw=git('diff','--name-status','--no-renames','-z',base,head).decode()
     parts=raw.split('\0');return [(parts[i],parts[i+1]) for i in range(0,len(parts)-1,2)]
 def check_paths(branch,changes,bootstrap=False):
+    if branch==TYPE_SYNC:
+        permitted={'publications/'+s+'.json' for s in TYPE_WORKS}
+        require(not bootstrap and bool(changes) and len({p for _,p in changes})==len(changes),'empty, duplicate, or bootstrap publication type sync')
+        require(all(s=='M' and p in permitted for s,p in changes),'publication type sync may modify only existing assigned work manifests')
+        return 'portal',branch.split('/',1)[1]
     # Scoped editorial split of the 16 December Notes issue. Each subject
     # retains the single-note scope checks and append-only history checks.
     if branch=='portal/notes-separate-20261216':
@@ -126,7 +133,23 @@ def check_article_topics(work,*,released=True):
     require(sorted(seen)==list(range(1,count+1)),k+': every primary statement must occur in exactly one topic')
     check_topic_aliases(work)
     return len(topics),count
-def check(base,head,branch):
+def type_sync_registrations(before,after,paths):
+    # This coordinated scope is not a general metadata editor. Exact equality
+    # after removing one field protects titles, DOI, releases, assets, and history.
+    require(bool(paths),'empty publication type sync')
+    require(set(before)==set(after),'publication type sync changed population')
+    require({k for k in before if before[k]!=after[k]}==paths,'unscoped or no-op publication type sync')
+    result={}
+    for slug in sorted(paths):
+        require(slug in TYPE_WORKS and before[slug]['slug']==after[slug]['slug']==slug,'invalid publication type sync target')
+        a=before[slug];b=after[slug];old=a.get('registration');new=b.get('registration')
+        require(isinstance(old,dict) and isinstance(new,dict) and old.get('state')=='findable' and old.get('registered_utc'),'requires existing confirmed registration: '+slug)
+        require(old.get('resource_type','publication-preprint')=='publication-preprint' and new.get('resource_type')=='publication','only Preprint to Publication is in scope: '+slug)
+        require({**a,'registration':{**old,'resource_type':'publication'}}==b,'non-type metadata changed: '+slug)
+        result[slug]=new
+    return result
+
+def check(base,head,branch,verify_native=False):
     before=source.Revision(G,base);after=source.Revision(G,head)
     bootstrap='portal-source/catalogue.json' not in before.files('portal-source')
     require(not bootstrap or branch=='portal/parallel-integration-20261212','only initial migration may bootstrap')
@@ -139,6 +162,11 @@ def check(base,head,branch):
     else:
         om,ow,_,orec,old=source.load(before)
         check_history(old,events)
+        if branch==TYPE_SYNC:
+            require((meta,records,events)==(om,orec,old),'publication type sync changed catalogue or notes')
+            regs=type_sync_registrations(ow,works,{Path(p).stem for _,p in changes})
+            if verify_native:
+                importlib.import_module('portal-native-type-sync').verify(regs)
         for k,r in orec.items():
             require(records[k]['seed_order']==r['seed_order'],'seed order changed '+k)
         for k,w in ow.items():
@@ -172,7 +200,7 @@ def check(base,head,branch):
             require(not PRIVATE.search(raw),'private material marker in '+path)
     print('PASS ownership',branch,len(changes),'paths;',len(works),'publications;',len(events),'research revisions')
 def main():
-    a=argparse.ArgumentParser(description=__doc__);a.add_argument('--base',required=True);a.add_argument('--head',default='HEAD');a.add_argument('--branch',required=True);x=a.parse_args();check(x.base,x.head,x.branch)
+    a=argparse.ArgumentParser(description=__doc__);a.add_argument('--base',required=True);a.add_argument('--head',default='HEAD');a.add_argument('--branch',required=True);a.add_argument('--verify-native',action='store_true');x=a.parse_args();check(x.base,x.head,x.branch,x.verify_native)
 if __name__=='__main__':
     try:main()
     except (ValueError,KeyError,subprocess.CalledProcessError) as e:print('BLOCKED:',e,file=sys.stderr);sys.exit(2)
