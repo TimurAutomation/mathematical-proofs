@@ -287,6 +287,9 @@ def packing_proof_rows(c):
  # Work-scoped reader projection of the exact versioned proof index.
  if c['slug']!='multiplicative-triple-packings':return {}
  groups={}; by_anchor={}; heading=None
+ # Readable corrections for v1.0.0 only; a successor index sets its own physical pages.
+ first_release=c['ref']=='f8adfda6979b9b8d23fedb638a74ca09d1885754'
+ page_corrections={'reduced-basis':14,'strips-and-random':23,'defect-and-prime-cardinality':19,'valuation-automaton':24} if first_release else {}
  pattern=r'^- \[([^\]]+)\]\(Proofs\.md#([a-z0-9-]+)\) · \[Supplement (I|II), page (\d+)\]\((Proof-Supplement-(?:I|II)\.en\.pdf)#page=(\d+)\)$'
  for line in text(c,c['ref'],'Proof-Index.en.md').splitlines():
   if line.startswith('## '):
@@ -296,7 +299,7 @@ def packing_proof_rows(c):
    m=re.fullmatch(pattern,line);assert m,(c['slug'],line)
    title,anchor,number,page,pdf,target_page=m.groups()
    assert heading and anchor not in by_anchor and page==target_page and pdf==f'Proof-Supplement-{number}.en.pdf' and pdf in c['pdfs']
-   page=str({'reduced-basis':14,'strips-and-random':23,'defect-and-prime-cardinality':19,'valuation-automaton':24}.get(anchor,int(page)))
+   page=str(page_corrections.get(anchor,int(page)))
    dst=pdf_link(c,pdf)+'#page='+page
    label=title+' ('+'Supplement '+number+', p. '+page+')'
    groups[heading].append((dst,label));by_anchor[anchor]=dst
@@ -306,7 +309,7 @@ def packing_proof_rows(c):
   ('General shapes and perfect prime fields','Perfect primes for arbitrary fixed cardinality','I',6),
   ('Convergence, pointwise and on average','Random-multiplier model','I',30),
  ]
- for topic,title,number,page in extras:
+ for topic,title,number,page in (extras if first_release else []):
   groups[topic].append((pdf_link(c,f'Proof-Supplement-{number}.en.pdf')+'#page='+str(page),f'{title} (Supplement {number}, p. {page})'))
  return {'groups':groups,'anchors':by_anchor,'row_pattern':pattern}
 
