@@ -429,7 +429,7 @@
         "zenodo_checksum": "md5:5a36adec8bed036c0c2c376cc59113c2"
       }
     ],
-    "resource_type": "publication-preprint"
+    "resource_type": "publication"
   },
   "status": {
     "tag": "v1.0.1",
