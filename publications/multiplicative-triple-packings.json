@@ -13,7 +13,9 @@
     "public": "2026-12-17",
     "reader": "Article.en.md",
     "pdfs": {
-      "Article.en.pdf": "Article.en.pdf"
+      "Article.en.pdf": "Article.en.pdf",
+      "Proof-Supplement-I.en.pdf": "Proof-Supplement-I.en.pdf",
+      "Proof-Supplement-II.en.pdf": "Proof-Supplement-II.en.pdf"
     },
     "english_only": true,
     "languages": [
