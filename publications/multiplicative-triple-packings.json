@@ -1,0 +1,396 @@
+{
+  "schema": "portal-publication/v1",
+  "slug": "multiplicative-triple-packings",
+  "order": 180,
+  "catalogue_order": 180,
+  "config": {
+    "w": "multiplicative-triple-packings",
+    "repo": "multiplicative-triple-packings",
+    "first": "2026-12-16",
+    "rev": "2026-12-17",
+    "version": "1.0.0",
+    "tag": "v1.0.0",
+    "public": "2026-12-17",
+    "reader": "Article.en.md",
+    "pdfs": {
+      "Article.en.pdf": "Article.en.pdf"
+    },
+    "english_only": true,
+    "languages": [
+      "en"
+    ],
+    "statement_count": 5,
+    "reference_count": 12,
+    "msc": [
+      "05B40",
+      "05C69",
+      "11T71"
+    ],
+    "manuscript_source": "Article.en.tex",
+    "discipline": "Combinatorics · Finite packing and tilings",
+    "summary": "We study packings by multiplicative translates of a fixed shape in prime fields and by translates in finite groups. For triples we give a fixed-dimensional exact formula and a constructive attainment theorem for every finite two-generator component. For the shape {1,2,3}, we obtain a limiting packing ratio of 1/3, explicit finite upper bounds, and a sharper pointwise bound on the deficit. We also obtain exact transfer and counting formulas, results for rectangular shapes, and rational natural density for primes admitting perfect packings of any fixed rational shape. The mean deficit for fixed multipliers 2 and 3 satisfies unconditional upper and lower bounds; its conjectured optimal exponent remains open. Random multipliers satisfy the conjectured order in a different, precisely specified model.",
+    "evidence_text": "Analytic proofs, exact finite controls and an accompanying prime census. The recommended materials include the proof companion, finite checks, and source.",
+    "ai_text": "This work was carried out with substantial assistance from OpenAI GPT models.",
+    "rights_text": "The original article and research materials are CC BY 4.0. Original Python proof and verification software is Apache-2.0. Third-party materials retain their own rights.",
+    "evidence_docs": [
+      [
+        "Proof-Index.en.md",
+        "Proof index with exact pages"
+      ],
+      [
+        "SOFTWARE.md",
+        "Reproducibility software and replay"
+      ],
+      [
+        "Publication.en.json",
+        "Publication and artifact metadata"
+      ],
+      [
+        "Article.en.tex",
+        "English manuscript source"
+      ],
+      [
+        "Proof-Supplement-I.en.pdf",
+        "Proof Supplement I"
+      ],
+      [
+        "Proof-Supplement-II.en.pdf",
+        "Proof Supplement II"
+      ],
+      [
+        "Proof-Supplement-I.en.tex",
+        "Proof Supplement I source"
+      ],
+      [
+        "Proof-Supplement-II.en.tex",
+        "Proof Supplement II source"
+      ],
+      [
+        "Proof-materials.zip",
+        "Proof text, finite checks and data"
+      ]
+    ],
+    "related": [],
+    "related_text": "",
+    "pdf_note": "English article; both supplements are also available as standalone PDFs on Zenodo. Proof-materials.zip contains the complete proof sources and reproducibility materials.",
+    "change_text": "Initial public article and its two proof supplements.",
+    "ref": "f8adfda6979b9b8d23fedb638a74ca09d1885754",
+    "history": [
+      [
+        "v1.0.0",
+        "2026-12-17",
+        "v1.0.0"
+      ]
+    ],
+    "doi": "10.5281/zenodo.25262790",
+    "topic_definitions": "A packing is a family of pairwise disjoint translates of a fixed shape. In the prime field the labels are nonzero and the basic shape is $\\{1,2,3\\}$. A perfect packing covers the entire group."
+  },
+  "catalogue": {
+    "id": "multiplicative-triple-packings",
+    "repository": "https://github.com/TimurAutomation/multiplicative-triple-packings",
+    "release": "v1.0.0",
+    "doi": "10.5281/zenodo.25262790",
+    "landing_url": "https://timurautomation.github.io/mathematical-proofs/multiplicative-triple-packings/",
+    "current_publication": {
+      "version": "1.0.0",
+      "release_tag": "v1.0.0",
+      "release_url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/tag/v1.0.0",
+      "source_commit": "f8adfda6979b9b8d23fedb638a74ca09d1885754",
+      "doi": "10.5281/zenodo.25262790",
+      "doi_status": "registered_findable",
+      "release_status": "release",
+      "first_manuscript_date": "2026-12-16",
+      "first_public_article_date": "2026-12-17",
+      "revision_date": "2026-12-17",
+      "publication_status": "github_and_zenodo_public",
+      "landing_url": "https://timurautomation.github.io/mathematical-proofs/multiplicative-triple-packings/",
+      "peer_review_status": "independent_peer_review_not_established",
+      "assets": [
+        {
+          "name": "Article.en.md",
+          "sha256": "39976e8ef8a4cb93b4c4659ff3b647a7ef1fab44fd529b5539dacdcc906abcfc",
+          "size": 5001,
+          "url": null
+        },
+        {
+          "name": "Article.en.pdf",
+          "sha256": "2470122b586f3b55cb08c445e3af5142cc5bc82a255c04749cdd0c5546abe640",
+          "size": 192024,
+          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Article.en.pdf"
+        },
+        {
+          "name": "Article.en.tex",
+          "sha256": "84be6fb2eb5a5bb187b2b4490929abf9901219c8356457ddf0544248c512a139",
+          "size": 21623,
+          "url": null
+        },
+        {
+          "name": "CITATION.cff",
+          "sha256": "d80ac83e09f53aa600d177e61d2d8de8448307cb24c5786856928f61bf94cd4e",
+          "size": 766,
+          "url": null
+        },
+        {
+          "name": "LICENSING.md",
+          "sha256": "a1c4dbe0f7b412dc039b0ac482e654747f64b124269f8d72d8728068a7e95d0b",
+          "size": 1128,
+          "url": null
+        },
+        {
+          "name": "article-metadata.json",
+          "sha256": "d6a130903687013fa8debb26bd5a8b855165ca16fd543ad07a0c03e6557d4da4",
+          "size": 3432,
+          "url": null
+        },
+        {
+          "name": "citation.bib",
+          "sha256": "ca935c82925a3115efb059a74e9f8d33cb4264202b0203a64caf632e900ccd4d",
+          "size": 540,
+          "url": null
+        },
+        {
+          "name": "Proof-materials.zip",
+          "sha256": "806047eb79463c2f3bd855e118f3f4bf8cb7fc2dfe407e1ad086879f9d67ec0c",
+          "size": 1231414,
+          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-materials.zip"
+        },
+        {
+          "name": "Packing-source-1.0.0.zip",
+          "sha256": "806047eb79463c2f3bd855e118f3f4bf8cb7fc2dfe407e1ad086879f9d67ec0c",
+          "size": 1231414,
+          "url": null
+        },
+        {
+          "name": "Publication.en.json",
+          "sha256": "e5e2f3b369d80b3d9aa658341b712c9a50797f272302ced2aacbafbc96702f2d",
+          "size": 34798,
+          "url": null
+        },
+        {
+          "name": "Publication-metadata.json",
+          "sha256": "690601125ff61f1ed71592a365be351860caaff9978ee5932c87fe8e34ddcfa1",
+          "size": 5139,
+          "url": null
+        },
+        {
+          "name": "Proof-Index.en.md",
+          "sha256": "b2198a35e3f570a4ede8b76dfb10cdad396cee7ceed7d96b98322f3c5889c558",
+          "size": 3836,
+          "url": null
+        },
+        {
+          "name": "SOFTWARE.md",
+          "sha256": "d56e68a027ee5449bc171c497f2a0274f17ed89bc67d0121c315027e8d047b62",
+          "size": 1896,
+          "url": null
+        },
+        {
+          "name": "Proof-Supplement-I.en.pdf",
+          "sha256": "e2feb2056a84b240096c775092ef6e8cc0e421a9a3d7f1fcde6dc0ee92a79b8a",
+          "size": 189462,
+          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-Supplement-I.en.pdf"
+        },
+        {
+          "name": "Proof-Supplement-II.en.pdf",
+          "sha256": "0a3f06a8cebeac1f9ef12e4b8e13b687a925c852cd856d335357a64db02e67c8",
+          "size": 196089,
+          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-Supplement-II.en.pdf"
+        },
+        {
+          "name": "Proof-Supplement-I.en.tex",
+          "sha256": "5b922e6b5843d3bfb46ed9ca87e03c05674c4258c10c8c2cde053a571c983bc4",
+          "size": 152953,
+          "url": null
+        },
+        {
+          "name": "Proof-Supplement-II.en.tex",
+          "sha256": "11a900b0374ecc01b552273bfbf6ebfdd460979fc30b7a6597343b7727c62896",
+          "size": 151869,
+          "url": null
+        },
+        {
+          "name": "LICENSE-APACHE-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "size": 11358,
+          "url": null
+        },
+        {
+          "name": "LICENSE-CC-BY-4.0.txt",
+          "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+          "size": 18657,
+          "url": null
+        }
+      ],
+      "landing_status": "local_candidate_not_deployed",
+      "release_published_at": "2026-12-17T10:00:17Z",
+      "archive_status": "public",
+      "source_archive_sha256": "f51472c55daf0302ed1a9adddbef511b2750f112acbf0ff7967fcdf44ea54c01",
+      "source_archive_name": "Packing-source-1.0.0.zip",
+      "doi_registered_utc": "2026-12-17T09:57:05.000Z",
+      "concept_doi": "10.5281/zenodo.25262789",
+      "doi_url": "https://doi.org/10.5281/zenodo.25262790"
+    },
+    "historical_catalogue_record": {
+      "initial_release": true,
+      "release_scope": "Initial public article and supporting proof material."
+    },
+    "previous_publications": []
+  },
+  "history": [
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-17T10:00:17Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/tag/v1.0.0",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 192024,
+          "digest": "sha256:2470122b586f3b55cb08c445e3af5142cc5bc82a255c04749cdd0c5546abe640",
+          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Article.en.pdf"
+        },
+        {
+          "name": "Proof-materials.zip",
+          "size": 1231414,
+          "digest": "sha256:806047eb79463c2f3bd855e118f3f4bf8cb7fc2dfe407e1ad086879f9d67ec0c",
+          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-materials.zip"
+        },
+        {
+          "name": "Proof-Supplement-I.en.pdf",
+          "size": 189462,
+          "digest": "sha256:e2feb2056a84b240096c775092ef6e8cc0e421a9a3d7f1fcde6dc0ee92a79b8a",
+          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-Supplement-I.en.pdf"
+        },
+        {
+          "name": "Proof-Supplement-II.en.pdf",
+          "size": 196089,
+          "digest": "sha256:0a3f06a8cebeac1f9ef12e4b8e13b687a925c852cd856d335357a64db02e67c8",
+          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-Supplement-II.en.pdf"
+        }
+      ]
+    }
+  ],
+  "registration": {
+    "doi": "10.5281/zenodo.25262790",
+    "concept_doi": "10.5281/zenodo.25262789",
+    "state": "findable",
+    "registered_utc": "2026-12-17T09:57:05.000Z",
+    "version": "1.0.0",
+    "title": "Exact Packing of Multiplicative Triples, Finite Tiling, and Prime-Field Density",
+    "release_url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/tag/v1.0.0",
+    "doi_url": "https://doi.org/10.5281/zenodo.25262790",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25262790",
+    "archive_api": "https://zenodo.org/api/records/25262790",
+    "assets": [
+      {
+        "name": "Article.en.pdf",
+        "size": 192024,
+        "sha256": "2470122b586f3b55cb08c445e3af5142cc5bc82a255c04749cdd0c5546abe640",
+        "zenodo_checksum": "md5:531ebd71551acb04e4241914b56474e7"
+      },
+      {
+        "name": "Proof-Supplement-I.en.pdf",
+        "size": 189462,
+        "sha256": "e2feb2056a84b240096c775092ef6e8cc0e421a9a3d7f1fcde6dc0ee92a79b8a",
+        "zenodo_checksum": "md5:f7c5ef29577ee43a205ce9143878699e"
+      },
+      {
+        "name": "Proof-Supplement-II.en.pdf",
+        "size": 196089,
+        "sha256": "0a3f06a8cebeac1f9ef12e4b8e13b687a925c852cd856d335357a64db02e67c8",
+        "zenodo_checksum": "md5:8b64fe6f8a49c03069206275bff98abd"
+      },
+      {
+        "name": "Proof-materials.zip",
+        "size": 1231414,
+        "sha256": "806047eb79463c2f3bd855e118f3f4bf8cb7fc2dfe407e1ad086879f9d67ec0c",
+        "zenodo_checksum": "md5:68b5366b2d1a4b5e61816faa90ac1528"
+      }
+    ]
+  },
+  "status": {
+    "tag": "v1.0.0",
+    "version": "1.0.0",
+    "verification": "computational",
+    "development": "in_progress",
+    "basis": "Analytic proofs, exact finite controls and an accompanying prime census. The recommended materials include the proof companion, finite checks, and source.",
+    "publication_profile": "FULL"
+  },
+  "topics": [
+    {
+      "slug": "original-questions",
+      "results": [
+        1
+      ],
+      "title": "The packing problem, finite bounds, and V.4/V.5",
+      "context": "What are the limiting density and effective finite bounds for packing {1,2,3}?",
+      "definitions": "A packing is a family of pairwise disjoint translates of a fixed shape. In the prime field the labels are nonzero and the basic shape is $\\{1,2,3\\}$. A perfect packing covers the entire group.",
+      "source_commit": "f8adfda6979b9b8d23fedb638a74ca09d1885754",
+      "source_tag": "v1.0.0",
+      "pdf_page": 1,
+      "statement_hashes": [
+        "1baf2ace1be659a094e3e59468112cef1c7a3c1231ab60fe881423c3d9870e9b"
+      ]
+    },
+    {
+      "slug": "exact-finite-maximum",
+      "results": [
+        2
+      ],
+      "title": "A universal exact formula and construction",
+      "context": "Can the exact packing maximum be calculated without enumerating all candidate packings?",
+      "definitions": "A packing is a family of pairwise disjoint translates of a fixed shape. In the prime field the labels are nonzero and the basic shape is $\\{1,2,3\\}$. A perfect packing covers the entire group.",
+      "source_commit": "f8adfda6979b9b8d23fedb638a74ca09d1885754",
+      "source_tag": "v1.0.0",
+      "pdf_page": 2,
+      "statement_hashes": [
+        "52f90b12b71d746228b64669e813bc027ba325c83dcc53dfac05800caf666b54"
+      ]
+    },
+    {
+      "slug": "counting-and-finite-structures",
+      "results": [
+        3
+      ],
+      "title": "Other finite theorems",
+      "context": "How can we count optimal packings and solve finite strip and composite cases?",
+      "definitions": "A packing is a family of pairwise disjoint translates of a fixed shape. In the prime field the labels are nonzero and the basic shape is $\\{1,2,3\\}$. A perfect packing covers the entire group.",
+      "source_commit": "f8adfda6979b9b8d23fedb638a74ca09d1885754",
+      "source_tag": "v1.0.0",
+      "pdf_page": 2,
+      "statement_hashes": [
+        "7c38deeb91fc631a8307a96a654be0d0f11ebf904600efcd3549a2e177b38bf4"
+      ]
+    },
+    {
+      "slug": "limiting-density-and-tiling",
+      "results": [
+        4
+      ],
+      "title": "General shapes and perfect prime fields",
+      "context": "Which shapes approach ideal density, and which tile infinitely many prime fields perfectly?",
+      "definitions": "A packing is a family of pairwise disjoint translates of a fixed shape. In the prime field the labels are nonzero and the basic shape is $\\{1,2,3\\}$. A perfect packing covers the entire group.",
+      "source_commit": "f8adfda6979b9b8d23fedb638a74ca09d1885754",
+      "source_tag": "v1.0.0",
+      "pdf_page": 3,
+      "statement_hashes": [
+        "bef1a91863ddb0960b7435621a75a7a16a87931c9553d02bbaef3ce6b2ed222c"
+      ]
+    },
+    {
+      "slug": "pointwise-and-average-convergence",
+      "results": [
+        5
+      ],
+      "title": "Convergence, pointwise and on average",
+      "context": "How far from one third can the ratio be, and how fast does the deficit fall?",
+      "definitions": "A packing is a family of pairwise disjoint translates of a fixed shape. In the prime field the labels are nonzero and the basic shape is $\\{1,2,3\\}$. A perfect packing covers the entire group.",
+      "source_commit": "f8adfda6979b9b8d23fedb638a74ca09d1885754",
+      "source_tag": "v1.0.0",
+      "pdf_page": 4,
+      "statement_hashes": [
+        "d3d19924f61da9284bcca8dd3e3fe9b8b9d0f5e9371f4014060590e15e18e7b9"
+      ]
+    }
+  ]
+}
