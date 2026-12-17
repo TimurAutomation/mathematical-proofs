@@ -216,7 +216,8 @@
         "sha256": "806047eb79463c2f3bd855e118f3f4bf8cb7fc2dfe407e1ad086879f9d67ec0c",
         "zenodo_checksum": "md5:68b5366b2d1a4b5e61816faa90ac1528"
       }
-    ]
+    ],
+    "resource_type": "publication"
   },
   "status": {
     "tag": "v1.0.0",
