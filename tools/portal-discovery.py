@@ -14,6 +14,9 @@ def article_pdf(c,lang='en'):
  for name in ('Article.en.pdf','paper.pdf'):
   if name in names:return name
  raise ValueError('Missing canonical article PDF: '+str(names))
+def pdf_role(name):
+ """Classify a public manuscript asset consistently across discovery surfaces."""
+ return 'supplement' if name.startswith(('Supplement','Technical-Supplement','Proof-Supplement')) else 'article'
 def density_rows(raw):
  """Exact, ordered mathematical rows from a pinned README; validate rather than guess."""
  from fractions import Fraction
@@ -160,7 +163,7 @@ def prepare(c,site,author,orcid,langs,reader,titles,L,route,get,write,put,D,inpu
   assets.append(entry(c,site,filename,k+'_source',l,'application/x-tex',sha256=sha(b),bytes=len(b),source_commit=c['ref'],source_path=n,license=CC))
  for a in c['assets']:
   if not a['name'].endswith('.pdf'):continue
-  assets.append(entry(c,site,a['name'],'supplement' if a['name'].startswith(('Supplement','Technical-Supplement')) else 'article','ru' if '.ru.' in a['name'] else 'en','application/pdf',sha256=a['sha256'],bytes=a['size'],license=CC))
+  assets.append(entry(c,site,a['name'],pdf_role(a['name']),'ru' if '.ru.' in a['name'] else 'en','application/pdf',sha256=a['sha256'],bytes=a['size'],license=CC))
  statements=[];readers=[]
  for lang in langs:
   page=site+route(lang,slug).removesuffix('index.html');title=titles[slug][lang];filename=reader_name(lang)

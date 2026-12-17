@@ -178,7 +178,10 @@ for p in protected:
    return dict(re.findall(r'(?m)^  ([a-z]+) = \{([^\n]*)\},?$',text))
   before=fields(original.decode('utf8'));after=fields(bib)
   assert set(after)==({'author','title','year','howpublished','note','url'}|({'doi'} if r['doi'] else set())),p
-  assert all(after[k]==before[k] for k in ('author','year','howpublished')),p
+  assert all(after[k]==before[k] for k in ('author','year')),p
+  # Generated current types may advance only when confirmed native metadata does.
+  native=(rec.get('registration') or {}).get('resource_type','publication-preprint')
+  assert after['howpublished']=={'publication':'Publication','publication-preprint':'Preprint'}[native],p
   if after['title']!=before['title']:
    # A successor title must match the verified registered edition.
    assert cfg.get('reader_format')=='theorem-markdown' and rec.get('registration') and after['title']==rec['registration']['title'],p

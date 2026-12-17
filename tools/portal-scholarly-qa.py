@@ -2,8 +2,8 @@ from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 import importlib,json,hashlib,subprocess,re,urllib.parse,functools,http.server,threading,argparse
-parser=argparse.ArgumentParser();parser.add_argument('--static-only',action='store_true',help='No browser; does not satisfy visual QA');parser.add_argument('--browser-channel',choices=('chrome','msedge'),help='Use an already installed browser');args=parser.parse_args()
-if not args.static_only:from playwright.sync_api import sync_playwright
+parser=argparse.ArgumentParser();parser.add_argument('--static-only',action='store_true',help='No browser; does not satisfy visual QA');parser.add_argument('--citations-only',action='store_true',help='Cross-platform CI gate for release identity, citation type, and exact PDF roles');parser.add_argument('--browser-channel',choices=('chrome','msedge'),help='Use an already installed browser');args=parser.parse_args()
+if not (args.static_only or args.citations_only):from playwright.sync_api import sync_playwright
 G=Path(__file__).resolve().parents[1];D=G/'docs';V=Path(__import__('os').environ.get('PORTAL_BUILD_INPUTS',G.parent.parent/'portal-build-vendor'));O=Path(__import__('os').environ['PORTAL_QA_OUT'])/'portal-scholarly-qa' if __import__('os').environ.get('PORTAL_QA_OUT') else G.parent.parent/'portal-scholarly-qa';O.mkdir(exist_ok=True)
 sch=importlib.import_module('portal-scholarly')
 m=json.loads((G/'portal-build-manifest.json').read_text(encoding='utf8'));index=json.loads((D/'research-index.json').read_text(encoding='utf8'))
@@ -14,16 +14,19 @@ expected_langs=lambda s:tuple(short[s]['languages']) if s in short else langs
 def sha(b):return hashlib.sha256(b).hexdigest()
 def route(l,s=''):return (l+'/' if l!='en' else '')+(s+'/' if s else '')+'index.html'
 class P(HTMLParser):
- def __init__(self):super().__init__();self.meta={};self.ld=[];self.active=False;self.links=[]
+ def __init__(self):super().__init__();self.meta={};self.ld=[];self.active=False;self.links=[];self.in_bib=False;self.bib=[]
  def handle_starttag(self,t,a):
   a=dict(a)
   if t=='meta' and a.get('name'):self.meta[a['name']]=a.get('content')
   if t=='script' and a.get('type')=='application/ld+json':self.active=True
   if t=='link':self.links.append(a)
+  if t=='code' and a.get('id')=='bibtex':self.in_bib=True
  def handle_data(self,d):
   if self.active:self.ld.append(json.loads(d))
+  if self.in_bib:self.bib.append(d)
  def handle_endtag(self,t):
   if t=='script':self.active=False
+  if t=='code':self.in_bib=False
 assert {r['id'] for r in index['works']}==set(slugs) and len(index['works'])==len(slugs)
 # Cross-surface release identity: the existing registration evidence must
 # agree with both catalogues and with current public version assets.
@@ -32,7 +35,14 @@ from urllib.parse import urlsplit
 root_index=json.loads((G/'research-index.json').read_text(encoding='utf8'))
 registered=json.loads((G/'tools/portal-doi-registration.json').read_text(encoding='utf8'))['works']
 assert root_index['schema']=='research-portfolio/2'
-negative=0
+negative=0; historical_verified=0
+# Tests deliberately use the native manifest type, not the renderer under test.
+def bib_fields(text):
+ return dict(re.findall(r'(?m)^  ([a-z]+) = \{([^\n]*)\},?$',text))
+def pdf_signature(a):
+ return a['bytes'],a['sha256']
+native_status={'publication-preprint':'preprint','publication':'publication'}
+
 for r in index['works']:
  slug=r['id'];work=r['work'];repo=r['repository'].rsplit('/',1)[1]
  row=next(x for x in root_index['projects'] if x['id']==repo)
@@ -40,6 +50,51 @@ for r in index['works']:
  assert row['release']==revision['release_tag'] and row['doi']==revision['doi'] and revision['release_url']==r['release']
  assert revision['landing_status']=='local_candidate_not_deployed'
  assert 'historical_catalogue_record' in row
+ rec=works[slug]; source_d=rec['registration']
+ assert registered.get(slug)==source_d
+ expected_status=native_status[(source_d or {}).get('resource_type','publication-preprint')]
+ bib=(D/slug/'citation.bib').read_text(encoding='utf8'); fields=bib_fields(bib)
+ assert fields['howpublished']==expected_status.capitalize() and r['status']==expected_status,(slug,'wrong current native publication type')
+ assert fields['note'].split(';')[0]=='Version '+revision['version']== 'Version '+r['version']
+ assert fields['url']==(source_d['doi_url'] if source_d else revision['release_url'])
+ assert fields.get('doi')==(source_d['doi'] if source_d else None)
+ current_pdf={a['url'].rsplit('/',1)[1]:a for a in r['pdfs']}
+ discovery_pdf={a['url'].rsplit('/',1)[1]:a for a in r['discovery']['assets'] if a['media_type']=='application/pdf'}
+ catalogue_pdf={a['name']:(a['size'],a['sha256']) for a in revision['assets'] if a['name'].endswith('.pdf')}
+ assert set(current_pdf)==set(discovery_pdf)==set(catalogue_pdf),(slug,'current release PDF sets differ')
+ graph=json.loads((D/slug/'metadata.jsonld').read_text(encoding='utf8'))
+ graph_pdf={a['contentUrl'].rsplit('/',1)[1]:a for a in graph['associatedMedia'] if a['encodingFormat']=='application/pdf'}
+ assert set(graph_pdf)==set(current_pdf),(slug,'JSON-LD PDF inventory differs')
+ for name,a in current_pdf.items():
+  expected_role='supplement' if re.match(r'^(?:Proof-|Technical-)?Supplement(?:[.-]|$)',name) else 'article'
+  assert a['role']==discovery_pdf[name]['role']==graph_pdf[name]['name']==expected_role,(slug,name,'wrong PDF role')
+  assert pdf_signature(a)==pdf_signature(discovery_pdf[name])==catalogue_pdf[name],(slug,name,'wrong current PDF edition')
+ assert current_pdf[work['encoding']['contentUrl'].rsplit('/',1)[1]]['role']=='article'
+ for lang in expected_langs(slug):
+  parsed=P();parsed.feed((D/route(lang,slug)).read_text(encoding='utf8'))
+  assert ''.join(parsed.bib)==bib,(slug,lang,'display/download citation mismatch')
+  if lang=='en':
+   assert parsed.ld==[{'@context':'https://schema.org',**work}],(slug,'landing JSON-LD differs from catalogue')
+   assert parsed.meta.get('citation_doi')==fields.get('doi'),(slug,'landing Highwire DOI differs from BibTeX')
+   assert parsed.meta.get('citation_pdf_url')==work['encoding']['contentUrl'],(slug,'landing Highwire PDF differs from catalogue')
+ if source_d:
+  assert graph['identifier']['value']==work['identifier']['value']==fields['doi']
+  assert graph['sameAs']==[source_d['doi_url'],revision['release_url']]
+ else:
+  assert 'identifier' not in graph and 'identifier' not in work
+ for historical in rec['history']:
+  h=historical.get('registration')
+  if not h or h.get('state')!='findable':continue
+  assert historical['published_at']<=revision['release_published_at'],(slug,'confirmed newer edition not selected',historical['tag'])
+  if h['doi']==fields.get('doi'):
+   assert historical['tag']==revision['release_tag'],(slug,'historical DOI promoted into current citation')
+   continue
+  if slug=='myerson' and historical['tag']=='v4.0.1':
+   assert h['doi']=='10.5281/zenodo.25166345'
+   old=next(a for a in h['assets'] if a['name']=='Article.en.pdf')
+   assert sha((D/slug/'history'/historical['tag']/old['name']).read_bytes())==old['sha256']
+   assert h['doi_url'] not in graph.get('sameAs',()) and h['doi']!=fields.get('doi')
+   historical_verified+=1
  if slug not in registered:
   assert r['doi'] is None and row['doi'] is None
   if slug in short and short[slug].get('reserved_doi'):
@@ -76,7 +131,14 @@ for r in index['works']:
   raw=(D/route(l,slug)).read_text(encoding='utf8')
   assert 'href="'+d['doi_url']+'"' in raw and 'href="https://doi.org/'+d['concept_doi']+'"' in raw
  assert d['doi_url'] in (G/'README.md').read_text(encoding='utf8')
-assert negative==8*len(registered)
+assert negative==8*len(registered) and historical_verified==1
+ns={'a':'http://www.w3.org/2005/Atom'}
+feed=ET.parse(D/'atom.xml').getroot()
+categories={e.find('a:id',ns).text:e.find('a:category',ns).get('term') for e in feed.findall('a:entry',ns)}
+assert categories=={r['work']['@id']:r['status'] for r in index['works']}
+if args.citations_only:
+ print(json.dumps({'status':'PASS_CITATION_RELEASE_IDENTITY','works':len(index['works']),'localized_citations':sum(len(expected_langs(r['id'])) for r in index['works']),'exact_current_pdf_roles':sum(len(r['pdfs']) for r in index['works']),'registration_negative_controls':negative,'historical_fixtures':historical_verified}),flush=True)
+ raise SystemExit(0)
 ids=set();pdf_count=abstract_count=ref_count=0
 for r in index['works']:
  slug=r['id'];work=r['work'];w={'myerson':'M10','domination':'M11','identifying-codes':'M7',**{s:c['w'] for s,c in short.items()}}[slug]
@@ -129,6 +191,7 @@ ns={'a':'http://www.w3.org/2005/Atom'};feed=ET.parse(D/'atom.xml').getroot();ent
 assert len(entries)==len(slugs) and {e.find('a:id',ns).text for e in entries}==ids
 for e in entries:
  r=next(r for r in index['works'] if r['work']['@id']==e.find('a:id',ns).text)
+ assert e.find('a:category',ns).get('term')==r['status']
  assert e.find('a:published',ns).text==r['first_work_published_at'] and r['first_release_published_at']<=r['first_work_published_at']<=r['release_published_at']
  assert e.find('a:updated',ns).text==max(r['release_published_at'],(r['doi'] or {}).get('registered_utc','')) and e.find('a:summary',ns).text==r['abstracts']['en']
 assert all(r['work']['url'] in (D/'llms.txt').read_text(encoding='utf8') for r in index['works'])
