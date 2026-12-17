@@ -37,7 +37,7 @@ jobs:
           HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
           git merge-base --is-ancestor "$BASE" "$HEAD_SHA"
-          python -B tools/portal-scope.py --base "$BASE" --head "$HEAD_SHA" --branch "$HEAD_BRANCH"
+          python -B tools/portal-scope.py --base "$BASE" --head "$HEAD_SHA" --branch "$HEAD_BRANCH" --verify-native
           python -B tools/portal-live-pr-qa.py --base "$BASE" --verify-public-bytes
       - name: Install pinned renderer
         run: |
@@ -55,6 +55,7 @@ jobs:
           python -B tools/portal-release-check.py verify --expected "$RUNNER_TEMP/portal-first.json"
           python -B tools/portal-live-pr-qa-test.py
           python -B tools/portal-notes-qa.py
+          python -B tools/portal-scholarly-qa.py --citations-only
           python -B tools/portal-qa.py --static-only --out "$RUNNER_TEMP/portal-static-qa"
       - name: Bind deployment to exact combined commit
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
