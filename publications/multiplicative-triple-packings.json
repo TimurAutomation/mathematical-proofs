@@ -107,82 +107,16 @@
       "peer_review_status": "independent_peer_review_not_established",
       "assets": [
         {
-          "name": "Article.en.md",
-          "sha256": "39976e8ef8a4cb93b4c4659ff3b647a7ef1fab44fd529b5539dacdcc906abcfc",
-          "size": 5001,
-          "url": null
-        },
-        {
           "name": "Article.en.pdf",
           "sha256": "2470122b586f3b55cb08c445e3af5142cc5bc82a255c04749cdd0c5546abe640",
           "size": 192024,
           "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Article.en.pdf"
         },
         {
-          "name": "Article.en.tex",
-          "sha256": "84be6fb2eb5a5bb187b2b4490929abf9901219c8356457ddf0544248c512a139",
-          "size": 21623,
-          "url": null
-        },
-        {
-          "name": "CITATION.cff",
-          "sha256": "d80ac83e09f53aa600d177e61d2d8de8448307cb24c5786856928f61bf94cd4e",
-          "size": 766,
-          "url": null
-        },
-        {
-          "name": "LICENSING.md",
-          "sha256": "a1c4dbe0f7b412dc039b0ac482e654747f64b124269f8d72d8728068a7e95d0b",
-          "size": 1128,
-          "url": null
-        },
-        {
-          "name": "article-metadata.json",
-          "sha256": "d6a130903687013fa8debb26bd5a8b855165ca16fd543ad07a0c03e6557d4da4",
-          "size": 3432,
-          "url": null
-        },
-        {
-          "name": "citation.bib",
-          "sha256": "ca935c82925a3115efb059a74e9f8d33cb4264202b0203a64caf632e900ccd4d",
-          "size": 540,
-          "url": null
-        },
-        {
           "name": "Proof-materials.zip",
           "sha256": "806047eb79463c2f3bd855e118f3f4bf8cb7fc2dfe407e1ad086879f9d67ec0c",
           "size": 1231414,
           "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-materials.zip"
-        },
-        {
-          "name": "Packing-source-1.0.0.zip",
-          "sha256": "806047eb79463c2f3bd855e118f3f4bf8cb7fc2dfe407e1ad086879f9d67ec0c",
-          "size": 1231414,
-          "url": null
-        },
-        {
-          "name": "Publication.en.json",
-          "sha256": "e5e2f3b369d80b3d9aa658341b712c9a50797f272302ced2aacbafbc96702f2d",
-          "size": 34798,
-          "url": null
-        },
-        {
-          "name": "Publication-metadata.json",
-          "sha256": "690601125ff61f1ed71592a365be351860caaff9978ee5932c87fe8e34ddcfa1",
-          "size": 5139,
-          "url": null
-        },
-        {
-          "name": "Proof-Index.en.md",
-          "sha256": "b2198a35e3f570a4ede8b76dfb10cdad396cee7ceed7d96b98322f3c5889c558",
-          "size": 3836,
-          "url": null
-        },
-        {
-          "name": "SOFTWARE.md",
-          "sha256": "d56e68a027ee5449bc171c497f2a0274f17ed89bc67d0121c315027e8d047b62",
-          "size": 1896,
-          "url": null
         },
         {
           "name": "Proof-Supplement-I.en.pdf",
@@ -195,30 +129,6 @@
           "sha256": "0a3f06a8cebeac1f9ef12e4b8e13b687a925c852cd856d335357a64db02e67c8",
           "size": 196089,
           "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-Supplement-II.en.pdf"
-        },
-        {
-          "name": "Proof-Supplement-I.en.tex",
-          "sha256": "5b922e6b5843d3bfb46ed9ca87e03c05674c4258c10c8c2cde053a571c983bc4",
-          "size": 152953,
-          "url": null
-        },
-        {
-          "name": "Proof-Supplement-II.en.tex",
-          "sha256": "11a900b0374ecc01b552273bfbf6ebfdd460979fc30b7a6597343b7727c62896",
-          "size": 151869,
-          "url": null
-        },
-        {
-          "name": "LICENSE-APACHE-2.0.txt",
-          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-          "size": 11358,
-          "url": null
-        },
-        {
-          "name": "LICENSE-CC-BY-4.0.txt",
-          "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
-          "size": 18657,
-          "url": null
         }
       ],
       "landing_status": "local_candidate_not_deployed",
