@@ -282,6 +282,61 @@ def footer(lang):return '</main><footer class="shell site-footer"><span>'+brand+
 def section(key,title,body):return f'<section id="{key}"><h2>{E(title)}</h2>{body}</section>'
 def listlinks(current,items):return '<ul class="resource-list">'+''.join('<li>'+link(current,u,l)+'</li>' for u,l in items)+'</ul>'
 def pdf_link(c,pdf):return c['slug']+'/'+pdf
+
+def packing_proof_rows(c):
+ # Work-scoped reader projection of the exact versioned proof index.
+ if c['slug']!='multiplicative-triple-packings':return {}
+ groups={}; by_anchor={}; heading=None
+ # Readable corrections for v1.0.0 only; a successor index sets its own physical pages.
+ first_release=c['ref']=='f8adfda6979b9b8d23fedb638a74ca09d1885754'
+ page_corrections={'reduced-basis':14,'strips-and-random':23,'defect-and-prime-cardinality':19,'valuation-automaton':24} if first_release else {}
+ pattern=r'^- \[([^\]]+)\]\(Proofs\.md#([a-z0-9-]+)\) · \[Supplement (I|II), page (\d+)\]\((Proof-Supplement-(?:I|II)\.en\.pdf)#page=(\d+)\)$'
+ for line in text(c,c['ref'],'Proof-Index.en.md').splitlines():
+  if line.startswith('## '):
+   heading=line[3:];assert heading not in groups
+   groups[heading]=[]
+  elif line.startswith('- '):
+   m=re.fullmatch(pattern,line);assert m,(c['slug'],line)
+   title,anchor,number,page,pdf,target_page=m.groups()
+   assert heading and anchor not in by_anchor and page==target_page and pdf==f'Proof-Supplement-{number}.en.pdf' and pdf in c['pdfs']
+   page=str(page_corrections.get(anchor,int(page)))
+   dst=pdf_link(c,pdf)+'#page='+page
+   label=title+' ('+'Supplement '+number+', p. '+page+')'
+   groups[heading].append((dst,label));by_anchor[anchor]=dst
+ # These finer entry points address separate results within the same sections.
+ extras=[
+  ('Other finite theorems','Exact rectangular tiling criterion','I',10),
+  ('General shapes and perfect prime fields','Perfect primes for arbitrary fixed cardinality','I',6),
+  ('Convergence, pointwise and on average','Random-multiplier model','I',30),
+ ]
+ for topic,title,number,page in (extras if first_release else []):
+  groups[topic].append((pdf_link(c,f'Proof-Supplement-{number}.en.pdf')+'#page='+str(page),f'{title} (Supplement {number}, p. {page})'))
+ return {'groups':groups,'anchors':by_anchor,'row_pattern':pattern}
+
+def packing_package_references(c,meta,lang,cur):
+ # The article's original 12 retain their 1–12 numbers; append only new sources.
+ rows={}
+ inputs=[('Article',meta['references'])]
+ for number in ('I','II'):
+  filename=f'Proof-Supplement-{number}.en.tex'
+  raw=text(c,c['ref'],filename).replace(r'\ensuremath{\ne}', '≠')
+  count=len(re.findall(r'\\bibitem\{',raw))
+  inputs.append(('Supplement '+number,scholarly.reference_entries(raw,c,count)))
+ for source_label,references in inputs:
+  for ref in references:
+   key=ref['key'];prev=rows.get(key)
+   if prev:
+    assert prev['text']==ref['text'] and prev['urls']==ref['urls'],(c['slug'],'citation drift',key)
+    prev['appears'].append(source_label)
+   else:rows[key]={**ref,'appears':[source_label]}
+ assert len({tuple(x['urls']) for x in rows.values()})==len(rows),(c['slug'],'duplicated citation target')
+ count=len(meta['references'])
+ return '<h3>References</h3><p class="source-note">'+str(count)+' references in the article (first '+str(count)+'), '+str(len(rows))+' distinct sources across the article and both supplements.</p><ol class="resource-list scholarly-references" lang="en">'+''.join('<li data-reference-key="'+E(x['key'])+'">'+E(x['text'])+' · '+' · '.join(link(cur,u,scholarly.reference_label(u,i,len(x['urls']))) for i,u in enumerate(x['urls']))+' <small>('+E(', '.join(x['appears']))+')</small></li>' for x in rows.values())+'</ol>'
+
+def packing_proof_list(c,cur,topic):
+ rows=c.get('packing_proof_routes',{}).get('groups',{}).get(topic,[])
+ return listlinks(cur,rows) if rows else ''
+
 math=[];pending={};generated={};reader_stats=[];link_notes=[]
 def protect(s):
  tick=chr(96);pattern=r'(?ms)('+tick+r'{3}.*?'+tick+r'{3}|~~~.*?~~~|'+tick+r'[^'+tick+r'\n]+'+tick+r')|\$\$(.*?)\$\$|(?<!\\)\$(?!\$)([^\n$]+?)(?<!\\)\$'
@@ -298,6 +353,11 @@ def evidence(c,ref,n):
  pending[path]=(c,ref,n);return path
 def resolve(c,ref,name,cur,url,lang):
  u=urllib.parse.urlsplit(url)
+ proof=c.get('packing_proof_routes',{}).get('anchors',{}).get(u.fragment)
+ if proof and ref==c['ref'] and (u.path=='Proofs.md' or
+     (u.netloc=='github.com' and u.path in ('/TimurAutomation/'+c['repo']+'/blob/'+ref+'/Proofs.md',
+                                           '/TimurAutomation/'+c['repo']+'/blob/HEAD/Proofs.md'))):
+  return relative(cur,proof)
  if u.scheme in ('http','https'):
   if u.netloc=='doi.org' and u.path.strip('/') in (c.get('doi'),c.get('reserved_doi')):
    return c['registration']['doi_url'] if c.get('registration') else relative(cur,route(lang,c['slug']))+'#citation'
@@ -330,6 +390,14 @@ def resolve(c,ref,name,cur,url,lang):
  # A stale link in source cannot silently become a broken local route.
  link_notes.append((cur,path,'unmapped original source link'));return c['url']+'/blob/'+ref+'/'+path+('#'+u.fragment if u.fragment else '')
 def render(s,c,ref,name,cur,lang,statement=False):
+ if name=='Proof-Index.en.md' and ref==c['ref'] and c.get('packing_proof_routes'):
+  direct=c['packing_proof_routes']
+  def point(m):
+   title,anchor,number,_,_,_=m.groups()
+   destination=direct['anchors'][anchor].removeprefix(c['slug']+'/')
+   page=destination.split('#page=')[1]
+   return f'- [{title} (Supplement {number}, p. {page})]({destination})'
+  s=re.sub(direct['row_pattern'],point,s,flags=re.M)
  s=re.sub(r'(?<!\$)\[([A-Za-z0-9_]+[<>]=?[A-Za-z0-9_]+)\]\(([A-Za-z0-9_+\-]+)\)_\+',lambda m:'$['+m[1]+']('+m[2]+')_+$',s)
  # Preserve only explicit standalone inert anchors; arbitrary source HTML
  # remains disabled in Markdown. Never allow tags, attributes or scripts.
@@ -393,6 +461,7 @@ for slug,c in C.items():
   reader[(slug,lang)]=(name,'' if discovery.theorem_reader(c) else abstract,s[headings[result_index].end():headings[result_index+1].start() if discovery.theorem_reader(c) and len(headings)>result_index+1 else len(s)].strip())
 for slug,c in C.items():
  c['scholarly']=scholarly.load(c,text)
+ c['packing_proof_routes']=packing_proof_rows(c)
  if c.get('registration'):assert c['registration']['title']==titles[slug]['en'],(slug,'registered title mismatch')
 for slug,c in C.items():
  current=next(v for v in H[slug] if v['tag']==c['tag'])
@@ -575,7 +644,8 @@ def topic_page(row):
  content+='</section><section id="proof"><h2>Proof</h2>'
  pdf=pdf_link(c,discovery.article_pdf(c))
  if row['pdf_page']:pdf+='#page='+str(row['pdf_page'])
- content+='<p class="topic-primary-action">'+link(cur,pdf,'Proof · PDF')+'</p><p class="resource-links">'+link(cur,parent+'#verification','Verification')+' · '+link(cur,parent+'#materials','Sources')+' · '+link(cur,parent+'#citation','References')+'</p></section></div><aside class="topic-aside"><div class="aside-block"><h2>Article</h2><p>'+link(cur,parent,titles[slug]['en'])+'</p><p>'+link(cur,pdf_link(c,discovery.article_pdf(c)),'PDF')+' · '+link(cur,c['url'],'GitHub')+(' · '+link(cur,c['registration']['doi_url'],'DOI') if c.get('registration') else '')+'</p></div><div class="aside-block"><h2>Related topics</h2><div class="topic-links">'+''.join(link(cur,r['path'],r['title'],' class="topic-link"') for r in TOPIC_PAGES if r['work']==slug and r['path']!=cur)+'</div></div></aside></div></article>'
+ proof_list=packing_proof_list(c,cur,title)
+ content+=('<p>Open the full proof at its page in the supplement.</p>'+proof_list if proof_list else '')+'<p class="topic-primary-action">'+link(cur,pdf,'Article · PDF' if proof_list else 'Proof · PDF')+'</p><p class="resource-links">'+link(cur,parent+'#verification','Verification')+' · '+link(cur,parent+'#materials','Sources')+' · '+link(cur,parent+'#citation','References')+'</p></section></div><aside class="topic-aside"><div class="aside-block"><h2>Article</h2><p>'+link(cur,parent,titles[slug]['en'])+'</p><p>'+link(cur,pdf_link(c,discovery.article_pdf(c)),'PDF')+' · '+link(cur,c['url'],'GitHub')+(' · '+link(cur,c['registration']['doi_url'],'DOI') if c.get('registration') else '')+'</p></div><div class="aside-block"><h2>Related topics</h2><div class="topic-links">'+''.join(link(cur,r['path'],r['title'],' class="topic-link"') for r in TOPIC_PAGES if r['work']==slug and r['path']!=cur)+'</div></div></aside></div></article>'
  return head+content+footer('en')
 
 
@@ -627,10 +697,14 @@ def paper(lang,slug,c):
  out+=section('abstract',t['abstract'] if original and display_abstract==original else scholarly.LABELS[lang][6],ab)+section('results',t['results'],res)
  reader_stats.append({'page':cur,'statements':n,'source':name})
  docs=[(evidence(c,c['ref'],name),label) for name,label in c['evidence_docs']] if c.get('english_only') else [(evidence(c,c['ref'],name),t['proofs'][k]) for name,k in c['docs']]
+ if c.get('packing_proof_routes'):
+  docs=[(pdf_link(c,n),label) if n in c['pdfs'] else (u,label) for (n,_),(u,label) in zip(c['evidence_docs'],docs,strict=True)]
+  direct_proofs='<h3>Full proofs in the supplements</h3>'+''.join('<details><summary>'+E(title)+'</summary>'+packing_proof_list(c,cur,title)+'</details>' for title in c['packing_proof_routes']['groups'])
+ else:direct_proofs=''
  related=c['related'] if c.get('english_only') else [ [('https://mathoverflow.net/a/499014','Myerson'),('https://doi.org/10.2307/2589146','Leep–Myerson (1999)'),('https://github.com/MstfOztrk/semimagic-permutation-length/blob/a954850fea6d870bb708b9d26279303ad5613295/paper/semimagic-permutation-length-en.pdf','Öztürk (2026)')], [('https://oeis.org/A291775','OEIS A291775'),('https://github.com/lefttosolve2/open-math-agents/pull/77207','Left to Solve'),('https://isitsolved.com/journal/2611.00403/the-domination-number-of-the-finite-sierpinski-carpet-graph','IIS:2611.00403')], [('https://arxiv.org/abs/2610.32192v4','Sampaio'),('https://doi.org/10.5281/zenodo.24136377','Tsujimura'),('https://doi.org/10.3233/FI-242186','Salo–Törmä')] ][i]
  if c['w']=='M7' and c.get('m7_reader'):
   related=[(u,r['text']) for r in c['scholarly']['references'] for u in r['urls']]
- out+=section('verification',t['verification'],'<p>'+E(discovery.reader_editorial_text(c['evidence_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'evidence',t['evidence'][i])))+'</p>'+listlinks(cur,docs)+('<h3>'+E(extra['related'])+'</h3><p>'+E(c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i]))+'</p><p class="resource-links">'+' · '.join(link(cur,u,l) for u,l in related)+'</p>' if related or (c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i])) else '')+'<p>'+E(c['ai_text'] if c.get('english_only') else extra['ai'][i])+'</p>')
+ out+=section('verification',t['verification'],'<p>'+E(discovery.reader_editorial_text(c['evidence_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'evidence',t['evidence'][i])))+'</p>'+direct_proofs+listlinks(cur,docs)+('<h3>'+E(extra['related'])+'</h3><p>'+E(c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i]))+'</p><p class="resource-links">'+' · '.join(link(cur,u,l) for u,l in related)+'</p>' if related or (c['related_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'related',extra['relatedText'][i])) else '')+'<p>'+E(c['ai_text'] if c.get('english_only') else extra['ai'][i])+'</p>')
  files=file_items(c,lang,cur);downloads=[]
  for a in c['assets']:
   if a['name'].endswith('.pdf'):continue
@@ -640,7 +714,7 @@ def paper(lang,slug,c):
  out+=section('materials',t['materials'],'<p>'+E(c['pdf_note'] if c.get('english_only') else discovery.m7_copy(c,lang,'note',t['m7note']) if c['w']=='M7' else t['pdfnote'])+'</p>'+files+'<h3>'+E(READ_UI[lang]['files'])+'</h3><ul class="material-list">'+''.join(downloads)+'</ul><p class="resource-links">'+link(cur,c['url'],t['repository'])+' · '+link(cur,c['release'],t['release'])+' · '+link(cur,'#rights',t['rights'])+'</p><details class="machine-files"><summary>'+E(READ_UI[lang]['sources'])+' · JSON / TeX</summary>'+listlinks(cur,[(slug+'/'+discovery.reader_name(lang),discovery.LABELS[lang][1]+' · Markdown'),(slug+'/metadata.jsonld',discovery.LABELS[lang][3]+' · JSON-LD'),(slug+'/statements.json',t['results']+' · JSON'),(slug+'/linkset.json','Linkset · JSON')]+[(a['url'].removeprefix(site),discovery.LABELS[lang][2]+' · '+a['language']+' · '+a['url'].split('/')[-1]) for a in c['discovery']['assets'] if a['role'].endswith('_source')])+'</details>')
  orig=[(evidence(c,c['ref'],'CITATION.cff'),t['proofs'][6])]
  if c['w']=='M10':orig.append((evidence(c,c['ref'],'CITATION.bib'),t['proofs'][7]))
- out+=section('citation',t['cite'],'<p>'+E(author+'. '+titles[slug]['en']+'. '+c['version']+' (2026).')+'</p>'+('<p class="source-note">'+E(t['bibnote'])+' '+link(cur,c['registration']['doi_url'],c['registration']['doi'])+' · '+link(cur,'https://doi.org/'+c['registration']['concept_doi'],t['conceptdoi'])+'</p>' if c.get('registration') else '')+'<div class="citation-box"><div class="citation-actions"><span>BibTeX</span><button type="button" class="copy-bib" data-copied="'+E(t['copied'])+'" data-fail="'+E(t['fail'])+'">'+E(t['copy'])+'</button>'+link(cur,slug+'/citation.bib',t['download'],' download')+'</div><pre><code id="bibtex">'+E(c['bib'])+'</code></pre><span class="copy-status" role="status"></span></div>'+listlinks(cur,orig)+scholarly.citation_markup(c['scholarly'],lang,link,cur))
+ out+=section('citation',t['cite'],'<p>'+E(author+'. '+titles[slug]['en']+'. '+c['version']+' (2026).')+'</p>'+('<p class="source-note">'+E(t['bibnote'])+' '+link(cur,c['registration']['doi_url'],c['registration']['doi'])+' · '+link(cur,'https://doi.org/'+c['registration']['concept_doi'],t['conceptdoi'])+'</p>' if c.get('registration') else '')+'<div class="citation-box"><div class="citation-actions"><span>BibTeX</span><button type="button" class="copy-bib" data-copied="'+E(t['copied'])+'" data-fail="'+E(t['fail'])+'">'+E(t['copy'])+'</button>'+link(cur,slug+'/citation.bib',t['download'],' download')+'</div><pre><code id="bibtex">'+E(c['bib'])+'</code></pre><span class="copy-status" role="status"></span></div>'+listlinks(cur,orig)+((packing_package_references(c,c['scholarly'],lang,cur)) if c.get('packing_proof_routes') else scholarly.citation_markup(c['scholarly'],lang,link,cur)))
  hist='<p>'+E(c['change_text'] if c.get('english_only') else discovery.m7_copy(c,lang,'changes',extra['changes'][i]))+'</p><div class="version-list">'
  for version in H[slug]:
   tag=version['tag'];current=tag==c['tag'];title=extra['current'] if current else extra['previous'];hist+='<details'+(' open' if current else '')+'><summary><strong>'+E(title)+' · '+E(tag)+'</strong> '+date(version.get('calendar_date',version['published_at'][:10]),lang)+'</summary><ul class="resource-list">'
