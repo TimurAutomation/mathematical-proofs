@@ -585,9 +585,12 @@ def file_items(c,lang,cur):
  t=L[lang];rows=[];assets={a['name']:a for a in c['assets']};names=list(c['pdfs'].values())
  if lang=='ru':names.sort(key=lambda x:('.ru.' not in x,'Supplement' in x))
  for n in names:
-  label=(t['supp'] if n.startswith('Supplement') else t['paper'])+' · '+(t['russian'] if '.ru.' in n else t['english'])
-  if lang=='ru':label=(t['supp'] if n.startswith('Supplement') else t['paper'])+(' на русском' if '.ru.' in n else ' на английском')
-  if lang=='en':label=('Russian ' if '.ru.' in n else 'English ')+('supplement' if n.startswith('Supplement') else 'article')
+  is_supplement=n.startswith(("Supplement","Proof-Supplement-"))
+  label=(t['supp'] if is_supplement else t['paper'])+' · '+(t['russian'] if '.ru.' in n else t['english'])
+  if lang=='ru':label=(t['supp'] if is_supplement else t['paper'])+(' на русском' if '.ru.' in n else ' на английском')
+  if lang=='en':label=('Russian ' if '.ru.' in n else 'English ')+('supplement' if is_supplement else 'article')
+  part=re.fullmatch(r'Proof-Supplement-([IVXLCDM]+)\.[a-z-]+\.pdf',n)
+  if part:label+=' '+part[1]
   pages=c['page_counts'][n]
   rows.append('<li>'+link(cur,pdf_link(c,n),label,' class="pdf-link"')+'<small>'+str(pages)+' '+PAGE_UNIT[lang]+' · '+link(cur,pdf_link(c,n),t['download'],' download')+'</small></li>')
  return '<ul class="file-list">'+''.join(rows)+'</ul>'
