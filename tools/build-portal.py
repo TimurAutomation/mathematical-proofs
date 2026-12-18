@@ -463,7 +463,7 @@ def resolve(c,ref,name,cur,url,lang):
  # A stale link in source cannot silently become a broken local route.
  link_notes.append((cur,path,'unmapped original source link'));return c['url']+'/blob/'+ref+'/'+path+('#'+u.fragment if u.fragment else '')
 def render(s,c,ref,name,cur,lang,statement=False):
- if name=='Proof-Index.en.md' and ref==c['ref'] and c.get('packing_proof_routes'):
+ if name=='Proof-Index.en.md' and ref==c['ref'] and c.get('packing_proof_routes') and not c.get('packing_combined_pdf'):
   direct=c['packing_proof_routes']
   def point(m):
    title,anchor,number,_,_,_=m.groups()
