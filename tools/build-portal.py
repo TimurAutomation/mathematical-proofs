@@ -286,6 +286,31 @@ def pdf_link(c,pdf):return c['slug']+'/'+pdf
 def packing_proof_rows(c):
  # Work-scoped reader projection of the exact versioned proof index.
  if c['slug']!='multiplicative-triple-packings':return {}
+ if c.get('packing_combined_pdf'):
+  full=c['packing_combined_pdf']
+  assert full=='Multiplicative-Triple-Packings.pdf' and full in c['pdfs'].values()
+  base=site+c['slug']+'/'+full
+  end=len(PdfReader(io.BytesIO(get(c,c['ref'],full))).pages)
+  page_pattern=re.escape(base)+r'#page=([1-9]\d*)'
+  pattern=r'^- \[([^\]]+) \(full PDF, p[.] ([1-9]\d*)\)\]\('+page_pattern+r'\)$'
+  intro=r'^\[Article, page ([1-9]\d*)\]\('+page_pattern+r'\)$'
+  groups={};heading=None;landings={}
+  for line in text(c,c['ref'],'Proof-Index.en.md').splitlines():
+   if line.startswith('## '):
+    heading=line[3:];assert heading not in groups
+    groups[heading]=[]
+   elif line.startswith('- '):
+    m=re.fullmatch(pattern,line);assert m,(c['slug'],line)
+    title,label_page,target=m.groups()
+    assert heading and label_page==target and 1<=int(target)<=end
+    groups[heading].append((pdf_link(c,full)+'#page='+target,title+' (p. '+target+')'))
+   elif line.startswith('[Article, page '):
+    m=re.fullmatch(intro,line);assert m,(c['slug'],line)
+    label_page,target=m.groups()
+    assert heading and heading not in landings and label_page==target and 1<=int(target)<=end
+    landings[heading]=target
+  assert set(groups)==set(landings) and all(groups.values())
+  return {'groups':groups,'anchors':{},'row_pattern':pattern}
  groups={}; by_anchor={}; heading=None
  # Readable corrections for v1.0.0 only; a successor index sets its own physical pages.
  first_release=c['ref']=='f8adfda6979b9b8d23fedb638a74ca09d1885754'
@@ -710,6 +735,9 @@ def file_items(c,lang,cur):
   part=re.fullmatch(r'Proof-Supplement-([IVXLCDM]+)\.[a-z-]+\.pdf',n)
   if part:label+=' '+part[1]
   pages=c['page_counts'][n]
+  if lang=='en' and c['slug']=='multiplicative-triple-packings' and c.get('packing_combined_pdf'):
+   if n==c['packing_combined_pdf']:label='Full article and proofs PDF'
+   elif n=='Multiplicative-Triple-Packings-Short.pdf':label='Short article PDF'
   rows.append('<li>'+link(cur,pdf_link(c,n),label,' class="pdf-link"')+'<small>'+str(pages)+' '+PAGE_UNIT[lang]+' · '+link(cur,pdf_link(c,n),t['download'],' download')+'</small></li>')
  return '<ul class="file-list">'+''.join(rows)+'</ul>'
 def m7_table(t,c):
