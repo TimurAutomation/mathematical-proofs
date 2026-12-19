@@ -4,6 +4,25 @@ from html import escape
 from pathlib import PurePosixPath
 from urllib.parse import urlsplit,unquote,quote
 CC='https://creativecommons.org/licenses/by/4.0/'
+
+def compact_heading(number,title):
+ """Keep result anchors indexed independently of the visible manuscript numbering."""
+ old=re.fullmatch(r'(\d+)\.\s*(.*)',title,re.S)
+ if old:
+  assert number==old[1],(number,title)
+  return '<span class="result-number">'+escape(number)+'</span><span class="result-title">'+old[2]+'</span>'
+ assert re.fullmatch(r'(?:Theorem|Corollary|Lemma|Proposition) \d+ — .+',title,re.S),(number,title)
+ return '<span class="result-title">'+title+'</span>'
+
+ARTICLE_RESEARCH_NOTES={
+ 'en':'Ongoing research notes',
+ 'ru':'Текущие исследовательские заметки',
+ 'es':'Notas de investigación en curso',
+ 'ja':'進行中の研究ノート',
+ 'zh-Hans':'进行中的研究笔记',
+ 'zh-Hant':'進行中的研究筆記',
+}
+
 def legacy_density(c):
  return c['w']=='M7' and c.get('reader_format','density-table')=='density-table'
 def theorem_reader(c):

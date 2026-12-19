@@ -148,6 +148,25 @@ for path,target in aliases.items():
  assert path not in primary and target in primary and pages[path].robots=='noindex,nofollow'
  assert any(((D/path).parent/urllib.parse.unquote(urllib.parse.urlsplit(u).path)).resolve()==(D/target).resolve() for u in pages[path].links if not urllib.parse.urlsplit(u).scheme)
 print('REPOSITORY_CATALOGUE_PROJECTIONS PASS',flush=True)
+
+# Publishing guard: print-only TeX and doubled headings must not reach public prose.
+editorial_font_command=re.compile(r'\\(?:fontsize|selectfont)\b')
+repo_abstract_index=(D/'repository-index.md').read_text(encoding='utf8')
+assert not editorial_font_command.search(repo_abstract_index),'raw print command in repository abstracts'
+article_editorial=__import__('importlib').import_module('portal-discovery')
+for w in public_index['works']:
+ slug=w['id']
+ assert all(not editorial_font_command.search(a) for a in w['abstracts'].values()),(slug,'raw print command in indexed abstract')
+ for lang in w['reader_pages']:
+  p=D/(('' if lang=='en' else lang+'/')+slug+'/index.html')
+  reader_html=p.read_text(encoding='utf8')
+  abstract=reader_html.split('<section id="abstract">',1)[1].split('</section>',1)[0]
+  assert not editorial_font_command.search(abstract),(slug,lang,'raw print command in reader')
+  assert not re.search(r'<span class="result-number">\d+</span><span class="result-title">(?:Theorem|Corollary|Lemma|Proposition) \d+ —',reader_html),(slug,lang,'duplicate scientific number')
+  for label in re.findall(r'<p class="resource-links"><a href="[^"]+\?catalogue=research">([^<]+)</a></p>',reader_html):
+   assert label==article_editorial.ARTICLE_RESEARCH_NOTES[lang],(slug,lang,'article link looks like release status')
+print('EDITORIAL_READER_PROJECTIONS PASS',flush=True)
+
 # Exercise concurrent local review on the actual native build, never on fake science.
 if m['discovery']['indexing']=='release_primary_indexable' and (G/'.git').exists():
  __import__('importlib').import_module('portal-shared-preview-qa').run(G)
