@@ -459,7 +459,7 @@
       "source_commit": "7acfee3bba5e2e5cd03f95ce4321ffb8f53ae768",
       "source_tag": "v1.0.3",
       "statement_hashes": [
-        "0d4a323670deaea3d8288b70ed90829fe5201581be7cb8697c6911954690381f"
+        "df51e3d2d17a718c3417160c722cb2ee7e078a2625201aa857f874fe93e777ff"
       ],
       "title": "The packing problem and finite bounds"
     },
@@ -474,7 +474,7 @@
       "source_commit": "7acfee3bba5e2e5cd03f95ce4321ffb8f53ae768",
       "source_tag": "v1.0.3",
       "statement_hashes": [
-        "2ab224c8c8ec8cb755cfe4d18bbbddda1ae90b5e4e844d3f81119f58160eeb6e"
+        "02f7aa88d94b0d0bd9d8019a90a54eaa5a8024a76c44276f3e75e364a63f7e0d"
       ],
       "title": "A universal exact formula and construction"
     },
@@ -489,7 +489,7 @@
       "source_commit": "7acfee3bba5e2e5cd03f95ce4321ffb8f53ae768",
       "source_tag": "v1.0.3",
       "statement_hashes": [
-        "8a91e654a6fc865f92be5b7c68fb0bb49c17861e5ce7d1ec7bd5836bf2ccdb00"
+        "e1922f62824edc0068b347e3e3bf0660acf70285ad3fdc09fb698a3371d030b3"
       ],
       "title": "Other finite theorems"
     },
@@ -504,7 +504,7 @@
       "source_commit": "7acfee3bba5e2e5cd03f95ce4321ffb8f53ae768",
       "source_tag": "v1.0.3",
       "statement_hashes": [
-        "bedb2c4429b7000998eadbc9ec789ccd3c89e43284e530d0a2f769744d87e81b"
+        "4b8e72a3bd9f192745144063526c78cff43c026d001981c9cc9898d8fe412489"
       ],
       "title": "General shapes and perfect prime fields"
     },
@@ -519,7 +519,7 @@
       "source_commit": "7acfee3bba5e2e5cd03f95ce4321ffb8f53ae768",
       "source_tag": "v1.0.3",
       "statement_hashes": [
-        "a77f25b30f76e2ff660422fbeba8c5b7ec41611fd57beceeef2799d3d5377ba3"
+        "c8710c1b13fbf0886342388ffc38857e3336c97d6514a778d94b658f58655dce"
       ],
       "title": "Convergence, pointwise and on average"
     }
