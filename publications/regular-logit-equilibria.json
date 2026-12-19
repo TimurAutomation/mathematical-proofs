@@ -100,7 +100,10 @@
     "tag": "v1.0.0",
     "topic_definitions": "A logit equilibrium is a pair of probability vectors that are mutual softmax responses to expected payoffs. Regularity means that the Jacobian of the residual equations is invertible in simplex coordinates.",
     "version": "1.0.0",
-    "w": "regular-logit-equilibria"
+    "w": "regular-logit-equilibria",
+    "primary_pdf": "Regular-Logit-Equilibria.pdf",
+    "reader_abstract": "lead_or_summary",
+    "reader_section": "Main results"
   },
   "history": [
     {
