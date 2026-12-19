@@ -178,7 +178,7 @@
       "source_commit": "06ee3f47c3730c0a11e1def4716f8773abb89bc8",
       "source_tag": "v1.0.0",
       "statement_hashes": [
-        "4477c4da538827658cd7d4ff4e48828a83dd856f5282197f27e64fc9a5818c1c"
+        "936a7bd53032c44d433cd8a13fd76aad253af868d1293f312f8844d79be79aed"
       ],
       "title": "Growth in square games"
     },
@@ -193,7 +193,7 @@
       "source_commit": "06ee3f47c3730c0a11e1def4716f8773abb89bc8",
       "source_tag": "v1.0.0",
       "statement_hashes": [
-        "15cc85bc92d0bb3ac771f0a85756080ade6923bef5cb50f31957a91e12d7fc6b"
+        "b14cde5f2b06daf4557b416dead0f6dba358a0f45a8523d636f97fa9134f9dac"
       ],
       "title": "Exact weak-coupling count"
     },
@@ -208,7 +208,7 @@
       "source_commit": "06ee3f47c3730c0a11e1def4716f8773abb89bc8",
       "source_tag": "v1.0.0",
       "statement_hashes": [
-        "bc744ffb06b02ed7a9d45c0f3dce9dfda1674932600ae07f3bd2cce2447cbc97"
+        "4e2c25ecbbcede48d583881985bfcc789e7f0788f8bbddbd2ef0ea1b22ffb03f"
       ],
       "title": "An explicit seven-action witness"
     },
@@ -223,7 +223,7 @@
       "source_commit": "06ee3f47c3730c0a11e1def4716f8773abb89bc8",
       "source_tag": "v1.0.0",
       "statement_hashes": [
-        "a39585aadfb2a8896e6f2f06fb30f2a914b5d07e34783bd7e35c5d17a8ad2732"
+        "0050e9e8d8b8eae96dedd19c919743987e657c4bd48e1e2cc322c584d2d69804"
       ],
       "title": "Growth at arbitrary aspect ratios"
     }
