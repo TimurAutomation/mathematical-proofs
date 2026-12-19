@@ -41,6 +41,11 @@ def validate(d,zenodo,datacite):
     require(any(x.get('relationType')=='IsVersionOf' and x.get('relatedIdentifier')==concept for x in v['relatedIdentifiers']),'DataCite concept DOI drift: '+doi)
     require(v['types']['resourceTypeGeneral']=='Text','DataCite has not recorded Zenodo Publication as Text: '+doi)
     require(urlsplit(v['url']).hostname=='zenodo.org' and (v['url'].endswith('/'+rid) or v['url'].endswith('/'+doi)),'DataCite targets a different Zenodo record: '+doi)
+    if 'archive_published_at' in d:
+        archive=d['archive_published_at']
+        require(isinstance(archive,str) and zenodo.get('created')==archive,'native archive publication timestamp drift: '+doi)
+        require(meta.get('publication_date')==archive[:10],'native archive publication date drift: '+doi)
+        require(v.get('registered')==d['registered_utc'] and any(x.get('dateType')=='Issued' and x.get('date')==archive[:10] for x in v.get('dates',[])),'native DOI date evidence drift: '+doi)
 
 
 def verify(registrations,fetch=read_public):

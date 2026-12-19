@@ -178,6 +178,18 @@ def check(base,head,branch,verify_native=False):
         for k in set(works)-set(ow):
             require(works[k]['order']>=100 and works[k]['catalogue_order']>=100,'new work order must be >=100')
             check_article_topics(works[k])
+        # Newly recorded archive-first timestamps must come from the public DOI
+        # and Zenodo record, not from a private draft or its file mtime.
+        archive_changes={}
+        for k,w in works.items():
+            current=w.get('registration') or {}
+            previous=(ow[k].get('registration') or {}) if k in ow else {}
+            if 'archive_published_at' in current and (current!=previous or k not in ow or w['config']['public']!=ow[k]['config']['public']):
+                scholarly=importlib.import_module('portal-scholarly')
+                scholarly.first_work_time({**w['config'],'slug':k,'registration':current},w['history'])
+                archive_changes[k]=current
+        if verify_native and archive_changes:
+            importlib.import_module('portal-native-type-sync').verify(archive_changes)
         # Do not impose new scientific edits on unrelated legacy metadata-only changes.
         for k,w in ow.items():
             c=works[k]['config'];previous=w['config']
