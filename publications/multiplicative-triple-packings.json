@@ -228,7 +228,23 @@
     "w": "multiplicative-triple-packings",
     "primary_pdf": "Multiplicative-Triple-Packings.pdf",
     "reader_section": "Main results",
-    "packing_combined_pdf": "Multiplicative-Triple-Packings.pdf"
+    "packing_combined_pdf": "Multiplicative-Triple-Packings.pdf",
+    "historical_sources": {
+      "f8adfda6979b9b8d23fedb638a74ca09d1885754": [
+        "Article.en.pdf",
+        "Proof-Supplement-I.en.pdf",
+        "Proof-Supplement-II.en.pdf"
+      ],
+      "793f54caa15e13e98a4f2626d1f5b843a8f082e9": [
+        "Multiplicative-Triple-Packings-Short.pdf",
+        "Multiplicative-Triple-Packings.pdf"
+      ],
+      "0148058fea0f0447b12667cd40643d326e09148d": [
+        "Article.en.pdf",
+        "Proof-Supplement-I.en.pdf",
+        "Proof-Supplement-II.en.pdf"
+      ]
+    }
   },
   "history": [
     {
