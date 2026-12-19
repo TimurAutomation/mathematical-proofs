@@ -1,0 +1,253 @@
+{
+  "catalogue": {
+    "current_publication": {
+      "archive_status": "public",
+      "assets": [
+        {
+          "name": "Permutation-Universal-Words.pdf",
+          "sha256": "1a2b68384a7f2bf3e93625b55076ab6186f0d408115eeb95ca1aeaf892bd8030",
+          "size": 129165,
+          "url": "https://github.com/TimurAutomation/permutation-universal-words/releases/download/v1.0.0/Permutation-Universal-Words.pdf"
+        },
+        {
+          "name": "Proof-materials.zip",
+          "sha256": "f99580d4e8c76a1981eeb80570bb607ce701c6af8abaa23cc31b4eda5628e208",
+          "size": 500989,
+          "url": "https://github.com/TimurAutomation/permutation-universal-words/releases/download/v1.0.0/Proof-materials.zip"
+        }
+      ],
+      "doi": "10.5281/zenodo.25325754",
+      "doi_status": "registered_findable",
+      "first_manuscript_date": "2026-12-17",
+      "first_public_article_date": "2026-12-18",
+      "landing_status": "local_candidate_not_deployed",
+      "landing_url": "https://timurautomation.github.io/mathematical-proofs/permutation-universal-words/",
+      "peer_review_status": "independent_peer_review_not_established",
+      "publication_status": "github_and_zenodo_public",
+      "release_published_at": "2026-12-19T11:22:02Z",
+      "release_status": "release",
+      "release_tag": "v1.0.0",
+      "release_url": "https://github.com/TimurAutomation/permutation-universal-words/releases/tag/v1.0.0",
+      "revision_date": "2026-12-18",
+      "source_archive_name": "Proof-materials.zip",
+      "source_archive_sha256": "f99580d4e8c76a1981eeb80570bb607ce701c6af8abaa23cc31b4eda5628e208",
+      "source_commit": "a0cc992268a495df936089db40c6e3bc8aa12252",
+      "version": "1.0.0",
+      "doi_registered_utc": "2026-12-18T20:39:36.000Z",
+      "concept_doi": "10.5281/zenodo.25325753",
+      "doi_url": "https://doi.org/10.5281/zenodo.25325754"
+    },
+    "doi": "10.5281/zenodo.25325754",
+    "historical_catalogue_record": {
+      "initial_release": true,
+      "release_scope": "Initial public article and supporting verification materials."
+    },
+    "id": "permutation-universal-words",
+    "landing_url": "https://timurautomation.github.io/mathematical-proofs/permutation-universal-words/",
+    "previous_publications": [],
+    "release": "v1.0.0",
+    "repository": "https://github.com/TimurAutomation/permutation-universal-words"
+  },
+  "catalogue_order": 100,
+  "config": {
+    "ai_text": "This work was carried out with substantial assistance from OpenAI GPT models.",
+    "change_text": "Initial public article and its verification materials.",
+    "discipline": "Combinatorics · Words and subsequences",
+    "doi": "10.5281/zenodo.25325754",
+    "english_only": true,
+    "evidence_docs": [
+      [
+        "Article.en.tex",
+        "English manuscript source"
+      ],
+      [
+        "Proof-materials.zip",
+        "Proof materials, source code and data"
+      ]
+    ],
+    "evidence_pdf_section": {
+      "file": "Permutation-Universal-Words.pdf",
+      "label": "Structural proofs, §11 (p. 10)",
+      "page": 10
+    },
+    "evidence_text": "The article gives analytic proofs, including structural reductions in Section 11. The proof archive supplies replayable finite exclusions. The length-101 construction for eleven letters is due to Kumar Aman; we independently verify its universality.",
+    "first": "2026-12-17",
+    "history": [
+      [
+        "v1.0.0",
+        "2026-12-19",
+        "v1.0.0"
+      ]
+    ],
+    "languages": [
+      "en"
+    ],
+    "manuscript_source": "Article.en.tex",
+    "msc": [
+      "05A05",
+      "68R15",
+      "05-08"
+    ],
+    "pdf_note": "English PDF. Proof sources and verification materials are in the archive.",
+    "pdfs": {
+      "Permutation-Universal-Words.pdf": "Permutation-Universal-Words.pdf"
+    },
+    "public": "2026-12-18",
+    "reader": "Article.en.md",
+    "ref": "a0cc992268a495df936089db40c6e3bc8aa12252",
+    "reference_count": 11,
+    "reference_print_only": {},
+    "related": [],
+    "related_text": "",
+    "repo": "permutation-universal-words",
+    "rev": "2026-12-18",
+    "rights_text": "Original prose and research materials are CC BY 4.0; original verification code is Apache-2.0. Third-party materials retain their own rights.",
+    "statement_count": 5,
+    "summary": "The paper gives improved diagonal bounds through 30 letters and general structural laws for permutations of fixed order in larger alphabets. Neither 100 for eleven letters nor 118 for twelve letters is claimed to be achieved.",
+    "tag": "v1.0.0",
+    "topic_definitions": "A word is permutation-universal if each required ordering can be read from left to right with gaps allowed. The quantity g(n,k) is the smallest length containing every ordering of k distinct letters from an n-letter alphabet; f(n) = g(n,n).",
+    "version": "1.0.0",
+    "w": "permutation-universal-words",
+    "primary_pdf": "Permutation-Universal-Words.pdf",
+    "reader_abstract": "lead_or_summary",
+    "reader_section": "Main results"
+  },
+  "history": [
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-19T11:22:02Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/permutation-universal-words/releases/tag/v1.0.0",
+      "assets": [
+        {
+          "name": "Permutation-Universal-Words.pdf",
+          "size": 129165,
+          "digest": "sha256:1a2b68384a7f2bf3e93625b55076ab6186f0d408115eeb95ca1aeaf892bd8030",
+          "url": "https://github.com/TimurAutomation/permutation-universal-words/releases/download/v1.0.0/Permutation-Universal-Words.pdf"
+        },
+        {
+          "name": "Proof-materials.zip",
+          "size": 500989,
+          "digest": "sha256:f99580d4e8c76a1981eeb80570bb607ce701c6af8abaa23cc31b4eda5628e208",
+          "url": "https://github.com/TimurAutomation/permutation-universal-words/releases/download/v1.0.0/Proof-materials.zip"
+        }
+      ]
+    }
+  ],
+  "order": 100,
+  "registration": {
+    "doi": "10.5281/zenodo.25325754",
+    "concept_doi": "10.5281/zenodo.25325753",
+    "state": "findable",
+    "registered_utc": "2026-12-18T20:39:36.000Z",
+    "archive_published_at": "2026-12-18T20:39:35.313368+00:00",
+    "version": "1.0.0",
+    "title": "Bounds and Structure of Permutation-Universal Words",
+    "release_url": "https://github.com/TimurAutomation/permutation-universal-words/releases/tag/v1.0.0",
+    "doi_url": "https://doi.org/10.5281/zenodo.25325754",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25325754",
+    "archive_api": "https://zenodo.org/api/records/25325754",
+    "assets": [
+      {
+        "name": "Permutation-Universal-Words.pdf",
+        "size": 129165,
+        "sha256": "1a2b68384a7f2bf3e93625b55076ab6186f0d408115eeb95ca1aeaf892bd8030",
+        "zenodo_checksum": "md5:313b200a036a5474293f5afa9cdc8b79"
+      },
+      {
+        "name": "Proof-materials.zip",
+        "size": 500989,
+        "sha256": "f99580d4e8c76a1981eeb80570bb607ce701c6af8abaa23cc31b4eda5628e208",
+        "zenodo_checksum": "md5:c9599d73081463858dbab38739809bfe"
+      }
+    ],
+    "resource_type": "publication"
+  },
+  "schema": "portal-publication/v1",
+  "slug": "permutation-universal-words",
+  "status": {
+    "basis": "The article gives analytic proofs, including structural reductions in Section 11. The proof archive supplies replayable finite exclusions. The length-101 construction for eleven letters is due to Kumar Aman; we independently verify its universality.",
+    "development": "in_progress",
+    "publication_profile": "FULL",
+    "tag": "v1.0.0",
+    "verification": "computational",
+    "version": "1.0.0"
+  },
+  "topics": [
+    {
+      "context": "How short can a word be if it must contain all orders of its letters?",
+      "definitions": "A word is permutation-universal if each required ordering can be read from left to right with gaps allowed. The quantity g(n,k) is the smallest length containing every ordering of k distinct letters from an n-letter alphabet; f(n) = g(n,n).",
+      "pdf_page": 1,
+      "results": [
+        1
+      ],
+      "slug": "diagonal-bounds",
+      "source_commit": "a0cc992268a495df936089db40c6e3bc8aa12252",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "36ea65ca41bc77e68366a5f648e97a6667595cf5b6614f10a556dac75f5b45fe"
+      ],
+      "title": "Bounds on the shortest universal word"
+    },
+    {
+      "context": "Can split positions and letter deletions certify that proposed word lengths are impossible?",
+      "definitions": "A word is permutation-universal if each required ordering can be read from left to right with gaps allowed. The quantity g(n,k) is the smallest length containing every ordering of k distinct letters from an n-letter alphabet; f(n) = g(n,n).",
+      "pdf_page": 3,
+      "results": [
+        2
+      ],
+      "slug": "complementary-cuts",
+      "source_commit": "a0cc992268a495df936089db40c6e3bc8aa12252",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "20fec57ea9c13b0dd46782e49f08e5fce340cacd70ec654d6a2618b0466de79d"
+      ],
+      "title": "Complementary cuts and coupled projections"
+    },
+    {
+      "context": "How can one transfer a lower bound to larger alphabets?",
+      "definitions": "A word is permutation-universal if each required ordering can be read from left to right with gaps allowed. The quantity g(n,k) is the smallest length containing every ordering of k distinct letters from an n-letter alphabet; f(n) = g(n,n).",
+      "pdf_page": 6,
+      "results": [
+        3
+      ],
+      "slug": "product-inequality",
+      "source_commit": "a0cc992268a495df936089db40c6e3bc8aa12252",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "934efd15586a5610688e03285149973df75f591869c6f4934bd1b8f5edbfc6fc"
+      ],
+      "title": "Products under simultaneous compression"
+    },
+    {
+      "context": "How often must individual letters occur, and when do rare letters force universal blocks between them?",
+      "definitions": "A word is permutation-universal if each required ordering can be read from left to right with gaps allowed. The quantity g(n,k) is the smallest length containing every ordering of k distinct letters from an n-letter alphabet; f(n) = g(n,n).",
+      "pdf_page": 7,
+      "results": [
+        4
+      ],
+      "slug": "frequency-profiles",
+      "source_commit": "a0cc992268a495df936089db40c6e3bc8aa12252",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "1d752f0420ec3b78589275e502517ecb15f4120211e87a683ab9508523030b31"
+      ],
+      "title": "Frequency profiles and forced blocks"
+    },
+    {
+      "context": "What happens when the alphabet grows indefinitely but the required order stays fixed?",
+      "definitions": "A word is permutation-universal if each required ordering can be read from left to right with gaps allowed. The quantity g(n,k) is the smallest length containing every ordering of k distinct letters from an n-letter alphabet; f(n) = g(n,n).",
+      "pdf_page": 8,
+      "results": [
+        5
+      ],
+      "slug": "fixed-order-stabilization",
+      "source_commit": "a0cc992268a495df936089db40c6e3bc8aa12252",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "b3fb767dbd22b3fc0137cf3739a95c1e9d7661e19cac4dd4aa1d803a713302c7"
+      ],
+      "title": "Fixed-order stabilization and periodicity"
+    }
+  ]
+}
