@@ -7,12 +7,16 @@ CC='https://creativecommons.org/licenses/by/4.0/'
 
 def compact_heading(number,title):
  """Keep result anchors indexed independently of the visible manuscript numbering."""
- old=re.fullmatch(r'(\d+)\.\s*(.*)',title,re.S)
- if old:
-  assert number==old[1],(number,title)
-  return '<span class="result-number">'+escape(number)+'</span><span class="result-title">'+old[2]+'</span>'
- assert re.fullmatch(r'(?:Theorem|Corollary|Lemma|Proposition) \d+ — .+',title,re.S),(number,title)
- return '<span class="result-title">'+title+'</span>'
+ positional=re.fullmatch(r'(\d+)\.\s*(.*)',title,re.S)
+ if positional:
+  assert number==positional[1],(number,title)
+  title=positional[2]
+ # A Markdown position can wrap a numbered scientific title, e.g.
+ # "3. Theorem 3 — ..."; the latter is the citation label to display.
+ if re.fullmatch(r'(?:Theorem|Corollary|Lemma|Proposition) \d+ — .+',title,re.S):
+  return '<span class="result-title">'+title+'</span>'
+ assert positional,(number,title)
+ return '<span class="result-number">'+escape(number)+'</span><span class="result-title">'+title+'</span>'
 
 ARTICLE_RESEARCH_NOTES={
  'en':'Ongoing research notes',

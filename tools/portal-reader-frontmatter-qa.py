@@ -50,6 +50,7 @@ def verify_cases():
     else:raise AssertionError('unexpected in-body printing command entered abstract')
     typed=discovery.compact_heading('3','Theorem 3 — <em>Title</em>')
     assert typed=='<span class="result-title">Theorem 3 — <em>Title</em></span>'
+    assert discovery.compact_heading('3','3. Theorem 3 — <em>Title</em>')==typed
     assert 'result-number' in discovery.compact_heading('2','2. <em>Title</em>')
     assert 'Theorem 2' in discovery.compact_heading('7','Theorem 2 — Part II')
     try:discovery.compact_heading('2','3. Wrong positional number')
@@ -57,7 +58,7 @@ def verify_cases():
     else:raise AssertionError('a changed positional number slipped through')
     assert set(discovery.ARTICLE_RESEARCH_NOTES)=={'en','ru','es','ja','zh-Hans','zh-Hant'}
     assert discovery.ARTICLE_RESEARCH_NOTES['en']=='Ongoing research notes'
-    print('PASS 8 editorial controls: typography, scientific numbering, notes labels')
+    print('PASS 9 editorial controls: typography, scientific numbering, notes labels')
 
 
 
