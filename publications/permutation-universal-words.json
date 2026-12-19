@@ -107,7 +107,10 @@
     "tag": "v1.0.0",
     "topic_definitions": "A word is permutation-universal if each required ordering can be read from left to right with gaps allowed. The quantity g(n,k) is the smallest length containing every ordering of k distinct letters from an n-letter alphabet; f(n) = g(n,n).",
     "version": "1.0.0",
-    "w": "permutation-universal-words"
+    "w": "permutation-universal-words",
+    "primary_pdf": "Permutation-Universal-Words.pdf",
+    "reader_abstract": "lead_or_summary",
+    "reader_section": "Main results"
   },
   "history": [
     {
