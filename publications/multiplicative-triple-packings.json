@@ -232,6 +232,77 @@
   },
   "history": [
     {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-17T10:00:17Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/tag/v1.0.0",
+      "assets": [
+        {
+          "name": "Article.en.pdf",
+          "size": 192024,
+          "digest": "sha256:2470122b586f3b55cb08c445e3af5142cc5bc82a255c04749cdd0c5546abe640",
+          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Article.en.pdf"
+        },
+        {
+          "name": "Proof-materials.zip",
+          "size": 1231414,
+          "digest": "sha256:806047eb79463c2f3bd855e118f3f4bf8cb7fc2dfe407e1ad086879f9d67ec0c",
+          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-materials.zip"
+        },
+        {
+          "name": "Proof-Supplement-I.en.pdf",
+          "size": 189462,
+          "digest": "sha256:e2feb2056a84b240096c775092ef6e8cc0e421a9a3d7f1fcde6dc0ee92a79b8a",
+          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-Supplement-I.en.pdf"
+        },
+        {
+          "name": "Proof-Supplement-II.en.pdf",
+          "size": 196089,
+          "digest": "sha256:0a3f06a8cebeac1f9ef12e4b8e13b687a925c852cd856d335357a64db02e67c8",
+          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-Supplement-II.en.pdf"
+        }
+      ],
+      "registration": {
+        "doi": "10.5281/zenodo.25262790",
+        "concept_doi": "10.5281/zenodo.25262789",
+        "state": "findable",
+        "registered_utc": "2026-12-17T09:57:05.000Z",
+        "version": "1.0.0",
+        "title": "Exact Packing of Multiplicative Triples, Finite Tiling, and Prime-Field Density",
+        "release_url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/tag/v1.0.0",
+        "doi_url": "https://doi.org/10.5281/zenodo.25262790",
+        "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25262790",
+        "archive_api": "https://zenodo.org/api/records/25262790",
+        "assets": [
+          {
+            "name": "Article.en.pdf",
+            "size": 192024,
+            "sha256": "2470122b586f3b55cb08c445e3af5142cc5bc82a255c04749cdd0c5546abe640",
+            "zenodo_checksum": "md5:531ebd71551acb04e4241914b56474e7"
+          },
+          {
+            "name": "Proof-Supplement-I.en.pdf",
+            "size": 189462,
+            "sha256": "e2feb2056a84b240096c775092ef6e8cc0e421a9a3d7f1fcde6dc0ee92a79b8a",
+            "zenodo_checksum": "md5:f7c5ef29577ee43a205ce9143878699e"
+          },
+          {
+            "name": "Proof-Supplement-II.en.pdf",
+            "size": 196089,
+            "sha256": "0a3f06a8cebeac1f9ef12e4b8e13b687a925c852cd856d335357a64db02e67c8",
+            "zenodo_checksum": "md5:8b64fe6f8a49c03069206275bff98abd"
+          },
+          {
+            "name": "Proof-materials.zip",
+            "size": 1231414,
+            "sha256": "806047eb79463c2f3bd855e118f3f4bf8cb7fc2dfe407e1ad086879f9d67ec0c",
+            "zenodo_checksum": "md5:68b5366b2d1a4b5e61816faa90ac1528"
+          }
+        ],
+        "resource_type": "publication"
+      }
+    },
+    {
       "tag": "v1.0.3",
       "published_at": "2026-12-19T19:01:26Z",
       "prerelease": false,
@@ -312,38 +383,6 @@
           "digest": "sha256:86020102a0ee881b1cc3bb5abd112fd30840df540c9f1d6f96c6d79a0cbed741",
           "size": 196057,
           "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.1/Proof-Supplement-II.en.pdf"
-        }
-      ]
-    },
-    {
-      "tag": "v1.0.0",
-      "published_at": "2026-12-17T10:00:17Z",
-      "prerelease": false,
-      "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/tag/v1.0.0",
-      "assets": [
-        {
-          "name": "Article.en.pdf",
-          "digest": "sha256:2470122b586f3b55cb08c445e3af5142cc5bc82a255c04749cdd0c5546abe640",
-          "size": 192024,
-          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Article.en.pdf"
-        },
-        {
-          "name": "Proof-materials.zip",
-          "digest": "sha256:806047eb79463c2f3bd855e118f3f4bf8cb7fc2dfe407e1ad086879f9d67ec0c",
-          "size": 1231414,
-          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-materials.zip"
-        },
-        {
-          "name": "Proof-Supplement-I.en.pdf",
-          "digest": "sha256:e2feb2056a84b240096c775092ef6e8cc0e421a9a3d7f1fcde6dc0ee92a79b8a",
-          "size": 189462,
-          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-Supplement-I.en.pdf"
-        },
-        {
-          "name": "Proof-Supplement-II.en.pdf",
-          "digest": "sha256:0a3f06a8cebeac1f9ef12e4b8e13b687a925c852cd856d335357a64db02e67c8",
-          "size": 196089,
-          "url": "https://github.com/TimurAutomation/multiplicative-triple-packings/releases/download/v1.0.0/Proof-Supplement-II.en.pdf"
         }
       ]
     }
