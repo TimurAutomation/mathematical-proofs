@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import datetime
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 import importlib,json,hashlib,subprocess,re,urllib.parse,functools,http.server,threading,argparse
@@ -6,6 +7,7 @@ parser=argparse.ArgumentParser();parser.add_argument('--static-only',action='sto
 if not (args.static_only or args.citations_only):from playwright.sync_api import sync_playwright
 G=Path(__file__).resolve().parents[1];D=G/'docs';V=Path(__import__('os').environ.get('PORTAL_BUILD_INPUTS',G.parent.parent/'portal-build-vendor'));O=Path(__import__('os').environ['PORTAL_QA_OUT'])/'portal-scholarly-qa' if __import__('os').environ.get('PORTAL_QA_OUT') else G.parent.parent/'portal-scholarly-qa';O.mkdir(exist_ok=True)
 sch=importlib.import_module('portal-scholarly')
+importlib.import_module('portal-chronology-qa').verify_cases()
 m=json.loads((G/'portal-build-manifest.json').read_text(encoding='utf8'));index=json.loads((D/'research-index.json').read_text(encoding='utf8'))
 base=index['site'];short=json.loads((G/'tools/portal-english-works.json').read_bytes());slugs=('myerson','domination','identifying-codes',*short);langs=('en','ru','es','ja','zh-Hans','zh-Hant');counts={'myerson':9,'domination':9,'identifying-codes':5,**{s:c['reference_count'] for s,c in short.items()}}
 canonical=__import__('importlib').import_module('portal-source');_,works,_,_,_=canonical.load(canonical.Disk(G))
@@ -192,7 +194,15 @@ assert len(entries)==len(slugs) and {e.find('a:id',ns).text for e in entries}==i
 for e in entries:
  r=next(r for r in index['works'] if r['work']['@id']==e.find('a:id',ns).text)
  assert e.find('a:category',ns).get('term')==r['status']
- assert e.find('a:published',ns).text==r['first_work_published_at'] and r['first_release_published_at']<=r['first_work_published_at']<=r['release_published_at']
+ assert e.find('a:published',ns).text==r['first_work_published_at']
+ registration=registered.get(r['id']) or {}
+ archive=registration.get('archive_published_at')
+ def timestamp(value):return datetime.fromisoformat(value.replace('Z','+00:00'))
+ if archive is not None:
+  assert r['first_work_published_at']==archive and archive[:10]==r['work']['datePublished']
+  assert timestamp(archive)<=timestamp(r['first_release_published_at'])<=timestamp(r['release_published_at'])
+ else:
+  assert r['first_release_published_at']<=r['first_work_published_at']<=r['release_published_at']
  assert e.find('a:updated',ns).text==max(r['release_published_at'],(r['doi'] or {}).get('registered_utc','')) and e.find('a:summary',ns).text==r['abstracts']['en']
 assert all(r['work']['url'] in (D/'llms.txt').read_text(encoding='utf8') for r in index['works'])
 vf=D/'googlea538e0d1e59d3bf4.html'

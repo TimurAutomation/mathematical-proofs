@@ -1,6 +1,7 @@
 """Metadata adapter for exact versioned manuscript sources. No publication side effects."""
 import re
 from html import escape
+from datetime import datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import json,importlib
@@ -159,12 +160,29 @@ def work_record(c,titles,site,author,orcid):
  if m['keywords'].get('en'):a['keywords']=m['keywords']['en']
  if m['msc']:a['about']=[{'@type':'DefinedTerm','name':'MSC 2020 '+x,'termCode':x,'inDefinedTermSet':'https://msc2020.org/'} for x in m['msc']]
  return a
+def first_work_time(c,history):
+ """Choose the first public work timestamp without confusing it with GitHub release time."""
+ slug=c['slug']; public=c['public']; registration=c.get('registration') or {}
+ matches=[r['published_at'] for r in history if r['published_at'][:10]==public and (slug!='domination' or r['tag']=='v3')]
+ if 'archive_published_at' not in registration:
+  if not matches:raise ValueError('No verified timestamp for the first publication: '+slug)
+  return min(matches)
+ archive=registration['archive_published_at']
+ if (registration.get('state'),registration.get('resource_type'))!=('findable','publication'):
+  raise ValueError('Archive-first timestamp requires a findable Publication: '+slug)
+ if not isinstance(archive,str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|\+00:00)',archive) or archive[:10]!=public:
+  raise ValueError('Archive-first timestamp must be exact UTC on the first-publication date: '+slug)
+ def timestamp(value):return datetime.fromisoformat(value.replace('Z','+00:00'))
+ if not history or any(timestamp(archive)>timestamp(r['published_at']) for r in history):
+  raise ValueError('Archive-first timestamp precedes no first GitHub release: '+slug)
+ return archive
+
 def artifacts(D,C,H,titles,site,author,orcid,langs,route,write,put):
  def release_time(c,tag):return next(r['published_at'] for r in H[c['slug']] if r['tag']==tag)
  records=[]
  for slug,c in C.items():
   m=c['scholarly'];record=work_record(c,titles,site,author,orcid)
-  records.append({'id':slug,'work':record,'status':publication_kind(c),'manuscript_date':c['first'],'release_published_at':release_time(c,c['tag']),'first_release_published_at':min(v['published_at'] for v in H[slug]),'first_work_published_at':min(v['published_at'] for v in H[slug] if v['published_at'][:10]==c['public'] and (slug!='domination' or v['tag']=='v3')),'version':c['version'],'doi':{'value':c['registration']['doi'],'status':'registered_findable','registered_utc':c['registration']['registered_utc'],'concept_doi':c['registration']['concept_doi'],'url':c['registration']['doi_url']} if c.get('registration') else None,'abstracts':m['abstracts'],'abstract_format':'markdown with TeX math','abstract_sources':m['sources'],'keywords':m['keywords'],'msc2020':m['msc'],'references':m['references'],'reader_pages':{l:site+route(l,slug).removesuffix('index.html') for l in c.get('languages',langs)},'repository':c['url'],'release':c['release'],'pdfs':[{'url':site+slug+'/'+a['name'],'sha256':a['sha256'],'bytes':a['size'],'language':'ru' if '.ru.' in a['name'] else 'en','role':discovery.pdf_role(a['name'])} for a in c['assets'] if a['name'].endswith('.pdf')]})
+  records.append({'id':slug,'work':record,'status':publication_kind(c),'manuscript_date':c['first'],'release_published_at':release_time(c,c['tag']),'first_release_published_at':min(v['published_at'] for v in H[slug]),'first_work_published_at':first_work_time(c,H[slug]),'version':c['version'],'doi':{'value':c['registration']['doi'],'status':'registered_findable','registered_utc':c['registration']['registered_utc'],'concept_doi':c['registration']['concept_doi'],'url':c['registration']['doi_url']} if c.get('registration') else None,'abstracts':m['abstracts'],'abstract_format':'markdown with TeX math','abstract_sources':m['sources'],'keywords':m['keywords'],'msc2020':m['msc'],'references':m['references'],'reader_pages':{l:site+route(l,slug).removesuffix('index.html') for l in c.get('languages',langs)},'repository':c['url'],'release':c['release'],'pdfs':[{'url':site+slug+'/'+a['name'],'sha256':a['sha256'],'bytes':a['size'],'language':'ru' if '.ru.' in a['name'] else 'en','role':discovery.pdf_role(a['name'])} for a in c['assets'] if a['name'].endswith('.pdf')]})
  records.sort(key=lambda r:r['work']['datePublished'],reverse=True)
  for r in records:
   c=C[r['id']];r['discovery']=c['discovery'];discovery.metadata(c,r['work'],site,orcid,D,write)
