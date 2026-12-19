@@ -1,0 +1,228 @@
+{
+  "catalogue": {
+    "current_publication": {
+      "archive_status": "public",
+      "assets": [
+        {
+          "name": "Regular-Logit-Equilibria.pdf",
+          "sha256": "3cf895cb5c5710f0ee2ff2f804d72a94bbdb1f7aae59ef01b5b9ff73964a41aa",
+          "size": 112088,
+          "url": "https://github.com/TimurAutomation/regular-logit-equilibria/releases/download/v1.0.0/Regular-Logit-Equilibria.pdf"
+        },
+        {
+          "name": "Logit-Proof-materials.zip",
+          "sha256": "f3105600a58c0765b0374d938bbaf7c35dc36bc624b3dc9779d3b5b7694d2220",
+          "size": 177167,
+          "url": "https://github.com/TimurAutomation/regular-logit-equilibria/releases/download/v1.0.0/Logit-Proof-materials.zip"
+        }
+      ],
+      "doi": "10.5281/zenodo.25325895",
+      "doi_status": "registered_findable",
+      "first_manuscript_date": "2026-12-17",
+      "first_public_article_date": "2026-12-18",
+      "landing_status": "local_candidate_not_deployed",
+      "landing_url": "https://timurautomation.github.io/mathematical-proofs/regular-logit-equilibria/",
+      "peer_review_status": "independent_peer_review_not_established",
+      "publication_status": "github_and_zenodo_public",
+      "release_published_at": "2026-12-19T11:22:14Z",
+      "release_status": "release",
+      "release_tag": "v1.0.0",
+      "release_url": "https://github.com/TimurAutomation/regular-logit-equilibria/releases/tag/v1.0.0",
+      "revision_date": "2026-12-18",
+      "source_archive_name": "Logit-Proof-materials.zip",
+      "source_archive_sha256": "f3105600a58c0765b0374d938bbaf7c35dc36bc624b3dc9779d3b5b7694d2220",
+      "source_commit": "06ee3f47c3730c0a11e1def4716f8773abb89bc8",
+      "version": "1.0.0",
+      "doi_registered_utc": "2026-12-18T20:39:48.000Z",
+      "concept_doi": "10.5281/zenodo.25325894",
+      "doi_url": "https://doi.org/10.5281/zenodo.25325895"
+    },
+    "doi": "10.5281/zenodo.25325895",
+    "historical_catalogue_record": {
+      "initial_release": true,
+      "release_scope": "Initial public article and supporting verification materials."
+    },
+    "id": "regular-logit-equilibria",
+    "landing_url": "https://timurautomation.github.io/mathematical-proofs/regular-logit-equilibria/",
+    "previous_publications": [],
+    "release": "v1.0.0",
+    "repository": "https://github.com/TimurAutomation/regular-logit-equilibria"
+  },
+  "catalogue_order": 100,
+  "config": {
+    "ai_text": "This work was carried out with substantial assistance from OpenAI GPT models.",
+    "change_text": "Initial public article and its verification materials.",
+    "discipline": "Game theory · Logit response equilibria",
+    "doi": "10.5281/zenodo.25325895",
+    "english_only": true,
+    "evidence_docs": [
+      [
+        "Article.en.tex",
+        "English manuscript source"
+      ],
+      [
+        "Logit-Proof-materials.zip",
+        "Proof materials, source code and data"
+      ]
+    ],
+    "evidence_text": "Analytic proofs and exact support replays are supplied. This is a lower bound and a class-specific exact count, not the global maximum. Earlier and distinct logit questions are not claimed here.",
+    "first": "2026-12-17",
+    "history": [
+      [
+        "v1.0.0",
+        "2026-12-19",
+        "v1.0.0"
+      ]
+    ],
+    "languages": [
+      "en"
+    ],
+    "manuscript_source": "Article.en.tex",
+    "msc": [
+      "91A05",
+      "91A10"
+    ],
+    "pdf_note": "English PDF. Proof sources and verification materials are in the archive.",
+    "pdfs": {
+      "Regular-Logit-Equilibria.pdf": "Regular-Logit-Equilibria.pdf"
+    },
+    "public": "2026-12-18",
+    "reader": "Article.en.md",
+    "ref": "06ee3f47c3730c0a11e1def4716f8773abb89bc8",
+    "reference_count": 4,
+    "related": [],
+    "related_text": "",
+    "repo": "regular-logit-equilibria",
+    "rev": "2026-12-18",
+    "rights_text": "Original prose and research materials are CC BY 4.0; original verification code is Apache-2.0. Third-party materials retain their own rights.",
+    "statement_count": 4,
+    "summary": "Directed weak coupling yields new guaranteed lower bounds on the number of regular logit equilibria in rational bimatrix games. The article proves an exact count for a weak-coupling class, gives a certified seven-action witness, and establishes a directional growth law for positive aspect ratios.",
+    "tag": "v1.0.0",
+    "topic_definitions": "A logit equilibrium is a pair of probability vectors that are mutual softmax responses to expected payoffs. Regularity means that the Jacobian of the residual equations is invertible in simplex coordinates.",
+    "version": "1.0.0",
+    "w": "regular-logit-equilibria"
+  },
+  "history": [
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-19T11:22:14Z",
+      "prerelease": false,
+      "url": "https://github.com/TimurAutomation/regular-logit-equilibria/releases/tag/v1.0.0",
+      "assets": [
+        {
+          "name": "Regular-Logit-Equilibria.pdf",
+          "size": 112088,
+          "digest": "sha256:3cf895cb5c5710f0ee2ff2f804d72a94bbdb1f7aae59ef01b5b9ff73964a41aa",
+          "url": "https://github.com/TimurAutomation/regular-logit-equilibria/releases/download/v1.0.0/Regular-Logit-Equilibria.pdf"
+        },
+        {
+          "name": "Logit-Proof-materials.zip",
+          "size": 177167,
+          "digest": "sha256:f3105600a58c0765b0374d938bbaf7c35dc36bc624b3dc9779d3b5b7694d2220",
+          "url": "https://github.com/TimurAutomation/regular-logit-equilibria/releases/download/v1.0.0/Logit-Proof-materials.zip"
+        }
+      ]
+    }
+  ],
+  "order": 100,
+  "registration": {
+    "doi": "10.5281/zenodo.25325895",
+    "concept_doi": "10.5281/zenodo.25325894",
+    "state": "findable",
+    "registered_utc": "2026-12-18T20:39:48.000Z",
+    "archive_published_at": "2026-12-18T20:39:47.619713+00:00",
+    "version": "1.0.0",
+    "title": "Directed Weak Coupling and Growth of Regular Logit Equilibria",
+    "release_url": "https://github.com/TimurAutomation/regular-logit-equilibria/releases/tag/v1.0.0",
+    "doi_url": "https://doi.org/10.5281/zenodo.25325895",
+    "registry_api": "https://api.datacite.org/dois/10.5281/zenodo.25325895",
+    "archive_api": "https://zenodo.org/api/records/25325895",
+    "assets": [
+      {
+        "name": "Regular-Logit-Equilibria.pdf",
+        "size": 112088,
+        "sha256": "3cf895cb5c5710f0ee2ff2f804d72a94bbdb1f7aae59ef01b5b9ff73964a41aa",
+        "zenodo_checksum": "md5:1ae282c2145c95e4bd19e8b916df0235"
+      },
+      {
+        "name": "Logit-Proof-materials.zip",
+        "size": 177167,
+        "sha256": "f3105600a58c0765b0374d938bbaf7c35dc36bc624b3dc9779d3b5b7694d2220",
+        "zenodo_checksum": "md5:fc7dc75d50ed3702ece8e472f6070d9b"
+      }
+    ],
+    "resource_type": "publication"
+  },
+  "schema": "portal-publication/v1",
+  "slug": "regular-logit-equilibria",
+  "status": {
+    "basis": "Analytic proofs and exact support replays are supplied. This is a lower bound and a class-specific exact count, not the global maximum. Earlier and distinct logit questions are not claimed here.",
+    "development": "in_progress",
+    "publication_profile": "FULL",
+    "tag": "v1.0.0",
+    "verification": "computational",
+    "version": "1.0.0"
+  },
+  "topics": [
+    {
+      "context": "How quickly can the number of regular logit equilibria grow with the number of actions?",
+      "definitions": "A logit equilibrium is a pair of probability vectors that are mutual softmax responses to expected payoffs. Regularity means that the Jacobian of the residual equations is invertible in simplex coordinates.",
+      "pdf_page": 1,
+      "results": [
+        1
+      ],
+      "slug": "directed-growth-bound",
+      "source_commit": "06ee3f47c3730c0a11e1def4716f8773abb89bc8",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "4477c4da538827658cd7d4ff4e48828a83dd856f5282197f27e64fc9a5818c1c"
+      ],
+      "title": "Growth in square games"
+    },
+    {
+      "context": "What determines the stable count for sufficiently weak directed coupling?",
+      "definitions": "A logit equilibrium is a pair of probability vectors that are mutual softmax responses to expected payoffs. Regularity means that the Jacobian of the residual equations is invertible in simplex coordinates.",
+      "pdf_page": 4,
+      "results": [
+        2
+      ],
+      "slug": "exact-weak-coupling",
+      "source_commit": "06ee3f47c3730c0a11e1def4716f8773abb89bc8",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "15cc85bc92d0bb3ac771f0a85756080ade6923bef5cb50f31957a91e12d7fc6b"
+      ],
+      "title": "Exact weak-coupling count"
+    },
+    {
+      "context": "What does the reference-action normalization contribute?",
+      "definitions": "A logit equilibrium is a pair of probability vectors that are mutual softmax responses to expected payoffs. Regularity means that the Jacobian of the residual equations is invertible in simplex coordinates.",
+      "pdf_page": 6,
+      "results": [
+        3
+      ],
+      "slug": "reference-boundary-count",
+      "source_commit": "06ee3f47c3730c0a11e1def4716f8773abb89bc8",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "bc744ffb06b02ed7a9d45c0f3dce9dfda1674932600ae07f3bd2cce2447cbc97"
+      ],
+      "title": "An explicit seven-action witness"
+    },
+    {
+      "context": "Does a directional limit exist when the two action sets grow at different rates?",
+      "definitions": "A logit equilibrium is a pair of probability vectors that are mutual softmax responses to expected payoffs. Regularity means that the Jacobian of the residual equations is invertible in simplex coordinates.",
+      "pdf_page": 7,
+      "results": [
+        4
+      ],
+      "slug": "directional-growth",
+      "source_commit": "06ee3f47c3730c0a11e1def4716f8773abb89bc8",
+      "source_tag": "v1.0.0",
+      "statement_hashes": [
+        "a39585aadfb2a8896e6f2f06fb30f2a914b5d07e34783bd7e35c5d17a8ad2732"
+      ],
+      "title": "Growth at arbitrary aspect ratios"
+    }
+  ]
+}
