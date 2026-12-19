@@ -512,16 +512,7 @@ for slug,c in C.items():
    s=importlib.import_module('portal-tex-reader').project(s,get(c,c['ref'],c['tex_reader']['pdf']),c,lambda name:get(c,c['ref'],name))
   if discovery.theorem_reader(c):s=s.replace('\r\n','\n')
   assert s.startswith('# ');titles[slug][lang]=s.splitlines()[0][2:].strip()
-  headings=list(re.finditer(r'^## (.+)$',s,re.M));assert (len(headings)>=2 if discovery.theorem_reader(c) else len(headings)==2),(slug,lang)
-  result_index=1
-  if discovery.theorem_reader(c):
-   assert headings[0][1].strip()=='Abstract'
-   if c.get('reader_section'):
-    matches=[i for i,m in enumerate(headings) if m[1].strip()==c['reader_section']]
-    assert len(matches)==1 and matches[0]>0,(slug,'ambiguous scientific reader section')
-    result_index=matches[0]
-   else:assert headings[1][1].strip() in ('Main results','Statements and scope')
-  abstract=s[headings[0].end():headings[result_index].start()].strip()
+  abstract,statements=discovery.reader_sections(c,lang,s)
   # Only duplicate navigation lines; scientific definitions and paragraphs retained.
   abstract='\n'.join(x for x in abstract.splitlines() if not (x.lstrip().startswith(('[','- [')) and (re.search(r'README\.[^.]+\.md',x) or '.pdf)' in x or 'FORMAL-STATEMENT-INDEX' in x or '/releases/tag/' in x or 'PUBLIC-CITATION-INDEX.md)' in x)))
   if c['w']=='M10':
@@ -531,7 +522,7 @@ for slug,c in C.items():
    for old,new in mapping:assert old in abstract,(slug,lang,old)
    lookup=dict(mapping)
    abstract=re.sub('|'.join(re.escape(old) for old,new in mapping),lambda m:lookup[m[0]],abstract)
-  reader[(slug,lang)]=(name,'' if discovery.theorem_reader(c) else abstract,s[headings[result_index].end():headings[result_index+1].start() if discovery.theorem_reader(c) and len(headings)>result_index+1 else len(s)].strip())
+  reader[(slug,lang)]=(name,'' if discovery.theorem_reader(c) and not c.get('reader_abstract') else abstract,statements)
 for slug,c in C.items():
  c['scholarly']=scholarly.load(c,text)
  c['packing_proof_routes']=packing_proof_rows(c)

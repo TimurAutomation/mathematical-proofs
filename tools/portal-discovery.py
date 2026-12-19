@@ -8,8 +8,50 @@ def legacy_density(c):
  return c['w']=='M7' and c.get('reader_format','density-table')=='density-table'
 def theorem_reader(c):
  return bool(c.get('english_only') or c.get('reader_format')=='theorem-markdown')
+def reader_sections(c,lang,raw):
+ """Extract the approved result section without rewriting the pinned reader."""
+ slug=c['slug'];headings=list(re.finditer(r'^## (.+)$',raw,re.M));theorems=theorem_reader(c)
+ if 'reader_abstract' in c:
+  if c['reader_abstract']!='lead_or_summary' or not c.get('english_only') or lang!='en':
+   raise ValueError('Unsupported released reader front matter: '+slug)
+  if c.get('reader_section')!='Main results' or not headings:
+   raise ValueError('Explicit Main results required for released reader: '+slug)
+  sections=[h[1].strip() for h in headings]
+  if sections.count('Main results')!=1:
+   raise ValueError('Missing or ambiguous Main results: '+slug)
+  result=sections.index('Main results')
+  if sections[:result] not in ([],['Keywords']) or 'Abstract' in sections or not raw.startswith('# '):
+   raise ValueError('Unexpected front matter in released reader: '+slug)
+  title_end=raw.find('\n')
+  if title_end<0 or title_end>=headings[0].start():
+   raise ValueError('Missing released reader title: '+slug)
+  abstract=raw[title_end:headings[0].start()].strip()
+  if not abstract:abstract=c.get('summary')
+  if not isinstance(abstract,str) or not abstract.strip():
+   raise ValueError('No published lead or reviewed reader summary: '+slug)
+ else:
+  assert (len(headings)>=2 if theorems else len(headings)==2),(slug,lang)
+  result=1
+  if theorems:
+   assert headings[0][1].strip()=='Abstract'
+   if c.get('reader_section'):
+    matches=[i for i,m in enumerate(headings) if m[1].strip()==c['reader_section']]
+    assert len(matches)==1 and matches[0]>0,(slug,'ambiguous scientific reader section')
+    result=matches[0]
+   else:assert headings[1][1].strip() in ('Main results','Statements and scope')
+  abstract=raw[headings[0].end():headings[result].start()].strip()
+ end=headings[result+1].start() if theorems and len(headings)>result+1 else len(raw)
+ statements=raw[headings[result].end():end].strip()
+ if 'reader_abstract' in c and not statements:raise ValueError('Empty Main results in released reader: '+slug)
+ return abstract,statements
+
 def article_pdf(c,lang='en'):
  names=list(c['pdfs'].values());localized='Article.'+lang+'.pdf'
+ if 'primary_pdf' in c:
+  name=c['primary_pdf']
+  if not c.get('english_only') or lang!='en' or not isinstance(name,str) or not re.fullmatch(r'[A-Za-z0-9._-]+[.]pdf',name) or names.count(name)!=1 or pdf_role(name)!='article':
+   raise ValueError('Invalid explicit primary PDF identity: '+str(name))
+  return name
  if localized in names:return localized
  for name in ('Article.en.pdf','paper.pdf'):
   if name in names:return name

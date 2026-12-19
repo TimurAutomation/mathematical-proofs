@@ -114,7 +114,10 @@ def catalogue_table(index,site):
     lines=["| Work / source repository | Current release | Version DOI | English PDF | Research page |","|---|---|---|---|---|"]
     for w in site["works"]:
         p=rows[w["repository"]];v=p["current_publication"]
-        pdf=next(a for a in v["assets"] if a["name"] in ("Article.en.pdf","paper.pdf"))
+        name=unquote(urlsplit(w["work"]["encoding"]["contentUrl"]).path.rsplit("/",1)[-1])
+        pdfs=[a for a in v["assets"] if a["name"]==name]
+        require(len(pdfs)==1,"catalogue primary PDF differs from current work: "+p["id"])
+        pdf=pdfs[0]
         doi="["+v["doi"]+"]("+v["doi_url"]+")" if v["doi"] else "\u2014"
         lines.append("| ["+w["work"]["name"]+"]("+p["repository"]+") | ["+v["release_tag"]+"]("+v["release_url"]+") | "+doi+" | [PDF]("+pdf["url"]+") | [Read]("+v["landing_url"]+") |")
     return "\n".join(lines)

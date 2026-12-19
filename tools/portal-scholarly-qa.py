@@ -8,6 +8,7 @@ if not (args.static_only or args.citations_only):from playwright.sync_api import
 G=Path(__file__).resolve().parents[1];D=G/'docs';V=Path(__import__('os').environ.get('PORTAL_BUILD_INPUTS',G.parent.parent/'portal-build-vendor'));O=Path(__import__('os').environ['PORTAL_QA_OUT'])/'portal-scholarly-qa' if __import__('os').environ.get('PORTAL_QA_OUT') else G.parent.parent/'portal-scholarly-qa';O.mkdir(exist_ok=True)
 sch=importlib.import_module('portal-scholarly')
 importlib.import_module('portal-chronology-qa').verify_cases()
+importlib.import_module('portal-reader-frontmatter-qa').verify_cases()
 m=json.loads((G/'portal-build-manifest.json').read_text(encoding='utf8'));index=json.loads((D/'research-index.json').read_text(encoding='utf8'))
 base=index['site'];short=json.loads((G/'tools/portal-english-works.json').read_bytes());slugs=('myerson','domination','identifying-codes',*short);langs=('en','ru','es','ja','zh-Hans','zh-Hant');counts={'myerson':9,'domination':9,'identifying-codes':5,**{s:c['reference_count'] for s,c in short.items()}}
 canonical=__import__('importlib').import_module('portal-source');_,works,_,_,_=canonical.load(canonical.Disk(G))
