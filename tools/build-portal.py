@@ -1,5 +1,5 @@
 from pathlib import Path, PurePosixPath
-import argparse, base64, hashlib, html, json, posixpath, re, shutil, subprocess, urllib.parse, urllib.request, time
+import argparse, base64, hashlib, html, io, json, posixpath, re, shutil, subprocess, urllib.parse, urllib.request, time
 from markdown_it import MarkdownIt
 from pypdf import PdfReader
 import importlib
