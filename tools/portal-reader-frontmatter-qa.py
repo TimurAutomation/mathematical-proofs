@@ -3,6 +3,7 @@ import importlib
 
 discovery=importlib.import_module('portal-discovery')
 integrity=importlib.import_module('portal-integrity')
+scholarly=importlib.import_module('portal-scholarly')
 
 
 def verify_cases():
@@ -41,6 +42,24 @@ def verify_cases():
     except ValueError:pass
     else:raise AssertionError('accepted PDF not present in the release')
     print('PASS 17 released-reader front matter and canonical PDF controls')
+
+    font=r'\fontsize{11}{13}\selectfont'
+    assert scholarly.abstract_md(r'\begin{abstract}'+font+r'We obtain \(1/3\).\end{abstract}','sample','en')=='We obtain $1/3$.'
+    try:scholarly.abstract_md(r'\begin{abstract}Text. '+font+r'\end{abstract}','sample','en')
+    except AssertionError:pass
+    else:raise AssertionError('unexpected in-body printing command entered abstract')
+    typed=discovery.compact_heading('3','Theorem 3 — <em>Title</em>')
+    assert typed=='<span class="result-title">Theorem 3 — <em>Title</em></span>'
+    assert discovery.compact_heading('3','3. Theorem 3 — <em>Title</em>')==typed
+    assert 'result-number' in discovery.compact_heading('2','2. <em>Title</em>')
+    assert 'Theorem 2' in discovery.compact_heading('7','Theorem 2 — Part II')
+    try:discovery.compact_heading('2','3. Wrong positional number')
+    except AssertionError:pass
+    else:raise AssertionError('a changed positional number slipped through')
+    assert set(discovery.ARTICLE_RESEARCH_NOTES)=={'en','ru','es','ja','zh-Hans','zh-Hant'}
+    assert discovery.ARTICLE_RESEARCH_NOTES['en']=='Ongoing research notes'
+    print('PASS 9 editorial controls: typography, scientific numbering, notes labels')
+
 
 
 if __name__=='__main__':verify_cases()

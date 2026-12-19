@@ -32,6 +32,9 @@ def abstract_md(raw,w,lang):
    m=re.search(r'(?m)^\s*\\item\s+\\fontsize\{[0-9.]+\}\{[0-9.]+\}\\selectfont\s+'+label+r'\s*(.*?)^\\end\{list\}\s*$',raw,re.S)
  assert m,(w,lang,'abstract')
  body=m[1].replace("\r\n", "\n").replace("\r", "\n").strip()
+ # A source typography command is not part of the scholarly abstract.
+ body=re.sub(r'\A\\fontsize\{[0-9.]+\}\{[0-9.]+\}\s*\\selectfont\s*','',body)
+ assert not re.search(r'\\(?:fontsize|selectfont)\b',body),(w,lang,'unexpected typography in abstract')
  for macro,value in re.findall(r'\\newcommand\{\\([A-Za-z]+)\}\{(\\frac\{\d+\}\{\d+\})\}',raw):
   body=re.sub(r'\\'+macro+r'(?![A-Za-z])',lambda _:value,body)
  body=re.sub(r'\\par\s*', '\n\n',body)

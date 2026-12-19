@@ -163,14 +163,9 @@ def compact_results(s,n,lang):
  prefix=s[:headings[0].start()]
  parts=[]
  for i,m in enumerate(headings):
-  old=re.fullmatch(r'(\d+)\.\s*(.*)',m[2],re.S)
-  if old:
-   assert m[1]==old[1];title=old[2]
-  else:
-   assert re.fullmatch(r'(?:Theorem|Corollary|Lemma|Proposition) \d+ — .+',m[2],re.S)
-   title=m[2]
+  heading=discovery.compact_heading(m[1],m[2])
   body=s[m.end():headings[i+1].start() if i+1<n else len(s)]
-  parts.append(f'<details class="result-entry" id="result-{m[1]}"'+f'><summary><h3><span class="result-number">{m[1]}</span><span class="result-title">{title}</span></h3></summary><div class="result-body">'+body+'</div></details>')
+  parts.append(f'<details class="result-entry" id="result-{m[1]}"'+f'><summary><h3>{heading}</h3></summary><div class="result-body">'+body+'</div></details>')
  expand,collapse,label,*_=READING[lang]
  controls=f'<div class="result-toolbar"><span>{n} · {E(label)}</span><div><button type="button" data-results="open">{E(expand)}</button><button type="button" data-results="close">{E(collapse)}</button></div></div>'
  return prefix+controls+'<div class="result-list">'+''.join(parts)+'</div>'
@@ -744,7 +739,7 @@ def paper(lang,slug,c):
  if c.get('registration'):out+=link(cur,c['registration']['doi_url'],'DOI',' title="'+E(c['registration']['doi'])+'"')
  out+=link(cur,c['url'],'GitHub')
  if lang not in originals:out+='<span class="reader-language" title="'+E(READ_UI[lang]['reader'])+'">PDF: '+', '.join(x.upper() for x in sorted(originals))+'</span>'
- out+='</div></header>'+topic_list(c,lang,cur)+('<p class="resource-links">'+link(cur,route(lang)+'?catalogue=research',live.labels(lang)['heading'])+'</p>' if any(rows[-1].get('article')==slug for rows in LIVE) else '')
+ out+='</div></header>'+topic_list(c,lang,cur)+('<p class="resource-links">'+link(cur,route(lang)+'?catalogue=research',discovery.ARTICLE_RESEARCH_NOTES[lang])+'</p>' if any(rows[-1].get('article')==slug for rows in LIVE) else '')
 
  nav=[('abstract','abstract'),('results','results'),('verification','verification'),('materials','materials'),('citation','cite')]
  out+='<div id="reading-nav-start" aria-hidden="true"></div><nav class="article-nav" aria-label="'+E(t['details'])+'">'+''.join(link(cur,'#'+k,t[l]) for k,l in nav)+link(cur,'#all',READ_UI[lang]['full'],' class="all-sections" data-full-label="'+E(READ_UI[lang]['full'])+'" data-compact-label="'+E(READ_UI[lang]['compact'])+'"')+'</nav><div class="paper-layout" id="all"><div class="paper-text">'
